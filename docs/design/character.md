@@ -58,10 +58,10 @@ Below 768, at every text size, the full sheet shows one part at a time. The tabs
 | Powers | Disciplines, merits and backgrounds, flaws, Blood Potency |
 | More | The areas at the bottom, the XP log, XP from earlier play |
 
-- **Where:** Play, Spend XP, the Storyteller's edit and the copy. A tab without content is left out. In Spend XP, the trackers are one line above the tabs.
+- **Where:** Play, Spend XP, the Storyteller's edit, the copy, and the sheets on the dashboard. A tab without content is left out. In Spend XP, the trackers are one line above the tabs.
 - **Rolling:** picks stay when the tab changes, and the bar at the bottom names them. So a player picks an attribute, changes to Skills and picks the skill.
 - **Links and problems:** a link to something in another part opens that part. A message about a change that was not saved stands above the tabs, unless its part is open.
-- **Memory:** Play and Spend XP open at the same part, until the browser tab is closed.
+- **Memory:** Play, Spend XP and the dashboard open at the same part, until the browser tab is closed.
 - **Keyboard:** the arrow keys, Home and End change the tab.
 - The states of the mockup that show only a problem have too few parts for tabs.
 

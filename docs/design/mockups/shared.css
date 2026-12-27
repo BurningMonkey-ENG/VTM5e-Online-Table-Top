@@ -291,6 +291,31 @@ html:has(.roll-bar) { scroll-padding-bottom: 8.5rem; } /* Higher than the bar wi
 .tabs > :focus-visible { outline-offset: -6px; }
 .tabs > [aria-selected="true"], .tabs > [aria-current] { background: var(--bone); color: var(--night); outline-color: var(--night); }
 .tabs > :disabled { color: var(--ash); background: none; outline: var(--border) dashed var(--edge); outline-offset: -6px; cursor: not-allowed; }
+
+/* On phones, a sheet and the chronicle page show one part at a time. The tabs stay at the top while its part scrolls. */
+.part-tabs { display: none; }
+@media (width < 48rem) {
+  .is-away, :is(.columns, .loose):has([data-in]):not(:has([data-in]:not(.is-away))) { display: none; }
+  .part-tabs { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; border: 1px solid var(--bone); background: var(--night); }
+  .part-tabs button { flex: 1 1 auto; min-height: var(--touch); padding: var(--s1) 0.3rem; border: 1px solid var(--bone); background: none; font-size: var(--text-small); font-weight: 700; cursor: pointer; }
+  .part-tabs button:hover { background: var(--panel); }
+  .part-tabs button:focus-visible { outline-offset: -6px; }
+  .part-tabs [aria-selected="true"], .part-tabs [aria-selected="true"]:hover { background: var(--bone); color: var(--night); outline-color: var(--night); }
+  html:has(.part-tabs) { scroll-padding-top: 7rem; } /* Higher than two rows of tabs. */
+}
+
+/* Who the character is, under the name. On phones the facts fold, so Hunger and Health fit on the first screen. */
+.story > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--touch); line-height: 1.25; cursor: pointer; }
+.story > summary::after { content: "+" / ""; font-size: var(--text-large); font-weight: 700; }
+.story[open] > summary::after { content: "\2212" / ""; }
+.story-short { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.story[open] .story-short { visibility: hidden; height: 0; } /* The facts below say it all. */
+.story[open] > .who { margin-top: var(--s2); }
+@media (width >= 48rem) {
+  .story > summary { display: none; }
+  .story::details-content { content-visibility: visible; }
+  .story > .who, .story[open] > .who { margin-top: 0; }
+}
 @media (width < 48rem) {
   .tabs { width: 100%; }
   .tabs > * { padding-inline: var(--s2); }
@@ -437,6 +462,7 @@ main, .page { container: page / inline-size; }
 }
 
 @container page (width < 17rem) {
+  .part-tabs { position: static; } /* Two or three rows would fill the screen. */
   main :is(.text-link, .badge, .button) { max-width: 100%; white-space: normal; }
   main .button.roll { flex: 0 1 auto; }
   .stepper-controls { grid-template-columns: minmax(0, 2.25rem) minmax(0, 4.5rem) minmax(0, 2.25rem); max-width: 100%; }
