@@ -25,7 +25,7 @@ Serves DoD-6, DoD-7, DoD-13.
   - Refused: a dot goes back to the last saved value. A failed send leaves the draft whole and links to what is missing.
   - Changed on another device: only fields that differ are shown, side by side, to choose from.
 - **Order of importance:** the step, the rule for its dots, dots placed and XP left, the traits, Next.
-- **Interaction:** limits are explained above the dots. Dots nobody can pay for are dashed. A half dot is paid with XP. The count stays in view: at the top on phones, beside the step on wide screens. Each dots step has a Clear button, which asks first.
+- **Interaction:** limits are explained above the dots. Dots nobody can pay for are dashed. Dots paid with XP say so under the name. The count stays in view: at the top on phones, beside the step on wide screens. Each dots step has a Clear button, which asks first.
 - **Feedback:** "Saved" with the time after every change. Each step says what is left. Empty dots, powers and story do not stop sending. Before sending, the page says what the Storyteller will see, with the XP from earlier play.
 
 ## Sheet in play (`sheet.html`)
@@ -66,13 +66,13 @@ Serves DoD-8.
   - Empty: 0 XP still shows the prices, and an empty log says what comes there.
   - Unfinished: a paid Discipline dot without a power links to the sheet. An award without a reason is not sent.
 - **Order of importance:** XP left with a waiting request, traits with their buttons, log.
-- **The button:** "+1 for 9 XP", or "+1, 9 XP" where it is narrow. Screen readers hear "Buy Stealth 4 for 12 XP". The buttons stand under each other: below the dots from 1280, beside them on smaller screens. They are 44px high on touch.
+- **The button:** only the price of the next dot, such as "9 XP". Screen readers hear "Buy Stealth 4 for 12 XP". The buttons stand under each other: below the dots from 1280, beside them on smaller screens. They are 44px high on touch.
 
 | The next dot | Dots | In the button's place |
 | --- | --- | --- |
-| Can be paid | Half | The button |
+| Can be paid | Empty | The button |
 | Too expensive | Empty | Dashed button, with "5 XP too few" beside it or under the name |
-| Asked for | Half | "Waiting" |
+| Asked for | Empty | "Waiting" |
 | At the maximum | As they are | "Full" |
 
 - **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button.

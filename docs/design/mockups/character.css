@@ -74,7 +74,6 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 .spend > .slot { font-weight: 700; }
 .spend > .short { grid-area: 2 / 1; color: var(--ash); font-size: var(--text-small); line-height: 1.2; }
 .spend:has(> .short) > :is(.dots, .button) { grid-row: 1 / 3; }
-.spend .long { display: none; }
 .xp-left { font: 700 3.5rem / 1 var(--font-display); font-variant-numeric: lining-nums; }
 .tracker-line { display: flex; flex-wrap: wrap; gap: 0 var(--s6); }
 .tracker-line > div { display: flex; gap: var(--s2); }
@@ -87,8 +86,6 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
   .spend > :is(.button, .slot), .spend:has(> .short) > .button { grid-area: 2 / 2; }
   .spend > .dots, .spend:has(> .short) > .dots { grid-area: 1 / 2; }
   .spend > .short { text-align: end; }
-  .spend .long { display: inline; }
-  .spend .brief { display: none; }
 }
 @media (width >= 80rem) and (pointer: fine) { .spend > :is(.button, .slot) { min-height: 2rem; } }
 

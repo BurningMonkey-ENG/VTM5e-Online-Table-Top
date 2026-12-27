@@ -78,7 +78,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Field | Empty, filled, focus, error, disabled. Label above, hint or error below. Never only a placeholder |
 | Checkbox, radio | Off, on, disabled. Nothing starts ticked in a roll |
 | Stepper | Normal, at a limit, typing, disabled. The number can be typed. A limit stops one button, not both |
-| Dots | Filled, empty, planned (half), above the limit (dashed). Tap the last filled dot to lower it |
+| Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |
 | Tracker box | Empty, slash for superficial, cross for aggravated, full, hunger (red square in a frame) |
 | Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |

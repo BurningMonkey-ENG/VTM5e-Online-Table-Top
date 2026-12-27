@@ -194,7 +194,6 @@ select.input:dir(rtl) { background-position-x: 0.875rem; }
 .dots { display: flex; flex-wrap: wrap; gap: var(--s1); }
 .dot { display: block; flex: none; width: 1.125rem; height: 1.125rem; border: var(--border) solid var(--bone); border-radius: 50%; }
 .dot.on, [aria-pressed="true"] > .dot { background: var(--bone); }
-.dot.planned { background: linear-gradient(90deg, var(--bone) 50%, transparent 50%); } /* Picked, not paid yet */
 .dots.editable { gap: 0; max-width: calc(5 * var(--touch)); }
 .dots.editable button { display: grid; place-items: center; width: var(--touch); height: var(--touch); padding: 0; border: 0; background: none; cursor: pointer; }
 .dots.editable button:hover { background: var(--line); }
