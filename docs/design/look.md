@@ -90,7 +90,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Result | The word, then the net score, then counts, then dice. Red for messy and bestial, always with the word |
 | Log entry | Who and result, what made the pool, dice, then time, roller and ruleset. New ones carry a badge |
 
-**Dice.** Hunger dice are red and filled, with a bone drop at the lower right. Normal dice are black with a bone outline. The drop and the fill still show in grey. In default V5, a normal 1 uses the blank face. Each die has a text name, such as "Hunger die, skull".
+**Dice.** Hunger dice are red and filled, without an outline. Normal dice are black with a bone outline. The fill and the outline still show in grey. These are the drawings of the first version, unchanged. In default V5, a normal 1 uses the blank face. Each die has a text name, such as "Hunger die, skull".
 
 **Hidden difficulty.** Players read "difficulty hidden" and "Pass not shown". The net score stays. Nothing may hint at the answer, also not a colour.
 
