@@ -109,7 +109,7 @@ details[open] > summary::after { content: "\2212" / ""; }
 .readers .hint { display: block; color: var(--ash); font-size: var(--text-small); }
 
 /* Large text on a phone, see shared.css. The rules above ask for one line, so they are lifted here. */
-@container page (width < 15rem) {
+@container page (width < 17rem) {
   main .trait:not(:has(.editable)), main .spend, main .sheet-areas .section-head { flex-wrap: wrap; }
   main .spend > .trait-name { flex-basis: 100%; }
   main .columns.with-aside > .budget { position: static; } /* It would fill half the screen. */

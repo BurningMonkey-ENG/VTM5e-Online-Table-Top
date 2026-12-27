@@ -79,7 +79,7 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 
 /* Large text on a phone, see shared.css. The map cannot grow with the text, so its list takes its place. */
 .map-note { display: none; }
-@container page (width < 15rem) {
+@container page (width < 17rem) {
   .map { display: none; }
   .map-note { display: grid; }
   .link-list > li { flex-wrap: wrap; }
