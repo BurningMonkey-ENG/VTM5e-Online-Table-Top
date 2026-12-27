@@ -82,7 +82,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Button | Normal, hover, pressed, focus, busy, disabled. One filled button for each area. Red fill only for steps that destroy or leave something |
 | Field | Empty, filled, focus, error, disabled. Label above, hint or error below. Never only a placeholder |
 | Checkbox, radio | Off, on, disabled. Nothing starts ticked in a roll |
-| Bar at the bottom | Always in view, at every width. Holds the one button that matters most, with what it counts or why it is off beside it |
+| Bar at the bottom | Always in view, at every width. On the sheet and in the roll panel: the pool or the difficulty, the button to roll, and why it is off. In Spend XP: the XP left |
 | Stepper | Normal, at a limit, typing, disabled. The number can be typed. A limit stops one button, not both |
 | Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |

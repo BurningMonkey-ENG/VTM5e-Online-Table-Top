@@ -254,7 +254,7 @@ button.trait:focus-visible { outline-offset: -3px; }
 .roll-bar > :first-child { min-width: 0; line-height: 1.25; }
 .roll-bar .button { flex: none; }
 @media (width < 48rem) { .roll-bar .button.roll { padding-inline: var(--s3); font-size: var(--text-large); } }
-html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
+html:has(.roll-bar) { scroll-padding-bottom: 8.5rem; } /* Higher than the bar with a reason in it. */
 
 /* ---------- Status badge ---------- */
 

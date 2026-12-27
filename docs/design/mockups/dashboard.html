@@ -572,8 +572,10 @@ for (const tab of document.querySelectorAll("[data-tab]")) {
     next.focus();
   });
 }
-// For the mockup only: on phones, "Open sheet" on a card goes to the sheet that this state shows.
+// For the mockup only: on phones, "Open sheet" on a card goes to that sheet. Only the two sheets of this state exist.
 for (const button of document.querySelectorAll(".card .only-phone")) button.addEventListener("click", () => {
+  const name = button.closest(".card").querySelector("h2").textContent;
+  for (const pane of button.closest(".screen").querySelectorAll(".pane")) pane.classList.toggle("is-shown", pane.querySelector("h2").textContent === name);
   const tab = button.closest(".screen").querySelector('[data-tab="sheets"]');
   pickTab(tab);
   tab.focus();
