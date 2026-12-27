@@ -37,6 +37,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+/* The scrollbar keeps its place, so the page does not change width when a dialog opens. */
+html { scrollbar-gutter: stable; }
 html:has(dialog:modal) { overflow: hidden; }
 
 body {

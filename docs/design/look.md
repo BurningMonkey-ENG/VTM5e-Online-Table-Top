@@ -84,7 +84,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |
 | Message | Error, success, info, offline. Icon, sentence, then the button that helps |
 | Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four |
-| Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice |
+| Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |
 | List, table | Normal, hover, focus. Name first, status last |
 | Die | Eight faces. Normal, rolling, can be picked, picked, cannot be picked |
 | Result | The word, then the net score, then counts, then dice. Red for messy and bestial, always with the word |
