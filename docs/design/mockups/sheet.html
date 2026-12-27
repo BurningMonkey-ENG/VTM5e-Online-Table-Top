@@ -264,7 +264,7 @@ sheetEdit.addEventListener("click", (event) => {
   last = undoing ? null : [group, was];
   setDots(group, value);
   message.innerHTML = `<b>Saved 21:40.</b> ${name} is now ${value}. It was ${was}.`;
-  if (undoing) group.children[Math.max(0, value - 1)].focus();
+  if (undoing) { openPart(group); group.children[Math.max(0, value - 1)].focus(); }
   editUndo.hidden = undoing;
 });
 </script>

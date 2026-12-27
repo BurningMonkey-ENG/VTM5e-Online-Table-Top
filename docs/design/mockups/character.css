@@ -117,7 +117,7 @@ details[open] > summary::after { content: "\2212" / ""; }
   .sheet-tabs button:hover { background: var(--panel); }
   .sheet-tabs button:focus-visible { outline-offset: -6px; }
   .sheet-tabs [aria-selected="true"], .sheet-tabs [aria-selected="true"]:hover { background: var(--bone); color: var(--night); outline-color: var(--night); }
-  html:has(.sheet-tabs) { scroll-padding-top: 4rem; }
+  html:has(.sheet-tabs) { scroll-padding-top: 7rem; } /* Higher than two rows of tabs. */
 }
 
 /* Large text on a phone, see shared.css. The rules above ask for one line, so they are lifted here. */
