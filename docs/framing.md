@@ -57,7 +57,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 A tester who did not write the code checks each item. Everything in it must be seen.
 
-- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all 71 cases, P1 to E8. Each has a test with the same id, and all pass when the tester runs them.
+- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all 72 cases, P1 to E8. Each has a test with the same id, and all pass when the tester runs them.
 - **DoD-2. Tray.** A visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
 - **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. The Storyteller switches the chronicle to default V5, and the next roll in the log says so.
 - **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed.
