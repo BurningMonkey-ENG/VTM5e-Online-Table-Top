@@ -83,6 +83,8 @@ The app shows what the dots are for. It counts only the sum and does not check t
 
 **C-11. Clan flaw of Nosferatu.** The app adds no flaw and blocks no merit for this clan. The origin step says that a Nosferatu has the flaw Repulsive 2 from its clan, and that the player adds it to the sheet. Those 2 dots do not count in the number of flaw dots placed. The Storyteller checks it. [Open: CH1]
 
+**C-53. Clan flaw of Caitiff.** A Caitiff has the flaw Suspect 1 from its clan. The app treats it like the one in C-11: it says so, the player adds it, and the dot does not count in the number of flaw dots placed. A new Caitiff cannot have the background Status. With XP from earlier play, and after approval, it can. Reference: V5 core rulebook, page 107.
+
 ## 2. Free dots
 
 **C-12. Attributes.** From 1 to 5. Every attribute starts at 1. Free ratings: one at 4, three at 3, four at 2, one at 1.
@@ -111,7 +113,7 @@ The predator type adds 1 dot in one of its Disciplines (C-5, C-6). It may go to 
 | --- | --- |
 | Without XP from earlier play | Those of the clan and of the predator type |
 | With XP from earlier play | All, except Thin-Blood Alchemy |
-| Caitiff | All, also Thin-Blood Alchemy [Open: CH19] |
+| Caitiff | All, also Thin-Blood Alchemy (V5 core rulebook, page 107: any Discipline) |
 | Thin-blood | Only Thin-Blood Alchemy, with or without XP from earlier play |
 
 **C-16. Powers.** Each dot gives one power of its level or lower. So for every level L, a sheet with D dots has at most D − L + 1 powers of level L or higher. A power stands on a sheet once. A dot may stay without a power.
@@ -122,7 +124,7 @@ The predator type adds 1 dot in one of its Disciplines (C-5, C-6). It may go to 
 
 **C-19. Flaws.** The number to place is 2, plus 2 for an ancilla, plus those of the predator type. Too few or too many flaws never stop a sheet, and extra flaws give no XP or dots.
 
-**C-20. Entries from the list.** An entry has a number of dots that the [list](#merits-backgrounds-and-flaws) allows for it. Entries of the Caitiff and thin-blood groups are only for that clan. The same entry may stand twice, for two different contacts for example.
+**C-20. Entries from the list.** An entry has a number of dots that the [list](#merits-backgrounds-and-flaws) allows for it. Entries of the Caitiff and thin-blood groups are only for that clan. C-53 has a limit on Status for Caitiff. The same entry may stand twice, for two different contacts for example.
 
 **C-21. Specialties.** A skill needs at least 1 dot. A new character has these places, each for one specialty:
 
@@ -174,7 +176,7 @@ A Farmer stays below 3. No other generation can be chosen.
 | Situation | Limits |
 | --- | --- |
 | Changing a draft | C-26 |
-| Sending | All of C-1 to C-27. A sheet with free dots left can be sent |
+| Sending | All of C-1 to C-27, and C-53. A sheet with free dots left can be sent |
 | Player changes a waiting character | All. A change that breaks one is refused, also one of clan or age |
 | Storyteller edits an approved character | None of sections 1 to 3, except the ranges of C-12 to C-14, C-27, and that names come from the lists |
 | An approved character returns unchanged | None. See C-29 |
@@ -290,7 +292,7 @@ Dice go from −5 to +5, with a text on when they apply. How they count in a rol
 
 ## 8. What the Storyteller checks
 
-**C-51.** The app shows these but does not refuse them: number and place of specialties; Humanity; the dice of a merit, background or flaw; that predator type dots went to the right entries; the number of flaws, with the clan flaw of Nosferatu; rituals, ceremonies and formulas from creation; the amount of XP from earlier play.
+**C-51.** The app shows these but does not refuse them: number and place of specialties; Humanity; the dice of a merit, background or flaw; that predator type dots went to the right entries; the number of flaws, with the clan flaw of Nosferatu and Caitiff; rituals, ceremonies and formulas from creation; the amount of XP from earlier play.
 
 ## 9. Test cases
 
@@ -415,6 +417,9 @@ Each case runs in the browser's rules and against the server. "Allowed" means th
 | C-T93 | C-T80 and that entry at 4 | 12 | 15 | Allowed |
 | C-T94 | No flaws, or 12 dots of flaws | 0 | 15 | Allowed |
 | C-T95 | An entry with +6 or −6 dice | | | Refused |
+| C-T169 | Caitiff, Status 1 | | | Refused |
+| C-T170 | Caitiff, Status 1, 5 XP from earlier play | 0 | 20 | Allowed |
+| C-T171 | Caitiff without Suspect | 0 | 15 | Allowed, with a note (C-53) |
 
 ### Blood Potency before approval
 

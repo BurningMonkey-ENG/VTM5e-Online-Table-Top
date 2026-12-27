@@ -354,7 +354,7 @@ The recommended answer is what the text says now.
 
 | Id | Question | Recommended answer | Where |
 | --- | --- | --- | --- |
-| CH1 | Does the app add the clan flaw of a Nosferatu by itself? | No. It says that Repulsive 2 belongs to the clan and does not count in the 2 free flaw dots. The Storyteller checks | C-11 |
+| CH1 | Does the app add the clan flaw of a Nosferatu or Caitiff by itself? | No. It says that Repulsive 2 or Suspect 1 belongs to the clan and does not count in the 2 free flaw dots. The Storyteller checks | C-11, C-53 |
 | CH2 | Thin-bloods: does the free dot of alchemy need the merit, do the 3 extra merit dots go only to thin-blood merits, and does a predator type give them its Discipline dot? | Yes, yes, no | C-6, C-14, C-18 |
 | CH3 | Does a Blood Leech of the 14th generation or later start with Blood Potency 1? | No, 0 | C-8 |
 | CH4 | Does a new character start at Hunger 1? | Yes, as in official V5 | C-39 |
@@ -370,4 +370,3 @@ The recommended answer is what the text says now.
 | CH15 | Can players who join later read older notes for everyone? | Yes | CHAR-62 |
 | CH16 | Does a waiting character stay when its player deletes the account? | No, it goes with the drafts | CHAR-5 |
 | CH17 | What if the Storyteller lowers the start XP below what is spent? | XP left stops at 0 | CHAR-39 |
-| CH19 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it with XP later? | Yes, from the start | C-15 |

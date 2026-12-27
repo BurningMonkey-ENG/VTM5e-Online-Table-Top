@@ -32,7 +32,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-98, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
 | DoD-4 Hidden difficulty | DICE-43 to DICE-58, PERM-100 to PERM-112 | A test reads what the browser receives |
 | DoD-5 Accounts | PERM-10 to PERM-33 | Tests, and a tester with a real mailbox |
-| DoD-6 Creation | C-1 to C-30, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
+| DoD-6 Creation | C-1 to C-30, C-53, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
 | DoD-7 Approval | CHAR-5 to CHAR-40, CHAR-81 | Tests, then a tester |
 | DoD-8 XP | C-31 to C-37, CHAR-41 to CHAR-52 | Tests, then a tester |
 | DoD-9 Permissions | The table in spec/permissions.md | One direct request for each row and column |
@@ -134,6 +134,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 27 December 2026 | The Storyteller can roll for a player's character | The owner |
 | 27 December 2026 | Only the Storyteller adds homebrew merits after approval | The owner |
 | 27 December 2026 | A fifth homebrew rule ignores trackers full of damage. With it off, as in default V5, they take 2 dice by themselves, and player and Storyteller are told | The owner |
+| 27 December 2026 | A Caitiff can start with any Discipline, also Thin-Blood Alchemy. A new Caitiff has Suspect 1 and no Status | The core rulebook, pages 107 and 282 to 287, which the owner showed |
 | 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
 
 ### Questions for the owner
@@ -142,5 +143,4 @@ Each file ends with its open questions and the answer that counts until the owne
 
 | # | Question | Recommended | Id |
 | --- | --- | --- | --- |
-| 1 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP, or not at all? | Decided once the owner has read core rulebook pages 105 and 282 | CH19 |
-| 2 | Is a weekly copy outside the database service wanted? | Yes, made by itself in a private repository | ARCH-Q3 |
+| 1 | Is a weekly copy outside the database service wanted? | Yes, made by itself in a private repository | ARCH-Q3 |
