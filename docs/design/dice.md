@@ -41,7 +41,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19. For approved sheets.
 **User flow**
 
 1. The player picks traits on the sheet and presses "Check and roll". The roll panel opens beside the sheet, or in its place on phones.
-2. They tick the specialty, merits and flaws that apply. Nothing starts ticked. "Change the pool" goes back to the sheet.
+2. They tick the specialty and every merit, background and flaw that applies, as many as fit. Their dice add up. Nothing starts ticked. "Change the pool" goes back to the sheet.
 3. They check the pool and roll.
 4. They roll waiting bonus dice one at a time or all at once. New crits offer more.
 5. "Reroll with Willpower" lets them pick 1 to 3 normal dice. They see the cost, then confirm or cancel.

@@ -13,13 +13,13 @@
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <!-- Mockup only: the state switch. Not part of the app. -->
-<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="picked">1. Ready to roll, nothing ticked</option><option value="discipline">2. A Discipline in place of the skill</option><option value="smallest">3. The smallest pool</option><option value="rolling">4. Rolling</option><option value="messy">5. Messy crit, two bonus dice waiting</option><option value="one-bonus">6. One bonus die rolled: now a clean crit</option><option value="all-bonus">7. Both others rolled at once</option><option value="pick-dice">8. Picking dice for Willpower</option><option value="rerolled">9. After one Willpower reroll</option><option value="rerolled-twice">10. After a second reroll: no skull left on the dice</option><option value="no-willpower">11. No Willpower left</option><option value="hidden">12. Hidden difficulty</option><option value="many">13. Many dice</option><option value="practice">14. Practice roll, before</option><option value="practice-result">15. Practice roll, result</option><option value="results">16. Every result</option><option value="slow">17. Slow, after 10 seconds</option><option value="no-answer">18. Sent, but no answer came</option><option value="never-arrived">19. Checked: the roll never arrived</option><option value="failed">20. The server refused</option><option value="bonus-no-answer">21. Bonus die: no answer came</option><option value="bonus-refused">22. Bonus die: the server refused</option><option value="willpower-no-answer">23. Willpower: no answer came</option><option value="willpower-refused">24. Willpower: the server refused</option><option value="live-lost">25. Live connection lost</option><option value="offline">26. Offline</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
+<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="picked">1. Ready to roll, nothing ticked</option><option value="merits">2. Two merits at once</option><option value="discipline">3. A Discipline in place of the skill</option><option value="smallest">4. The smallest pool</option><option value="rolling">5. Rolling</option><option value="messy">6. Messy crit, two bonus dice waiting</option><option value="one-bonus">7. One bonus die rolled: now a clean crit</option><option value="all-bonus">8. Both others rolled at once</option><option value="pick-dice">9. Picking dice for Willpower</option><option value="rerolled">10. After one Willpower reroll</option><option value="rerolled-twice">11. After a second reroll: no skull left on the dice</option><option value="no-willpower">12. No Willpower left</option><option value="hidden">13. Hidden difficulty</option><option value="many">14. Many dice</option><option value="practice">15. Practice roll, before</option><option value="practice-result">16. Practice roll, result</option><option value="results">17. Every result</option><option value="slow">18. Slow, after 10 seconds</option><option value="no-answer">19. Sent, but no answer came</option><option value="never-arrived">20. Checked: the roll never arrived</option><option value="failed">21. The server refused</option><option value="bonus-no-answer">22. Bonus die: no answer came</option><option value="bonus-refused">23. Bonus die: the server refused</option><option value="willpower-no-answer">24. Willpower: no answer came</option><option value="willpower-refused">25. Willpower: the server refused</option><option value="live-lost">26. Live connection lost</option><option value="offline">27. Offline</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
 <header class="site-header"><div class="site-bar"><a class="brand" href="characters.html">V5 Table</a><nav class="site-nav" aria-label="Main"><a href="characters.html" aria-current="page">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="site-account"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div><button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button></div></header>
 <dialog class="side-menu" id="menu" aria-label="Menu"><div class="side-menu-body"><button class="button" type="button" data-close>Close</button><nav aria-label="Main"><a href="characters.html" aria-current="page">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="side-menu-foot"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div></div></dialog>
 <main id="content" tabindex="-1">
 <!-- State 1: Ready to roll, nothing ticked -->
 <div class="state" id="picked" data-user="nightowl">
-<p class="mock-label">Mockup state 1 of 26: Ready to roll, nothing ticked</p>
+<p class="mock-label">Mockup state 1 of 27: Ready to roll, nothing ticked</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -28,8 +28,8 @@
 <section class="panel stack roll-panel" aria-labelledby="picked-h">
 <div class="panel-head"><h2 id="picked-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
@@ -43,9 +43,37 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
 
-<!-- State 2: A Discipline in place of the skill -->
+<!-- State 2: Two merits at once -->
+<div class="state" id="merits" data-user="nightowl">
+<p class="mock-label">Mockup state 2 of 27: Two merits at once</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="merits-h">
+<div class="panel-head"><h2 id="merits-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" checked> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" checked> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div><dt>Harbour Paths, merit</dt><dd>+1</dd></div>
+<div><dt>Contacts, background</dt><dd>+1</dd></div>
+<div class="total"><dt>8 dice, 2 from Hunger</dt><dd>8</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 8 dice</button></div></section></div></div></div>
+
+<!-- State 3: A Discipline in place of the skill -->
 <div class="state" id="discipline" data-user="nightowl">
-<p class="mock-label">Mockup state 2 of 26: A Discipline in place of the skill</p>
+<p class="mock-label">Mockup state 3 of 27: A Discipline in place of the skill</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -54,8 +82,8 @@
 <section class="panel stack roll-panel" aria-labelledby="discipline-h">
 <div class="panel-head"><h2 id="discipline-h">Dexterity 3 + Obfuscate 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <p class="quiet small">Blood Potency 1 adds no dice to Disciplines.</p>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
@@ -70,9 +98,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
 
-<!-- State 3: The smallest pool -->
+<!-- State 4: The smallest pool -->
 <div class="state" id="smallest" data-user="nightowl">
-<p class="mock-label">Mockup state 3 of 26: The smallest pool</p>
+<p class="mock-label">Mockup state 4 of 27: The smallest pool</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -81,8 +109,8 @@
 <section class="panel stack roll-panel" aria-labelledby="smallest-h">
 <div class="panel-head"><h2 id="smallest-h">Strength 1</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" checked> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" checked> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
@@ -97,9 +125,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 1 die</button></div></section></div></div></div>
 
-<!-- State 4: Rolling -->
+<!-- State 5: Rolling -->
 <div class="state" id="rolling" data-user="nightowl">
-<p class="mock-label">Mockup state 4 of 26: Rolling</p>
+<p class="mock-label">Mockup state 5 of 27: Rolling</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -118,8 +146,8 @@
 </ul></div>
 <p class="sr-only" role="status">Rolling</p>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
 <button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
@@ -133,9 +161,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section></div></div></div>
 
-<!-- State 5: Messy crit, two bonus dice waiting -->
+<!-- State 6: Messy crit, two bonus dice waiting -->
 <div class="state" id="messy" data-user="nightowl">
-<p class="mock-label">Mockup state 5 of 26: Messy crit, two bonus dice waiting</p>
+<p class="mock-label">Mockup state 6 of 27: Messy crit, two bonus dice waiting</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -183,9 +211,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 6: One bonus die rolled: now a clean crit -->
+<!-- State 7: One bonus die rolled: now a clean crit -->
 <div class="state" id="one-bonus" data-user="nightowl">
-<p class="mock-label">Mockup state 6 of 26: One bonus die rolled: now a clean crit</p>
+<p class="mock-label">Mockup state 7 of 27: One bonus die rolled: now a clean crit</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -234,9 +262,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 7: Both others rolled at once -->
+<!-- State 8: Both others rolled at once -->
 <div class="state" id="all-bonus" data-user="nightowl">
-<p class="mock-label">Mockup state 7 of 26: Both others rolled at once</p>
+<p class="mock-label">Mockup state 8 of 27: Both others rolled at once</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -277,9 +305,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 8: Picking dice for Willpower -->
+<!-- State 9: Picking dice for Willpower -->
 <div class="state" id="pick-dice" data-user="nightowl">
-<p class="mock-label">Mockup state 8 of 26: Picking dice for Willpower</p>
+<p class="mock-label">Mockup state 9 of 27: Picking dice for Willpower</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -312,9 +340,9 @@
 <button class="button primary wide" type="button">Reroll 3 dice for 1 Willpower</button>
 <button class="button wide" type="button">Cancel</button></div></section></div></div></div>
 
-<!-- State 9: After one Willpower reroll -->
+<!-- State 10: After one Willpower reroll -->
 <div class="state" id="rerolled" data-user="nightowl">
-<p class="mock-label">Mockup state 9 of 26: After one Willpower reroll</p>
+<p class="mock-label">Mockup state 10 of 27: After one Willpower reroll</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -357,9 +385,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 10: After a second reroll: no skull left on the dice -->
+<!-- State 11: After a second reroll: no skull left on the dice -->
 <div class="state" id="rerolled-twice" data-user="nightowl">
-<p class="mock-label">Mockup state 10 of 26: After a second reroll: no skull left on the dice</p>
+<p class="mock-label">Mockup state 11 of 27: After a second reroll: no skull left on the dice</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -402,9 +430,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 11: No Willpower left -->
+<!-- State 12: No Willpower left -->
 <div class="state" id="no-willpower" data-user="nightowl">
-<p class="mock-label">Mockup state 11 of 26: No Willpower left</p>
+<p class="mock-label">Mockup state 12 of 27: No Willpower left</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -442,9 +470,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 12: Hidden difficulty -->
+<!-- State 13: Hidden difficulty -->
 <div class="state" id="hidden" data-user="nightowl">
-<p class="mock-label">Mockup state 12 of 26: Hidden difficulty</p>
+<p class="mock-label">Mockup state 13 of 27: Hidden difficulty</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -481,9 +509,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 13: Many dice -->
+<!-- State 14: Many dice -->
 <div class="state" id="many" data-user="nightowl">
-<p class="mock-label">Mockup state 13 of 26: Many dice</p>
+<p class="mock-label">Mockup state 14 of 27: Many dice</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -535,9 +563,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 14: Practice roll, before -->
+<!-- State 15: Practice roll, before -->
 <div class="state" id="practice" data-user="nightowl">
-<p class="mock-label">Mockup state 14 of 26: Practice roll, before</p>
+<p class="mock-label">Mockup state 15 of 27: Practice roll, before</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Oskar Lindqvane</bdi></h1><p class="quiet">Hunger 1, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -560,9 +588,9 @@
 <button class="button primary roll wide" type="button">Practice roll, 5 dice</button>
 <p class="quiet small">Rolls count once your Storyteller approves the character.</p></div></section></div></div></div>
 
-<!-- State 15: Practice roll, result -->
+<!-- State 16: Practice roll, result -->
 <div class="state" id="practice-result" data-user="nightowl">
-<p class="mock-label">Mockup state 15 of 26: Practice roll, result</p>
+<p class="mock-label">Mockup state 16 of 27: Practice roll, result</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Oskar Lindqvane</bdi></h1><p class="quiet">Hunger 1, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -600,9 +628,9 @@
 <div class="total"><dt>5 dice, 1 from Hunger</dt><dd>5</dd></div></dl></div>
 <a class="button wide" href="sheet.html#waiting">New roll</a></section></div></div></div>
 
-<!-- State 16: Every result -->
+<!-- State 17: Every result -->
 <div class="state" id="results" data-user="nightowl">
-<p class="mock-label">Mockup state 16 of 26: Every result</p>
+<p class="mock-label">Mockup state 17 of 27: Every result</p>
 <div class="page">
 <div class="page-head"><h1>Every result</h1><p class="quiet">The parts of a result, side by side</p></div>
 <h2 class="sr-only">Results</h2>
@@ -748,9 +776,9 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li></ul></div></div>
 </div></div></div>
 
-<!-- State 17: Slow, after 10 seconds -->
+<!-- State 18: Slow, after 10 seconds -->
 <div class="state" id="slow" data-user="nightowl">
-<p class="mock-label">Mockup state 17 of 26: Slow, after 10 seconds</p>
+<p class="mock-label">Mockup state 18 of 27: Slow, after 10 seconds</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -770,8 +798,8 @@
 <li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
 </ul></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
 <button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
@@ -785,9 +813,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section></div></div></div>
 
-<!-- State 18: Sent, but no answer came -->
+<!-- State 19: Sent, but no answer came -->
 <div class="state" id="no-answer" data-user="nightowl">
-<p class="mock-label">Mockup state 18 of 26: Sent, but no answer came</p>
+<p class="mock-label">Mockup state 19 of 27: Sent, but no answer came</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -799,8 +827,8 @@
 <div class="banner-body"><p>No answer came. Your dice may already be rolled. Checking never rolls them again.</p>
 <button class="button" type="button">Check for the result</button></div></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
 <button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
@@ -815,9 +843,9 @@
 <button class="button primary roll wide" type="button" aria-disabled="true" aria-describedby="no-answer-why">Roll 6 dice</button>
 <p class="quiet" id="no-answer-why">Check for the result first.</p></div></section></div></div></div>
 
-<!-- State 19: Checked: the roll never arrived -->
+<!-- State 20: Checked: the roll never arrived -->
 <div class="state" id="never-arrived" data-user="nightowl">
-<p class="mock-label">Mockup state 19 of 26: Checked: the roll never arrived</p>
+<p class="mock-label">Mockup state 20 of 27: Checked: the roll never arrived</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -828,8 +856,8 @@
 <div class="banner" role="status">
 <div class="banner-body"><p>Your roll did not reach the server. Nothing was rolled. You can roll now.</p></div></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
@@ -843,9 +871,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
 
-<!-- State 20: The server refused -->
+<!-- State 21: The server refused -->
 <div class="state" id="failed" data-user="nightowl">
-<p class="mock-label">Mockup state 20 of 26: The server refused</p>
+<p class="mock-label">Mockup state 21 of 27: The server refused</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -857,8 +885,8 @@
 <div class="banner-body"><p>The server could not roll. Nothing was rolled and nothing was marked. Your picks are still here.</p>
 <button class="button" type="button">Try again</button></div></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
@@ -872,9 +900,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
 
-<!-- State 21: Bonus die: no answer came -->
+<!-- State 22: Bonus die: no answer came -->
 <div class="state" id="bonus-no-answer" data-user="nightowl">
-<p class="mock-label">Mockup state 21 of 26: Bonus die: no answer came</p>
+<p class="mock-label">Mockup state 22 of 27: Bonus die: no answer came</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -925,9 +953,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 22: Bonus die: the server refused -->
+<!-- State 23: Bonus die: the server refused -->
 <div class="state" id="bonus-refused" data-user="nightowl">
-<p class="mock-label">Mockup state 22 of 26: Bonus die: the server refused</p>
+<p class="mock-label">Mockup state 23 of 27: Bonus die: the server refused</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -978,9 +1006,9 @@
 <p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
 </section></div></div></div>
 
-<!-- State 23: Willpower: no answer came -->
+<!-- State 24: Willpower: no answer came -->
 <div class="state" id="willpower-no-answer" data-user="nightowl">
-<p class="mock-label">Mockup state 23 of 26: Willpower: no answer came</p>
+<p class="mock-label">Mockup state 24 of 27: Willpower: no answer came</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -1016,9 +1044,9 @@
 <button class="button primary wide" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-why">Reroll 3 dice for 1 Willpower</button>
 <button class="button wide" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-why">Cancel</button></div></section></div></div></div>
 
-<!-- State 24: Willpower: the server refused -->
+<!-- State 25: Willpower: the server refused -->
 <div class="state" id="willpower-refused" data-user="nightowl">
-<p class="mock-label">Mockup state 24 of 26: Willpower: the server refused</p>
+<p class="mock-label">Mockup state 25 of 27: Willpower: the server refused</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -1054,9 +1082,9 @@
 <button class="button primary wide" type="button">Reroll 3 dice for 1 Willpower</button>
 <button class="button wide" type="button">Cancel</button></div></section></div></div></div>
 
-<!-- State 25: Live connection lost -->
+<!-- State 26: Live connection lost -->
 <div class="state" id="live-lost" data-user="nightowl">
-<p class="mock-label">Mockup state 25 of 26: Live connection lost</p>
+<p class="mock-label">Mockup state 26 of 27: Live connection lost</p>
 <div class="page">
 <div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, homebrew dice</p></div>
 <div class="columns roll-page">
@@ -1068,8 +1096,8 @@
 <div class="banner-body"><p>Live updates stopped. Hunger and difficulty may be old here. You can still roll: the server uses the newest ones.</p>
 <button class="button" type="button">Reconnect</button></div></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
@@ -1083,9 +1111,9 @@
 <div class="stack tight">
 <button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
 
-<!-- State 26: Offline -->
+<!-- State 27: Offline -->
 <div class="state" id="offline" data-user="nightowl">
-<p class="mock-label">Mockup state 26 of 26: Offline</p>
+<p class="mock-label">Mockup state 27 of 27: Offline</p>
 <div class="banner offline" role="status">
 <div class="banner-body"><p>You are offline. You can read this page. Rolling and saving work again once you are back.</p></div></div>
 <div class="page">
@@ -1096,8 +1124,8 @@
 <section class="panel stack roll-panel" aria-labelledby="offline-h">
 <div class="panel-head"><h2 id="offline-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
 <fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
-<p class="quiet">Tick only what fits this roll.</p>
-<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Contacts, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
 <div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
 <button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
