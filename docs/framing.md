@@ -69,7 +69,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
 - **DoD-11. Notes.** A player writes one private note, one for the Storyteller and one for the chronicle. The Storyteller sees the second and third, another player only the third, and an outsider none.
 - **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
-- **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. Once retired, it stays on that sheet but cannot be picked.
+- **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. An entry with a range, such as 1 to 3 dots, gives what the Storyteller wrote for the dots on the sheet. Once retired, it stays on that sheet but cannot be picked.
 - **DoD-14. Map.** The Storyteller links two characters and a faction, then hides one link and one node. A player on a phone sees the map without them.
 - **DoD-15. Data download.** The download holds the user's account, characters and notes. It names characters with Storyteller notes, but not the text.
 - **DoD-16. Account deletion.** A user confirms by emailed link and login. Login then fails and unshared notes are gone. A character in someone else's chronicle stays, without its player.
