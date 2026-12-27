@@ -61,11 +61,12 @@ Headings go down one level at a time, also when a part looks small. The level sa
 
 | From | Layout |
 | --- | --- |
+| Below 15 times the size of the text, such as 200% text on a phone | Everything goes below each other: tabs, buttons, prices, dots under their name. 3 dice in a row. The creation count no longer stays in view. The map gives way to its list |
 | 360 | One column. Side menu. Table rows become blocks with a label on each line, or short rows where the words need no label. 5 dice in a row |
 | 768 | Two columns. Top bar |
 | 1280 | Up to three columns, or a page with a panel beside it |
 
-No page scrolls sideways. Dice go up to 8 in a row where they fit. After two rows, rows get numbers and the page grows.
+No page scrolls sideways, also when text is enlarged to 200%. Lines break or parts move down, and nothing is cut off. Dice go up to 8 in a row where they fit. After two rows, rows get numbers and the page grows.
 
 ## Navigation
 

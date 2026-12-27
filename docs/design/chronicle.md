@@ -82,7 +82,7 @@ Serves DoD-14. This is the small version, and the first cut if time runs short.
 - **Order:** map, then the picked name with its links in words.
 - **Interaction:** the app places the boxes, so nothing has to be dragged. Tapping a box shows its links. Hiding a box hides its links too. Links are sire, ally, enemy, debt and member of.
 - **List:** a tab with the same links as sentences, such as "Aldous Fenn is the sire of ...", and the same buttons. It works by keyboard and screen reader.
-- **On phones:** the whole map fits the width and the page scrolls down.
+- **On phones:** the whole map fits the width and the page scrolls down. With text enlarged so far that the names no longer fit, a line and a button lead to the list.
 - **Feedback:** the Storyteller sees hidden parts dashed, with the word "hidden". The player's browser never receives them.
 - **When it goes wrong:** slow and failed offer Try again. An empty map says that approved characters appear by themselves. An NPC needs a name.
 

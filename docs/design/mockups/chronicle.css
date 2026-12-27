@@ -77,6 +77,17 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
   .entries .actions { flex-wrap: wrap; }
 }
 
+/* Large text on a phone, see shared.css. The map cannot grow with the text, so its list takes its place. */
+.map-note { display: none; }
+@container page (width < 15rem) {
+  .map { display: none; }
+  .map-note { display: grid; }
+  .link-list > li { flex-wrap: wrap; }
+  .card .facts, main .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd + dt { margin-top: var(--s2); }
+  main .pane .who { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Front page ---------- */
 
 .front { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); align-items: start; }

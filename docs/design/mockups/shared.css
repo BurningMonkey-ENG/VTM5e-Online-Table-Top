@@ -133,8 +133,9 @@ h3.label { font: 700 var(--text-body) / 1.45 var(--font-text); }
 .side-menu nav a[aria-current] { background: var(--bone); color: var(--night); }
 .side-menu-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s4); margin-top: auto; }
 
-.site-footer { display: flex; align-items: center; gap: var(--s4); padding: var(--s4); border-top: var(--border) solid var(--line); color: var(--ash); font-size: var(--text-small); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); padding: var(--s4); border-top: var(--border) solid var(--line); color: var(--ash); font-size: var(--text-small); }
 .site-footer nav { display: flex; flex-wrap: wrap; column-gap: var(--s4); }
+.site-footer > div { flex: 1 1 11rem; min-width: 0; }
 .site-footer img { flex: none; width: 4.5rem; height: auto; }
 
 @media (width >= 48rem) { .site-footer { padding-inline: var(--s8); } }
@@ -422,6 +423,52 @@ a.row .row-title { text-decoration: underline; }
 
 /* The font shorthand above resets the numerals, so the ones that line up are set again. */
 body :is(h1, h2, h3, b, .title, .heading, .subheading, .brand, .button, .result-word, .result-score) { font-variant-numeric: lining-nums; }
+
+/* ---------- Large text ---------- */
+
+/* When text is enlarged up to 200 percent on a phone, lines break and parts go below each other, so people scroll down and never sideways.
+   The queries measure the room in the size of the text. At normal size, no phone from 320 wide is this narrow. */
+main, .dialog { container: page / inline-size; }
+
+@container site (width < 15rem) {
+  .site-bar { flex-wrap: wrap; row-gap: 0; }
+  .site-visitor { flex-wrap: wrap; margin-inline-start: 0; }
+}
+
+@container page (width < 15rem) {
+  main :is(.text-link, .badge, .button), .dialog :is(.text-link, .badge, .button) { max-width: 100%; white-space: normal; }
+  main .button.roll { flex: 0 1 auto; }
+  .stepper-controls { grid-template-columns: minmax(0, var(--touch)) minmax(0, 4.5rem) minmax(0, var(--touch)); max-width: 100%; }
+  .stepper-controls .button { min-width: 0; }
+  .check { overflow-wrap: anywhere; }
+  .check > span { min-width: 0; }
+  main .button { padding-inline: var(--s2); }
+
+  /* Five dots stay in one row and share the width. */
+  main .dots.editable { flex: 0 1 calc(5 * var(--touch)); flex-wrap: nowrap; max-width: 100%; }
+  .dots.editable button { flex: 1 1 0; min-width: 0; }
+
+  /* The number, the price or the button moves below the name. */
+  main .trait { flex-wrap: wrap; }
+  main .trait > .trait-name { flex-basis: 100%; }
+  main .section-head { flex-wrap: wrap; }
+  main .card .boxes { flex-wrap: wrap; }
+  main .result { flex-wrap: wrap; }
+  .result > :first-child { flex-basis: 8rem; }
+
+  main .banner { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  main .banner-body > :first-child { flex-basis: 100%; }
+  .dice .dice-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  main .dice-row.compact { grid-template-columns: repeat(auto-fill, 2rem); }
+
+  main .roll-bar { flex-wrap: wrap; gap: var(--s1) var(--s4); }
+  main .button.roll { font-size: 1.125rem; }
+
+  h1, main .title { font-size: 2rem; }
+  main .tabs { flex-direction: column; }
+  main .tabs > * + * { border-inline-start: 0; border-block-start: var(--border) solid var(--bone); }
+  main .tabs.many > * { flex-basis: auto; }
+}
 
 /* ---------- Motion ---------- */
 
