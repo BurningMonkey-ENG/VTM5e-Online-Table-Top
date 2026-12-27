@@ -1,26 +1,109 @@
-# Project rules
+# Rules for agents
 
-A short start. The full version is written from the specification in phase 4.
+V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-## Phases
+**Stage:** framing, design and specification are approved. No app code exists yet. Building comes next, in three turns. The newest entry in `docs/devlog.md` says where the work is now.
 
-Work goes in this order: description, design, specification, this file, skills and MCP servers, building. A phase starts only after the owner approved the one before it. No app code before the specification is approved.
+## Read first
 
-- `docs/framing.md` says what the app is for, what is in scope and when it is done. Read it first.
-- One lead agent directs. Each sub-agent gets its own part, with an input, an output, the files it may change, a check and a point to stop. No two change the same file.
-- A result is reviewed by an agent that did not write it.
+Read the row that fits your task, not every file. Search a file for the ids you need.
 
-## When to stop and ask
+| Your task touches | Read first |
+| --- | --- |
+| Scope, or whether something is done | `docs/framing.md` |
+| The order of building, gates, turns | `docs/spec.md`, section 4 |
+| Dice scoring, pools, rerolls | `docs/dice-rules.md`, then `docs/spec/dice.md`, section 2 |
+| The tray, rolling, the log, difficulty, rule switches | `docs/spec/dice.md` and `docs/design/dice.md` |
+| Limits, prices, trackers, lists of traits | `docs/character-rules.md` |
+| Sheets, creation, approval, XP, homebrew entries, notes | `docs/spec/characters.md` and `docs/design/character.md` |
+| Login, chronicles, dashboard, map | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
+| Any read or change on the server | `docs/spec/permissions.md`, sections 4 and 5 |
+| Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, section 7 |
+| Stored data, download, logs, mails, legal pages | `docs/spec/data.md` |
+| Folders, database, live updates, errors, hosting | `docs/spec/architecture.md` |
+| Text that people type | `docs/spec/characters.md`, section 10, and `docs/spec/architecture.md`, section 4 |
+| Any screen | `docs/design/look.md`, the mockup in `docs/design/mockups/`, and `docs/spec/architecture.md`, section 5 |
 
-- A rule of the game is unclear. Do not pick one silently.
-- A request changes the scope or skips a phase.
+- When texts differ, a decision of the owner comes first, then `docs/framing.md`, then the specification, then the design. Report the difference. `docs/spec.md`, section 6, lists the known ones.
+- Text beside an "[Open: ...]" mark counts until the owner decides. Build it as written.
+- Use full ids. PERM-A5 is a row of the permission table, A5 is a dice case.
 
-## Every pull request
+## Architecture rules that are easy to break
 
-- Commit before every agent run. One change for each commit, with a message that says what changed.
-- Add an entry at the top of `docs/devlog.md` as part of the work.
-- The owner reviews and merges.
+- **ARCH-1, ARCH-2:** Keep the dice engine and the character limits pure: no page, database, network, clock or chance inside. Write each limit once, for page and server.
+- **ARCH-3:** Throw every die on the server, also for the tray and practice rolls. Never accept a face from a browser.
+- **ARCH-4, PERM-92:** Send every request through the one place that knows the permission table. Refuse what has no row there. Hiding a button is not a check.
+- **ARCH-5:** Use the tool that skips the checks only for the daily job and account deletion.
+- **ARCH-6:** Use the one function that turns a roll into what a player may see, for every way to the browser.
+- **ARCH-7:** Keep code that knows a provider in that provider's folder. Never name one in dice, limits or pages.
+- **ARCH-8:** Keep the app able to run on one computer without an account at any provider.
+- **ARCH-9:** Never edit a merged database file. Add a new one.
+- **ARCH-40, ARCH-41:** Check the version of the part that changes, not of the whole sheet.
+- **ARCH-101, DATA-65:** Run tests on a local database with invented data, never on the online one.
+- **DATA-61, DATA-62:** Log no texts, sheets, emails, keys or hidden difficulties. Load no fonts or scripts from other companies.
+- **DATA-75:** For a new kind of personal data, change `docs/spec/data.md`, the policy, the download and the deletion in the same pull request.
 
-## The repository is public
+## How to work
 
-Never commit secrets, real player data, rulebook text, links to agent sessions, or anyone's name, email or location. Never rewrite history.
+**Phases:** description, design, specification, this file, skills and MCP servers, building. Start a phase only after the owner approved the one before it.
+
+**Change the specification first, then the code.** Give each change of the specification a line in `docs/spec.md`, section 7. Let a new wish change `docs/framing.md` before anything else.
+
+**One lead agent directs.** The lead gives each sub-agent:
+
+1. an input: the files and ids to read,
+2. an output,
+3. the files it may change, which no other agent changes at the same time,
+4. a check that shows the work is right,
+5. a point to stop.
+
+As a sub-agent, stay inside your files. Report what you need elsewhere.
+
+**Three roles, three agents:**
+
+1. The first writes tests from the specification, before the code and without seeing any. A test carries the id of its case or rule.
+2. The second builds until the tests pass. Never weaken or delete a test to pass. If a test and the specification differ, report it.
+3. The third wrote neither. It reviews the result against the specification.
+
+**A turn** is one round of building with a fixed content, listed in `docs/spec.md`, section 4. It starts with a change to that file. It ends with:
+
+- its DoD items checked by someone who did not write the code,
+- at least three rules broken on purpose, one each for dice, limits and permissions, with a failing test each time, and the result in the devlog,
+- the owner's merge and the version tag.
+
+## Gates before a push
+
+**Commands:** none exist yet. The set-up pull request replaces this paragraph with the real ones. Until then, do not guess a command or claim that a gate passed.
+
+`docs/spec.md`, section 4, lists the gates. Once they exist, run them all before each push. Never switch one off to merge.
+
+## Stop and ask the owner
+
+Ask with the ids, the possible answers and a recommendation. Go on with work that does not depend on the answer. Stop when:
+
+- A rule of the game is unclear or has no case, such as a mix of dice rules that `docs/dice-rules.md` does not settle. Never fill the gap from memory of the rulebook.
+- Two approved files disagree and the order above does not settle it.
+- A page needs an action that has no row in the permission table.
+- A request changes the scope or skips a phase, such as filters for the roll log or house prices for XP, which `docs/framing.md` puts later.
+- Time runs short. The owner decides about cuts on 9 January, in the order of `docs/framing.md`.
+- The work needs an account, a secret, a payment, a new outside service or the private repository for copies (ARCH-104).
+
+## Commits, devlog, pull requests
+
+- Work on a branch. Commit before every agent run. Put one change in each commit, and say in the message what changed.
+- Never rewrite history.
+- Add an entry at the top of `docs/devlog.md` as part of the work: `## YYYY-MM-DD: What was done`, then the points Goal, What the agent did, Instructions that mattered, What went wrong, Decisions. Tell honestly what failed. Say who decided: the owner or the agents.
+- Update the stage above, and `README.md`, when they are no longer true.
+- Leave the review and the merge to the owner.
+
+**The repository is public.** Never commit secrets, real player data, rulebook text, official art except the required logo, or anyone's name, email or location. Never put links to agent sessions in files, commit messages or pull requests, even if a tool adds them by itself.
+
+## Likely mistakes
+
+- **Guessed dice rules.** Agents get these wrong: one Willpower for each roll (E1), a rerolled skull that loses its −1 (W2), messy decided by any hunger 10 (T5). Each of the five homebrew rules switches alone, so never code only "homebrew or default".
+- **A leaked hidden difficulty.** A colour, a badge, an empty field, a time of change or the download can tell. Test what the browser receives, not what the page shows (DICE-43 to DICE-48).
+- **Different limits in page and server.** Run the same C-T cases on both.
+- **A roll or purchase that counts twice.** Give each intention its own id. Never send it again by itself after a lost answer (ARCH-50 to ARCH-54, DICE-59 to DICE-68).
+- **Changes that overwrite or block each other.** Refuse an old version and keep what was typed (CHAR-71 to CHAR-73).
+- **A login that leads to another site.** Return only to addresses inside the app (PERM-27).
+- **A disabled button without a reason.** Put the reason beside it, and keep it reachable by keyboard (ARCH-78).
