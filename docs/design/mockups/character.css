@@ -1,0 +1,75 @@
+/* Character screens only. Loaded after shared.css. Everything else comes from there. */
+
+/* The bar that switches states. It is part of the mockup, not of the app. */
+.mock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); padding: var(--s2) var(--s4); border-bottom: 1px dashed var(--edge); color: var(--ash); font-size: var(--text-small); }
+.mock-bar a { display: inline-flex; align-items: center; min-height: var(--touch); }
+.mock-bar a[aria-current] { color: var(--bone); font-weight: 700; text-decoration-thickness: 3px; }
+[data-state][hidden] { display: none; }
+@media (width >= 48rem) { .mock-bar { padding-inline: var(--s8); } }
+
+/* Second line under a trait's name. Ash is too faint on blood, so a picked row turns it bone. */
+.trait-sub { display: block; color: var(--ash); font-size: var(--text-small); }
+.trait[aria-pressed="true"] .trait-sub { color: var(--bone); }
+.trait > .trait-name { flex: 1 1 auto; min-width: 0; }
+.trait > .dots { flex: none; }
+.trait:not(:has(.editable)) { flex-wrap: nowrap; } /* A long second line wraps beside the dots, not above them. */
+h1[tabindex="-1"]:focus { outline: 0; } /* Focus goes here when the page changes. It is not a control. */
+.group-name { color: var(--ash); font-weight: 700; }
+
+/* Creation: the steps, and what is left to place. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+.steps a { display: block; height: 100%; min-height: 3.5rem; padding: var(--s2); border-bottom: var(--border) solid var(--line); text-decoration: none; }
+.steps a:hover { background: var(--panel); }
+.steps a[aria-current] { border-bottom: 4px solid var(--bone); }
+.steps b { display: block; }
+.steps small { color: var(--ash); font-size: var(--text-small); }
+details.all-steps > summary, details.group > summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); min-height: var(--touch); padding-block: var(--s2); border-bottom: var(--border) solid var(--bone); cursor: pointer; }
+details > summary::after { content: "+" / ""; font-size: var(--text-large); font-weight: 700; }
+details[open] > summary::after { content: "\2212" / ""; }
+details.group > summary > :first-child { flex: 1 0 auto; }
+@media (width >= 48rem) { details.all-steps { display: none; } }
+@media (width < 48rem) { .steps.wide { display: none; } .steps { grid-template-columns: minmax(0, 1fr); } }
+
+.budget { padding: var(--s3) var(--s4); background: var(--panel); }
+.budget dl { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s6); }
+.budget dl > div { display: flex; gap: var(--s2); }
+.budget dt { color: var(--ash); }
+.budget dd { font-weight: 700; }
+/* Below 1280 the dots left stay at the top while you scroll. From 1280 they stand beside the step. */
+@media (width < 80rem) {
+  .columns.with-aside { grid-template-columns: minmax(0, 1fr); }
+  .columns.with-aside > .budget { position: sticky; top: 0; z-index: 5; order: -1; }
+  .budget h3 { font-size: var(--text-small); }
+  html:has(.budget) { scroll-padding-top: 8rem; }
+}
+@media (width >= 80rem) {
+  .columns.with-aside:has(> .budget) { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .columns:has(> .budget) .trait { flex-wrap: nowrap; }
+  .budget dl { display: grid; margin-top: var(--s2); }
+  .budget dl > div { justify-content: space-between; }
+  .stay { position: sticky; top: var(--s4); }
+}
+
+/* The sheet: where the roll panel opens. */
+.roll-slot { display: grid; gap: var(--s4); padding: var(--s4); border: var(--border) dashed var(--edge); }
+.roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
+.roll-bar > :first-child { min-width: 0; line-height: 1.25; }
+.roll-bar .button { flex: none; }
+html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
+@media (width >= 80rem) { .roll-bar { display: none; } }
+@media (width < 80rem) { .roll-slot { display: none; } }
+
+/* XP: a row with dots and a price. */
+.buy { display: grid; grid-template-columns: minmax(0, 1fr) auto 6.5rem; align-items: center; gap: 0 var(--s3); min-height: 3.5rem; padding: var(--s1) 0; border-bottom: var(--border) solid var(--line); }
+.buy .short { color: var(--ash); font-size: var(--text-small); text-align: end; line-height: 1.2; }
+.buy .button { width: 100%; }
+.xp-left { font: 700 3.5rem / 1 var(--font-display); font-variant-numeric: lining-nums; }
+
+/* Notes: people wrote these, so line breaks stay. */
+.note-text { white-space: pre-line; }
+.readers { display: grid; gap: var(--s2); border: 0; margin: 0; padding: 0; }
+.readers legend { margin-bottom: var(--s2); padding: 0; }
+.readers .check { align-items: start; padding: var(--s2); border: var(--border) solid var(--edge); }
+.readers .check:has(:checked) { border-color: var(--bone); background: var(--panel); }
+.readers .check:has(:disabled) { border-style: dashed; }
+.readers .hint { display: block; color: var(--ash); font-size: var(--text-small); }
