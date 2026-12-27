@@ -66,7 +66,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19. For approved sheets.
 
 **Interaction:** The panel has no trait list. The sheet does the picking. A specialty shows only with its own skill.
 
-**Feedback:** The count changes with each tick. After a reroll, the Willpower boxes change and "1 Willpower damage marked" shows. With a hidden difficulty, the player reads "Difficulty hidden", "Net score" and "Pass not shown".
+**Feedback:** The count changes with each tick. After a reroll, the Willpower boxes change and "1 Willpower damage marked" shows. With a hidden difficulty, the player reads "Difficulty hidden", "Net score" and "Pass not shown". When the chronicle decides difficulties at the table, the panel says so before the roll. After it, "Net score" stands with "Compare it with the difficulty". Crits, and in homebrew dice failures at 0 and bestial below 0, show as always, because no difficulty changes them.
 
 ## 3. Roll log
 
@@ -88,6 +88,6 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19.
 
 **Order of importance:** who and result, what made the pool and the difficulty, dice, then roller, time and rules. The Storyteller's controls come after the list, with a button to them on top on phones.
 
-**Interaction:** Each entry has "Set difficulty" or "Change difficulty", for the Storyteller only. "Hide it from players" starts as the chronicle's rule says, and can change for each roll. The next roll can be set for every approved character.
+**Interaction:** Each entry has "Set difficulty" or "Change difficulty", for the Storyteller only. "Hide it from players" starts as the chronicle's rule says, and can change for each roll. The next roll can be set for every approved character. None of this shows when difficulties are decided at the table.
 
 **Feedback:** New entries carry "New", changed ones "Changed". A hidden, failed roll reads "Failure 1" for the Storyteller. In default V5, a bestial result under a hidden difficulty shows only to the Storyteller, who reads "Only you see bestial". The player's browser never receives it.

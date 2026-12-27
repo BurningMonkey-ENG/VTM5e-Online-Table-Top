@@ -31,7 +31,10 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 - **Flow:** approve what waits, or send it back with a reason. Invite, set rules, remove players, archive, delete. Approving fails if the player just took the character back.
 - **Order:** "Waiting for you" (characters with XP from earlier play, then notices about spent XP and about leaving), then characters and players, invite link, shared notes, rules, and last archive and delete.
 - **Interaction:** a rule is saved as soon as it changes. Only the dice rule asks first. Approve, send back, remove, archive, delete, a new invite link and turning it off ask first. Deleting asks to type the name.
-- **Hiding difficulties:** the rule sets where the tick "Hide it from players" starts on each roll. The Storyteller can change it for one roll. The dice rule and this one are set only on this page. The roll log shows the dice rule and links here.
+- **Difficulty:** one rule with three choices. The dice rule and this one are set only on this page. The roll log names both and links here.
+  - *Players see it:* the Storyteller sets difficulties in the app. "Hide it from players" starts off on each roll.
+  - *Players see only that there is one:* the same, but the tick starts on. In both, the Storyteller can change it for one roll.
+  - *Decided in play, at the table:* the app has no difficulty. The form and the buttons for it are gone from the dashboard and the roll log. Rolls show the net score, and people compare it themselves. It counts from the next roll. Older rolls keep their difficulty, and one that was set for a next roll is dropped.
 - **XP and copies:** "Award XP" asks for the character first. Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
