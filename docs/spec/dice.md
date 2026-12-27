@@ -15,7 +15,7 @@ A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The tex
 | Table roll | Approved sheet in a chronicle that is not archived | Yes | Yes | The rules of the chronicle at the moment of the roll | Set by the Storyteller, or decided at the table |
 
 - **DICE-1.** Of these three, only a table roll is stored. The server keeps no record of tray and practice rolls, and they never appear in a log.
-- **DICE-2.** A practice roll uses the rules of the chronicle that the character waits in. A draft without a chronicle uses all four homebrew rules. [Open: DICE-Q7]
+- **DICE-2.** A practice roll uses the rules of the chronicle that the character waits in. A draft that names a chronicle uses the rules of that one. A draft without a chronicle uses all four homebrew rules. [Open: DICE-Q7]
 - **DICE-3.** Whether a roll is a practice roll or a table roll follows from the status of the character on the server, not from what the browser says.
 - **DICE-4.** In an archived chronicle nobody can make a table roll, add a step or change a difficulty. The log stays readable.
 
@@ -102,7 +102,7 @@ A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The tex
 - **DICE-38.** A bonus die is never rolled without the player asking.
 - **DICE-39.** For a reroll, the player picks 1 to 3 normal dice, sees the cost, then confirms or cancels. A fourth die cannot be picked. If a picked die has a bonus die waiting, a line warns that this offer goes. The offer goes when the reroll is made, not when the die is picked.
 - **DICE-40.** For a table roll, new faces and 1 superficial Willpower damage are saved together. Either both happen or neither. The box that is marked is the next undamaged one, as in the character part of the specification.
-- **DICE-41.** The server refuses a reroll when the sheet has no undamaged Willpower at that moment. For a practice roll, it refuses when the roll already has as many rerolls as the sheet has undamaged Willpower. The button is disabled with the reason beside it.
+- **DICE-41.** The server refuses a reroll when the sheet has no undamaged Willpower at that moment. For a practice roll, the page does so when the roll already has as many rerolls as the sheet has undamaged Willpower. The button is disabled with the reason beside it.
 - **DICE-42.** Changing the Willpower tracker by hand never changes a roll.
 
 ## 8. What a player's browser may receive (DoD-4)
@@ -124,7 +124,7 @@ A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The tex
 
   The exact words, also at a net score of 0, are in section 12 of `../dice-rules.md`.
 
-- **DICE-45.** Two rolls that differ only in the number of a hidden difficulty give a player exactly the same data, apart from ids and times. Fields that are left out are not sent as empty, crossed out or locked in a way that depends on the number or the result (compare A16 and A17).
+- **DICE-45.** Two rolls that differ only in the number of a hidden difficulty give a player exactly the same data, apart from ids and times. A time of change counts only changes that the player can see, so a changed hidden number shows nowhere. Fields that are left out are not sent as empty, crossed out or locked in a way that depends on the number or the result (compare A16 and A17).
 - **DICE-46.** If the Storyteller changes only the number of a hidden difficulty, players receive no update, and the entry gets no "Changed" badge for them.
 - **DICE-47.** A hidden difficulty for the next roll is treated the same before the roll: the player learns only that there is one.
 - **DICE-48.** A request by a player for the number, the pass or the hidden flag of any roll is refused, or answered without them.
@@ -194,7 +194,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 - **DICE-76.** A new entry carries "New". An entry whose shown content changed carries "Changed". Entries that arrive do not move the focus or the scroll position. If the reader is further down, "1 new roll" offers to show it.
 - **DICE-77.** When the live connection stops, the log says "Not live" with the time of the last update. When it is back, everything that was missed appears, once and in the right place.
 - **DICE-78.** The log first loads at least the 20 newest rolls. "Show older rolls" loads more until the first roll. No roll is skipped or shown twice.
-- **DICE-79.** The Rouse check of Heal and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed.
+- **DICE-79.** The Rouse check of Heal and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Other players see only that it happened: the number of Remorse dice and the change would give away Humanity. [Open: DICE-Q11]
 
 ### How a result reads
 
@@ -232,3 +232,4 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all four | DICE-88 |
 | DICE-Q9 | Can a roll that was made without a difficulty in the app get one after the chronicle switches back? | No | DICE-58 |
 | DICE-Q10 | How does a player get back to the open roll after closing the panel? | "Continue this roll" on its entry in the log | DICE-33 |
+| DICE-Q11 | What do other players see of Heal and Remorse in the log? | That it happened. Only the player and the Storyteller see the dice and what changed | DICE-79, CHAR-33 |

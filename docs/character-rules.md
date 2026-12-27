@@ -111,7 +111,7 @@ The predator type adds 1 dot in one of its Disciplines (C-5, C-6). It may go to 
 | --- | --- |
 | Without XP from earlier play | Those of the clan and of the predator type |
 | With XP from earlier play | All, except Thin-Blood Alchemy |
-| Caitiff | All |
+| Caitiff | All, also Thin-Blood Alchemy [Open: CH19] |
 | Thin-blood | Only Thin-Blood Alchemy, with or without XP from earlier play |
 
 **C-16. Powers.** Each dot gives one power of its level or lower. So for every level L, a sheet with D dots has at most D − L + 1 powers of level L or higher. A power stands on a sheet once. A dot may stay without a power.
@@ -163,11 +163,11 @@ Every step is paid on its own. Skill 1 to 3 costs 3 × 2 + 3 × 3 = 15.
 
 **C-27. Highest Blood Potency.** XP cannot raise Blood Potency above this number, before or after approval:
 
-| Generation | 4th | 5th | 6th | 7th | 8th | 9th | 10th, 11th | 12th, 13th | 14th and later |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Highest | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 0 |
+| Generation | 10th, 11th | 12th, 13th | 14th to 16th |
+| --- | --- | --- | --- |
+| Highest | 4 | 3 | 0 |
 
-A Farmer stays below 3. The app offers only the 10th to 16th generation.
+A Farmer stays below 3. No other generation can be chosen.
 
 **C-28. When the limits apply**
 
@@ -261,6 +261,8 @@ Boxes keep their place while the page is open. After loading, or after a change 
 **C-46. Remorse** follows M1 to M4 in [dice-rules.md](dice-rules.md). It needs at least 1 stain. The number of dice is 10 − Humanity − stains, and at least 1. Humanity falls by 1 without a success, and not below 0. The stains go either way.
 
 **C-47. Accept the loss** takes 1 Humanity, not below 0, and removes the stains without a roll. It needs at least 1 stain. The app does not check for more stains than empty boxes.
+
+**C-52. Full trackers.** Official V5 also takes 2 dice from pools when Health (physical pools) or Willpower (social and mental pools) is full of damage. The app does not take them by itself. The sheet says that the tracker is full, and the player adds −2 as a modifier. [Open: CH18]
 
 ## 7. Homebrew entries
 

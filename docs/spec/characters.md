@@ -25,7 +25,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 | Equipment | Name, how many, note | Yes | Yes | Yes |
 | Appearance and history | Two texts | Yes | Yes | Yes |
 | Trackers | Health, Willpower, Hunger, Humanity, stains | Yes | Yes | Yes |
-| XP | XP left and the log | Not there yet | Reads it, buys | Reads it, awards, undoes |
+| XP | XP left and the log | Not there before the first approval. After a return, the player reads it | Reads it, buys | Reads it, awards, undoes |
 
 **CHAR-2.** While a character waits, the Storyteller can read its whole sheet and change nothing in it.
 
@@ -159,7 +159,7 @@ Serves DoD-3 and DoD-7.
 
 **CHAR-32. Heal, Remorse, sleep and Accept the loss** are for approved characters. The player presses them. The Storyteller can also reset Willpower after a day's sleep, and changes the other trackers by hand. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
 
-**CHAR-33.** The Rouse check of Heal and the Remorse roll appear in the chronicle's roll log, with the character, the player, the dice and what changed.
+**CHAR-33.** The Rouse check of Heal and the Remorse roll appear in the chronicle's roll log, with the character and the player. The player and the Storyteller also see the dice and what changed. Others see only that it happened, because trackers are not for them (PERM-105). [Open: DICE-Q11]
 
 **CHAR-34. Undo beside a tracker** puts back the value from before the last change by the same person. It is offered until the page is loaded again, and refused when someone else changed that tracker since. It does not undo Heal, Remorse or a Willpower reroll, because their dice stay in the log.
 
@@ -187,7 +187,7 @@ Serves DoD-8. Prices are in C-31 to C-37.
 
 **CHAR-44.** The server checks the state, the current rating, the price and XP left at that moment. If one is not what the page showed, nothing is bought, no XP is spent, and the page says what changed.
 
-**CHAR-45. Every trait shows one of three things** in the place of its button: the price; the price as out of reach, with how much is missing; or "Full" at its highest rating (C-37).
+**CHAR-45. Every trait shows one of four things** in the place of its button: the price; the price as out of reach, with how much is missing; "Full" at its highest rating (C-37); or "Cannot be raised" with the reason, for a retired homebrew entry and for one that the player typed (C-49).
 
 **CHAR-46. Powers.** A new Discipline dot gives one power. The player picks it with the purchase or later, and it must fit C-16 and C-17. A picked power can be changed only by the Storyteller. Picking a missing power costs nothing and needs no approval.
 
@@ -228,9 +228,9 @@ Serves DoD-13. Dots, dice and prices are in C-48, C-49 and C-50.
 
 **CHAR-55.** Players pick entries where they pick the others of that kind, marked as homebrew: in creation, for the chronicle that the draft names, and with XP after approval.
 
-**CHAR-56. Editing** an entry changes every sheet that has it, at once: name, texts, dice, when it applies. It never changes dots or XP, and never a roll that was made. The form says how many sheets have it. While a waiting or approved character has an entry, its kind cannot change, and a number of dots that such a character has cannot be unticked. The page names those characters. [Open: CH12]
+**CHAR-56. Editing** an entry changes every sheet that has it, at once: name, texts, dice, when it applies. It never changes dots or XP, and never a roll that was made. The form says how many waiting and approved sheets have it. Drafts are not counted, because only their players know of them. While a waiting or approved character has an entry, its kind cannot change, and a number of dots that such a character has cannot be unticked. The page names those characters. [Open: CH12]
 
-**CHAR-57. Retiring** asks first and names the characters that keep it. A retired entry stays on every sheet that has it, drafts included, still counts in rolls, and still follows edits. It cannot be picked or raised. The Storyteller can bring it back, and then it can be picked again. [Open: CH12]
+**CHAR-57. Retiring** asks first and names the waiting and approved characters that keep it. A retired entry stays on every sheet that has it, drafts included, still counts in rolls, and still follows edits. It cannot be picked or raised. The Storyteller can bring it back, and then it can be picked again. [Open: CH12]
 
 **CHAR-58.** Someone who picks an entry just after it was retired gets nothing and pays nothing. Their other choices stay.
 
@@ -266,12 +266,12 @@ Serves DoD-11.
 
 **CHAR-69. When a shared note stays.** [Open: CH14]
 
-1. The character goes back to a draft and the player stays in the chronicle: shared notes stay shared, and the writer can still change them.
+1. The character goes back to a draft and the player stays in the chronicle: shared notes stay shared, and the writer can still change them or stop sharing. When this character is then sent to another chronicle, its notes that are shared in the first one are treated as in case 2, so the new Storyteller cannot read them.
 2. The player leaves or is removed: notes that were only theirs go with the draft. Each shared note stays in the chronicle as it was, with the same kind of readers. Nobody can change it. The player has their own copy with the draft, at "Only me", and can no longer open the one in the chronicle. The leave dialog says so, with the number of shared notes.
 3. The player deletes their account: the same, without a copy and without their username.
 4. The chronicle is deleted: notes that stayed behind go. The others go back to "Only me".
 
-**CHAR-70.** In an archived chronicle, notes of its characters are read only, as in CHAR-6.
+**CHAR-70.** In an archived chronicle, notes of its characters are read only, as in CHAR-6. The writer can still stop sharing one.
 
 ## 9. Two places at once
 
@@ -369,3 +369,5 @@ The recommended answer is what the text says now.
 | CH15 | Can players who join later read older notes for everyone? | Yes | CHAR-62 |
 | CH16 | Does a waiting character stay when its player deletes the account? | No, it goes with the drafts | CHAR-5 |
 | CH17 | What if the Storyteller lowers the start XP below what is spent? | XP left stops at 0 | CHAR-39 |
+| CH18 | Does the app take 2 dice by itself when Health or Willpower is full of damage? | No, the player adds −2, as with the dice for stains | C-52 |
+| CH19 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it with XP later? | Yes, from the start | C-15 |

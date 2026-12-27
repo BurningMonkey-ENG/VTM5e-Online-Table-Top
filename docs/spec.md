@@ -80,12 +80,12 @@ The tools are a proposal until the owner approves them: section 7 of that file.
 
 | Turn | Dates | Builds | Ends with |
 | --- | --- | --- | --- |
-| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, online | `v0.1.0`, DoD-1, DoD-2 |
-| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map | `v0.3.0`, DoD-8, DoD-10 to DoD-19 |
+| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
+| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19 |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
-The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md.
+The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
 
 ## 5. Known pitfalls
 
@@ -136,4 +136,7 @@ Each file ends with its open questions and the answer that counts until the owne
 | 5 | Can one player have two characters in the same chronicle at the same time? | No. They can take one back and send another | CH10, CH9 |
 | 6 | Can the Storyteller roll for a player's character, for example when the player is away? | Not in this version | PERM-Q10 |
 | 7 | Can a player buy a merit that is in no list, without asking? | No. The Storyteller adds it to the homebrew list first | CH11 |
-| 8 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |
+| 8 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP? | From the start | CH19 |
+| 9 | Health or Willpower is full of damage. Does the app take 2 dice by itself? | No. The player adds −2, as with stains | CH18 |
+| 10 | What do other players see of Heal and Remorse in the log? | Only that it happened | DICE-Q11 |
+| 11 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |

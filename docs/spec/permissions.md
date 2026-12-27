@@ -30,7 +30,7 @@ Serves DoD-5.
 - **PERM-12.** A password has at least 10 and at most 128 characters. Every character is allowed. It cannot equal the username or the email.
 - **PERM-13.** If the email already belongs to an account, the page shows the same "Check your email" as for a new one. The mail then says that an account exists, with a link to log in or reset. No second account is made.
 - **PERM-14.** Until the email is verified, nobody can log in to the account. The verification link works for 24 hours and once.
-- **PERM-15.** A new link makes the older one of the same kind stop. It can be asked for once in 60 seconds.
+- **PERM-15.** A new link makes the older one of the same kind stop. It can be asked for once in 60 seconds. Asking for a verification link always gives the same answer, whether the email is unknown, waiting or verified.
 - **PERM-16.** "Use another address" replaces the unverified email. It works only in the browser that signed up, and only before verification. The older link stops.
 - **PERM-17.** An account that was not verified within 7 days is deleted. Its username and email are free again.
 
@@ -97,7 +97,7 @@ Serves DoD-10.
 ### Archive and delete
 
 - **PERM-80.** An archived chronicle can be read by the same people as before. Every change is refused, also by direct request.
-- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, deleting an account, the data download, and "Got it" on a notice.
+- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note, deleting an account, the data download, and "Got it" on a notice.
 - **PERM-82.** Archiving stops the invite link and turns waiting characters into drafts. [Open: PERM-Q3]
 - **PERM-83.** The Storyteller can open an archived chronicle again. Members, characters and rules are as they were. Invite links stay off until a new one is made. [Open: PERM-Q3]
 - **PERM-84.** Deleting asks to type the chronicle's name. Spaces at the ends and capital letters do not matter. The server checks the name too.
@@ -154,7 +154,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-C4 | Join through an invite link | No | Yes | No | No | The link works |
 | PERM-C5 | Open the chronicle page | No | No | Yes | Yes | |
 | PERM-C6 | See who is in it, by username | No | No | Yes | Yes | |
-| PERM-C7 | See which character belongs to which player, with clan and status | No | No | No | Yes | |
+| PERM-C7 | See the list of players with their characters, clan and status | No | No | No | Yes | |
 | PERM-C8 | See, copy, renew or turn off the invite link | No | No | No | Yes | |
 | PERM-C9 | Read the rules of the chronicle: dice and difficulty | No | No | Yes | Yes | |
 | PERM-C10 | Switch between homebrew and default V5 dice | No | No | No | Yes | |
@@ -188,7 +188,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-H23 | Reset Willpower after a day's sleep | No | No | Own | Yes | Approved |
 | PERM-H15 | Change concept, sire, ambition, desire, convictions, touchstones, appearance and history | No | No | Own | Yes | Approved |
 | PERM-H16 | Add, change or remove weapons and equipment | No | No | Own | Yes | Approved |
-| PERM-H17 | Change dots, specialties, powers, name, clan, generation, age or predator type, without XP, and undo that | No | No | No | Yes | Approved |
+| PERM-H17 | Change dots, specialties, powers, name, clan, generation, age or predator type, merits, backgrounds, flaws, Blood Potency or XP from earlier play, without XP, and undo that | No | No | No | Yes | Approved |
 | PERM-H18 | Fill in a power that was left open for a Discipline dot one already has | No | No | Own | Yes | Approved |
 | PERM-H19 | Read the copy of a sheet that left | No | No | No | Yes | |
 | PERM-H20 | Change a copy | No | No | No | No | |
@@ -198,7 +198,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 | Id | Action | Visitor | Outsider | Player | Storyteller | When |
 | --- | --- | --- | --- | --- | --- | --- |
-| PERM-X1 | Read the XP left and the XP log | No | No | Own | Yes | Waiting or approved |
+| PERM-X1 | Read the XP left and the XP log | No | No | Own | Yes | Waiting or approved. The player also in a draft that has one |
 | PERM-X2 | Buy something with XP | No | No | Own | No | Approved, enough XP, allowed next step |
 | PERM-X3 | Award XP with a reason | No | No | No | Yes | Approved |
 | PERM-X4 | Undo a purchase or an award | No | No | No | Yes | Nothing was built on it |
@@ -226,7 +226,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | --- | --- | --- | --- | --- | --- | --- |
 | PERM-N1 | Write, change or delete a note on one's character | No | Own | Own | No | |
 | PERM-N2 | Read a note for only its writer | No | Own | Own | No | |
-| PERM-N3 | Share a note with the Storyteller or with everyone, or stop | No | No | Own | No | The character waits or is approved in this chronicle |
+| PERM-N3 | Share a note with the Storyteller or with everyone, or stop | No | No | Own | No | To share: the character waits or is approved in this chronicle. To stop: also when it is a draft again and its player is still a member |
 | PERM-N4 | Read a note for the writer and the Storyteller | No | No | Own | Yes | |
 | PERM-N5 | Read a note for everyone in the chronicle | No | No | Yes | Yes | |
 
@@ -234,7 +234,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 | Id | Action | Visitor | Outsider | Player | Storyteller | When |
 | --- | --- | --- | --- | --- | --- | --- |
-| PERM-S1 | Read or write the Storyteller notes on a sheet | No | No | No | Yes | Approved |
+| PERM-S1 | Read or write the Storyteller notes on a sheet | No | No | No | Yes | Read: approved, or a copy. Write: approved |
 | PERM-S2 | Open the dashboard and get its data | No | No | No | Yes | |
 | PERM-S3 | Read the list "Waiting for you" | No | No | No | Yes | |
 | PERM-S4 | Press "Got it" on a notice that someone left | No | No | No | Yes | |
@@ -247,8 +247,8 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-B1 | Read the list, with what is retired | No | No | Yes | Yes | |
 | PERM-B2 | See which sheets have an entry | No | No | No | Yes | |
 | PERM-B3 | Add or change an entry | No | No | No | Yes | |
-| PERM-B4 | Retire an entry | No | No | No | Yes | |
-| PERM-B5 | Pick an entry for one's character | No | No | Own | No | Not retired. Draft for this chronicle, or bought with XP |
+| PERM-B4 | Retire an entry, or bring it back | No | No | No | Yes | |
+| PERM-B5 | Pick an entry for one's character | No | No | Own | No | Not retired. A draft for this chronicle, waiting in it, or approved and bought with XP |
 
 ### Map
 
@@ -279,7 +279,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 - **PERM-110.** Live updates follow the same rules. If only a hidden thing changed, what a player's browser receives is the same as if nothing changed.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
-- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice and result. The join page says that rolls are seen.
+- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. For Heal and Remorse the log says only that it happened (DICE-79). The join page says that rolls are seen.
 
 ## 6. Storyteller notes, dashboard and map
 
@@ -305,7 +305,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | **PERM-140** Membership | Ends | Ends | Stays | Ends |
 | **PERM-141** Draft | Stays with its owner, no longer marked for this chronicle | Deleted | Stays, no longer marked for it | Stays, no longer marked for it |
 | **PERM-142** Waiting character | Becomes a draft. No copy | Deleted. The Storyteller gets a notice [Open: CH16] | Becomes a draft [Open: PERM-Q3] | Becomes a draft |
-| **PERM-143** Approved character | Becomes a draft of the player. The Storyteller gets a copy as it was at that moment, and a notice | Stays approved, without a player. Name removed. The Storyteller gets a notice | Stays, read-only | Becomes a draft of its player. One without a player is deleted |
+| **PERM-143** Approved character | Becomes a draft of the player. The Storyteller gets a copy as it was at that moment, and a notice unless they removed the player themselves | Stays approved, without a player. Name removed. The Storyteller gets a notice | Stays, read-only | Becomes a draft of its player. One without a player is deleted |
 | **PERM-144** XP balance and log | Go along with the draft. The copy keeps them as they were | Stay with the character, name removed | Read-only | Go along with the draft |
 | **PERM-145** Copy from earlier | Stays | Stays, name removed | Read-only | Deleted |
 | **PERM-146** Private note | Goes along with the draft | Deleted | Read-only | Goes along with the draft |

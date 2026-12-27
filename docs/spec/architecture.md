@@ -8,7 +8,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 - **ARCH-1. Dice engine.** One part scores rolls. It knows nothing about pages, database, network, clock or chance. It gets the faces from outside, so the same faces always give the same result. All cases of `docs/dice-rules.md` run against it (DoD-1).
 - **ARCH-2. Character limits.** One part decides whether a sheet, a dot or a purchase is allowed and what it costs. It is as pure as the engine. The page uses it to stop dots, the server uses it to refuse requests. The limits are written once. If a limit must also exist in the database, the same test cases run through both.
-- **ARCH-3. Chance.** Every die is thrown on the server with a random source made for security. Each face from 1 to 10 is equally likely. No request can contain a face, and no answer says what a next die will be. This includes tray and practice rolls.
+- **ARCH-3. Chance.** Every die is thrown on the server with a random source made for security. Each face from 1 to 10 is equally likely. No request can contain a face, and no answer says what a next die will be. This includes tray and practice rolls. The server keeps nothing of those two (DICE-1), so for them the browser asks only for a number of dice, from 1 up to the limits of DICE-15. The page holds the roll, puts the faces in and counts the rerolls.
 - **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. All requests pass one place that knows the permission table, and what is not listed there is refused.
 - **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job and account deletion, and is named so in the code.
 - **ARCH-6. What players get.** One part turns a roll into what a player may see. Every way to the browser uses it: page, live update, answer after a roll, download.
@@ -22,7 +22,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ## 2. Live updates
 
 - **ARCH-20.** A new or changed roll shows on every open roll log and dashboard of the chronicle within 5 seconds, without reloading (DoD-3).
-- **ARCH-21.** The same holds for trackers on the dashboard, a difficulty set for one's next roll, and purchase notices. Other pages may show changes on the next load.
+- **ARCH-21.** The same holds for trackers on the dashboard and on an open sheet, the chronicle's dice rules, a difficulty set for one's next roll, and purchase notices. Other pages may show changes on the next load.
 - **ARCH-22.** The live way is only a messenger. After a break the page asks for everything since the last update, so nothing is missed or shown twice. Order comes from the server.
 - **ARCH-23.** If no update came through for 15 seconds, the page says "Not live" with the time of the last one. It keeps trying, and "Update now" tries at once. Rolling still works.
 - **ARCH-24.** Losing the right to see a chronicle stops its updates at once, at the latest with the next one.
@@ -32,7 +32,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### Waiting and failing
 
-- **ARCH-30.** After 10 seconds without an answer, the page says so and offers Try again. For a roll, purchase, award or undo it never sends a new one by itself. It asks whether the first arrived.
+- **ARCH-30.** After 10 seconds without an answer, the page says so. Where sending twice does no harm, it offers Try again. A roll, purchase, award or undo has no Try again and is never sent again by itself: the page goes on waiting as in DICE-62, and then offers "Check for the result" as in DICE-63.
 - **ARCH-31.** Every change happens completely or not at all.
 - **ARCH-32.** A refusal has a fixed code and a sentence. The sentence says what the server kept and why. An unexpected error shows a plain sentence and a short number to quote in the contact form, never technical details.
 - **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
@@ -42,7 +42,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### Two people, one thing
 
-- **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it.
+- **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
 - **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note and each rule by itself.
 
 | Id | Conflict | How it ends |
@@ -64,7 +64,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### Limits against abuse
 
-- **ARCH-55.** These hold for each account, or for each network address for visitors. Beyond them the answer says how long to wait.
+- **ARCH-55.** These hold for each account, or for each network address for visitors. Beyond them the answer says how long to wait. Mails to an address without an account count in the same way, so the answer does not show whether an account exists.
 
 | Action | Limit |
 | --- | --- |
@@ -73,7 +73,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Sign-ups from one address | 10 in an hour |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
 
-- **ARCH-56.** The whole app sends at most 90 mails a day on a plan that allows 100. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent.
+- **ARCH-56.** The whole app sends at most 90 mails a day on a plan that allows 100. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
 
 ## 4. Text people type
 
@@ -211,7 +211,7 @@ What it costs us:
 
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** Before 14 January the app is left alone for 8 days, or as many as the calendar allows, and then opened from a device that never used it (ARCH-86).
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Verification mails reach the inbox, not spam, at three common mail providers. The domain has the sender records the mail service asks for.
 - **ARCH-104.** A copy of the database is made before each change of its structure and once a week while people play. It is encrypted, not in the repository, and deleted after 30 days. [Open: ARCH-Q3]
 
