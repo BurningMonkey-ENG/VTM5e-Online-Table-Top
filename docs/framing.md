@@ -33,13 +33,13 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | Privacy and legal pages | DoD-15 to DoD-17 |
 | Final report * | DoD-22 |
 
-\* Promised in the approved proposal, but missing from the first version.
+\* Promised in the approved proposal.
 
 **If time runs short,** cut in this order: the map (DoD-14), the homebrew list (DoD-13), then opening two sheets side by side (part of DoD-12). Decide on 9 January. A cut feature moves to "Later" here with the date and reason, and its check no longer counts. Dice, permissions, privacy, the gates and the steps of the path are never cut.
 
 **Small versions:** the map has characters, NPCs and factions, links with a type, and hiding a node or link. Locations, havens and link notes come later. The dashboard opens two sheets, not four.
 
-**Extras from the first version**
+**Extras**
 
 | Extra | Choice |
 | --- | --- |
@@ -89,7 +89,6 @@ A tester who did not write the code checks each item. Everything in it must be s
 - Payments
 - Rulebook text and official art, except the required logo
 - Automatic effects from crits or bestial failures
-- Moving data from the first version (see Q4)
 
 ## 7. Assumptions and open questions
 
@@ -98,11 +97,10 @@ These answers are proposals. Approving this document accepts them, except where 
 | # | Question | Recommended answer |
 | --- | --- | --- |
 | Q1 | Is the scope in section 4 right? | Yes |
-| Q2 | May old code be reused? | Only name lists and our own dice drawings, named in the commit |
+| Q2 | May existing material be reused? | Only name lists and our own dice drawings, named in the commit |
 | Q3 | Do the name and look stay? | Yes |
-| Q4 | Do old accounts and characters move? | No. The old site stays as it is |
-| Q5 | Who sets a difficulty? | Only the Storyteller |
-| Q6 | Is there a list of homebrew merits? | Start empty |
-| Q7 | Which host and database? | Decide with the specification. The app must never need waking by hand |
-| Q8 | Can a group test before the deadline? | Assume yes, by 14 January. DoD-15 to DoD-17 must pass first |
-| Q9 | Which open source licence, if any? | Choose with the specification |
+| Q4 | Who sets a difficulty? | Only the Storyteller |
+| Q5 | Is there a list of homebrew merits? | Start empty |
+| Q6 | Which host and database? | Decide with the specification. The app must never need waking by hand |
+| Q7 | Can a group test before the deadline? | Assume yes, by 14 January. DoD-15 to DoD-17 must pass first |
+| Q8 | Which open source licence, if any? | Choose with the specification |
