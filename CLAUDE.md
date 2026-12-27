@@ -84,12 +84,12 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 | `npm run dev` | Starts the app at http://localhost:3000 |
 | `npm run check` | Runs all gates below, one after the other |
 | `npm run types`, `npm run lint`, `npm run secrets` | Type check, linter and format, search for secrets |
-| `npm test` | Tests in `tests/server`, on a local Postgres that starts by itself. One file: `npx vitest run <file>` |
+| `npm test` | All tests outside `tests/browser`, on a local Postgres that starts by itself. One file: `npx vitest run <file>` |
 | `npm run test:browser` | Builds, then runs `tests/browser`: accessibility, headings, size of the code |
 | `npm run format` | Repairs format and simple findings |
 | `npm run db:migration` | Writes the next database file after a change of `src/database/schema.ts` |
 
-- Add each new page and state to the list in `tests/browser/pages.spec.ts`.
+- Add each new page and state, with its status, to the list in `tests/browser/pages.spec.ts`.
 - In a cloud container, set `CHROMIUM_PATH=/opt/pw-browsers/chromium`. Only Chromium runs there. GitHub also runs Firefox and WebKit.
 - The documentation of the installed Next.js is in `node_modules/next/dist/docs/`.
 

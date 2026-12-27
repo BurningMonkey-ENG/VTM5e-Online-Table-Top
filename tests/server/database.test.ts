@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
@@ -39,31 +39,50 @@ test("ARCH-9: every database file runs on an empty database, and only once", asy
   expect(rows[0]?.n).toBe(files.length);
 });
 
-test("ARCH-9: each database file is newer than the one before, or it would be skipped", () => {
-  const journal: { entries: { when: number }[] } = JSON.parse(
-    readFileSync(`${migrationsFolder}/meta/_journal.json`, "utf8"),
-  );
-  const times = journal.entries.map((entry) => entry.when);
+type Entry = { when: number; tag: string };
+const entriesOf = (journal: string): Entry[] => JSON.parse(journal).entries;
+const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" });
+
+test("ARCH-9: merged database files stay as they are, and new ones come last", () => {
+  const journal = `${migrationsFolder}/meta/_journal.json`;
+  const entries = entriesOf(readFileSync(journal, "utf8"));
+  const times = entries.map((entry) => entry.when);
   expect(times).toEqual([...new Set(times)].sort((a, b) => a - b));
+
+  // On GitHub this is the newest main, because it tests the pull request merged into it.
+  const base = git("merge-base", "origin/main", "HEAD").trim();
+  const inBase = git("ls-tree", "-r", "--name-only", base, migrationsFolder);
+  const merged = inBase.includes(journal) ? entriesOf(git("show", `${base}:${journal}`)) : [];
+  expect(entries.slice(0, merged.length)).toEqual(merged);
+  const changed = git(
+    "diff",
+    "--name-only",
+    "--no-renames",
+    "--diff-filter=a",
+    base,
+    "--",
+    `${migrationsFolder}/*.sql`,
+  );
+  expect(changed).toBe("");
 });
 
 test("ARCH-9: the database files say the same as the schema", () => {
-  // drizzle-kit accepts only a folder relative to the repository.
   const copy = mkdtempSync(join(tmpdir(), "v5-table-migrations-"));
   try {
     cpSync(migrationsFolder, copy, { recursive: true });
-    execFileSync(
+    const output = execFileSync(
       "npx",
       [
         "drizzle-kit",
         "generate",
         "--dialect=postgresql",
         "--schema=src/database/schema.ts",
-        `--out=${copy}`,
+        `--out=${relative(process.cwd(), copy)}`, // An absolute path fails, with exit code 0.
       ],
-      { stdio: "pipe" },
+      { encoding: "utf8" },
     );
-    expect(readdirSync(copy).sort()).toEqual(readdirSync(migrationsFolder).sort());
+    // Only this sentence counts: drizzle-kit also ends with 0 after an error or a question.
+    expect(output).toContain("No schema changes");
   } finally {
     rmSync(copy, { recursive: true });
   }

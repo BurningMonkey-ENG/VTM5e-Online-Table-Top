@@ -31,8 +31,6 @@
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
     "@playwright/test": "1.66.1",
-    "@secretlint/secretlint-rule-pattern": "13.1.0",
-    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.4",

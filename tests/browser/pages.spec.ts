@@ -3,9 +3,12 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // Every page and state that is built gets a line here.
-const pages = ["/", "/no-such-page"];
+const pages = [
+  { path: "/", status: 200 },
+  { path: "/no-such-page", status: 404 },
+];
 
-for (const path of pages) {
+for (const { path, status } of pages) {
   test(`ARCH-70: ${path} has no WCAG 2.2 AA errors`, async ({ page }) => {
     await page.goto(path);
     const { violations } = await new AxeBuilder({ page })
@@ -15,7 +18,8 @@ for (const path of pages) {
   });
 
   test(`ARCH-74: ${path} has a title and one main heading`, async ({ page }) => {
-    await page.goto(path);
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(status);
     await expect(page).toHaveTitle(/V5 Table/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   });
