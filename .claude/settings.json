@@ -1,11 +1,24 @@
 {
   "permissions": {
-    "ask": ["mcp__vercel"],
     "deny": [
       "mcp__neon__run_sql",
       "mcp__neon__run_sql_transaction",
       "mcp__neon__get_connection_string",
       "mcp__neon__call_api"
+    ],
+    "ask": [
+      "mcp__vercel"
     ]
+  },
+  "enabledPlugins": {
+    "auth-skills@better-auth-agent-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "better-auth-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "better-auth/skills"
+      }
+    }
   }
 }
