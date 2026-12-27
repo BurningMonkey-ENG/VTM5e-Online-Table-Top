@@ -1,0 +1,108 @@
+# Framing: V5 Table
+
+Draft for the owner's approval. Scope, test numbers and recommended answers are proposals until then.
+
+## 1. Problem
+
+Our table plays Vampire: The Masquerade 5th Edition (V5) with homebrew dice rules. Play is slow, rule mistakes happen, and characters are not within reach everywhere. This takes time from the story, for players and Storytellers alike.
+
+## 2. Users
+
+- **Players** keep a sheet, roll, take notes and spend experience points (XP).
+- **Storytellers** (game masters) run a chronicle (campaign), compare sheets, see all rolls and map relationships.
+
+## 3. What the app does
+
+V5 Table is a free web app with character sheets, a dice roller for the table's rules and a shared roll log. Its parts are a web client, accounts, a database, a server API and live updates.
+
+## 4. Scope
+
+**Must have by 18 January 2027**
+
+| Feature | Checked by |
+| --- | --- |
+| Homebrew and default V5 dice, tray without an account | DoD-1 to DoD-4 |
+| Accounts | DoD-5 |
+| Sheets: creation steps, limits, approval, trackers | DoD-6, DoD-7 |
+| XP: awards, spending, undo, log | DoD-8 |
+| Chronicles: invites, permissions, live log | DoD-3, DoD-7, DoD-9, DoD-10 |
+| Player notes * | DoD-11 |
+| Storyteller dashboard * | DoD-12 |
+| Homebrew list for each chronicle * | DoD-13 |
+| Relationship map, small version * | DoD-14 |
+| Privacy and legal pages | DoD-15 to DoD-17 |
+| Final report * | DoD-22 |
+
+\* Promised in the approved proposal, but missing from the first version.
+
+**If time runs short,** cut in this order: the map (DoD-14), the homebrew list (DoD-13), then opening two sheets side by side (part of DoD-12). Decide on 9 January. A cut feature moves to "Later" here with the date and reason, and its check no longer counts. Dice, permissions, privacy, the gates and the steps of the path are never cut.
+
+**Small versions:** the map has characters, NPCs and factions, links with a type, and hiding a node or link. Locations, havens and link notes come later. The dashboard opens two sheets, not four.
+
+**Extras from the first version**
+
+| Extra | Choice |
+| --- | --- |
+| Storyteller notes on sheets | Keep (DoD-9, DoD-15) |
+| Several tables for each chronicle | Later |
+| File import, spreadsheet export | Later. The data download stays |
+| Requests to remove a left-behind character | Later. Until then, a contact form |
+| XP from earlier play | Keep (DoD-6) |
+
+**Planned earlier, never built:** roll log filters and a button to report content come later. The contact form covers reports until then.
+
+**If time allows, in this order:** Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
+
+## 5. Definition of done
+
+A tester who did not write the code checks each item. Everything in it must be seen.
+
+- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all 71 cases, P1 to E8. Each has a test with the same id, and all pass when the tester runs them.
+- **DoD-2. Tray.** A visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
+- **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. The Storyteller switches the chronicle to default V5, and the next roll in the log says so.
+- **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed.
+- **DoD-5. Accounts.** A new user signs up, verifies the email, logs in by username and by email, and resets the password. Sign-up asks to confirm an age of 16 or older. Without "Keep me logged in", closing the browser ends the login.
+- **DoD-6. Creation.** A new player completes every step without help. Dots stop at the limits in `docs/character-rules.md`, and the server refuses a request beyond them. XP from earlier play can be entered, and the Storyteller sees the amount before approving.
+- **DoD-7. Approval.** A player joins by invite link and sends a character. The Storyteller approves it. The player can then change trackers, but not dots.
+- **DoD-8. XP.** The Storyteller awards XP, the player buys a dot at the shown price, and the Storyteller undoes it. The log shows every step. With approval turned on, a spend waits until the Storyteller accepts it.
+- **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
+- **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
+- **DoD-11. Notes.** A player writes one private note, one for the Storyteller and one for the chronicle. The Storyteller sees the second and third, another player only the third, and an outsider none.
+- **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
+- **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. Once retired, it stays on that sheet but cannot be picked.
+- **DoD-14. Map.** The Storyteller links two characters and a faction, then hides one link and one node. A player on a phone sees the map without them.
+- **DoD-15. Data download.** The download holds the user's account, characters and notes. It names characters with Storyteller notes, but not the text.
+- **DoD-16. Account deletion.** A user confirms by emailed link and login. Login then fails and unshared notes are gone. A character in someone else's chronicle stays, without its player.
+- **DoD-17. Legal.** Every page links to the privacy policy. For each kind of data it says why it is needed, who sees it, how long it stays and what the risk is. Users get a notice when it changes. The contact form delivers a message without showing the owner's address. The Dark Pack logo is shown, and no page shows Paradox's notice twice.
+- **DoD-18. Phone.** A tester does DoD-3, DoD-7 and DoD-8 by touch at 360 pixels wide. No page scrolls sideways.
+- **DoD-19. Accessibility.** An automatic check finds no WCAG 2.2 AA errors on login, dice tray, sheet, creation, chronicle, roll log and dashboard. A tester does DoD-3 by keyboard, then with a screen reader. In a greyscale screenshot, a person new to the app points out every hunger die.
+- **DoD-20. Real session.** A Storyteller and at least two players play for at least 2 hours, on at least one phone and one computer. Each player makes at least 5 rolls. After a reload, every roll, tracker change and XP entry is still there. Nobody had to leave the app to continue.
+- **DoD-21. History.** At least three spiral turns each show a specification change, a devlog heading and a Git tag. Commits fall on at least 5 days over at least 2 weeks.
+- **DoD-22. Documents.** A new person runs the app using only `README.md`. `CLAUDE.md` is in the root, under 200 lines. `docs/report.md` exists.
+- **DoD-23. Gates.** A test pull request with a type, lint or test error cannot merge. A commit with a fake secret is blocked.
+- **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
+
+## 6. Out of scope
+
+- Native mobile app, voice or video, tactical maps
+- Other editions of the game
+- Payments
+- Rulebook text and official art, except the required logo
+- Automatic effects from crits or bestial failures
+- Moving data from the first version (see Q4)
+
+## 7. Assumptions and open questions
+
+These answers are proposals. Approving this document accepts them, except where the owner changes one.
+
+| # | Question | Recommended answer |
+| --- | --- | --- |
+| Q1 | Is the scope in section 4 right? | Yes |
+| Q2 | May old code be reused? | Only name lists and our own dice drawings, named in the commit |
+| Q3 | Do the name and look stay? | Yes |
+| Q4 | Do old accounts and characters move? | No. The old site stays as it is |
+| Q5 | Who sets a difficulty? | Only the Storyteller |
+| Q6 | Is there a list of homebrew merits? | Start empty |
+| Q7 | Which host and database? | Decide with the specification. The app must never need waking by hand |
+| Q8 | Can a group test before the deadline? | Assume yes, by 14 January. DoD-15 to DoD-17 must pass first |
+| Q9 | Which open source licence, if any? | Choose with the specification |
