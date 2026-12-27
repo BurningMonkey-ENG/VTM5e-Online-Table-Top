@@ -38,7 +38,7 @@ Serves DoD-3, DoD-7.
   - Empty or unfinished: an empty part says "None yet" and where dots come from. A Discipline without its power, or an empty story field, is named with a button to fill it.
   - Player and Storyteller change the same tracker: the first one counts. The other person sees the new value and who set it.
 - **Order of importance:** trackers (Hunger, Health, Willpower, Humanity), roll, attributes, skills, Disciplines, merits and backgrounds, flaws, Blood Potency, story.
-- **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs.
+- **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
 - **Place of the roll panel:** from 1280, the right column, 26rem wide, which stays in view. Below that, a bar at the bottom shows the pool and "Check and roll". The panel opens from it over the page. What the panel holds is in `mockups/roll-from-sheet.html`.
 - **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
 
@@ -53,16 +53,32 @@ Serves DoD-3, DoD-7.
 
 Serves DoD-8.
 
-- **User flow:** see XP left, tap a price, ask. The XP is held until the Storyteller accepts, and the player can take it back. The Storyteller accepts, declines with an optional reason, awards or undoes.
-  - The chronicle does not ask: the price buys the dot at once, after one question.
-  - No answer: the app checks whether the request, award or undo arrived, so nothing counts twice.
+- **The same sheet:** Spend XP is a mode of the sheet, not a list of its own. Page head, order, columns and dots are those of play mode. Only this differs:
+  - The trackers take one line, and are changed in Play.
+  - Each trait has one button for its next dot.
+  - The roll panel makes place for the XP left.
+  - All groups are open. Changing between Play and Spend XP keeps the reader at the same group.
+- **User flow:** find the trait, tap its button, ask. The XP is held until the Storyteller accepts, and the player can take it back. The Storyteller accepts, declines with an optional reason, awards or undoes.
+  - The chronicle does not ask: the button buys the dot at once, after one question.
+  - No answer: the app checks whether the request, award or undo arrived, so nothing counts twice. The trait's button says "Checking".
   - Refused: too little XP, or the dot changed meanwhile. No XP is held.
   - Undo refused: something was bought on top, or the award is spent.
   - Empty: 0 XP still shows the prices, and an empty log says what comes there.
   - Unfinished: a paid Discipline dot without a power links to the sheet. An award without a reason is not sent.
-- **Order of importance:** XP left, waiting request, traits with prices, log.
-- **Interaction:** each button is the price of the next dot. A price too high is dashed and says how much is missing. A filter hides those. Groups start closed on phones. The dialog shows the price and what is left. Undo buttons show only for the Storyteller, and ask first.
-- **Feedback:** the message names the dot, the price and the XP left. The log keeps every line with who asked, who accepted, when, change and balance. Undone lines stay.
+- **Order of importance:** XP left with a waiting request, traits with their buttons, log.
+- **The button:** "+1 for 9 XP", or "+1, 9 XP" where it is narrow. Screen readers hear "Buy Stealth 4 for 12 XP". The buttons stand under each other: below the dots from 1280, beside them on smaller screens. They are 44px high on touch.
+
+| The next dot | Dots | In the button's place |
+| --- | --- | --- |
+| Can be paid | Half | The button |
+| Too expensive | Empty | Dashed button, with "5 XP too few" beside it or under the name |
+| Asked for | Half | "Waiting" |
+| At the maximum | As they are | "Full" |
+
+- **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button.
+- **XP left:** always in view, with a waiting request and Take back. From 1280 it stands in the right column, below that in a bar at the bottom.
+- **Log:** below the sheet, with a link beside the XP left. It keeps every line with who asked, who accepted, when, change and balance. Undone lines stay. Undo buttons show only for the Storyteller, and ask first.
+- **Feedback:** the dialog shows the price and what is left. The message names the dot, the price and the XP left.
 
 ## Notes (`notes.html`)
 
