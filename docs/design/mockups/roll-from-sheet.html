@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roll with Eleanor Ashdown, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="dice.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<!-- Mockup only: the state switch. Not part of the app. -->
+<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="picked">1. Ready to roll, nothing ticked</option><option value="merits">2. Two merits at once</option><option value="discipline">3. A Discipline in place of the skill</option><option value="smallest">4. The smallest pool</option><option value="rolling">5. Rolling</option><option value="messy">6. Messy crit, two bonus dice waiting</option><option value="one-bonus">7. One bonus die rolled: now a clean crit</option><option value="all-bonus">8. Both others rolled at once</option><option value="pick-dice">9. Picking dice for Willpower</option><option value="rerolled">10. After one Willpower reroll</option><option value="rerolled-twice">11. After a second reroll: no skull left on the dice</option><option value="no-willpower">12. No Willpower left</option><option value="hidden">13. Hidden difficulty</option><option value="many">14. Many dice</option><option value="practice">15. Practice roll, before</option><option value="practice-result">16. Practice roll, result</option><option value="results">17. Every result</option><option value="slow">18. Slow, after 10 seconds</option><option value="no-answer">19. Sent, but no answer came</option><option value="never-arrived">20. Checked: the roll never arrived</option><option value="failed">21. The server refused</option><option value="bonus-no-answer">22. Bonus die: no answer came</option><option value="bonus-refused">23. Bonus die: the server refused</option><option value="willpower-no-answer">24. Willpower: no answer came</option><option value="willpower-refused">25. Willpower: the server refused</option><option value="live-lost">26. Live connection lost</option><option value="offline">27. Offline</option><option value="table">28. Difficulty at the table, before</option><option value="table-result">29. Difficulty at the table, result</option><option value="table-default">30. Difficulty at the table, default V5</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
+<header class="site-header"><div class="site-bar"><a class="brand" href="characters.html">V5 Table</a><nav class="site-nav" aria-label="Main"><a href="characters.html" aria-current="page">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="site-account"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div><button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button></div></header>
+<dialog class="side-menu" id="menu" aria-label="Menu"><div class="side-menu-body"><button class="button" type="button" data-close>Close</button><nav aria-label="Main"><a href="characters.html" aria-current="page">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="side-menu-foot"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div></div></dialog>
+<main id="content" tabindex="-1">
+<!-- State 1: Ready to roll, nothing ticked -->
+<div class="state" id="picked" data-user="nightowl">
+<p class="mock-label">Mockup state 1 of 30: Ready to roll, nothing ticked</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="picked-h">
+<div class="panel-head"><h2 id="picked-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 2: Two merits at once -->
+<div class="state" id="merits" data-user="nightowl">
+<p class="mock-label">Mockup state 2 of 30: Two merits at once</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="merits-h">
+<div class="panel-head"><h2 id="merits-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" checked> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" checked> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div><dt>Harbour Paths, merit</dt><dd>+1</dd></div>
+<div><dt>Contacts, background</dt><dd>+1</dd></div>
+<div class="total"><dt>8 dice, 2 from Hunger</dt><dd>8</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 8 dice</button></div></section></div></div></div>
+
+<!-- State 3: A Discipline in place of the skill -->
+<div class="state" id="discipline" data-user="nightowl">
+<p class="mock-label">Mockup state 3 of 30: A Discipline in place of the skill</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Obfuscate</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="discipline-h">
+<div class="panel-head"><h2 id="discipline-h">Dexterity 3 + Obfuscate 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<p class="quiet small">Blood Potency 1 adds no dice to Disciplines.</p>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Obfuscate</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 4: The smallest pool -->
+<div class="state" id="smallest" data-user="nightowl">
+<p class="mock-label">Mockup state 4 of 30: The smallest pool</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Strength</span><span class="dots" role="img" aria-label="1 of 5"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="smallest-h">
+<div class="panel-head"><h2 id="smallest-h">Strength 1</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" checked> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Strength</dt><dd>1</dd></div>
+<div><dt>Dark Secret, flaw</dt><dd>−1</dd></div>
+<div><dt>Raised to the smallest pool</dt><dd>+1</dd></div>
+<div class="total"><dt>1 die, 1 from Hunger</dt><dd>1</dd></div></dl></div>
+<p><b>No difficulty</b> <span class="quiet">The Storyteller can set one, also after the roll</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 1 die</button></div></section></div></div></div>
+
+<!-- State 5: Rolling -->
+<div class="state" id="rolling" data-user="nightowl">
+<p class="mock-label">Mockup state 5 of 30: Rolling</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="rolling-h">
+<div class="panel-head"><h2 id="rolling-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="dice">
+<ul class="dice-row" aria-hidden="true">
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+</ul></div>
+<p class="sr-only" role="status">Rolling</p>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
+<button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section></div></div></div>
+
+<!-- State 6: Messy crit, two bonus dice waiting -->
+<div class="state" id="messy" data-user="nightowl">
+<p class="mock-label">Mockup state 6 of 30: Messy crit, two bonus dice waiting</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="messy-h">
+<div class="panel-head"><h2 id="messy-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result messy" role="status" tabindex="-1"><p><span class="result-word">Messy crit</span><br>Success. Passed by 1</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>2</b> fails</span><span><b>1</b> skull</span><span><b>2</b> crits</span></p>
+<p class="quiet">3 successes + 2 for 1 pair of crits − 1 skull = 4</p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>2 bonus dice waiting</h3>
+<p class="quiet">One for each crit. You choose if you roll them.</p>
+<ul class="list">
+<li class="row"><span>1 normal</span>
+<button class="button" type="button" aria-label="Roll 1 normal bonus die">Roll 1</button></li>
+<li class="row"><span>1 hunger</span>
+<button class="button" type="button" aria-label="Roll 1 hunger bonus die">Roll 1</button></li>
+</ul>
+<button class="button primary wide" type="button">Roll both bonus dice</button></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 7: One bonus die rolled: now a clean crit -->
+<div class="state" id="one-bonus" data-user="nightowl">
+<p class="mock-label">Mockup state 7 of 30: One bonus die rolled: now a clean crit</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="one-bonus-h">
+<div class="panel-head"><h2 id="one-bonus-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 2</p>
+<p class="result-score"><span class="sr-only">Net score </span>5</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>2</b> fails</span><span><b>1</b> skull</span><span><b>3</b> crits</span></p>
+<p class="quiet">4 successes + 2 for 1 pair of crits − 1 skull = 5</p>
+<div class="dice">
+<ul class="dice-row" aria-label="7 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li></ul></div>
+<div class="stack tight">
+<h3>2 bonus dice waiting</h3>
+<p class="quiet">One for each crit. You choose if you roll them.</p>
+<ul class="list">
+<li class="row"><span>1 normal</span>
+<button class="button" type="button" aria-label="Roll 1 normal bonus die">Roll 1</button></li>
+<li class="row"><span>1 hunger</span>
+<button class="button" type="button" aria-label="Roll 1 hunger bonus die">Roll 1</button></li>
+</ul>
+<button class="button primary wide" type="button">Roll both bonus dice</button></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 8: Both others rolled at once -->
+<div class="state" id="all-bonus" data-user="nightowl">
+<p class="mock-label">Mockup state 8 of 30: Both others rolled at once</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="all-bonus-h">
+<div class="panel-head"><h2 id="all-bonus-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 3</p>
+<p class="result-score"><span class="sr-only">Net score </span>6</p></div>
+<p class="counts"><span><b>5</b> successes</span><span><b>3</b> fails</span><span><b>1</b> skull</span><span><b>3</b> crits</span></p>
+<p class="quiet">5 successes + 2 for 1 pair of crits − 1 skull = 6</p>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank, bonus die"><use href="#die-normal-blank"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 9: Picking dice for Willpower -->
+<div class="state" id="pick-dice" data-user="nightowl">
+<p class="mock-label">Mockup state 9 of 30: Picking dice for Willpower</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="pick-dice-h">
+<div class="panel-head"><h2 id="pick-dice-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 3</p>
+<p class="result-score"><span class="sr-only">Net score </span>6</p></div>
+<div class="stack tight">
+<h3>Pick 1 to 3 normal dice</h3><p id="pick-dice-m">3 of 3 picked. To pick another, take one off first.</p>
+<p class="quiet small" id="pick-dice-hd">Hunger dice cannot be rerolled.</p></div>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-hd"><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-hd"><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="pick-dice-hd"><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, blank, bonus die"><use href="#die-normal-blank"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+</ul></div>
+<div class="stack tight">
+<h3>Cost: 1 Willpower</h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div><p>You have 4 of 5 undamaged. After this you have 3.</p>
+<p class="quiet">The new faces count, even if they are worse. A rerolled skull still takes 1 away.</p></div>
+<div class="stack tight">
+<button class="button primary wide" type="button">Reroll 3 dice for 1 Willpower</button>
+<button class="button wide" type="button">Cancel</button></div></section></div></div></div>
+
+<!-- State 10: After one Willpower reroll -->
+<div class="state" id="rerolled" data-user="nightowl">
+<p class="mock-label">Mockup state 10 of 30: After one Willpower reroll</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="rerolled-h">
+<div class="panel-head"><h2 id="rerolled-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 4</p>
+<p class="result-score"><span class="sr-only">Net score </span>7</p></div>
+<p class="counts"><span><b>7</b> successes</span><span><b>1</b> fail</span><span><b>1 [2]</b> skulls</span><span><b>3</b> crits</span></p>
+<p class="quiet">7 successes + 2 for 1 pair of crits − 2 skulls = 7</p>
+<p class="quiet small">In brackets: every skull this roll has had. A rerolled skull still takes 1 away.</p>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, rerolled"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull, rerolled"><use href="#die-normal-skull"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">3 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 2 superficial, 3 undamaged"><span class="box superficial"></span><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<p><span class="save-note saved">1 Willpower damage marked</span></p>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 11: After a second reroll: no skull left on the dice -->
+<div class="state" id="rerolled-twice" data-user="nightowl">
+<p class="mock-label">Mockup state 11 of 30: After a second reroll: no skull left on the dice</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="rerolled-twice-h">
+<div class="panel-head"><h2 id="rerolled-twice-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 4</p>
+<p class="result-score"><span class="sr-only">Net score </span>7</p></div>
+<p class="counts"><span><b>7</b> successes</span><span><b>2</b> fails</span><span><b>0 [2]</b> skulls</span><span><b>3</b> crits</span></p>
+<p class="quiet">7 successes + 2 for 1 pair of crits − 2 skulls = 7</p>
+<p class="quiet small">In brackets: every skull this roll has had. A rerolled skull still takes 1 away.</p>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, rerolled"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank, rerolled"><use href="#die-normal-blank"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">2 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 3 superficial, 2 undamaged"><span class="box superficial"></span><span class="box superficial"></span><span class="box superficial"></span><span class="box"></span><span class="box"></span></div>
+<p><span class="save-note saved">1 Willpower damage marked</span></p>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 12: No Willpower left -->
+<div class="state" id="no-willpower" data-user="nightowl">
+<p class="mock-label">Mockup state 12 of 30: No Willpower left</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="no-willpower-h">
+<div class="panel-head"><h2 id="no-willpower-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result fail" role="status" tabindex="-1"><p><span class="result-word">Failure</span><br>Failed by 2</p>
+<p class="result-score"><span class="sr-only">Net score </span>1</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>3</b> fails</span><span><b>1</b> skull</span><span><b>0</b> crits</span></p>
+<p class="quiet">2 successes − 1 skull = 1</p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">0 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 5 superficial, 0 undamaged"><span class="box superficial"></span><span class="box superficial"></span><span class="box superficial"></span><span class="box superficial"></span><span class="box superficial"></span></div>
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="no-willpower-wp">Reroll with Willpower</button>
+<p class="quiet small" id="no-willpower-wp">No undamaged Willpower left, so you cannot reroll.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 13: Hidden difficulty -->
+<div class="state" id="hidden" data-user="nightowl">
+<p class="mock-label">Mockup state 13 of 30: Hidden difficulty</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="hidden-h">
+<div class="panel-head"><h2 id="hidden-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result" role="status" tabindex="-1"><p><span class="result-word">Net score</span><br>Pass not shown</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>2</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty hidden</b> <span class="quiet">Only the Storyteller sees it</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 14: Many dice -->
+<div class="state" id="many" data-user="nightowl">
+<p class="mock-label">Mockup state 14 of 30: Many dice</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="many-h">
+<div class="panel-head"><h2 id="many-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>14</p></div>
+<p class="counts"><span><b>11</b> successes</span><span><b>5</b> fails</span><span><b>1</b> skull</span><span><b>4</b> crits</span></p>
+<p class="quiet">11 successes + 4 for 2 pairs of crits − 1 skull = 14</p>
+<div class="dice">
+<ul class="dice-row" aria-label="17 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank, bonus die"><use href="#die-hunger-blank"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div><dt>Crowds, specialty</dt><dd>+1</dd></div>
+<div><dt>Harbour Paths, merit</dt><dd>+1</dd></div>
+<div><dt>Modifier</dt><dd>+5</dd></div>
+<div class="total"><dt>13 dice, 2 from Hunger</dt><dd>13</dd></div></dl></div>
+<p><b>No difficulty</b> <span class="quiet">The Storyteller can set one, also after the roll</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 15: Practice roll, before -->
+<div class="state" id="practice" data-user="nightowl">
+<p class="mock-label">Mockup state 15 of 30: Practice roll, before</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Oskar Lindqvane</bdi></h1><p class="quiet">Hunger 1, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html#waiting">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Intelligence</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Occult</span><span class="dots" role="img" aria-label="2 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="practice-h">
+<div class="panel-head"><h2 id="practice-h">Intelligence 3 + Occult 2</h2><a class="text-link" href="sheet.html#waiting">Change the pool</a></div>
+<div class="banner" role="status">
+<div class="banner-body"><p>Practice roll. Not in the log. Nothing is marked.</p></div></div>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Intelligence</dt><dd>3</dd></div>
+<div><dt>Occult</dt><dd>2</dd></div>
+<div class="total"><dt>5 dice, 1 from Hunger</dt><dd>5</dd></div></dl></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Practice roll, 5 dice</button>
+<p class="quiet small">Rolls count once your Storyteller approves the character.</p></div></section></div></div></div>
+
+<!-- State 16: Practice roll, result -->
+<div class="state" id="practice-result" data-user="nightowl">
+<p class="mock-label">Mockup state 16 of 30: Practice roll, result</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Oskar Lindqvane</bdi></h1><p class="quiet">Hunger 1, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html#waiting">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Intelligence</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Occult</span><span class="dots" role="img" aria-label="2 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="practice-result-h">
+<div class="panel-head"><h2 id="practice-result-h">Intelligence 3 + Occult 2</h2><a class="text-link" href="sheet.html#waiting">Back to the sheet</a></div>
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>2</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>1</b> crit</span></p>
+<p class="quiet">3 successes − 1 skull = 2</p>
+<div class="dice">
+<ul class="dice-row" aria-label="5 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li></ul></div>
+<div class="banner" role="status">
+<div class="banner-body"><p>Practice roll. Not in the log. Nothing is marked.</p></div></div>
+<div class="stack tight">
+<h3>1 bonus die waiting</h3>
+<p class="quiet">From a crit. You choose if you roll it.</p>
+<button class="button primary wide" type="button">Roll 1 normal bonus die</button></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">5 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 0 superficial, 5 undamaged"><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Practice marks nothing.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Intelligence</dt><dd>3</dd></div>
+<div><dt>Occult</dt><dd>2</dd></div>
+<div class="total"><dt>5 dice, 1 from Hunger</dt><dd>5</dd></div></dl></div>
+<a class="button wide" href="sheet.html#waiting">New roll</a></section></div></div></div>
+
+<!-- State 17: Every result -->
+<div class="state" id="results" data-user="nightowl">
+<p class="mock-label">Mockup state 17 of 30: Every result</p>
+<div class="page">
+<div class="page-head"><h1>Every result</h1><p class="quiet">The parts of a result, side by side</p></div>
+<h2 class="sr-only">Results</h2>
+<div class="columns three">
+<div class="stack">
+<h3>Success</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>2</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Failure, 0 successes</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result fail" role="status" tabindex="-1"><p><span class="result-word">Failure</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>0</p></div>
+<p class="counts"><span><b>0</b> successes</span><span><b>2</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Clean crit</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>2</b> crits</span></p>
+<p class="quiet">2 successes + 2 for 1 pair of crits = 4</p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Messy crit</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result messy" role="status" tabindex="-1"><p><span class="result-word">Messy crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>2</b> crits</span></p>
+<p class="quiet">2 successes + 2 for 1 pair of crits = 4</p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Bestial failure</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result bestial" role="status" tabindex="-1"><p><span class="result-word">Bestial failure</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>−1</p></div>
+<p class="counts"><span><b>1</b> success</span><span><b>0</b> fails</span><span><b>2</b> skulls</span><span><b>0</b> crits</span></p>
+<p class="quiet">1 success − 2 skulls = −1</p>
+<div class="dice">
+<ul class="dice-row" aria-label="3 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Clean crit and bestial</h3>
+<p class="quiet small">Homebrew. The skulls take the crit below 0.</p>
+<div class="result bestial" role="status" tabindex="-1"><p><span class="result-word">Bestial failure</span><br>Clean crit</p>
+<p class="result-score"><span class="sr-only">Net score </span>−1</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>0</b> fails</span><span><b>5</b> skulls</span><span><b>2</b> crits</span></p>
+<p class="quiet">2 successes + 2 for 1 pair of crits − 5 skulls = −1</p>
+<div class="dice">
+<ul class="dice-row" aria-label="7 dice rolled">
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Failed, not bestial</h3>
+<p class="quiet small">Homebrew. Difficulty 3.</p>
+<div class="result fail" role="status" tabindex="-1"><p><span class="result-word">Failure</span><br>Failed by 2</p>
+<p class="result-score"><span class="sr-only">Net score </span>1</p></div>
+<p class="counts"><span><b>1</b> success</span><span><b>1</b> fail</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Hidden difficulty</h3>
+<p class="quiet small">Homebrew. Only the net score shows.</p>
+<div class="result" role="status" tabindex="-1"><p><span class="result-word">Net score</span><br>Pass not shown</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="4 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Skulls after two rerolls</h3>
+<p class="quiet small">Homebrew.</p>
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>1</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>1</b> fail</span><span><b>0 [2]</b> skulls</span><span><b>0</b> crits</span></p>
+<p class="quiet">3 successes − 2 skulls = 1</p>
+<p class="quiet small">In brackets: every skull this roll has had. A rerolled skull still takes 1 away.</p>
+<div class="dice">
+<ul class="dice-row" aria-label="4 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank, rerolled"><use href="#die-normal-blank"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh, rerolled"><use href="#die-normal-ankh"/></svg><span class="die-tag" aria-hidden="true">Reroll</span></li></ul></div></div>
+<div class="stack">
+<h3>Bestial in default V5</h3>
+<p class="quiet small">Default V5. Difficulty 3.</p>
+<div class="result bestial" role="status" tabindex="-1"><p><span class="result-word">Bestial failure</span><br>Failed by 2</p>
+<p class="result-score"><span class="sr-only">Net score </span>1</p></div>
+<p class="counts"><span><b>1</b> success</span><span><b>0</b> fails</span><span><b>1</b> skull</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="2 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Passed, not bestial</h3>
+<p class="quiet small">Default V5. Difficulty 1.</p>
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span><br>Passed by 1</p>
+<p class="result-score"><span class="sr-only">Net score </span>2</p></div>
+<p class="counts"><span><b>2</b> successes</span><span><b>0</b> fails</span><span><b>1</b> skull</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="3 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul></div></div>
+<div class="stack">
+<h3>Messy crit in default V5</h3>
+<p class="quiet small">Default V5. Any hunger crit makes it messy.</p>
+<div class="result messy" role="status" tabindex="-1"><p><span class="result-word">Messy crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>5</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>3</b> crits</span></p>
+<p class="quiet">3 successes + 2 for 1 pair of crits = 5</p>
+<div class="dice">
+<ul class="dice-row" aria-label="3 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li></ul></div></div>
+</div></div></div>
+
+<!-- State 18: Slow, after 10 seconds -->
+<div class="state" id="slow" data-user="nightowl">
+<p class="mock-label">Mockup state 18 of 30: Slow, after 10 seconds</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="slow-h">
+<div class="panel-head"><h2 id="slow-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="banner" role="status">
+<div class="banner-body"><p>This takes longer than usual. Your roll was sent once. We are waiting for the result.</p></div></div>
+<div class="dice">
+<ul class="dice-row" aria-hidden="true">
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+</ul></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
+<button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section></div></div></div>
+
+<!-- State 19: Sent, but no answer came -->
+<div class="state" id="no-answer" data-user="nightowl">
+<p class="mock-label">Mockup state 19 of 30: Sent, but no answer came</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="no-answer-h">
+<div class="panel-head"><h2 id="no-answer-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p>No answer came. Your dice may already be rolled. Checking never rolls them again.</p>
+<button class="button" type="button">Check for the result</button></div></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox" disabled> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox" disabled> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox" disabled> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox" disabled> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
+<button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-describedby="no-answer-why">Roll 6 dice</button>
+<p class="quiet" id="no-answer-why">Check for the result first.</p></div></section></div></div></div>
+
+<!-- State 20: Checked: the roll never arrived -->
+<div class="state" id="never-arrived" data-user="nightowl">
+<p class="mock-label">Mockup state 20 of 30: Checked: the roll never arrived</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="never-arrived-h">
+<div class="panel-head"><h2 id="never-arrived-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<div class="banner" role="status">
+<div class="banner-body"><p>Your roll did not reach the server. Nothing was rolled. You can roll now.</p></div></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 21: The server refused -->
+<div class="state" id="failed" data-user="nightowl">
+<p class="mock-label">Mockup state 21 of 30: The server refused</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="failed-h">
+<div class="panel-head"><h2 id="failed-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p>The server could not roll. Nothing was rolled and nothing was marked. Your picks are still here.</p>
+<button class="button" type="button">Try again</button></div></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 22: Bonus die: no answer came -->
+<div class="state" id="bonus-no-answer" data-user="nightowl">
+<p class="mock-label">Mockup state 22 of 30: Bonus die: no answer came</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="bonus-no-answer-h">
+<div class="panel-head"><h2 id="bonus-no-answer-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result messy" role="status" tabindex="-1"><p><span class="result-word">Messy crit</span><br>Success. Passed by 1</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>2</b> fails</span><span><b>1</b> skull</span><span><b>2</b> crits</span></p>
+<p class="quiet">3 successes + 2 for 1 pair of crits − 1 skull = 4</p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p id="bonus-no-answer-why">No answer came. Your bonus die may already be rolled. Check for the result first. Checking never rolls it again.</p>
+<button class="button" type="button">Check for the result</button></div></div>
+<div class="stack tight">
+<h3>2 bonus dice waiting</h3>
+<p class="quiet">One for each crit. You choose if you roll them.</p>
+<ul class="list">
+<li class="row"><span>1 normal</span>
+<button class="button" type="button" aria-label="Roll 1 normal bonus die" aria-disabled="true" aria-describedby="bonus-no-answer-why">Roll 1</button></li>
+<li class="row"><span>1 hunger</span>
+<button class="button" type="button" aria-label="Roll 1 hunger bonus die" aria-disabled="true" aria-describedby="bonus-no-answer-why">Roll 1</button></li>
+</ul>
+<button class="button primary wide" type="button" aria-disabled="true" aria-describedby="bonus-no-answer-why">Roll both bonus dice</button></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="bonus-no-answer-why">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="bonus-no-answer-why">New roll</button>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 23: Bonus die: the server refused -->
+<div class="state" id="bonus-refused" data-user="nightowl">
+<p class="mock-label">Mockup state 23 of 30: Bonus die: the server refused</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="bonus-refused-h">
+<div class="panel-head"><h2 id="bonus-refused-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result messy" role="status" tabindex="-1"><p><span class="result-word">Messy crit</span><br>Success. Passed by 1</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>2</b> fails</span><span><b>1</b> skull</span><span><b>2</b> crits</span></p>
+<p class="quiet">3 successes + 2 for 1 pair of crits − 1 skull = 4</p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p>The server could not roll. No bonus die was rolled. Both are still waiting.</p>
+<button class="button" type="button">Try again</button></div></div>
+<div class="stack tight">
+<h3>2 bonus dice waiting</h3>
+<p class="quiet">One for each crit. You choose if you roll them.</p>
+<ul class="list">
+<li class="row"><span>1 normal</span>
+<button class="button" type="button" aria-label="Roll 1 normal bonus die">Roll 1</button></li>
+<li class="row"><span>1 hunger</span>
+<button class="button" type="button" aria-label="Roll 1 hunger bonus die">Roll 1</button></li>
+</ul>
+<button class="button primary wide" type="button">Roll both bonus dice</button></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 24: Willpower: no answer came -->
+<div class="state" id="willpower-no-answer" data-user="nightowl">
+<p class="mock-label">Mockup state 24 of 30: Willpower: no answer came</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="willpower-no-answer-h">
+<div class="panel-head"><h2 id="willpower-no-answer-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 3</p>
+<p class="result-score"><span class="sr-only">Net score </span>6</p></div>
+<div class="stack tight">
+<h3>Pick 1 to 3 normal dice</h3><p id="willpower-no-answer-m">3 of 3 picked. To pick another, take one off first.</p>
+<p class="quiet small" id="willpower-no-answer-hd">Hunger dice cannot be rerolled.</p></div>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-hd"><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-hd"><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true" aria-disabled="true" aria-describedby="willpower-no-answer-why"><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true" aria-disabled="true" aria-describedby="willpower-no-answer-why"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-hd"><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-pressed="true" aria-disabled="true" aria-describedby="willpower-no-answer-why"><svg class="die" role="img" aria-label="Normal die, blank, bonus die"><use href="#die-normal-blank"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+</ul></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p id="willpower-no-answer-why">No answer came. Your dice may already be rerolled, and 1 Willpower marked. Check for the result first. Checking never does it twice.</p>
+<button class="button" type="button">Check for the result</button></div></div>
+<div class="stack tight">
+<h3>Cost: 1 Willpower</h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div><p>You have 4 of 5 undamaged. After this you have 3.</p>
+<p class="quiet">The new faces count, even if they are worse. A rerolled skull still takes 1 away.</p></div>
+<div class="stack tight">
+<button class="button primary wide" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-why">Reroll 3 dice for 1 Willpower</button>
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="willpower-no-answer-why">Cancel</button></div></section></div></div></div>
+
+<!-- State 25: Willpower: the server refused -->
+<div class="state" id="willpower-refused" data-user="nightowl">
+<p class="mock-label">Mockup state 25 of 30: Willpower: the server refused</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="willpower-refused-h">
+<div class="panel-head"><h2 id="willpower-refused-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success. Passed by 3</p>
+<p class="result-score"><span class="sr-only">Net score </span>6</p></div>
+<div class="stack tight">
+<h3>Pick 1 to 3 normal dice</h3><p id="willpower-refused-m">3 of 3 picked. To pick another, take one off first.</p>
+<p class="quiet small" id="willpower-refused-hd">Hunger dice cannot be rerolled.</p></div>
+<div class="dice">
+<ul class="dice-row" aria-label="9 dice rolled">
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-hd"><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-hd"><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></button></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-m" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-disabled="true" aria-describedby="willpower-refused-hd"><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+<li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, blank, bonus die"><use href="#die-normal-blank"/></svg></button><span class="die-tag" aria-hidden="true">Bonus</span></li>
+</ul></div>
+<div class="banner error" role="alert">
+<div class="banner-body"><p>The server could not reroll. No die changed and no Willpower was marked. Your picks are still here.</p>
+<button class="button" type="button">Try again</button></div></div>
+<div class="stack tight">
+<h3>Cost: 1 Willpower</h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div><p>You have 4 of 5 undamaged. After this you have 3.</p>
+<p class="quiet">The new faces count, even if they are worse. A rerolled skull still takes 1 away.</p></div>
+<div class="stack tight">
+<button class="button primary wide" type="button">Reroll 3 dice for 1 Willpower</button>
+<button class="button wide" type="button">Cancel</button></div></section></div></div></div>
+
+<!-- State 26: Live connection lost -->
+<div class="state" id="live-lost" data-user="nightowl">
+<p class="mock-label">Mockup state 26 of 30: Live connection lost</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="live-lost-h">
+<div class="panel-head"><h2 id="live-lost-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<div class="banner" role="status">
+<div class="banner-body"><p>Live updates stopped. Hunger and difficulty may be old here. You can still roll: the server uses the newest ones.</p>
+<button class="button" type="button">Reconnect</button></div></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 27: Offline -->
+<div class="state" id="offline" data-user="nightowl">
+<p class="mock-label">Mockup state 27 of 30: Offline</p>
+<div class="banner offline" role="status">
+<div class="banner-body"><p>You are offline. You can read this page. Rolling and saving work again once you are back.</p></div></div>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="offline-h">
+<div class="panel-head"><h2 id="offline-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty 3</b> <span class="quiet">Set by the Storyteller</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-describedby="offline-why">Roll 6 dice</button>
+<p class="quiet" id="offline-why">You are offline. Rolling needs a connection.</p></div></section></div></div></div>
+
+<!-- State 28: Difficulty at the table, before -->
+<div class="state" id="table" data-user="nightowl">
+<p class="mock-label">Mockup state 28 of 30: Difficulty at the table, before</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="table-h">
+<div class="panel-head"><h2 id="table-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Change the pool</a></div>
+<fieldset class="plain stack tight"><legend class="subheading">What applies?</legend>
+<p class="quiet">Tick everything that fits this roll. The dice add up.</p>
+<div><label class="check"><input type="checkbox"> Crowds, Stealth specialty, +1 die</label><label class="check"><input type="checkbox"> Harbour Paths, at the docks, +1 die</label><label class="check"><input type="checkbox"> Contacts, when a clerk helps, +1 die</label><label class="check"><input type="checkbox"> Dark Secret, when it comes up, −1 die</label></div><p class="quiet small">Resources, Haven and Enemy add no dice.</p></fieldset>
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty</b> <span class="quiet">Decided in play, at the table</span></p>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 6 dice</button></div></section></div></div></div>
+
+<!-- State 29: Difficulty at the table, result -->
+<div class="state" id="table-result" data-user="nightowl">
+<p class="mock-label">Mockup state 29 of 30: Difficulty at the table, result</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">homebrew dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="table-result-h">
+<div class="panel-head"><h2 id="table-result-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result" role="status" tabindex="-1"><p><span class="result-word">Net score</span><br>Compare it with the difficulty</p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>2</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice. Each time marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty</b> <span class="quiet">Decided in play, at the table</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+<!-- State 30: Difficulty at the table, default V5 -->
+<div class="state" id="table-default" data-user="nightowl">
+<p class="mock-label">Mockup state 30 of 30: Difficulty at the table, default V5</p>
+<div class="page">
+<div class="page-head"><h1><bdi>Eleanor Ashdown</bdi></h1><p class="quiet">Hunger 2, <a class="text-link" href="dice-rules.html">default V5 dice</a></p></div>
+<div class="columns roll-page">
+<div class="sheet-behind stack"><p class="quiet small">Mockup only: the sheet stays here, with the picked traits marked. See <a href="sheet.html">the sheet</a>. On phones and tablets the panel takes its place.</p>
+<div><div class="trait"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div><div class="trait"><span class="trait-name">Stealth</span><span class="dots" role="img" aria-label="3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div></div></div>
+<section class="panel stack roll-panel" aria-labelledby="table-default-h">
+<div class="panel-head"><h2 id="table-default-h">Dexterity 3 + Stealth 3</h2><a class="text-link" href="sheet.html">Back to the sheet</a></div>
+<div class="result" role="status" tabindex="-1"><p><span class="result-word">Net score</span><br>Compare it with the difficulty<br><b>Bestial if it fails</b></p>
+<p class="result-score"><span class="sr-only">Net score </span>4</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3>
+<div class="boxes view" role="img" aria-label="Willpower: 1 superficial, 4 undamaged"><span class="box superficial"></span><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></div>
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice, once for each roll. It marks 1 superficial Willpower damage.</p></div>
+<div class="stack tight">
+<h3>What makes the pool</h3>
+<dl class="pool">
+<div><dt>Dexterity</dt><dd>3</dd></div>
+<div><dt>Stealth</dt><dd>3</dd></div>
+<div class="total"><dt>6 dice, 2 from Hunger</dt><dd>6</dd></div></dl></div>
+<p><b>Difficulty</b> <span class="quiet">Decided in play, at the table</span></p>
+<div class="stack tight">
+<a class="button wide" href="sheet.html">New roll</a>
+<p class="quiet small">Your next roll closes this one.</p>
+<p><a class="text-link" href="roll-log.html">Roll log</a></p></div>
+</section></div></div></div>
+
+</main>
+<footer class="site-footer"><img src="dark-pack-logo.png" alt="Dark Pack" width="96"><div class="stack tight"><p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p><nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav></div></footer>
+<script src="shared.js"></script>
+<script>
+// Mockup only: shows one state at a time. Without JavaScript every state shows, one below the other.
+const states = [...document.querySelectorAll(".state")], pick = document.getElementById("mock-pick");
+document.documentElement.classList.add("has-js");
+function show(id) {
+  const i = Math.max(0, states.findIndex((s) => s.id === id));
+  states.forEach((s, n) => s.classList.toggle("current", n === i));
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + states[i].dataset.user);
+    name.firstElementChild.textContent = states[i].dataset.user;
+  }
+  pick.value = states[i].id; history.replaceState(null, "", "#" + states[i].id);
+}
+const step = (by) => show(states[(states.indexOf(document.querySelector(".state.current")) + by + states.length) % states.length].id);
+pick.addEventListener("change", () => show(pick.value));
+document.getElementById("mock-prev").addEventListener("click", () => step(-1));
+document.getElementById("mock-next").addEventListener("click", () => step(1));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+document.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.hash).focus(); }));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

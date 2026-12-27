@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chronicles, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="chronicle.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<details class="mock-bar">
+  <summary>Mockup: show another state of this page</summary>
+  <p>Steps</p>
+  <div class="cluster"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="empty" aria-pressed="false">Nothing yet</button><button type="button" data-view="create" aria-pressed="false">Create</button><button type="button" data-view="join" aria-pressed="false">Join with a link</button><button type="button" data-view="invited" aria-pressed="false">Invite opened</button><button type="button" data-view="invited-visitor" aria-pressed="false">Invite, not logged in</button></div>
+  <p>When it goes wrong</p>
+  <div class="cluster"><button type="button" data-view="invite-expired" aria-pressed="false">Invite expired</button><button type="button" data-view="invite-used" aria-pressed="false">Invite used or turned off</button><button type="button" data-view="invite-member" aria-pressed="false">Already a member</button><button type="button" data-view="invite-archived" aria-pressed="false">Chronicle archived</button><button type="button" data-view="invite-link-wrong" aria-pressed="false">Not an invite link</button><button type="button" data-view="slow" aria-pressed="false">Slow</button><button type="button" data-view="failed" aria-pressed="false">List failed</button><button type="button" data-view="create-failed" aria-pressed="false">Creating failed</button><button type="button" data-view="chronicles-offline" aria-pressed="false">Offline</button></div>
+  <p><a href="index.html">All mockups</a></p>
+</details>
+<header class="site-header" data-for="member">
+  <div class="site-bar">
+    <a class="brand" href="characters.html">V5 Table</a>
+    <nav class="site-nav" aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+<dialog class="side-menu" id="menu" aria-label="Menu">
+  <div class="side-menu-body">
+    <button class="button" type="button" data-close>Close</button>
+    <nav aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="side-menu-foot">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+  </div>
+</dialog>
+<header class="site-header" data-for="visitor" hidden><div class="site-bar">
+  <a class="brand" href="login.html">V5 Table</a>
+  <div class="site-visitor"><a class="text-link" href="dice-tray.html">Dice tray</a><a class="button" href="login.html">Log in</a></div>
+</div></header>
+
+<main class="page" id="content">
+<!-- State: List -->
+<div class="screen" id="list" data-user="nightowl">
+<div class="page-head"><div class="stack tight"><h1>Chronicles</h1></div><div class="actions"><a class="button" href="#join">Join with a link</a><a class="button primary" href="#create">Create a chronicle</a></div></div><section class="stack">
+<div class="section-head"><h2>You are the Storyteller</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html"><span><span class="row-title"><bdi>Low Water Court</bdi></span><br><span class="quiet">4 players, 5 characters</span></span><span class="cluster"><span class="badge new">2 waiting for you</span></span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>You play</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html#player"><span><span class="row-title"><bdi>Ash over Harbour</bdi></span><br><span class="quiet">Storyteller lanternkeep. You play <bdi>Eleanor Ashdown</bdi></span></span><span class="cluster"></span></a></li><li><a class="row" href="chronicle.html#salt-road"><span><span class="row-title"><bdi>The Salt Road</bdi></span><br><span class="quiet">Storyteller vesper. <bdi>Oskar Lindqvane</bdi> waits for approval</span></span><span class="cluster"></span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Archived</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html#player-archived"><span><span class="row-title"><bdi>Winter of Glass</bdi></span><br><span class="quiet">Storyteller lanternkeep. To read only</span></span><span class="cluster"><span class="badge">Archived</span></span></a></li></ul>
+</section>
+</div>
+
+<!-- State: Nothing yet -->
+<div class="screen" id="empty" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Chronicles</h1></div></div><div class="columns"><div class="empty"><h3>Play in a chronicle</h3><p>Ask your Storyteller for the invite link. Open it, or paste it here.</p><a class="button primary" href="#join">Join with a link</a></div><div class="empty"><h3>Run a chronicle</h3><p>You invite the players, approve characters and set the rules.</p><a class="button" href="#create">Create a chronicle</a></div></div>
+</div>
+
+<!-- State: Create -->
+<div class="screen" id="create" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Create a chronicle</h1><p class="quiet">You become its Storyteller.</p></div></div><form class="stack loose"><div class="field"><label for="c-n">Name</label><input class="input" id="c-n" type="text" dir="auto" value="" aria-describedby="c-nh"><p class="hint" id="c-nh">Players see it when you invite them.</p></div><fieldset class="plain-set"><legend class="label">Dice</legend><label class="check"><input type="radio" name="c-d" checked> <span>Homebrew dice. 1s subtract, and a 10 can offer a bonus die.</span></label><label class="check"><input type="radio" name="c-d"> <span>Default V5 dice</span></label></fieldset><p class="quiet">You can change this at any time, and set the other rules later.</p><div class="actions"><a class="button primary" href="chronicle.html#new">Create chronicle</a><a class="button" href="#list">Cancel</a></div></form></div>
+</div>
+
+<!-- State: Join with a link -->
+<div class="screen" id="join" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Join a chronicle</h1></div></div><form class="stack"><div class="field"><label for="j-l">Invite link</label><input class="input" id="j-l" type="text" dir="auto" value="" aria-describedby="j-lh" inputmode="url"><p class="hint" id="j-lh">You get it from the Storyteller. It starts with https.</p></div><div class="actions"><a class="button primary" href="#invited">Look at the chronicle</a><a class="button" href="#list">Cancel</a></div></form></div>
+</div>
+
+<!-- State: Invite opened -->
+<div class="screen" id="invited" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Join Ash over Harbour?</h1><p class="quiet">Invited by lanternkeep, the Storyteller</p></div></div><div class="stack tight"><h2>What joining means</h2><ul class="bullets"><li>The Storyteller sees each sheet you send, and can change it once it is approved.</li><li>The Storyteller and the other players see your username and your rolls.</li><li>Your private notes stay private. You can leave at any time.</li></ul></div><div class="actions"><a class="button primary" href="chronicle.html#player-new">Join chronicle</a><a class="button" href="#list">Not now</a></div></div>
+</div>
+
+<!-- State: Invite, not logged in -->
+<div class="screen" id="invited-visitor" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Join Ash over Harbour?</h1><p class="quiet">Invited by lanternkeep, the Storyteller</p></div></div><div class="stack tight"><h2>What joining means</h2><ul class="bullets"><li>The Storyteller sees each sheet you send, and can change it once it is approved.</li><li>The Storyteller and the other players see your username and your rolls.</li><li>Your private notes stay private. You can leave at any time.</li></ul></div><div class="actions"><a class="button primary" href="login.html">Log in to join</a><a class="button" href="login.html#sign-up">Sign up</a></div><p class="quiet">We bring you back here afterwards.</p></div>
+</div>
+
+<!-- State: Invite expired -->
+<div class="screen" id="invite-expired" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>This invite has expired</h1></div></div><p>You did not join a chronicle. Ask the Storyteller for a new link.</p><a class="button primary" href="#list">Go to my chronicles</a></div>
+</div>
+
+<!-- State: Invite used or turned off -->
+<div class="screen" id="invite-used" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>This invite does not work any more</h1></div></div><p>It was used up, or the Storyteller replaced it. You did not join a chronicle. Ask the Storyteller for a new link.</p><a class="button primary" href="#list">Go to my chronicles</a></div>
+</div>
+
+<!-- State: Already a member -->
+<div class="screen" id="invite-member" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>You are already in Ash over Harbour</h1></div></div><p>This invite changes nothing for you.</p><a class="button primary" href="chronicle.html#player">Open the chronicle</a></div>
+</div>
+
+<!-- State: Chronicle archived -->
+<div class="screen" id="invite-archived" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>This chronicle is archived</h1></div></div><p>It takes no new players. Ask the Storyteller if you think this is a mistake.</p><a class="button primary" href="#list">Go to my chronicles</a></div>
+</div>
+
+<!-- State: Not an invite link -->
+<div class="screen" id="invite-link-wrong" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Join a chronicle</h1></div></div><form class="stack"><div class="field"><label for="jw-l">Invite link</label><input class="input" id="jw-l" type="text" dir="auto" value="ash over harbour" aria-describedby="jw-le" aria-invalid="true"><p class="field-error" id="jw-le">This is not an invite link. Copy the whole link, from https to the end.</p></div><div class="actions"><a class="button primary" href="#invited">Look at the chronicle</a><a class="button" href="#list">Cancel</a></div></form></div>
+</div>
+
+<!-- State: Slow -->
+<div class="screen" id="slow" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Chronicles</h1></div></div><div class="stack" aria-busy="true"><p class="sr-only" role="status">Loading</p><span class="skeleton title-line"></span><span class="skeleton"></span><span class="skeleton short"></span><span class="skeleton block"></span><span class="skeleton block"></span></div><div class="banner"><div class="banner-body"><p>This takes longer than usual.</p><a class="button" href="#list">Try again</a></div></div>
+</div>
+
+<!-- State: List failed -->
+<div class="screen" id="failed" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Chronicles</h1></div></div><div class="banner error" role="alert"><div class="banner-body"><p>Your chronicles did not load. Nothing is lost.</p><a class="button" href="#list">Try again</a></div></div>
+</div>
+
+<!-- State: Creating failed -->
+<div class="screen" id="create-failed" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Create a chronicle</h1><p class="quiet">You become its Storyteller.</p></div></div><form class="stack loose"><div class="banner error" role="alert"><div class="banner-body"><p>The chronicle was not created. The server did not answer. Try again.</p></div></div><div class="field"><label for="cf-n">Name</label><input class="input" id="cf-n" type="text" dir="auto" value="Tidewater Oath" aria-describedby="cf-nh"><p class="hint" id="cf-nh">Players see it when you invite them.</p></div><fieldset class="plain-set"><legend class="label">Dice</legend><label class="check"><input type="radio" name="cf-d" checked> <span>Homebrew dice. 1s subtract, and a 10 can offer a bonus die.</span></label><label class="check"><input type="radio" name="cf-d"> <span>Default V5 dice</span></label></fieldset><p class="quiet">You can change this at any time, and set the other rules later.</p><div class="actions"><a class="button primary" href="chronicle.html#new">Create chronicle</a><a class="button" href="#list">Cancel</a></div></form></div>
+</div>
+
+<!-- State: Offline -->
+<div class="screen" id="chronicles-offline" data-user="nightowl" hidden>
+<div class="banner offline" role="status"><div class="banner-body"><p id="chronicles-offline-why">You are offline. You can read this list. Joining and creating work again once you are back.</p></div></div><div class="page-head"><div class="stack tight"><h1>Chronicles</h1></div><div class="actions"><button class="button" type="button" aria-disabled="true" aria-describedby="chronicles-offline-why">Join with a link</button><button class="button" type="button" aria-disabled="true" aria-describedby="chronicles-offline-why">Create a chronicle</button></div></div><section class="stack">
+<div class="section-head"><h2>You are the Storyteller</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html"><span><span class="row-title"><bdi>Low Water Court</bdi></span><br><span class="quiet">4 players, 5 characters</span></span><span class="cluster"><span class="badge new">2 waiting for you</span></span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>You play</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html#player"><span><span class="row-title"><bdi>Ash over Harbour</bdi></span><br><span class="quiet">Storyteller lanternkeep. You play <bdi>Eleanor Ashdown</bdi></span></span><span class="cluster"></span></a></li><li><a class="row" href="chronicle.html#salt-road"><span><span class="row-title"><bdi>The Salt Road</bdi></span><br><span class="quiet">Storyteller vesper. <bdi>Oskar Lindqvane</bdi> waits for approval</span></span><span class="cluster"></span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Archived</h2></div>
+<ul class="list"><li><a class="row" href="chronicle.html#player-archived"><span><span class="row-title"><bdi>Winter of Glass</bdi></span><br><span class="quiet">Storyteller lanternkeep. To read only</span></span><span class="cluster"><span class="badge">Archived</span></span></a></li></ul>
+</section>
+</div>
+</main>
+
+
+
+<footer class="site-footer">
+  <img src="dark-pack-logo.png" alt="Dark Pack" width="96">
+  <div class="stack tight">
+    <p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+    <nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav>
+  </div>
+</footer>
+<script src="shared.js"></script>
+<script>
+// For the mockup only: shows one state at a time. The address keeps the state, so index.html can link to it.
+const views = [...document.querySelectorAll(".screen")];
+const picks = [...document.querySelectorAll("[data-view]")];
+function show(id) {
+  const next = views.find((view) => view.id === id) ?? views[0];
+  document.querySelector("dialog[open]")?.close();
+  for (const view of views) view.hidden = view !== next;
+  for (const pick of picks) pick.setAttribute("aria-pressed", pick.dataset.view === next.id);
+  for (const part of document.querySelectorAll("[data-for]")) part.hidden = part.dataset.for !== (next.dataset.user ? "member" : "visitor");
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + next.dataset.user);
+    name.firstElementChild.textContent = next.dataset.user;
+  }
+}
+for (const pick of picks) pick.addEventListener("click", () => { history.replaceState(null, "", "#" + pick.dataset.view); show(pick.dataset.view); });
+addEventListener("hashchange", () => { if (views.some((view) => "#" + view.id === location.hash)) { show(location.hash.slice(1)); scrollTo(0, 0); } });
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

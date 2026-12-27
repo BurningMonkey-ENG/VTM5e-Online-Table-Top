@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice tray, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="dice.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<!-- Mockup only: the state switch. Not part of the app. -->
+<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="start">1. Start</option><option value="rolling">2. Rolling</option><option value="homebrew">3. Homebrew result, one bonus die waiting</option><option value="bonus">4. Bonus die rolled, and it is a crit too</option><option value="default">5. Default V5 result, difficulty 4</option><option value="small-pool">6. The smallest pool</option><option value="many">7. Many dice</option><option value="wrong">8. A number that does not work</option><option value="slow">9. Slow, after 10 seconds</option><option value="no-answer">10. Sent, but no answer came</option><option value="failed">11. The server refused</option><option value="offline">12. Offline</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
+<header class="site-header"><div class="site-bar"><a class="brand" href="index.html">V5 Table</a><div class="site-visitor"><a class="text-link" href="dice-tray.html" aria-current="page">Dice tray</a><a class="button" href="login.html">Log in</a></div></div></header>
+<main id="content" tabindex="-1">
+<!-- State 1: Start -->
+<div class="state" id="start">
+<p class="mock-label">Mockup state 1 of 12: Start</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="start-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="start-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="empty">
+<h3>No roll yet</h3><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
+
+<!-- State 2: Rolling -->
+<div class="state" id="rolling">
+<p class="mock-label">Mockup state 2 of 12: Rolling</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="rolling-r" checked disabled> Homebrew dice</label><label class="check"><input type="radio" name="rolling-r" disabled> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5" disabled>
+<button class="button" type="button" aria-label="Raise Dice" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2" disabled>
+<button class="button" type="button" aria-label="Raise Hunger" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
+<button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word disabled>
+<button class="button" type="button" aria-label="Raise Difficulty" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="dice">
+<ul class="dice-row" aria-hidden="true">
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li></ul></div>
+<p class="sr-only" role="status">Rolling</p></section></div></div></div>
+
+<!-- State 3: Homebrew result, one bonus die waiting -->
+<div class="state" id="homebrew">
+<p class="mock-label">Mockup state 3 of 12: Homebrew result, one bonus die waiting</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="homebrew-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="homebrew-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>2</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>1</b> crit</span></p>
+<p class="quiet">3 successes − 1 skull = 2</p>
+<div class="dice">
+<ul class="dice-row" aria-label="5 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>1 bonus die waiting</h3>
+<p class="quiet">From a crit. You choose if you roll it.</p>
+<button class="button primary wide" type="button">Roll 1 normal bonus die</button></div>
+<div class="stack tight">
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice each time. The tray has no sheet, so nothing is marked.</p></div></section></div></div></div>
+
+<!-- State 4: Bonus die rolled, and it is a crit too -->
+<div class="state" id="bonus">
+<p class="mock-label">Mockup state 4 of 12: Bonus die rolled, and it is a crit too</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="bonus-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="bonus-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>5</p></div>
+<p class="counts"><span><b>4</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>2</b> crits</span></p>
+<p class="quiet">4 successes + 2 for 1 pair of crits − 1 skull = 5</p>
+<div class="dice">
+<ul class="dice-row" aria-label="6 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li></ul></div>
+<div class="stack tight">
+<h3>1 bonus die waiting</h3>
+<p class="quiet">From a crit. You choose if you roll it.</p>
+<button class="button primary wide" type="button">Roll 1 normal bonus die</button></div>
+<div class="stack tight">
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice each time. The tray has no sheet, so nothing is marked.</p></div></section></div></div></div>
+
+<!-- State 5: Default V5 result, difficulty 4 -->
+<div class="state" id="default">
+<p class="mock-label">Mockup state 5 of 12: Default V5 result, difficulty 4</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="default-r"> Homebrew dice</label><label class="check"><input type="radio" name="default-r" checked> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="4">
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="result bestial" role="status" tabindex="-1"><p><span class="result-word">Bestial failure</span><br>Failed by 1</p>
+<p class="result-score"><span class="sr-only">Net score </span>3</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>1</b> crit</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="5 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<p class="quiet">Skulls take nothing away in default V5. A failed roll with a hunger skull is bestial.</p>
+<div class="stack tight">
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice, once for each roll in default V5.</p></div></section></div></div></div>
+
+<!-- State 6: The smallest pool -->
+<div class="state" id="small-pool">
+<p class="mock-label">Mockup state 6 of 12: The smallest pool</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="small-pool-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="small-pool-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="2">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2" aria-describedby="small-pool-hh">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div>
+<p class="quiet small" id="small-pool-hh">Hunger is higher than the pool, so every die is a hunger die.</p></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="−3">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 1 die</button>
+<p class="quiet" id="small-pool-why">2 dice − 3 is below 1. You always roll at least 1 die.</p></div></section>
+<section class="stack" aria-label="Result">
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>1</p></div>
+<p class="counts"><span><b>1</b> success</span><span><b>0</b> fails</span><span><b>0</b> skulls</span><span><b>0</b> crits</span></p>
+<div class="dice">
+<ul class="dice-row" aria-label="1 die rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li></ul></div></section></div></div></div>
+
+<!-- State 7: Many dice -->
+<div class="state" id="many">
+<p class="mock-label">Mockup state 7 of 12: Many dice</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="many-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="many-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="20">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="4">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 20 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="result crit" role="status" tabindex="-1"><p><span class="result-word">Clean crit</span><br>Success</p>
+<p class="result-score"><span class="sr-only">Net score </span>11</p></div>
+<p class="counts"><span><b>11</b> successes</span><span><b>7</b> fails</span><span><b>2</b> skulls</span><span><b>3</b> crits</span></p>
+<p class="quiet">11 successes + 2 for 1 pair of crits − 2 skulls = 11</p>
+<div class="dice">
+<ul class="dice-row" aria-label="20 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
+<div class="stack tight">
+<h3>3 bonus dice waiting</h3>
+<p class="quiet">One for each crit. You choose if you roll them.</p>
+<ul class="list">
+<li class="row"><span>2 normal</span>
+<button class="button" type="button" aria-label="Roll 1 normal bonus die">Roll 1</button></li>
+<li class="row"><span>1 hunger</span>
+<button class="button" type="button" aria-label="Roll 1 hunger bonus die">Roll 1</button></li></ul>
+<button class="button primary wide" type="button">Roll all 3 bonus dice</button></div>
+<div class="stack tight">
+<button class="button wide" type="button">Reroll with Willpower</button>
+<p class="quiet small">Up to 3 normal dice each time. The tray has no sheet, so nothing is marked.</p></div></section></div></div></div>
+
+<!-- State 8: A number that does not work -->
+<div class="state" id="wrong">
+<p class="mock-label">Mockup state 8 of 12: A number that does not work</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="wrong-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="wrong-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="99" aria-invalid="true" aria-describedby="wrong-de">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div>
+<p class="field-error" id="wrong-de">Enter a number from 1 to 30.</p></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-describedby="wrong-why">Roll</button>
+<p class="quiet" id="wrong-why">Correct the number of dice first.</p></div></section>
+<section class="stack" aria-label="Result">
+<div class="empty">
+<h3>No roll yet</h3><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
+
+<!-- State 9: Slow, after 10 seconds -->
+<div class="state" id="slow">
+<p class="mock-label">Mockup state 9 of 12: Slow, after 10 seconds</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="slow-r" checked disabled> Homebrew dice</label><label class="check"><input type="radio" name="slow-r" disabled> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5" disabled>
+<button class="button" type="button" aria-label="Raise Dice" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2" disabled>
+<button class="button" type="button" aria-label="Raise Hunger" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0" disabled>
+<button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word disabled>
+<button class="button" type="button" aria-label="Raise Difficulty" aria-disabled="true">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-busy="true">Rolling</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="banner " role="status">
+<div class="banner-body"><p>This takes longer than usual. We are still waiting for your dice.</p></div></div>
+<div class="dice">
+<ul class="dice-row" aria-hidden="true">
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-hunger-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li>
+<li class="rolling"><svg class="die"><use href="#die-normal-blank"/></svg></li></ul></div>
+<p class="sr-only" role="status">Rolling</p></section></div></div></div>
+
+<!-- State 10: Sent, but no answer came -->
+<div class="state" id="no-answer">
+<p class="mock-label">Mockup state 10 of 12: Sent, but no answer came</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="no-answer-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="no-answer-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="banner error" role="alert">
+<div class="banner-body"><p>No answer came. That roll is lost and does not count. Nothing was rolled again.</p></div></div>
+<p class="quiet">Your numbers are still here. Roll when you are ready.</p></section></div></div></div>
+
+<!-- State 11: The server refused -->
+<div class="state" id="failed">
+<p class="mock-label">Mockup state 11 of 12: The server refused</p>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="failed-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="failed-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
+<section class="stack" aria-label="Result">
+<div class="banner error" role="alert">
+<div class="banner-body"><p>The server could not roll. Nothing was rolled. Your numbers are still here.</p>
+<button class="button" type="button">Try again</button></div></div></section></div></div></div>
+
+<!-- State 12: Offline -->
+<div class="state" id="offline">
+<p class="mock-label">Mockup state 12 of 12: Offline</p>
+<div class="banner offline" role="status">
+<div class="banner-body"><p>You are offline. You can read this page. Rolling and saving work again once you are back.</p></div></div>
+<div class="page">
+<div class="page-head">
+<div><h1>Dice tray</h1></div>
+<p class="quiet">No account needed. Rolls are not saved.</p></div>
+<div class="columns">
+<section class="panel stack" aria-label="Your dice">
+<fieldset class="plain"><legend class="label">Rules</legend><label class="check"><input type="radio" name="offline-r" checked> Homebrew dice</label><label class="check"><input type="radio" name="offline-r"> Default V5 dice</label><p><a class="text-link" href="dice-rules.html#visitor">Read the homebrew rules</a></p></fieldset>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Dice"><span class="label">Dice</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Dice">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+<button class="button" type="button" aria-label="Raise Dice">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Hunger"><span class="label">Hunger</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Hunger">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="2">
+<button class="button" type="button" aria-label="Raise Hunger">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Modifier"><span class="label">Modifier</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Modifier">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="0">
+<button class="button" type="button" aria-label="Raise Modifier">+</button></span></div></div>
+<div class="stack tight">
+<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div>
+<div class="stack tight">
+<button class="button primary roll wide" type="button" aria-disabled="true" aria-describedby="offline-why">Roll 5 dice</button>
+<p class="quiet" id="offline-why">You are offline. Rolling needs a connection.</p></div></section>
+<section class="stack" aria-label="Result">
+<div class="result win" role="status" tabindex="-1"><p><span class="result-word">Success</span></p>
+<p class="result-score"><span class="sr-only">Net score </span>2</p></div>
+<p class="counts"><span><b>3</b> successes</span><span><b>1</b> fail</span><span><b>1</b> skull</span><span><b>1</b> crit</span></p>
+<p class="quiet">3 successes − 1 skull = 2</p>
+<div class="dice">
+<ul class="dice-row" aria-label="5 dice rolled">
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div><p>1 bonus die waiting. You can roll it once you are back.</p></section></div></div></div>
+</main>
+<footer class="site-footer"><img src="dark-pack-logo.png" alt="Dark Pack" width="96"><div class="stack tight"><p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p><nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav></div></footer>
+<script src="shared.js"></script>
+<script>
+// Mockup only: shows one state at a time. Without JavaScript every state shows, one below the other.
+const states = [...document.querySelectorAll(".state")], pick = document.getElementById("mock-pick");
+document.documentElement.classList.add("has-js");
+function show(id) {
+  const i = Math.max(0, states.findIndex((s) => s.id === id));
+  states.forEach((s, n) => s.classList.toggle("current", n === i));
+  pick.value = states[i].id; history.replaceState(null, "", "#" + states[i].id);
+}
+const step = (by) => show(states[(states.indexOf(document.querySelector(".state.current")) + by + states.length) % states.length].id);
+pick.addEventListener("change", () => show(pick.value));
+document.getElementById("mock-prev").addEventListener("click", () => step(-1));
+document.getElementById("mock-next").addEventListener("click", () => step(1));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+document.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.hash).focus(); }));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

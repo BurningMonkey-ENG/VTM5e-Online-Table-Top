@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared parts, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Only for this page: frames around the examples. */
+  .frame { border: 1px dashed var(--edge); }
+  .frame.phone { width: 100%; max-width: 360px; }
+  .frame .side-menu { position: static; max-width: 100%; height: 30rem; }
+  .frame .dialog { position: static; display: block; width: 100%; margin: 0; }
+  .frame .banner.offline { position: static; }
+  .swatch { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; gap: var(--s3); }
+  .swatch i { height: 3rem; border: 1px solid var(--edge); }
+  .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--s4); }
+  .faces .die { max-width: 5.75rem; }
+</style>
+</head>
+<body>
+<!-- Copy from here: header and side menu. Move aria-current to the page's section, in both. -->
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="site-bar">
+    <a class="brand" href="#">V5 Table</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#" aria-current="page">Characters</a>
+      <a href="#">Chronicles</a>
+      <a href="#">Dice tray</a>
+    </nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="#">Privacy policy</a>
+      <a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <button class="text-link strong" type="button">Log out</button>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+<dialog class="side-menu" id="menu" aria-label="Menu">
+  <div class="side-menu-body">
+    <button class="button" type="button" data-close>Close</button>
+    <nav aria-label="Main"><a href="#" aria-current="page">Characters</a><a href="#">Chronicles</a><a href="#">Dice tray</a></nav>
+    <div class="side-menu-foot">
+      <a class="text-link quiet" href="#">Privacy policy</a>
+      <a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <button class="text-link strong" type="button">Log out</button>
+    </div>
+  </div>
+</dialog>
+<!-- To here. -->
+
+<main class="page" id="content">
+  <div class="page-head">
+    <h1>Shared parts</h1>
+    <p class="quiet">Every part, in every state. Copy the HTML from this page.</p>
+  </div>
+
+  <section class="stack">
+    <div class="section-head"><h2>Page header</h2><p class="quiet">Logged in, visitor and phone</p></div>
+    
+    <h3>Logged in, from 768 wide</h3>
+    <div class="frame"><header class="site-header">
+  <div class="site-bar">
+    <a class="brand" href="#">V5 Table</a>
+    <nav class="site-nav" aria-label="Main, example">
+      <a href="#" aria-current="page">Characters</a>
+      <a href="#">Chronicles</a>
+      <a href="#">Dice tray</a>
+    </nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="#">Privacy policy</a>
+      <a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <button class="text-link strong" type="button">Log out</button>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header></div>
+    <h3>Visitor, at every width</h3>
+    <div class="frame"><header class="site-header"><div class="site-bar">
+      <a class="brand" href="#">V5 Table</a>
+      <div class="site-visitor"><a class="text-link" href="#">Dice tray</a><a class="button" href="#">Log in</a></div>
+    </div></header></div>
+    <div class="columns">
+      <div class="stack"><h3>Phone</h3><div class="frame phone"><header class="site-header">
+  <div class="site-bar">
+    <a class="brand" href="#">V5 Table</a>
+    <nav class="site-nav" aria-label="Main, phone example">
+      <a href="#" aria-current="page">Characters</a>
+      <a href="#">Chronicles</a>
+      <a href="#">Dice tray</a>
+    </nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="#">Privacy policy</a>
+      <a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <button class="text-link strong" type="button">Log out</button>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header></div></div>
+      <div class="stack"><h3>Phone, menu open</h3><div class="frame phone"><div class="side-menu"><div class="side-menu-body">
+    <button class="button" type="button">Close</button>
+    <nav aria-label="Main"><a href="#" aria-current="page">Characters</a><a href="#">Chronicles</a><a href="#">Dice tray</a></nav>
+    <div class="side-menu-foot">
+      <a class="text-link quiet" href="#">Privacy policy</a>
+      <a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <button class="text-link strong" type="button">Log out</button>
+    </div>
+  </div></div></div></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Colours and type</h2><p class="quiet">Roles and ratios are in look.md</p></div>
+    
+    <div class="columns three">
+      <p class="swatch"><i style="background:var(--night)"></i><span><b>night</b><br><span class="quiet">Page background</span></span></p>
+      <p class="swatch"><i style="background:var(--panel)"></i><span><b>panel</b><br><span class="quiet">Raised areas, hover</span></span></p>
+      <p class="swatch"><i style="background:var(--line)"></i><span><b>line</b><br><span class="quiet">Between rows only</span></span></p>
+      <p class="swatch"><i style="background:var(--edge)"></i><span><b>edge</b><br><span class="quiet">Borders of fields</span></span></p>
+      <p class="swatch"><i style="background:var(--bone)"></i><span><b>bone</b><br><span class="quiet">Text, main borders</span></span></p>
+      <p class="swatch"><i style="background:var(--ash)"></i><span><b>ash</b><br><span class="quiet">Secondary text</span></span></p>
+      <p class="swatch"><i style="background:var(--blood)"></i><span><b>blood</b><br><span class="quiet">Hunger, selection, errors</span></span></p>
+    </div>
+    <p class="title">Title in Grenze</p>
+    <p class="heading">Section heading in Grenze</p>
+    <p class="subheading">Small heading in Alegreya Sans</p>
+    <p>Body text in Alegreya Sans. <a href="#">A link in a sentence</a> is underlined.</p>
+    <p class="small quiet">Small and quiet text, for times and hints.</p>
+    <p dir="auto">ليلى تكتب من اليمين إلى اليسار</p>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Buttons</h2><p class="quiet">One primary button for each area</p></div>
+    
+    <div class="cluster">
+      <button class="button primary" type="button">Send for approval</button>
+      <button class="button" type="button">Edit sheet</button>
+      <button class="button danger" type="button">Delete chronicle</button>
+      <button class="button primary roll" type="button">Roll 6 dice</button>
+      <button class="text-link" type="button">Undo</button>
+    </div>
+    <h3>Hover, pressed, focus, busy, disabled</h3>
+    <div class="cluster">
+      <button class="button is-hover" type="button">Hover</button>
+      <button class="button is-active" type="button">Pressed</button>
+      <button class="button is-focus" type="button">Focus</button>
+      <button class="button" type="button" aria-disabled="true" aria-busy="true">Saving</button>
+      <button class="button" type="button" aria-disabled="true">Disabled</button>
+    </div>
+    <div class="cluster">
+      <button class="button primary is-hover" type="button">Hover</button>
+      <button class="button primary is-active" type="button">Pressed</button>
+      <button class="button primary is-focus" type="button">Focus</button>
+      <button class="button primary" type="button" aria-disabled="true" aria-busy="true">Rolling</button>
+      <button class="button danger is-hover" type="button">Danger, hover</button>
+    </div>
+    <p class="quiet">Say why a button is disabled: “Pick an attribute first.”</p>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Fields</h2><p class="quiet">The label is always above the field</p></div>
+    
+    <div class="columns">
+      <div class="field"><label for="f1">Username</label><input class="input" id="f1" dir="auto" aria-describedby="f1h"><p class="hint" id="f1h">Other players see this name.</p></div>
+      <div class="field"><label for="f2">Focused</label><input class="input is-focus" id="f2" dir="auto" value="Eleanor Ashdown"></div>
+      <div class="field"><label for="f3">Email</label><input class="input" id="f3" type="email" value="nightowl.example" aria-invalid="true" aria-describedby="f3e"><p class="field-error" id="f3e">Enter an email address with an @.</p></div>
+      <div class="field"><label for="f4">Generation</label><input class="input" id="f4" value="13th" disabled aria-describedby="f4h"><p class="hint" id="f4h">Only the Storyteller can change this now.</p></div>
+      <div class="field"><label for="f5">Clan</label><select class="input" id="f5"><option>Choose a clan</option><option>Nosferatu</option></select></div>
+      <div class="field"><label for="f6">Password</label><span class="input-row"><input class="input" id="f6" type="password" value="example"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+      <div class="field"><label for="f7">Note</label><textarea class="input" id="f7" dir="auto">She still owes the harbour master a favour.</textarea></div>
+      <fieldset class="stack tight" style="border:0;margin:0;padding:0"><legend class="label">Choices</legend>
+        <label class="check"><input type="checkbox"> Keep me logged in</label>
+        <label class="check"><input type="checkbox" checked> Crowds, +1 die</label>
+        <label class="check"><input type="checkbox" disabled> Not available yet</label>
+        <label class="check"><input type="radio" name="r" checked> Homebrew dice</label>
+        <label class="check"><input type="radio" name="r"> Default V5 dice</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Stepper</h2><p class="quiet">Tap, use the arrow keys or type</p></div>
+    
+    <div class="columns">
+      <div class="stepper" role="group" aria-label="Dice">
+        <span class="label">Dice</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Dice">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Dice" value="5">
+          <button class="button" type="button" aria-label="Raise Dice">+</button>
+        </span>
+      </div>
+      <div class="stepper" role="group" aria-label="Hunger">
+        <span class="label">Hunger</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Hunger" aria-disabled="true">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Hunger" value="0">
+          <button class="button" type="button" aria-label="Raise Hunger">+</button>
+        </span>
+      </div>
+      <div class="stepper" role="group" aria-label="Modifier">
+        <span class="label">Modifier</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Modifier">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Modifier" value="+5">
+          <button class="button" type="button" aria-label="Raise Modifier" aria-disabled="true">+</button>
+        </span>
+      </div>
+      <div class="stepper" role="group" aria-label="Difficulty">
+        <span class="label">Difficulty</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word">
+          <button class="button" type="button" aria-label="Raise Difficulty">+</button>
+        </span>
+      </div>
+      <div class="stepper" role="group" aria-label="Typing">
+        <span class="label">Typing</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Typing">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Typing" value="12" class="is-focus">
+          <button class="button" type="button" aria-label="Raise Typing">+</button>
+        </span>
+      </div>
+      <div class="stepper" role="group" aria-label="Stains">
+        <span class="label">Stains</span>
+        <span class="stepper-controls">
+          <button class="button" type="button" aria-label="Lower Stains" aria-disabled="true">−</button>
+          <input type="text" inputmode="numeric" autocomplete="off" aria-label="Stains" value="2" disabled>
+          <button class="button" type="button" aria-label="Raise Stains" aria-disabled="true">+</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Dots and trait rows</h2><p class="quiet">Tap a dot to set it, tap the last one to lower it</p></div>
+    
+    <div class="columns three">
+      <div>
+        <h3>To read</h3>
+        <div class="trait"><span class="trait-name">Strength</span><span class="dots" role="img" aria-label="Strength: 1 of 5"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></div>
+        <div class="trait"><span class="trait-name">Stamina</span><span class="dots" role="img" aria-label="Stamina: 2 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+      </div>
+      <div>
+        <h3>To pick for a roll</h3>
+        <button class="trait" type="button" aria-pressed="false"><span class="trait-name">Wits</span><span class="dots" role="img" aria-label="Wits: 2 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></button>
+        <button class="trait" type="button" aria-pressed="true"><span class="trait-name">Dexterity</span><span class="dots" role="img" aria-label="Dexterity: 3 of 5"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></button>
+        <button class="trait" type="button" disabled><span class="trait-name">Occult</span><span class="dots" role="img" aria-label="Occult: 0 of 5"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></button>
+      </div>
+      <div>
+        <h3>To edit, limit 3</h3>
+        <div class="trait"><span class="trait-name">Stealth</span><span class="dots editable" role="group" aria-label="Stealth: 2 of 5"><button type="button" aria-label="Stealth 1" aria-pressed="true"><span class="dot"></span></button><button type="button" aria-label="Stealth 2" aria-pressed="true"><span class="dot"></span></button><button type="button" aria-label="Stealth 3" aria-pressed="false"><span class="dot"></span></button><button type="button" aria-label="Stealth 4" aria-pressed="false" disabled><span class="dot"></span></button><button type="button" aria-label="Stealth 5" aria-pressed="false" disabled><span class="dot"></span></button></span></div>
+        <div class="trait"><span class="trait-name">Investigation</span><span class="dots editable" role="group" aria-label="Investigation: 3 of 5"><button type="button" aria-label="Investigation 1" aria-pressed="true"><span class="dot"></span></button><button type="button" aria-label="Investigation 2" aria-pressed="true"><span class="dot"></span></button><button type="button" aria-label="Investigation 3" aria-pressed="true"><span class="dot"></span></button><button type="button" aria-label="Investigation 4" aria-pressed="false" disabled><span class="dot"></span></button><button type="button" aria-label="Investigation 5" aria-pressed="false" disabled><span class="dot"></span></button></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Tracker boxes</h2><p class="quiet">A slash is superficial, a cross is aggravated</p></div>
+    
+    <div class="columns">
+      <div class="stack tight"><h3>Health <span class="quiet">3 of 6 undamaged</span></h3><div class="boxes" role="group" aria-label="Health"><button type="button" aria-label="Health box 1: aggravated"><span class="box aggravated"></span></button><button type="button" aria-label="Health box 2: superficial"><span class="box superficial"></span></button><button type="button" aria-label="Health box 3: superficial"><span class="box superficial"></span></button><button type="button" aria-label="Health box 4: empty"><span class="box "></span></button><button type="button" aria-label="Health box 5: empty"><span class="box "></span></button><button type="button" aria-label="Health box 6: empty"><span class="box "></span></button></div><p><span class="save-note saved">Saved</span></p></div>
+      <div class="stack tight"><h3>Willpower <span class="quiet">4 of 5 undamaged</span></h3><div class="boxes" role="group" aria-label="Willpower"><button type="button" aria-label="Willpower box 1: superficial"><span class="box superficial"></span></button><button type="button" aria-label="Willpower box 2: empty"><span class="box "></span></button><button type="button" aria-label="Willpower box 3: empty"><span class="box "></span></button><button type="button" aria-label="Willpower box 4: empty"><span class="box "></span></button><button type="button" aria-label="Willpower box 5: empty"><span class="box "></span></button></div><p><span class="save-note saving">Saving</span></p></div>
+      <div class="stack tight"><h3>Hunger <span class="quiet">2 of 5</span></h3><div class="boxes" role="group" aria-label="Hunger"><button type="button" aria-label="Hunger box 1: hunger"><span class="box hunger"></span></button><button type="button" aria-label="Hunger box 2: hunger"><span class="box hunger"></span></button><button type="button" aria-label="Hunger box 3: empty"><span class="box "></span></button><button type="button" aria-label="Hunger box 4: empty"><span class="box "></span></button><button type="button" aria-label="Hunger box 5: empty"><span class="box "></span></button></div><p><span class="save-note failed">Not saved. Trying again.</span></p></div>
+      <div class="stack tight"><h3>Humanity <span class="quiet">7, with 1 stain</span></h3><div class="boxes" role="group" aria-label="Humanity"><button type="button" aria-label="Humanity box 1: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 2: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 3: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 4: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 5: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 6: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 7: full"><span class="box full"></span></button><button type="button" aria-label="Humanity box 8: empty"><span class="box "></span></button><button type="button" aria-label="Humanity box 9: empty"><span class="box "></span></button><button type="button" aria-label="Humanity box 10: superficial"><span class="box superficial"></span></button></div></div>
+      <div class="stack tight"><h3>To read only</h3><div class="boxes view" role="img" aria-label="Health: 1 superficial, 5 undamaged"><span class="box superficial"></span><span class="box "></span><span class="box "></span><span class="box "></span><span class="box "></span><span class="box "></span></div></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Status badge</h2><p class="quiet">The word carries the meaning</p></div>
+    
+    <div class="cluster"><span class="badge draft">Draft</span><span class="badge">Waiting for approval</span><span class="badge approved">Approved</span><span class="badge">Archived</span><span class="badge">Homebrew</span><span class="badge new">New</span></div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Messages</h2><p class="quiet">Icon, sentence, then what to do</p></div>
+    
+    <div class="banner error" role="alert"><div class="banner-body"><p>Your changes were not saved. The server did not answer.</p><button class="button" type="button">Try again</button></div></div>
+    <div class="banner success" role="status"><div class="banner-body"><p>Sent. Your Storyteller can approve the character now.</p></div></div>
+    <div class="banner"><div class="banner-body"><p>The privacy policy changed on 3 January. <a href="#">See what changed</a></p><button class="button" type="button">Close</button></div></div>
+    <div class="frame"><div class="banner offline" role="status"><div class="banner-body"><p>You are offline. You can read this page. Rolling and saving work again once you are back.</p></div></div></div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Tabs</h2><p class="quiet">Two to four, in short words</p></div>
+    
+    <div class="tabs" role="tablist" aria-label="Sheet"><button type="button" role="tab" aria-selected="true">Play</button><button type="button" role="tab" aria-selected="false">Spend XP (15)</button></div>
+    <div class="tabs many" role="tablist" aria-label="Chronicle"><button type="button" role="tab" aria-selected="false">Rolls</button><button type="button" role="tab" aria-selected="true">Characters</button><button type="button" role="tab" aria-selected="false">Notes</button><button type="button" role="tab" aria-selected="false" disabled>Map</button></div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Dialog</h2><p class="quiet">For steps that are hard to undo</p></div>
+    
+    <p><button class="button" type="button" data-open="example-dialog">Open the dialog</button></p>
+    <div class="frame" style="max-width:30rem"><div class="dialog"><div class="dialog-body">
+      <p class="heading">Leave this chronicle?</p>
+      <p>You keep a draft of Eleanor Ashdown. The Storyteller keeps a copy.</p>
+      <div class="dialog-actions"><button class="button" type="button">Stay</button><button class="button danger" type="button">Leave chronicle</button></div>
+    </div></div></div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Lists and tables</h2><p class="quiet">On phones, each table row becomes a block</p></div>
+    
+    <ul class="list">
+      <li><a class="row" href="#"><span><span class="row-title"><bdi>Eleanor Ashdown</bdi></span><br><span class="quiet">Nosferatu, Ash over Harbour</span></span><span class="badge approved">Approved</span></a></li>
+      <li><a class="row is-hover" href="#"><span><span class="row-title"><bdi>نور</bdi></span><br><span class="quiet">Toreador, no chronicle</span></span><span class="badge draft">Draft</span></a></li>
+    </ul>
+    <table class="table" role="table">
+      <caption>Characters in Ash over Harbour</caption>
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Name</th><th role="columnheader" scope="col">Hunger</th><th role="columnheader" scope="col">XP left</th><th role="columnheader" scope="col">Status</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row"><bdi>Eleanor Ashdown</bdi></th><td role="cell" data-label="Hunger" class="number">2</td><td role="cell" data-label="XP left" class="number">15</td><td role="cell" data-label="Status"><span class="badge approved">Approved</span></td></tr>
+        <tr role="row"><th role="rowheader" scope="row"><bdi>Tomas Reyl</bdi></th><td role="cell" data-label="Hunger" class="number">4</td><td role="cell" data-label="XP left" class="number">3</td><td role="cell" data-label="Status"><span class="badge approved">Approved</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Loading and empty</h2><p class="quiet">The skeleton has the shape of what comes</p></div>
+    
+    <div class="columns">
+      <div class="stack" aria-busy="true"><p class="sr-only" role="status">Loading</p><span class="skeleton title-line"></span><span class="skeleton"></span><span class="skeleton short"></span><span class="skeleton block"></span></div>
+      <div class="empty"><h3>No characters yet</h3><p>Make one in short steps. You can stop and go on later.</p><button class="button primary" type="button">Create a character</button></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Dice</h2><p class="quiet">Hunger dice are filled, normal dice are outlined</p></div>
+    
+    <div class="faces">
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg><figcaption class="small">Normal die, blank<br><span class="quiet">Rolled 2 to 5</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg><figcaption class="small">Normal die, skull<br><span class="quiet">Rolled 1</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><figcaption class="small">Normal die, ankh<br><span class="quiet">Rolled 6 to 9</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><figcaption class="small">Normal die, ankh crit<br><span class="quiet">Rolled 10</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg><figcaption class="small">Hunger die, blank<br><span class="quiet">Rolled 2 to 5</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><figcaption class="small">Hunger die, skull<br><span class="quiet">Rolled 1</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><figcaption class="small">Hunger die, ankh<br><span class="quiet">Rolled 6 to 9</span></figcaption></figure>
+      <figure class="stack tight"><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg><figcaption class="small">Hunger die, ankh crit with fangs<br><span class="quiet">Rolled 10</span></figcaption></figure>
+    </div>
+    <h3>A result, at most 8 dice in a row</h3>
+    <div class="result win"><p><span class="result-word">Success</span></p><p class="result-score">4</p></div>
+    <p class="counts"><span><b>6</b> successes</span><span><b>3</b> fails</span><span><b>1 [2]</b> skulls</span><span><b>1</b> crit</span></p>
+    <div class="dice"><ul class="dice-row" aria-label="Dice rolled">
+      <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+    </ul></div>
+    <h3>Messy or bestial</h3>
+    <div class="result bestial"><p><span class="result-word">Bestial failure</span><br>Messy crit</p><p class="result-score">−1</p></div>
+    <h3>More than two rows: numbered, and the page grows</h3>
+    <div class="dice"><ul class="dice-row" tabindex="0" role="list" aria-label="20 dice rolled">
+      <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+    </ul></div>
+    <div class="columns">
+      <div class="stack"><h3>Rolling</h3><div class="dice"><ul class="dice-row" aria-hidden="true">
+      <li class="rolling"><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+      <li class="rolling"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      <li class="rolling"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+      </ul></div><p class="sr-only">Rolling</p></div>
+      <div class="stack"><h3>Pick dice to reroll</h3><div class="dice"><ul class="dice-row">
+        <li><button class="die-pick" type="button" disabled><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></button></li>
+        <li><button class="die-pick" type="button" aria-pressed="true"><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></button></li>
+        <li><button class="die-pick" type="button" aria-pressed="false"><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></button></li>
+      </ul></div></div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="section-head"><h2>Roll log entry</h2><p class="quiet">Newest first</p></div>
+    
+    <ol>
+      <li class="log-entry">
+        <div class="log-head">
+          <div>
+            <p class="log-name"><bdi>Eleanor Ashdown</bdi> <span class="badge new">New</span></p>
+            <p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p>
+          </div>
+          <p class="log-result messy"><span>Messy crit <b>4</b></span><span class="small">Passed by 1</span></p>
+        </div>
+        <ul class="dice-row compact">
+      <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+        </ul>
+        <p class="log-meta">nightowl, today 21:14, homebrew dice</p>
+      </li>
+      <li class="log-entry">
+        <div class="log-head">
+          <div>
+            <p class="log-name"><bdi>ليلى</bdi></p>
+            <p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p>
+          </div>
+          <p class="log-result"><span>Net score <b>1</b></span><span class="small">Pass not shown</span></p>
+        </div>
+        <ul class="dice-row compact">
+      <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
+        </ul>
+        <p class="log-meta">saffron, today 21:10, homebrew dice</p>
+      </li>
+      <li class="log-entry">
+        <div class="log-head">
+          <div>
+            <p class="log-name"><bdi>Tomas Reyl</bdi></p>
+            <p class="quiet">Strength 2 + Brawl 2</p>
+          </div>
+          <p class="log-result bestial"><span>Bestial failure <b>−1</b></span></p>
+        </div>
+        <ul class="dice-row compact">
+      <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+      <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+        </ul>
+        <p class="log-meta">marrow, today 21:02, homebrew dice</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<dialog class="dialog" id="example-dialog" aria-labelledby="dialog-title"><div class="dialog-body">
+  <h2 id="dialog-title">Leave this chronicle?</h2>
+  <p>You keep a draft of Eleanor Ashdown. The Storyteller keeps a copy.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close>Stay</button><button class="button danger" type="button" data-close>Leave chronicle</button></div>
+</div></dialog>
+
+<!-- Footer, on every page. The notice shows once. -->
+<footer class="site-footer">
+  <img src="dark-pack-logo.png" alt="Dark Pack" width="96">
+  <div class="stack tight">
+    <p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+    <nav aria-label="Legal"><a class="text-link" href="#">Privacy policy</a><a class="text-link" href="#">Terms</a><a class="text-link" href="#">Accessibility</a><a class="text-link" href="#">Contact</a></nav>
+  </div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

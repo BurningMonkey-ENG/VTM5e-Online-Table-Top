@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="chronicle.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<details class="mock-bar">
+  <summary>Mockup: show another state of this page</summary>
+  <p>Steps</p>
+  <div class="cluster"><button type="button" data-view="account" aria-pressed="true">Account</button><button type="button" data-view="policy" aria-pressed="false">Policy changed</button><button type="button" data-view="download-busy" aria-pressed="false">Download, being made</button><button type="button" data-view="download-ready" aria-pressed="false">Download ready</button><button type="button" data-view="delete-sent" aria-pressed="false">Deletion link sent</button><button type="button" data-view="delete-confirm" aria-pressed="false">Deletion link opened</button><button type="button" data-view="deleted" aria-pressed="false">Account deleted</button><button type="button" data-view="contact" aria-pressed="false">Contact form</button><button type="button" data-view="contact-sent" aria-pressed="false">Message sent</button></div>
+  <p>When it goes wrong</p>
+  <div class="cluster"><button type="button" data-view="download-failed" aria-pressed="false">Download failed</button><button type="button" data-view="delete-expired" aria-pressed="false">Deletion link expired</button><button type="button" data-view="delete-wrong" aria-pressed="false">Wrong login at deletion</button><button type="button" data-view="delete-failed" aria-pressed="false">Deletion failed</button><button type="button" data-view="contact-empty" aria-pressed="false">Contact, not complete</button><button type="button" data-view="contact-failed" aria-pressed="false">Contact, not sent</button><button type="button" data-view="account-failed" aria-pressed="false">Account failed</button><button type="button" data-view="account-offline" aria-pressed="false">Offline</button></div>
+  <p><a href="index.html">All mockups</a></p>
+</details>
+<header class="site-header" data-for="member">
+  <div class="site-bar">
+    <a class="brand" href="characters.html">V5 Table</a>
+    <nav class="site-nav" aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+<dialog class="side-menu" id="menu" aria-label="Menu">
+  <div class="side-menu-body">
+    <button class="button" type="button" data-close>Close</button>
+    <nav aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="side-menu-foot">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+  </div>
+</dialog>
+<header class="site-header" data-for="visitor" hidden><div class="site-bar">
+  <a class="brand" href="login.html">V5 Table</a>
+  <div class="site-visitor"><a class="text-link" href="dice-tray.html">Dice tray</a><a class="button" href="login.html">Log in</a></div>
+</div></header>
+
+<main class="page" id="content">
+<!-- State: Account -->
+<div class="screen" id="account" data-user="nightowl">
+<div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><a class="button" href="login.html#reset">Change password</a></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<p>One file with your account, characters and notes.</p><p class="quiet">If a Storyteller has notes on a character, the file names that character. The notes are not in it.</p><div><a class="button" href="#download-ready">Download my data</a></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+
+<!-- State: Policy changed -->
+<div class="screen" id="policy" data-user="nightowl" hidden>
+<div class="banner"><div class="banner-body"><p>The privacy policy changed on 3 January. New: how long we keep contact messages. <a href="index.html#text-pages">See what changed</a></p><a class="button" href="#account">Close</a></div></div><div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><a class="button" href="login.html#reset">Change password</a></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<p>One file with your account, characters and notes.</p><p class="quiet">If a Storyteller has notes on a character, the file names that character. The notes are not in it.</p><div><a class="button" href="#download-ready">Download my data</a></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+
+<!-- State: Download, being made -->
+<div class="screen" id="download-busy" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><a class="button" href="login.html#reset">Change password</a></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<p id="busy-why">Your file is being made. You can stay here or come back later.</p><div><button class="button" type="button" aria-disabled="true" aria-busy="true" aria-describedby="busy-why">Making your file</button></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+
+<!-- State: Download ready -->
+<div class="screen" id="download-ready" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><a class="button" href="login.html#reset">Change password</a></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<div class="banner success" role="status"><div class="banner-body"><p>Your file is ready. It holds 1 account, 4 characters and 12 notes.</p></div></div><p class="quiet">A Storyteller has notes on <bdi>Eleanor Ashdown</bdi>. The file says so, without the text.</p><div><button class="button primary" type="button">Save the file</button></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+
+<!-- State: Deletion link sent -->
+<div class="screen" id="delete-sent" data-user="nightowl" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Check your email</h1></div></div><p>We sent a link to <b>nightowl@mail.example</b>. Open it and log in to delete your account. The link works for 1 hour.</p><p>Nothing is deleted yet. If you change your mind, do nothing.</p><div class="actions"><button class="button" type="button">Send it again</button><a class="button" href="#account">Back to your account</a></div><p class="quiet"><a href="#delete-confirm">Mockup: open the link</a></p></div>
+</div>
+
+<!-- State: Deletion link opened -->
+<div class="screen" id="delete-confirm" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Delete your account?</h1><p class="quiet">Last step</p></div></div><p>After this, nobody can bring it back.</p><div class="stack tight"><h2>What happens</h2><ul class="bullets"><li>Deleted: your login, email, the drafts <bdi>Ines Corvane</bdi> and <bdi>نور</bdi>, and unshared notes.</li><li>Stays, without your name: <bdi>Eleanor Ashdown</bdi> in Ash over Harbour.</li><li>Not possible afterwards: logging in as nightowl.</li></ul></div><p class="mock-note"><b>Note to the owner:</b> You also run Low Water Court. The rules do not say what happens to a chronicle when its Storyteller deletes the account. They also do not say if <bdi>Oskar Lindqvane</bdi>, who waits in The Salt Road, stays or goes. This page must say both.</p><form class="stack"><div class="field"><label for="dc-n">Username or email</label><input class="input" id="dc-n" type="text" dir="auto" value="" autocomplete="username"></div><div class="field"><label for="dc-p">Password</label><span class="input-row"><input class="input" id="dc-p" type="password" value="" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div><div class="actions"><a class="button" href="#account">Keep my account</a><a class="button danger" href="#deleted">Delete account</a></div></form></div>
+</div>
+
+<!-- State: Account deleted -->
+<div class="screen" id="deleted" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Your account is deleted</h1></div></div><p>You are logged out everywhere. Thank you for playing.</p><a class="button" href="dice-tray.html">Open the dice tray</a></div>
+</div>
+
+<!-- State: Contact form -->
+<div class="screen" id="contact" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Contact</h1><p class="quiet">For questions, problems, or to report something</p></div></div><form class="stack"><div class="field"><label for="co-s">What is it about?</label><select class="input" id="co-s"><option>Choose one</option><option>A question</option><option>Something does not work</option><option>Report a person or a text</option><option>Remove a character I left behind</option><option>My personal data</option></select></div><div class="field"><label for="co-m">Message</label><textarea class="input" id="co-m" dir="auto" aria-describedby="co-mh"></textarea><p class="hint" id="co-mh">Do not write a password here.</p></div><div class="field"><label for="co-e">Your email, if you want an answer</label><input class="input" id="co-e" type="email" value="" aria-describedby="co-eh"><p class="hint" id="co-eh">Not needed. We use it for this answer only.</p></div><a class="button primary" href="#contact-sent">Send message</a></form></div>
+</div>
+
+<!-- State: Message sent -->
+<div class="screen" id="contact-sent" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Contact</h1></div></div><div class="banner success" role="status"><div class="banner-body"><p>Your message was sent. If you left an email, the answer goes there.</p></div></div><p><a class="button" href="login.html">Go to the front page</a></p></div>
+</div>
+
+<!-- State: Download failed -->
+<div class="screen" id="download-failed" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><a class="button" href="login.html#reset">Change password</a></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<div class="banner error" role="alert"><div class="banner-body"><p>Your file was not made. Nothing changed in your account.</p><a class="button" href="#download-busy">Try again</a></div></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+
+<!-- State: Deletion link expired -->
+<div class="screen" id="delete-expired" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>This link does not work any more</h1></div></div><p>It is too old, or it was used before. Your account was not deleted.</p><p>To delete it, log in and start again on your account page.</p><a class="button primary" href="login.html">Log in</a></div>
+</div>
+
+<!-- State: Wrong login at deletion -->
+<div class="screen" id="delete-wrong" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Delete your account?</h1><p class="quiet">Last step</p></div></div><div class="banner error" role="alert"><div class="banner-body"><p>The username or password is not right. Your account was not deleted.</p></div></div><p>After this, nobody can bring it back.</p><div class="stack tight"><h2>What happens</h2><ul class="bullets"><li>Deleted: your login, email, the drafts <bdi>Ines Corvane</bdi> and <bdi>نور</bdi>, and unshared notes.</li><li>Stays, without your name: <bdi>Eleanor Ashdown</bdi> in Ash over Harbour.</li><li>Not possible afterwards: logging in as nightowl.</li></ul></div><p class="mock-note"><b>Note to the owner:</b> You also run Low Water Court. The rules do not say what happens to a chronicle when its Storyteller deletes the account. They also do not say if <bdi>Oskar Lindqvane</bdi>, who waits in The Salt Road, stays or goes. This page must say both.</p><form class="stack"><div class="field"><label for="dw-n">Username or email</label><input class="input" id="dw-n" type="text" dir="auto" value="" autocomplete="username"></div><div class="field"><label for="dw-p">Password</label><span class="input-row"><input class="input" id="dw-p" type="password" value="" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div><div class="actions"><a class="button" href="#account">Keep my account</a><a class="button danger" href="#deleted">Delete account</a></div></form></div>
+</div>
+
+<!-- State: Deletion failed -->
+<div class="screen" id="delete-failed" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Delete your account?</h1><p class="quiet">Last step</p></div></div><div class="banner error" role="alert"><div class="banner-body"><p>Your account was not deleted. The server did not answer. Try again.</p></div></div><p>After this, nobody can bring it back.</p><div class="stack tight"><h2>What happens</h2><ul class="bullets"><li>Deleted: your login, email, the drafts <bdi>Ines Corvane</bdi> and <bdi>نور</bdi>, and unshared notes.</li><li>Stays, without your name: <bdi>Eleanor Ashdown</bdi> in Ash over Harbour.</li><li>Not possible afterwards: logging in as nightowl.</li></ul></div><p class="mock-note"><b>Note to the owner:</b> You also run Low Water Court. The rules do not say what happens to a chronicle when its Storyteller deletes the account. They also do not say if <bdi>Oskar Lindqvane</bdi>, who waits in The Salt Road, stays or goes. This page must say both.</p><form class="stack"><div class="field"><label for="df-n">Username or email</label><input class="input" id="df-n" type="text" dir="auto" value="" autocomplete="username"></div><div class="field"><label for="df-p">Password</label><span class="input-row"><input class="input" id="df-p" type="password" value="" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div><div class="actions"><a class="button" href="#account">Keep my account</a><a class="button danger" href="#deleted">Delete account</a></div></form></div>
+</div>
+
+<!-- State: Contact, not complete -->
+<div class="screen" id="contact-empty" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Contact</h1><p class="quiet">For questions, problems, or to report something</p></div></div><form class="stack"><div class="field"><label for="ce-s">What is it about?</label><select class="input" id="ce-s" aria-describedby="ce-se" aria-invalid="true"><option>Choose one</option><option>A question</option><option>Something does not work</option><option>Report a person or a text</option><option>Remove a character I left behind</option><option>My personal data</option></select><p class="field-error" id="ce-se">Choose what it is about.</p></div><div class="field"><label for="ce-m">Message</label><textarea class="input" id="ce-m" dir="auto" aria-describedby="ce-mh ce-me" aria-invalid="true"></textarea><p class="hint" id="ce-mh">Do not write a password here.</p><p class="field-error" id="ce-me">Write a message first.</p></div><div class="field"><label for="ce-e">Your email, if you want an answer</label><input class="input" id="ce-e" type="email" value="" aria-describedby="ce-eh"><p class="hint" id="ce-eh">Not needed. We use it for this answer only.</p></div><a class="button primary" href="#contact-sent">Send message</a></form></div>
+</div>
+
+<!-- State: Contact, not sent -->
+<div class="screen" id="contact-failed" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Contact</h1><p class="quiet">For questions, problems, or to report something</p></div></div><form class="stack"><div class="banner error" role="alert"><div class="banner-body"><p>Your message was not sent. It is still here. Try again.</p></div></div><div class="field"><label for="cx-s">What is it about?</label><select class="input" id="cx-s"><option>Choose one</option><option>A question</option><option>Something does not work</option><option>Report a person or a text</option><option>Remove a character I left behind</option><option>My personal data</option></select></div><div class="field"><label for="cx-m">Message</label><textarea class="input" id="cx-m" dir="auto" aria-describedby="cx-mh">The map does not open on my phone.</textarea><p class="hint" id="cx-mh">Do not write a password here.</p></div><div class="field"><label for="cx-e">Your email, if you want an answer</label><input class="input" id="cx-e" type="email" value="" aria-describedby="cx-eh"><p class="hint" id="cx-eh">Not needed. We use it for this answer only.</p></div><a class="button primary" href="#contact-sent">Send message</a></form></div>
+</div>
+
+<!-- State: Account failed -->
+<div class="screen" id="account-failed" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="banner error" role="alert"><div class="banner-body"><p>Your account page did not load.</p><a class="button" href="#account">Try again</a></div></div>
+</div>
+
+<!-- State: Offline -->
+<div class="screen" id="account-offline" data-user="nightowl" hidden>
+<div class="banner offline" role="status"><div class="banner-body"><p id="account-offline-why">You are offline. You can read this page. Downloading and deleting work again once you are back.</p></div></div><div class="page-head"><div class="stack tight"><h1>Your account</h1></div></div><div class="columns"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Login</h2></div>
+<dl class="facts"><dt>Username</dt><dd><bdi>nightowl</bdi></dd><dt>Email</dt><dd>nightowl@mail.example</dd></dl><p class="quiet">Other people see your username, never your email.</p><div><button class="button" type="button" aria-disabled="true" aria-describedby="account-offline-why">Change password</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Your data</h2></div>
+<p>One file with your account, characters and notes.</p><p class="quiet">If a Storyteller has notes on a character, the file names that character. The notes are not in it.</p><div><button class="button" type="button" aria-disabled="true" aria-describedby="account-offline-why">Download my data</button></div>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Delete your account</h2></div>
+<p>This cannot be undone. We send you a link first, so nobody else can do it for you.</p><ul class="bullets"><li>Your login, drafts and unshared notes are deleted.</li><li>A character in someone else’s chronicle stays there, without your name.</li></ul><p>Want a copy? Download your data first.</p><div><button class="button" type="button" aria-disabled="true" aria-describedby="account-offline-why">Delete account</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Questions</h2></div>
+<p><a class="button" href="#contact">Contact us</a></p>
+</section></div></div>
+</div>
+</main>
+
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-dialog-t"><div class="dialog-body">
+  <h2 id="delete-dialog-t">Send the deletion link?</h2>
+  <p>We email you a link. Your account is deleted only after you open it and log in.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Keep my account</button><a class="button danger" href="#delete-sent">Send the link</a></div>
+</div></dialog>
+
+<footer class="site-footer">
+  <img src="dark-pack-logo.png" alt="Dark Pack" width="96">
+  <div class="stack tight">
+    <p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+    <nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav>
+  </div>
+</footer>
+<script src="shared.js"></script>
+<script>
+// For the mockup only: shows one state at a time. The address keeps the state, so index.html can link to it.
+const views = [...document.querySelectorAll(".screen")];
+const picks = [...document.querySelectorAll("[data-view]")];
+function show(id) {
+  const next = views.find((view) => view.id === id) ?? views[0];
+  document.querySelector("dialog[open]")?.close();
+  for (const view of views) view.hidden = view !== next;
+  for (const pick of picks) pick.setAttribute("aria-pressed", pick.dataset.view === next.id);
+  for (const part of document.querySelectorAll("[data-for]")) part.hidden = part.dataset.for !== (next.dataset.user ? "member" : "visitor");
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + next.dataset.user);
+    name.firstElementChild.textContent = next.dataset.user;
+  }
+}
+for (const pick of picks) pick.addEventListener("click", () => { history.replaceState(null, "", "#" + pick.dataset.view); show(pick.dataset.view); });
+addEventListener("hashchange", () => { if (views.some((view) => "#" + view.id === location.hash)) { show(location.hash.slice(1)); scrollTo(0, 0); } });
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
