@@ -32,7 +32,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### Waiting and failing
 
-- **ARCH-30.** After 10 seconds without an answer, the page says so. Where sending twice does no harm, it offers Try again. A roll, purchase, award or undo has no Try again and is never sent again by itself: the page goes on waiting as in DICE-62, and then offers "Check for the result" as in DICE-63.
+- **ARCH-30.** After 10 seconds without an answer, the page says so. Where sending twice does no harm, it offers Try again. A table roll, purchase, award or undo has no Try again and is never sent again by itself: the page goes on waiting as in DICE-62, and then offers "Check for the result" as in DICE-63. A lost tray or practice roll does not count, and the visitor can press again (DICE-24).
 - **ARCH-31.** Every change happens completely or not at all.
 - **ARCH-32.** A refusal has a fixed code and a sentence. The sentence says what the server kept and why. An unexpected error shows a plain sentence and a short number to quote in the contact form, never technical details.
 - **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
@@ -56,7 +56,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### The same request twice
 
-- **ARCH-50.** Each of these carries an id made by the page, new for each intention: roll, bonus dice, Willpower reroll, healing and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
+- **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
 - **ARCH-51.** The same id from the same account counts once. The second request gets the answer of the first, also if both arrive at the same time. No new dice are thrown.
 - **ARCH-52.** The same id with other content is refused.
 - **ARCH-53.** An id is remembered for 24 hours. A page can ask with it whether a request arrived. The answer is the result or "never arrived". After "never arrived", a late request with that id is refused, so nothing appears afterwards.
@@ -215,7 +215,7 @@ What it costs us:
 - **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
-- **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up. [Open: ARCH-Q3]
+- **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.
 - **ARCH-107. Copies inside the service.** Before a game evening or a risky change, the owner can save the one free snapshot at Neon. It is deleted within 30 days (DATA-48). A mistake can also be taken back within 6 hours. Both put back the whole database, so everything after that moment is lost for everyone.
 
 ## 8. Licence
@@ -227,5 +227,4 @@ What it costs us:
 | Id | Question | Counts until decided | Depends on it |
 | --- | --- | --- | --- |
 | ARCH-Q2 | Which licence? | MIT. The other common choice is AGPL, where anyone who runs a changed version must publish it | ARCH-110 |
-| ARCH-Q3 | Is a weekly copy outside the database service wanted, and where is it kept? | Yes, made by itself in a private repository of the owner | ARCH-104, DATA-48 |
 | ARCH-Q4 | May opened sheets be kept on the device to read offline? | Yes, until log out. The design promises it on the characters page | ARCH-36 |
