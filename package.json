@@ -1,0 +1,59 @@
+{
+  "name": "v5-table",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "types": "next typegen && tsc --noEmit",
+    "lint": "biome check --error-on-warnings",
+    "format": "biome check --write",
+    "secrets": "secretlint \"**/*\"",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "check": "npm run types && npm run lint && npm run secrets && npm test && npm run test:browser",
+    "db:migration": "drizzle-kit generate",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "next": "16.5.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@secretlint/secretlint-rule-pattern": "13.1.0",
+    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "embedded-postgres": "18.7.0-beta.19",
+    "secretlint": "15.4.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@18.7.0-beta.19": true,
+    "@embedded-postgres/darwin-x64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-arm@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-arm64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-ia32@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-ppc64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true,
+    "@embedded-postgres/windows-x64@18.7.0-beta.19": true,
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
+  }
+}
