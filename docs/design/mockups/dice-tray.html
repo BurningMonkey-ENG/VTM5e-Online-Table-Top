@@ -46,7 +46,7 @@
 <button class="button primary roll wide" type="button">Roll 5 dice</button></div></section>
 <section class="stack" aria-label="Result">
 <div class="empty">
-<h3>No roll yet</h3><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
+<h2 class="subheading">No roll yet</h2><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
 
 <!-- State 2: Rolling -->
 <div class="state" id="rolling">
@@ -127,7 +127,7 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
 <div class="stack tight">
-<h3>1 bonus die waiting</h3>
+<h2 class="subheading">1 bonus die waiting</h2>
 <p class="quiet">From a crit. You choose if you roll it.</p>
 <button class="button primary wide" type="button">Roll 1 normal bonus die</button></div>
 <div class="stack tight">
@@ -176,7 +176,7 @@
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg><span class="die-tag" aria-hidden="true">Bonus</span></li></ul></div>
 <div class="stack tight">
-<h3>1 bonus die waiting</h3>
+<h2 class="subheading">1 bonus die waiting</h2>
 <p class="quiet">From a crit. You choose if you roll it.</p>
 <button class="button primary wide" type="button">Roll 1 normal bonus die</button></div>
 <div class="stack tight">
@@ -321,7 +321,7 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul></div>
 <div class="stack tight">
-<h3>3 bonus dice waiting</h3>
+<h2 class="subheading">3 bonus dice waiting</h2>
 <p class="quiet">One for each crit. You choose if you roll them.</p>
 <ul class="list">
 <li class="row"><span>2 normal</span>
@@ -365,7 +365,7 @@
 <p class="quiet" id="wrong-why">Correct the number of dice first.</p></div></section>
 <section class="stack" aria-label="Result">
 <div class="empty">
-<h3>No roll yet</h3><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
+<h2 class="subheading">No roll yet</h2><p>Set your dice, then roll. The result shows here. Rolls in the tray are not saved.</p></div></section></div></div></div>
 
 <!-- State 9: Slow, after 10 seconds -->
 <div class="state" id="slow">
@@ -527,7 +527,16 @@ function show(id) {
   const i = Math.max(0, states.findIndex((s) => s.id === id));
   states.forEach((s, n) => s.classList.toggle("current", n === i));
   pick.value = states[i].id; history.replaceState(null, "", "#" + states[i].id);
+  reveal();
 }
+// As in the app: the dice, then the result, come into view. The focus stays where it is.
+function reveal() {
+  const result = document.querySelector(".state.current :is(.result, .rolling)");
+  if (!result) return;
+  result.closest("section").scrollIntoView({ block: "nearest" });
+  result.scrollIntoView({ block: "nearest" });
+}
+addEventListener("load", () => setTimeout(reveal)); // After the browser's own jump to the state in the address.
 const step = (by) => show(states[(states.indexOf(document.querySelector(".state.current")) + by + states.length) % states.length].id);
 pick.addEventListener("change", () => show(pick.value));
 document.getElementById("mock-prev").addEventListener("click", () => step(-1));

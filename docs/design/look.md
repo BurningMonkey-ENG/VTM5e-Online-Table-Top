@@ -41,15 +41,18 @@ Grenze 700 for titles, results and the roll button. Alegreya Sans 400 and 700 fo
 
 Numbers are lining figures, so they stand level. Sentence case everywhere.
 
+Headings go down one level at a time, also when a part looks small. The level says where a part belongs, and the step says how large it looks.
+
 ## Space, borders, shape
 
 - Space goes in steps of 4px: 4, 8, 12, 16, 24, 32, 48.
 - Corners are square. Borders are 2px. No shadows, no gradients.
-- A bone line under a section heading, a faint line between rows.
+- A bone line under a section heading, a faint line between rows. A list right below a heading has no line of its own at the top.
 - Boxes only around things that belong together, such as the roll panel.
 
 ## Focus and touch
 
+- The tab key follows what is seen, at every width. Never change the order with CSS alone.
 - Focus is a 3px bone outline, 3px outside the part. It sits inside where parts touch each other. On bone it is night.
 - Nothing that floats may cover the focused part.
 - Touch targets are at least 44 by 44px. Links inside a sentence are the exception. With a mouse on a wide screen, dots and boxes may be narrower.
@@ -58,11 +61,12 @@ Numbers are lining figures, so they stand level. Sentence case everywhere.
 
 | From | Layout |
 | --- | --- |
-| 360 | One column. Side menu. Table rows become blocks. 5 dice in a row |
+| Below 19 times the size of the text, such as 130% to 200% text on a phone | Everything goes below each other: tabs of a page, buttons, prices, dots under their name. 3 dice in a row. The creation count no longer stays in view. The map gives way to its list |
+| 360 | One column. Side menu. Table rows become blocks with a label on each line, or short rows where the words need no label. 5 dice in a row |
 | 768 | Two columns. Top bar |
 | 1280 | Up to three columns, or a page with a panel beside it |
 
-No page scrolls sideways. Dice go up to 8 in a row where they fit. After two rows, rows get numbers and the page grows.
+No page scrolls sideways, also when text is enlarged to 200%. Lines break or parts move down, and nothing is cut off. Dice go up to 8 in a row where they fit. After two rows, rows get numbers and the page grows.
 
 ## Navigation
 
@@ -79,13 +83,14 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Button | Normal, hover, pressed, focus, busy, disabled. One filled button for each area. Red fill only for steps that destroy or leave something |
 | Field | Empty, filled, focus, error, disabled. Label above, hint or error below. Never only a placeholder |
 | Checkbox, radio | Off, on, disabled. Nothing starts ticked in a roll |
+| Bar at the bottom | Always in view, at every width. On the sheet and in the roll panel: the pool or the difficulty, the button to roll, and why it is off. In Spend XP: the XP left |
 | Stepper | Normal, at a limit, typing, disabled. The number can be typed. A limit stops one button, not both |
 | Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |
 | Tracker box | Empty, slash for superficial, cross for aggravated, full, hunger (red square in a frame) |
 | Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |
 | Message | Error, success, info, offline. Icon, sentence, then the button that helps |
-| Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four |
+| Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four. The parts of the sheet have up to five small tabs, in one row where they fit, see [character.md](character.md) |
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |
 | List, table | Normal, hover, focus. Name first, status last |
 | Die | Eight faces. Normal, rolling, can be picked, picked, cannot be picked |
