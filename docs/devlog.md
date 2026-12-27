@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-27: Wrote the rules for agents, and tested them
+
+- **Goal:** one short file that every coding agent reads first, so that it finds the right specification and does not repeat known mistakes.
+- **What the agent did:** one sub-agent wrote `CLAUDE.md` from the approved files. A second one, which knew nothing of the project, had to say how it would start eight tasks with only that file as a guide. The lead agent applied what the test showed.
+- **Instructions that mattered:** keep a line only if an agent would make a mistake without it. Point to the specification and never copy it.
+- **What went wrong:** the first version said that building comes next, although the phase for skills and MCP servers comes before it. It would also have stopped an agent at every dice roll without an exact case, even when the rules settle it. The test noticed that nothing says which language, framework and test tools to use. The writer found three contradictions between approved files, such as whether a lost roll from the dice tray can be looked up again.
+- **Decisions:** the owner merged the specification, which also accepts the recommended answers in it. The wording of the rules for agents is the agents' proposal until the owner merges it.
+
 ## 2026-12-27: Wrote the specification
 
 - **Goal:** rules exact enough that one agent can write tests from them and another can build, without guessing.

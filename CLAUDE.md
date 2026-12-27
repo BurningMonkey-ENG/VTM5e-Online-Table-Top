@@ -2,7 +2,7 @@
 
 V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-**Stage:** framing, design and specification are approved. No app code exists yet. Building comes next, in three turns. The newest entry in `docs/devlog.md` says where the work is now.
+**Stage:** framing, design and specification are approved. No app code exists yet. Next come skills and MCP servers, then the set-up pull request, then building in three turns. Write no app code before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
 
 ## Read first
 
@@ -18,7 +18,7 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 | Sheets, creation, approval, XP, homebrew entries, notes | `docs/spec/characters.md` and `docs/design/character.md` |
 | Login, chronicles, dashboard, map | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
 | Any read or change on the server | `docs/spec/permissions.md`, sections 4 and 5 |
-| Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, section 7 |
+| Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, sections 2 and 7, CHAR-5 to CHAR-11 and CHAR-69 in `docs/spec/characters.md`, and `docs/spec/data.md`, section 2 |
 | Stored data, download, logs, mails, legal pages | `docs/spec/data.md` |
 | Folders, database, live updates, errors, hosting | `docs/spec/architecture.md` |
 | Text that people type | `docs/spec/characters.md`, section 10, and `docs/spec/architecture.md`, section 4 |
@@ -81,12 +81,15 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 
 Ask with the ids, the possible answers and a recommendation. Go on with work that does not depend on the answer. Stop when:
 
-- A rule of the game is unclear or has no case, such as a mix of dice rules that `docs/dice-rules.md` does not settle. Never fill the gap from memory of the rulebook.
+- A rule of the game is unclear, or the rules give no single answer. If they do and only the case is missing, add a case with the next free id and go on. Never fill a gap from memory of the rulebook.
 - Two approved files disagree and the order above does not settle it.
 - A page needs an action that has no row in the permission table.
 - A request changes the scope or skips a phase, such as filters for the roll log or house prices for XP, which `docs/framing.md` puts later.
-- Time runs short. The owner decides about cuts on 9 January, in the order of `docs/framing.md`.
+- Something in scope has to be cut because time runs short. The owner decides about cuts on 9 January, in the order of `docs/framing.md`.
 - The work needs an account, a secret, a payment, a new outside service or the private repository for copies (ARCH-104).
+- The language, framework, linter or test tools are not chosen yet. Propose them before the set-up.
+
+A deadline is never a reason to weaken a test or skip a gate.
 
 ## Commits, devlog, pull requests
 
@@ -94,13 +97,14 @@ Ask with the ids, the possible answers and a recommendation. Go on with work tha
 - Never rewrite history.
 - Add an entry at the top of `docs/devlog.md` as part of the work: `## YYYY-MM-DD: What was done`, then the points Goal, What the agent did, Instructions that mattered, What went wrong, Decisions. Tell honestly what failed. Say who decided: the owner or the agents.
 - Update the stage above, and `README.md`, when they are no longer true.
-- Leave the review and the merge to the owner.
+- After a push, open a pull request that names the ids and what was checked. An agent that did not write the work reviews it. Fix failing gates. The owner does the last review and the merge.
 
 **The repository is public.** Never commit secrets, real player data, rulebook text, official art except the required logo, or anyone's name, email or location. Never put links to agent sessions in files, commit messages or pull requests, even if a tool adds them by itself.
 
 ## Likely mistakes
 
 - **Guessed dice rules.** Agents get these wrong: one Willpower for each roll (E1), a rerolled skull that loses its −1 (W2), messy decided by any hunger 10 (T5). Each of the five homebrew rules switches alone, so never code only "homebrew or default".
+- **"Full" trackers.** Full Health means full of damage, not unhurt (F1 to F11).
 - **A leaked hidden difficulty.** A colour, a badge, an empty field, a time of change or the download can tell. Test what the browser receives, not what the page shows (DICE-43 to DICE-48).
 - **Different limits in page and server.** Run the same C-T cases on both.
 - **A roll or purchase that counts twice.** Give each intention its own id. Never send it again by itself after a lost answer (ARCH-50 to ARCH-54, DICE-59 to DICE-68).
