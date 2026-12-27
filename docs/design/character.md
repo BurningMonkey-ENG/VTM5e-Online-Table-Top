@@ -48,7 +48,7 @@ Serves DoD-3, DoD-7.
 
 ### Tabs on phones
 
-Below 768, at every text size, the full sheet shows one part at a time. The tabs stand above the parts and stay in view while a part scrolls. With large text they take more than one row and scroll away.
+Below 768, at every text size, the full sheet shows one part at a time. The tabs stand above the parts and stay in view while a part scrolls. While offline they scroll away, because the offline message stays in view. With large text they take more than one row and scroll away.
 
 | Tab | Holds |
 | --- | --- |

@@ -295,8 +295,10 @@ html:has(.roll-bar) { scroll-padding-bottom: 8.5rem; } /* Higher than the bar wi
 /* On phones, a sheet and the chronicle page show one part at a time. The tabs stay at the top while its part scrolls. */
 .part-tabs { display: none; }
 @media (width < 48rem) {
-  .is-away, :is(.columns, .loose):has([data-in]):not(:has([data-in]:not(.is-away))) { display: none; }
+  .is-away { display: none !important; } /* Stronger than any layout of a part. */
+  :is(.columns, .loose):has([data-in]):not(:has([data-in]:not(.is-away))) { display: none; }
   .part-tabs { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; border: 1px solid var(--bone); background: var(--night); }
+  .screen:has(> .banner.offline) .part-tabs { position: static; } /* The message that stays in view would cover them. */
   .part-tabs button { flex: 1 1 auto; min-height: var(--touch); padding: var(--s1) 0.3rem; border: 1px solid var(--bone); background: none; font-size: var(--text-small); font-weight: 700; cursor: pointer; }
   .part-tabs button:hover { background: var(--panel); }
   .part-tabs button:focus-visible { outline-offset: -6px; }

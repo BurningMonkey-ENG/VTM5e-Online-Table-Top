@@ -11,6 +11,7 @@ function openPart(element) {
   // One sheet on the dashboard, one state of a mockup, or the page.
   const scope = bar.closest(".pane, .screen, main"), remember = "remember" in bar.dataset;
   const tabs = [...bar.children], parts = [...scope.querySelectorAll("[data-in]")];
+  const notices = [...scope.querySelectorAll("[data-about]")]; // Say above the tabs what stands in a part that is not open.
   const inside = (name) => parts.filter((part) => part.dataset.in === name);
   parts.forEach((part, i) => { part.id ||= `parts-${at}-${i}`; });
   for (const tab of tabs) {
@@ -30,6 +31,7 @@ function openPart(element) {
     const chosen = tabs.find((tab) => tab.dataset.tab === name) ?? tabs[0];
     for (const tab of tabs) { tab.setAttribute("aria-selected", tab === chosen); tab.tabIndex = tab === chosen ? 0 : -1; }
     for (const part of parts) part.classList.toggle("is-away", part.dataset.in !== chosen.dataset.tab);
+    for (const notice of notices) notice.hidden = notice.dataset.about === chosen.dataset.tab;
   }
   // Every sheet opens at the part that was open last: in Play, in Spend XP and on the dashboard.
   function open(name) {

@@ -7,7 +7,7 @@ The newest entry comes first.
 - **Goal:** Give the Storyteller the same short pages on phones as the players.
 - **What the agent did:** Measured every Storyteller page at 360 wide. Two were long: the sheet on the dashboard and the chronicle page. On phones, the sheet now has the five tabs of the character sheet and its story facts fold. The chronicle page has the tabs Waiting, Players, Rules and More. Links that speak of a rule now open the rules. Wider screens look the same.
 - **Instructions that mattered:** "It would be good to answer the same needs for the Storyteller as well."
-- **What went wrong:** On a phone, the trackers on the dashboard first started below the screen, because the name of the sheet stood there twice. Real phones and screen readers are still not checked.
+- **What went wrong:** On a phone, the trackers on the dashboard first started below the screen, because the name of the sheet stood there twice. A review found that moving a style made the areas under More show in every tab, that the offline message covered the tabs, and that a failed tracker was not told while another tab was open. All three are fixed. Real phones and screen readers are still not checked.
 - **Decisions:** The owner asked for the same on the Storyteller's side. The agent chose which pages get tabs, what stands in each, and that the chronicle page always opens at what waits.
 
 ## 2026-12-27: Fixed the findings of a design review
