@@ -116,4 +116,4 @@ Serves DoD-11.
   3. The Save button says who gets it: "Save and share with 6 others".
   4. Sharing with more people asks again, with their names.
   5. Notes do not save while typing, so nobody reads half a sentence.
-- **Feedback:** each note carries its readers in words. "Stop sharing" makes a shared note private again. It asks first, and names who may have read it already. A private note has no such button. Edit offers all three choices, so a note can also be shared later.
+- **Feedback:** each note carries its readers in words. "Change sharing" opens the same three choices as a new note, and says that people may have read it already.
