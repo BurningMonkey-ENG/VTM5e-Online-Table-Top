@@ -1,6 +1,6 @@
 # Dice screens
 
-Parts and colours come from `look.md`. Mockups: `mockups/dice-tray.html`, `roll-from-sheet.html` and `roll-log.html`. The state switch above each page is not part of the app.
+Parts and colours come from `look.md`. Mockups: `mockups/dice-tray.html`, `roll-from-sheet.html`, `roll-log.html` and `dice-rules.html`. The state switch above each page is not part of the app.
 
 ## Every result
 
@@ -77,7 +77,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19.
 1. Players and Storyteller open the log from the chronicle menu or a result, newest first.
 2. New rolls appear within 5 seconds. Bonus dice and rerolls change the same entry. It keeps its place and time.
 3. The Storyteller sets a difficulty for a character's next roll, or on an entry, and may hide it.
-4. The log names the dice rules in use, with a link to the chronicle. They change only there. A line in the log marks the change. Old rolls keep their rules.
+4. The log names the dice rules in use, with a link to read them. Only the Storyteller changes them. A line in the log marks the change. Old rolls keep their rules.
 
 - *Reading further down:* the page stays still. "1 new roll" offers to show it.
 - *Empty:* says who rolls, and where.
@@ -91,3 +91,26 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19.
 **Interaction:** Each entry has "Set difficulty" or "Change difficulty", for the Storyteller only. "Hide it from players" starts as the chronicle's rule says, and can change for each roll. The next roll can be set for every approved character. None of this shows when difficulties are decided at the table.
 
 **Feedback:** New entries carry "New", changed ones "Changed". A hidden, failed roll reads "Failure 1" for the Storyteller. In default V5, a bestial result under a hidden difficulty shows only to the Storyteller, who reads "Only you see bestial". The player's browser never receives it.
+
+## 4. Dice rules: `dice-rules.html`
+
+Serves DoD-1, DoD-3.
+
+- **User flow:** anyone opens the rules from the dice tray, the roll panel, the roll log or the chronicle. The Storyteller can switch each homebrew rule on or off for one chronicle, then saves.
+- **The rules:** a new chronicle has all four on. With all four off, the dice are default V5.
+
+| Rule | On | Off |
+| --- | --- | --- |
+| Skulls subtract | Each 1 takes 1 off the net score, also after a reroll. Below 0 is bestial | A 1 takes nothing off. A failed roll with a hunger 1 is bestial |
+| 10s give bonus dice | Each 10 offers one more die of the same kind | No bonus dice |
+| Willpower as often as you like | No limit for each roll | One reroll for each roll |
+| Normal 10s keep a crit clean | Two normal 10s make it clean | Any hunger 10 in a crit makes it messy |
+
+- **Order of importance:** for players, what always counts, then the four rules, then results. For the Storyteller, the four ticks come first.
+- **Interaction:** the text below a tick changes with it. Saving asks first. The change counts from the next roll, a line in the roll log marks it, and every roll keeps the rules it was made with.
+- **Feedback:** players see "Off at this table" beside a rule that is off, with what counts in its place.
+- **When it goes wrong:** not saved keeps the ticks, says which rules still count and offers Try again. Offline, the rules can be read but not changed.
+
+## Open questions
+
+1. In default V5, or with "Skulls subtract" off, bestial depends on failing. When the difficulty is decided at the table, the app does not know if the roll failed. Proposal: a roll with a hunger 1 says "Bestial if it fails".

@@ -31,7 +31,7 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 - **Flow:** approve what waits, or send it back with a reason. Invite, set rules, remove players, archive, delete. Approving fails if the player just took the character back.
 - **Order:** "Waiting for you" (characters with XP from earlier play, then notices about spent XP and about leaving), then characters and players, invite link, shared notes, rules, and last archive and delete.
 - **Interaction:** a rule is saved as soon as it changes. Only the dice rule asks first. Approve, send back, remove, archive, delete, a new invite link and turning it off ask first. Deleting asks to type the name.
-- **Difficulty:** one rule with three choices. The dice rule and this one are set only on this page. The roll log names both and links here.
+- **Difficulty:** one rule with three choices. It is set only on this page. Below the dice rule, a link opens `dice-rules.html`, where single homebrew rules can be switched off. The roll log names both.
   - *Players see it:* the Storyteller sets difficulties in the app. "Hide it from players" starts off on each roll.
   - *Players see only that there is one:* the same, but the tick starts on. In both, the Storyteller can change it for one roll.
   - *Decided in play, at the table:* the app has no difficulty. The form and the buttons for it are gone from the dashboard and the roll log. Rolls show the net score, and people compare it themselves. It counts from the next roll. Older rolls keep their difficulty, and one that was set for a next roll is dropped.
