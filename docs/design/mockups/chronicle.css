@@ -40,6 +40,7 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 /* On phones, players and homebrew entries are short rows. The labels go, because the words speak for themselves. */
 @media (width < 48rem) {
   .not-phone, .table.short .is-none { display: none; }
+  .table.short { container: short / inline-size; }
   .table.short tbody tr { display: grid; align-items: center; gap: 0 var(--s3); }
   .table.short tbody :is(th, td) { display: block; padding: 0; text-align: start; }
   .table.short td::before { content: none; }
@@ -66,8 +67,14 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
   .entries [data-label="On the sheet of"] { font-size: var(--text-small); }
 }
 
-@media (width < 22.5rem) {
+/* These look at the room in the size of the text, so they also help when text is enlarged. */
+@container short (width < 19rem) {
   .people tbody tr { grid-template: "name action" auto "player action" auto "status action" auto / minmax(0, 1fr) auto; }
+}
+@container short (width < 15rem) {
+  .people tbody tr { grid-template: "name" auto "player" auto "status" auto "action" auto / minmax(0, 1fr); }
+  .entries tbody tr { grid-template: "name" auto "status" auto "kind" auto "dots" auto "what" auto "sheet" auto "action" auto / minmax(0, 1fr); }
+  .entries .actions { flex-wrap: wrap; }
 }
 
 /* ---------- Front page ---------- */
