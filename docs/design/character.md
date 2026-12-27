@@ -46,6 +46,25 @@ Serves DoD-3, DoD-7.
 - **Place of the roll panel:** a bar at the bottom, always in view, shows the pool and "Check and roll" at every width, so the sheet keeps its full width. A trait and its number never part at the end of a line. The panel opens from it: beside the sheet from 1280, over the page below that. What the panel holds is in `mockups/roll-from-sheet.html`.
 - **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
 
+### Tabs on phones
+
+Below 768, at every text size, the full sheet shows one part at a time. The tabs stand above the parts and stay in view while a part scrolls. With large text they take more than one row and scroll away.
+
+| Tab | Holds |
+| --- | --- |
+| Trackers | Hunger, Health, Willpower, Humanity |
+| Attributes | Attributes |
+| Skills | Skills and specialties |
+| Powers | Disciplines, merits and backgrounds, flaws, Blood Potency |
+| More | The areas at the bottom, the XP log, XP from earlier play |
+
+- **Where:** Play, Spend XP, the Storyteller's edit and the copy. A tab without content is left out. In Spend XP, the trackers are one line above the tabs.
+- **Rolling:** picks stay when the tab changes, and the bar at the bottom names them. So a player picks an attribute, changes to Skills and picks the skill.
+- **Links and problems:** a link to something in another part opens that part. A message about a change that was not saved stands above the tabs, unless its part is open.
+- **Memory:** Play and Spend XP open at the same part, until the browser tab is closed.
+- **Keyboard:** the arrow keys, Home and End change the tab.
+- The states of the mockup that show only a problem have too few parts for tabs.
+
 ### The areas at the bottom
 
 They stand in two columns from 768, and in one on phones. Each has its own heading and its own Add or Edit button.
@@ -78,7 +97,7 @@ Serves DoD-8.
   - The trackers take one line. They, the block under the name and the areas at the bottom are changed in Play.
   - Each trait has one button for its next dot.
   - The bar at the bottom shows the XP left in place of the roll.
-  - All groups are open. Changing between Play and Spend XP keeps the reader at the same group.
+  - From 768, all groups are open. On phones they stand behind the tabs. Changing between Play and Spend XP keeps the reader at the same group.
 - **User flow:** find the trait, tap its button, answer one short question. The dot is bought at once, and the XP is the player's to spend. The Storyteller gets a notice that says who bought what, for how much, and presses "Got it". It asks for no decision, and the dot counts from the start. The Storyteller awards XP, and can undo a purchase or an award.
   - No answer: the app checks whether the purchase, award or undo arrived, so nothing counts twice. The trait's button says "Checking".
   - Refused: too little XP, or the dot changed meanwhile. No XP is spent.
