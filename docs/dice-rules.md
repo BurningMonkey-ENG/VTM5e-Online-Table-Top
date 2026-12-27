@@ -109,7 +109,7 @@ A roll has at most one attribute, so it never loses more than 2 dice this way. A
 
 Reference: V5 core rulebook, pages 127, 158 and 218.
 
-The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxes and 4 Willpower boxes. Damage not named is none. In F1 to F9 the rule is off.
+The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxes and 4 Willpower boxes. Damage not named is none. In F1 to F9 the rule is off. The other four rules do not matter here.
 
 | Case | Damage | Picked | Dice | What it checks |
 | --- | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ Hunger dice = the smaller of Hunger and pool. Normal dice = pool minus hunger di
 
 **Minor success:** a roll with a crit misses its difficulty and is not bestial. It is not a plain failure. The Storyteller decides what it is worth. The app names it, shows the crit and how far below the difficulty it is, and decides nothing.
 
-**The result word** is the first that fits: Bestial (failure), Minor success, Failure, Messy crit, Clean crit, Success. A bestial roll with a crit shows the crit flag as well.
+**The result word** is the first that fits: Bestial failure, Minor success, Failure, Messy crit, Clean crit, Success. A bestial roll with a crit shows the crit flag as well. The tables say "Bestial" for short.
 
 The result column names every flag of the roll. A crit without "failed" has passed.
 
