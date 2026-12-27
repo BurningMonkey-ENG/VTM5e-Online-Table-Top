@@ -94,7 +94,7 @@ Serves DoD-8.
 | Too expensive | Empty | Dashed button. Screen readers also hear "5 XP too few" |
 | At the maximum | As they are | "Full" |
 
-- **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button. A homebrew entry with a range offers only those dots, and dots above it are dashed.
+- **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button. A homebrew entry offers only the numbers of dots that the Storyteller ticked, and dots above the highest are dashed. The button shows the full price of the step: an entry with only 2 and 4 dots costs 6 XP to take, and 6 XP more to raise.
 - **XP left:** always in view. It stands in a bar at the bottom, at every width.
 - **Log:** below the areas at the bottom, with a link beside the XP left. It keeps every line with who bought, awarded or undid it, when, change and balance. Undone lines stay. Undo buttons show only for the Storyteller, and ask first.
 - **Feedback:** the question guards against a mistaken tap: "Awareness 3 for 9 XP? You will have 6 left." The message names the dot, the price and the XP left, and says who can undo it.

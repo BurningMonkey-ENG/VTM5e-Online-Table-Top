@@ -61,8 +61,9 @@ Serves DoD-13.
 
 - **Flow:** add an entry, edit it, or retire it. If a player picks an entry just after it was retired, it is not added and their other choices stay.
 - **Order:** name, kind, dots, what it does, who has it, status. Retired entries last.
-- **Range of dots:** the Storyteller sets the lowest and the highest number of dots, from 1 to 5. The form then shows one line for each number of dots: what it gives, and its dice. For example, Harbour Paths from 1 to 3 dots gives +1, +2 or +3 dice at the docks.
-- **What counts:** only the line for the dots on the sheet. Lines are not added up. Someone who takes the entry starts at the lowest number and pays for all those dots.
+- **Dots:** the Storyteller ticks which numbers of dots exist, from 1 to 5. The form then shows one line for each ticked number: what it gives, and its dice. The two are separate, so 2 dots can give 1 die. For example, Harbour Paths has 1, 2 and 3 dots and gives +1, +2 or +3 dice at the docks. Silver tongue has only 2 and 4 dots, and gives +1 or +2 dice on Social rolls.
+- **What counts:** only the line for the dots on the sheet. Lines are not added up.
+- **Price:** all the dots, paid at once. Someone who takes the entry can start at any ticked number. Raising it goes to the next ticked number.
 - **Dice:** a stepper from -5 to +5 for each line, starting at 0, and one field "When it applies". Players tick the entry when it fits.
 - **Interaction:** one form for adding and editing. It asks for the writer's own words, never book text. Retiring asks first and names the sheets that keep it. Players see no buttons.
 - **Feedback:** a name that exists already is named below its field.
