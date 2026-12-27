@@ -1,0 +1,40 @@
+/* Dice screens only: what shared.css does not have. */
+
+/* The state switch above the page. It is not part of the app. */
+.mock { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); border-bottom: 1px dashed var(--edge); }
+.mock-row { display: flex; gap: var(--s2); }
+.mock-row select { flex: 1 1 auto; max-width: 34rem; }
+.mock-label { padding: var(--s2) var(--s4) 0; color: var(--ash); font-size: var(--text-small); }
+.has-js .state:not(.current) { display: none; }
+
+/* Traits to pick, in as many columns as fit */
+.trait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); column-gap: var(--s6); }
+.plain { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+/* What made the pool */
+.pool { border-top: var(--border) solid var(--line); }
+.pool > div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s1) 0; border-bottom: var(--border) solid var(--line); }
+.pool .total { border-bottom-color: var(--bone); font-weight: 700; }
+.pool dd { font-weight: 700; }
+
+/* A word under a die: Bonus or Reroll */
+.die-tag { display: block; font-size: var(--text-small); line-height: 1.2; text-align: center; }
+
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+.log-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); }
+.log-change { padding-block: var(--s3); border-bottom: var(--border) solid var(--line); text-align: center; font-weight: 700; }
+
+/* Phones: the roll button stays in reach while the lists scroll. */
+.roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
+.roll-bar .button { flex: none; }
+@media (width < 48rem) {
+  html { scroll-padding-bottom: 6rem; } /* So the bar never covers the focused part */
+  .picker.done { display: none; } /* After a roll the result comes first. "New roll" brings the lists back. */
+}
+@media (width >= 48rem) { .roll-bar, .phone-only { display: none; } }
+@media (width >= 80rem) { .columns.roll-page { grid-template-columns: minmax(0, 1fr) 31rem; } } /* Room for 8 dice in a row */
+
+/* A picked trait stays readable while it cannot be changed: ash is too faint on blood. */
+.trait[aria-pressed="true"]:disabled { color: var(--bone); }
+.trait[aria-pressed="true"]:disabled .dot { border: var(--border) solid var(--bone); }
+.trait[aria-pressed="true"]:disabled .dot.on { background: var(--bone); }
