@@ -58,27 +58,25 @@ Serves DoD-8.
   - Each trait has one button for its next dot.
   - The roll panel makes place for the XP left.
   - All groups are open. Changing between Play and Spend XP keeps the reader at the same group.
-- **User flow:** find the trait, tap its button, ask. The XP is held until the Storyteller accepts, and the player can take it back. The Storyteller accepts, declines with an optional reason, awards or undoes.
-  - The chronicle does not ask: the button buys the dot at once, after one question.
-  - No answer: the app checks whether the request, award or undo arrived, so nothing counts twice. The trait's button says "Checking".
-  - Refused: too little XP, or the dot changed meanwhile. No XP is held.
+- **User flow:** find the trait, tap its button, answer one short question. The dot is bought at once, and the XP is the player's to spend. The Storyteller gets a notice that says who bought what, for how much, and presses "Got it". It asks for no decision, and the dot counts from the start. The Storyteller awards XP, and can undo a purchase or an award.
+  - No answer: the app checks whether the purchase, award or undo arrived, so nothing counts twice. The trait's button says "Checking".
+  - Refused: too little XP, or the dot changed meanwhile. No XP is spent.
   - Undo refused: something was bought on top, or the award is spent.
   - Empty: 0 XP still shows the prices, and an empty log says what comes there.
   - Unfinished: a paid Discipline dot without a power links to the sheet. An award without a reason is not sent.
-- **Order of importance:** XP left with a waiting request, traits with their buttons, log.
+- **Order of importance:** XP left, traits with their buttons, log.
 - **The button:** only the price of the next dot, such as "9 XP". Screen readers hear "Buy Stealth 4 for 12 XP". It stands on the same line as the dots, so a row is as high as during play. A tap counts in the whole height of the row, 44px.
 
 | The next dot | Dots | In the button's place |
 | --- | --- | --- |
 | Can be paid | Empty | The button |
 | Too expensive | Empty | Dashed button. Screen readers also hear "5 XP too few" |
-| Asked for | Empty | "Waiting" |
 | At the maximum | As they are | "Full" |
 
 - **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button.
-- **XP left:** always in view, with a waiting request and Take back. From 1280 it stands in the right column, below that in a bar at the bottom.
-- **Log:** below the sheet, with a link beside the XP left. It keeps every line with who asked, who accepted, when, change and balance. Undone lines stay. Undo buttons show only for the Storyteller, and ask first.
-- **Feedback:** the dialog shows the price and what is left. The message names the dot, the price and the XP left.
+- **XP left:** always in view. From 1280 it stands in the right column, below that in a bar at the bottom.
+- **Log:** below the sheet, with a link beside the XP left. It keeps every line with who bought, awarded or undid it, when, change and balance. Undone lines stay. Undo buttons show only for the Storyteller, and ask first.
+- **Feedback:** the question guards against a mistaken tap: "Awareness 3 for 9 XP? You will have 6 left." The message names the dot, the price and the XP left, and says who can undo it.
 
 ## Notes (`notes.html`)
 

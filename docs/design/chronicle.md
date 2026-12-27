@@ -29,10 +29,10 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 **Storyteller**
 
 - **Flow:** approve what waits, or send it back with a reason. Invite, set rules, remove players, archive, delete. Approving fails if the player just took the character back.
-- **Order:** "Waiting for you" (characters with XP from earlier play, XP spends, notices about leaving), then characters and players, invite link, shared notes, rules, and last archive and delete.
-- **Interaction:** a rule is saved as soon as it changes. Only the dice rule asks first. Approve, decline, remove, archive, delete, a new invite link and turning it off ask first. A reason for declining is optional. Deleting asks to type the name.
+- **Order:** "Waiting for you" (characters with XP from earlier play, then notices about spent XP and about leaving), then characters and players, invite link, shared notes, rules, and last archive and delete.
+- **Interaction:** a rule is saved as soon as it changes. Only the dice rule asks first. Approve, send back, remove, archive, delete, a new invite link and turning it off ask first. Deleting asks to type the name.
 - **Hiding difficulties:** the rule sets where the tick "Hide it from players" starts on each roll. The Storyteller can change it for one roll. The dice rule and this one are set only on this page. The roll log shows the dice rule and links here.
-- **XP and copies:** "Award XP" asks for the character first. "Open copy" shows the sheet of someone who left, to read only.
+- **XP and copies:** "Award XP" asks for the character first. Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
 **Player**
@@ -48,7 +48,7 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 Serves DoD-3, DoD-9, DoD-12, DoD-18. Storyteller only.
 
 - **Flow:** scan the cards, open one or two sheets, change a tracker or write a note while rolls arrive. If live updates stop, the log says "Not live" with the time of the last one. If a player changes the same tracker first, their value stays and a message says so.
-- **Order:** cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet: trackers, Storyteller notes, traits, story and XP. The difficulty for the next roll stands above the log.
+- **Order:** a notice about spent XP with "Got it", then cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet: trackers, Storyteller notes, traits, story and XP. The difficulty for the next roll stands above the log.
 - **Interaction:** a card opens and closes its sheet. Opening a third replaces the one opened first. Each sheet scrolls by itself, so the log stays in view.
 - **The Storyteller's edit:** "Edit sheet" opens the whole sheet for changes after approval. They cost no XP.
 - **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. From 768 wide, two sheets with the log below. From 1280, the log beside them.
