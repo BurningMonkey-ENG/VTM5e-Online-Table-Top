@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-27: Wrote the specification
+
+- **Goal:** rules exact enough that one agent can write tests from them and another can build, without guessing.
+- **What the agent did:** three sub-agents wrote at the same time, each with its own files: dice, characters, and permissions with stored data and architecture. The lead agent settled where they disagreed and wrote `docs/spec.md`, which joins them to the definition of done. A fourth sub-agent, which had written nothing, reviewed all of it and recomputed cases with its own script. The lead agent applied the findings.
+- **Instructions that mattered:** each of the four homebrew dice rules can be switched off by itself, so the dice cases cover the mixes too. An unclear rule becomes a question for the owner, not a silent choice.
+- **What went wrong:** the parts were written apart and contradicted each other. One let a player take back an approved character and another refused it. The review then found 32 points, among them seven rules that could not be built as written, such as Storyteller notes that nobody could read after a character left. It also found that the roll log would have shown other players how a character's Humanity changed.
+- **Decisions:** nothing here is decided by the owner yet. Every open question has a recommended answer that counts until then, and `docs/spec.md` lists the ones that matter most. The lists of names come from the owner's own earlier material. The framing changed in small places: the number of dice cases, one exception for hidden difficulties, and the wording of three lines.
+
 ## 2026-12-27: Designed every screen before writing code
 
 - **Goal:** design files that the owner can approve, and that the building phase is given.
