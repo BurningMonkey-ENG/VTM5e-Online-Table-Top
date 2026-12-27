@@ -66,6 +66,8 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 2. The second builds until the tests pass. Never weaken or delete a test to pass. If a test and the specification differ, report it.
 3. The third wrote neither. It reviews the result against the specification with the skill `spec-review`.
 
+**Skills by others:** use `ponytail` while building, and `mobile-native` and `break-ui` on screens. This file and the specification win over them. `ponytail` never replaces a test from `spec-tests`. Do not edit them. Their source is in `docs/decisions/0002-skills-and-mcp.md`.
+
 **A turn** is one round of building with a fixed content, listed in `docs/spec.md`, section 4. It starts with a change to that file. It ends with:
 
 - its DoD items checked by someone who did not write the code,
