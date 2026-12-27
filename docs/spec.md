@@ -97,7 +97,7 @@ The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real
 | A roll or purchase counts twice after a lost answer | Keys for requests, DICE-59 to DICE-68 |
 | A player and the Storyteller overwrite each other, or block each other | Versions for each part, CHAR-71 to CHAR-73 |
 | A login link leads to another site | PERM-27 |
-| The database is paused when a grader opens the app | A daily job (ARCH-91), and a quiet copy that shows whether that is enough (ARCH-102) |
+| The app sleeps or is paused when a grader opens it | A database that wakes by itself, and a quiet copy that tests it over days (ARCH-86, ARCH-102) |
 | Verification mails land in spam | ARCH-103: cannot be ruled out without a domain. The page says to look there. Tested before turn 2 ends |
 | Features grow one by one, and promised ones are missing | A new request changes framing.md first |
 | A button is missing and nobody says why | A disabled action has its reason beside it |
@@ -126,7 +126,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | Date | What | By |
 | --- | --- | --- |
 | 27 December 2026 | First version, written from the approved framing and design | Agents, for the owner's approval |
-| 27 December 2026 | Runs on Vercel, Supabase, Better Auth and Brevo, without buying a domain. The first two are accounts the owner already has | The owner |
+| 27 December 2026 | Runs on Vercel, Neon, Better Auth and Brevo, without buying a domain. Neon, because it can restore an earlier state | The owner |
 | 27 December 2026 | A net score below 0 is always shown as bestial. Below the difficulty without that is a plain failure | The owner |
 | 27 December 2026 | A crit that misses the difficulty is a minor success, and the Storyteller decides what it is worth | The owner |
 | 27 December 2026 | A rerolled 10 that shows 10 again offers another bonus die | The owner |
@@ -143,4 +143,4 @@ Each file ends with its open questions and the answer that counts until the owne
 | # | Question | Recommended | Id |
 | --- | --- | --- | --- |
 | 1 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP, or not at all? | Decided once the owner has read core rulebook pages 105 and 282 | CH19 |
-| 2 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |
+| 2 | Is a weekly copy outside the database service wanted? | Yes, made by itself in a private repository | ARCH-Q3 |
