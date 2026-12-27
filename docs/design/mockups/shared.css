@@ -129,7 +129,7 @@ h3, .subheading { font: 700 var(--text-large) / 1.25 var(--font-text); }
 
 .site-footer { display: flex; align-items: center; gap: var(--s4); padding: var(--s4); border-top: var(--border) solid var(--line); color: var(--ash); font-size: var(--text-small); }
 .site-footer nav { display: flex; flex-wrap: wrap; column-gap: var(--s4); }
-.logo-slot { display: grid; place-items: center; flex: none; width: 4.5rem; height: 4.5rem; border: var(--border) dashed var(--edge); font-size: var(--text-small); line-height: 1.1; text-align: center; }
+.site-footer img { flex: none; width: 4.5rem; height: auto; }
 
 @media (width >= 48rem) { .site-footer { padding-inline: var(--s8); } }
 
