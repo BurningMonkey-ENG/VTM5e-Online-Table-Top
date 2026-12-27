@@ -57,7 +57,7 @@ The full text is in [spec/architecture.md](spec/architecture.md). These hold wha
 5. Code that knows a provider stays in its own folder, so it can be replaced (ARCH-7).
 6. A request that arrives twice counts once (ARCH-50 to ARCH-54).
 
-The tools are a proposal until the owner approves them: section 7 of that file.
+The owner chose the tools. The comparison behind them is in section 7 of that file.
 
 ## 4. How it is checked
 
@@ -98,7 +98,7 @@ The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real
 | A player and the Storyteller overwrite each other, or block each other | Versions for each part, CHAR-71 to CHAR-73 |
 | A login link leads to another site | PERM-27 |
 | The app sleeps or is paused when a grader opens it | ARCH-86, tested over days |
-| Verification mails land in spam | ARCH-103, tested before turn 2 ends |
+| Verification mails land in spam | ARCH-103: cannot be ruled out without a domain. The page says to look there. Tested before turn 2 ends |
 | Features grow one by one, and promised ones are missing | A new request changes framing.md first |
 | A button is missing and nobody says why | A disabled action has its reason beside it |
 
@@ -122,21 +122,21 @@ The design files stay as approved. These points were missing there or did not ag
 | Date | What | By |
 | --- | --- | --- |
 | 27 December 2026 | First version, written from the approved framing and design | Agents, for the owner's approval |
+| 27 December 2026 | Runs on Vercel, Neon, Better Auth and Brevo, without buying a domain | The owner |
 
 ### Questions for the owner
 
-Each file ends with its open questions and the answer that counts until the owner decides. Approving this specification accepts those answers. These change the game, cost money or give the owner work, so they need a real answer:
+Each file ends with its open questions and the answer that counts until the owner decides. Approving this specification accepts those answers. These change the game or give the owner work, so they need a real answer:
 
 | # | Question | Recommended | Id |
 | --- | --- | --- | --- |
-| 1 | Which host, database, login and mail service? | Vercel, Neon, Better Auth and Resend, with a domain for about $12 a year | ARCH-Q1 |
-| 2 | Is a net score below 0 shown as bestial to the player when the difficulty is hidden? It tells them that the roll failed | Yes. Every difficulty is at least 1, so the score alone already tells them | A13, DICE-Q4 |
-| 3 | A roll has a crit but misses the difficulty. Does it still say "crit"? | Yes, as a failure that names the crit | DICE-Q1 |
-| 4 | A 10 is rerolled with Willpower and shows a 10 again. Does it offer another bonus die? | Yes | DICE-Q2 |
-| 5 | Can one player have two characters in the same chronicle at the same time? | No. They can take one back and send another | CH10, CH9 |
-| 6 | Can the Storyteller roll for a player's character, for example when the player is away? | Not in this version | PERM-Q10 |
-| 7 | Can a player buy a merit that is in no list, without asking? | No. The Storyteller adds it to the homebrew list first | CH11 |
-| 8 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP? | From the start | CH19 |
-| 9 | Health or Willpower is full of damage. Does the app take 2 dice by itself? | No. The player adds −2, as with stains | CH18 |
-| 10 | What do other players see of Heal and Remorse in the log? | Only that it happened | DICE-Q11 |
-| 11 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |
+| 1 | Is a net score below 0 shown as bestial to the player when the difficulty is hidden? It tells them that the roll failed | Yes. Every difficulty is at least 1, so the score alone already tells them | A13, DICE-Q4 |
+| 2 | A roll has a crit but misses the difficulty. Does it still say "crit"? | Yes, as a failure that names the crit | DICE-Q1 |
+| 3 | A 10 is rerolled with Willpower and shows a 10 again. Does it offer another bonus die? | Yes | DICE-Q2 |
+| 4 | Can one player have two characters in the same chronicle at the same time? | No. They can take one back and send another | CH10, CH9 |
+| 5 | Can the Storyteller roll for a player's character, for example when the player is away? | Not in this version | PERM-Q10 |
+| 6 | Can a player buy a merit that is in no list, without asking? | No. The Storyteller adds it to the homebrew list first | CH11 |
+| 7 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP? | From the start | CH19 |
+| 8 | Health or Willpower is full of damage. Does the app take 2 dice by itself? | No. The player adds −2, as with stains | CH18 |
+| 9 | What do other players see of Heal and Remorse in the log? | Only that it happened | DICE-Q11 |
+| 10 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |

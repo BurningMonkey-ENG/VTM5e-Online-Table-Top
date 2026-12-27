@@ -73,7 +73,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Sign-ups from one address | 10 in an hour |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
 
-- **ARCH-56.** The whole app sends at most 90 mails a day on a plan that allows 100. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
+- **ARCH-56.** The whole app sends at most 270 mails a day on a plan that allows 300. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
 
 ## 4. Text people type
 
@@ -128,7 +128,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 
 ## 7. Choice of tools
 
-**All of this section is for the owner to approve.** [Open: ARCH-Q1]
+**Decided by the owner on 27 December 2026:** Vercel Hobby, Neon Free, Better Auth and Brevo, without buying a domain. The tables below are the comparison behind that choice.
 
 Prices and limits were read on **27 December 2026** through a reading tool that sometimes serves a stored copy of a few hours to a few weeks old. Free plans can change at any time.
 
@@ -174,8 +174,8 @@ A job at GitHub that visits a sleeping service is no safe way either. In a publi
 
 | Option | Facts | Verdict |
 | --- | --- | --- |
-| Resend, Free | 3,000 mails a month, 100 a day, 3 domains, data kept for 30 days ([pricing](https://resend.com/pricing.md)). Without an own domain it sends only to one's own address ([rule](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)) | Fits, with a domain |
-| Brevo, Free | 300 mails a day ([features](https://www.brevo.com/features/email-api/)). Without an own domain it replaces the sender's address and warns that people may mark such mails as spam ([senders](https://help.brevo.com/hc/en-us/articles/14925263522578)). The page lists "No Brevo logo" only for paid plans | Works without a domain, but mails may land in spam |
+| Resend, Free | 3,000 mails a month, 100 a day, 3 domains, data kept for 30 days ([pricing](https://resend.com/pricing.md)). Without an own domain it sends only to one's own address ([rule](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)) | Not chosen: it needs a domain |
+| Brevo, Free | 300 mails a day ([features](https://www.brevo.com/features/email-api/)). Without an own domain it replaces the sender's address and warns that people may mark such mails as spam ([senders](https://help.brevo.com/hc/en-us/articles/14925263522578)). The page lists "No Brevo logo" only for paid plans | **Chosen.** Works without a domain, but mails may land in spam. See ARCH-103 and ARCH-105 |
 
 An own domain of the kind `.com` costs about $11 to $12 a year at the cheaper shops ([comparison by one of the sellers](https://porkbun.com/about/domain-cost-calculator/com.txt)).
 
@@ -187,9 +187,9 @@ An own domain of the kind `.com` costs about $11 to $12 a year at the cheaper sh
 | Ably, Free | 6 million messages a month and 500 connections ([limits](https://ably.com/docs/platform/pricing/free)) | A way to grow. One more company and one more place for permissions |
 | Supabase live updates | See the database table | Only with Supabase |
 
-### Recommendation
+### The choice
 
-**Vercel Hobby, Neon Free in Frankfurt, Better Auth, Resend with an own domain, and pages that ask every 3 seconds.** Cost: about $12 a year for the domain, otherwise nothing.
+**Vercel Hobby, Neon Free in Frankfurt, Better Auth, Brevo without an own domain, and pages that ask every 3 seconds.** Cost: nothing. The address of the app ends in `vercel.app`.
 
 Reasons:
 
@@ -200,6 +200,7 @@ Reasons:
 
 What it costs us:
 
+- Verification mails can land in spam, and then a new user is stuck until they look there. A domain can still be added later without changing the code.
 - Login, permissions and live updates are ours to build and test. Supabase brings more of this ready-made.
 - An open page that asks forever would use up the 400 hours in 17 days. ARCH-25 prevents that. The compute size is fixed at the smallest.
 - Free restore reaches back only 6 hours ([plans](https://neon.com/docs/introduction/plans.md)). See ARCH-Q3.
@@ -207,12 +208,13 @@ What it costs us:
 
 **Second choice:** Vercel with Supabase Free and a daily job that uses the database. Less to build, but the app can be found paused, and then a person must press Resume. With Supabase Pro this risk is gone, for $25 a month.
 
-**Must hold if the recommendation is approved**
+**Must hold with this choice**
 
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
 - **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
-- **ARCH-103.** Verification mails reach the inbox, not spam, at three common mail providers. The domain has the sender records the mail service asks for.
+- **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
+- **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104.** A copy of the database is made before each change of its structure and once a week while people play. It is encrypted, not in the repository, and deleted after 30 days. [Open: ARCH-Q3]
 
 ## 8. Licence
@@ -223,7 +225,6 @@ What it costs us:
 
 | Id | Question | Counts until decided | Depends on it |
 | --- | --- | --- | --- |
-| ARCH-Q1 | Is the recommended set of tools approved, with a domain for about $12 a year? | Yes. Without a domain: Brevo, with a warning to look in the spam folder | Sections 7, ARCH-56, ARCH-100 to ARCH-104, the companies named in the policy |
 | ARCH-Q2 | Which licence? | MIT. The other common choice is AGPL, where anyone who runs a changed version must publish it | ARCH-110 |
 | ARCH-Q3 | Who makes the weekly copies of the database, and where are they kept? | The owner, with one command, on their own computer | ARCH-104, DATA-48 |
 | ARCH-Q4 | May opened sheets be kept on the device to read offline? | Yes, until log out. The design promises it on the characters page | ARCH-36 |
