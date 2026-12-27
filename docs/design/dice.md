@@ -66,7 +66,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19. For approved sheets.
 
 **Interaction:** The panel has no trait list. The sheet does the picking. A specialty shows only with its own skill.
 
-**Feedback:** The count changes with each tick. After a reroll, the Willpower boxes change and "1 Willpower damage marked" shows. With a hidden difficulty, the player reads "Difficulty hidden", "Net score" and "Pass not shown". When the chronicle decides difficulties at the table, the panel says so before the roll. After it, "Net score" stands with "Compare it with the difficulty". Crits, and in homebrew dice failures at 0 and bestial below 0, show as always, because no difficulty changes them.
+**Feedback:** The count changes with each tick. After a reroll, the Willpower boxes change and "1 Willpower damage marked" shows. With a hidden difficulty, the player reads "Difficulty hidden", "Net score" and "Pass not shown". When the chronicle decides difficulties at the table, the panel says so before the roll. After it, "Net score" stands with "Compare it with the difficulty". Crits, and in homebrew dice failures at 0 and bestial below 0, show as always, because no difficulty changes them. In default V5, or with "Skulls subtract" off, bestial depends on failing, so a roll with a hunger 1 reads "Bestial if it fails".
 
 ## 3. Roll log
 
@@ -110,7 +110,3 @@ Serves DoD-1, DoD-3.
 - **Interaction:** the text below a tick changes with it. Saving asks first. The change counts from the next roll, a line in the roll log marks it, and every roll keeps the rules it was made with.
 - **Feedback:** players see "Off at this table" beside a rule that is off, with what counts in its place.
 - **When it goes wrong:** not saved keeps the ticks, says which rules still count and offers Try again. Offline, the rules can be read but not changed.
-
-## Open questions
-
-1. In default V5, or with "Skulls subtract" off, bestial depends on failing. When the difficulty is decided at the table, the app does not know if the roll failed. Proposal: a roll with a hunger 1 says "Bestial if it fails".
