@@ -123,12 +123,12 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 | ARCH-89 | One chronicle with 8 people for 4 hours | No error, no limit of a plan reached |
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
-- **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
+- **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. It reads and writes several tables, so that the database counts as used and is not paused. If it fails, the owner gets a mail.
 - **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy and the tray still open. Login says that it does not work now.
 
 ## 7. Choice of tools
 
-**Decided by the owner on 27 December 2026:** Vercel Hobby, Neon Free, Better Auth and Brevo, without buying a domain. The tables below are the comparison behind that choice.
+**Decided by the owner on 27 December 2026:** Vercel Hobby, Supabase Free, Better Auth and Brevo, without buying a domain. The owner already has accounts at Vercel and Supabase and wants to use them again. The tables below are the comparison behind that choice.
 
 Prices and limits were read on **27 December 2026** through a reading tool that sometimes serves a stored copy of a few hours to a few weeks old. Free plans can change at any time.
 
@@ -154,8 +154,8 @@ Prices and limits were read on **27 December 2026** through a reading tool that 
 
 | Option | Sleep and limits | Verdict |
 | --- | --- | --- |
-| Neon, Free | Projects are not paused for inactivity. Only the computing part sleeps, after 5 minutes, and the next request wakes it, typically within a few hundred milliseconds ([answer by Neon](https://neon.com/faqs/does-neon-pause-inactive-projects)). 100 compute hours, 1 GB and 5 GB traffic a month for each project ([pricing](https://neon.com/pricing.md)). At the smallest size that is 400 hours awake ([plans](https://neon.com/docs/introduction/plans.md)). When the hours or the traffic are used up, it stops until the next month ([usage](https://neon.com/docs/introduction/usage-metrics)). Frankfurt is available ([regions](https://neon.com/docs/introduction/regions)) | Fits, if open pages do not keep it awake for nothing |
-| Supabase, Free | Database, login and live updates in one. 500 MB, 200 live connections, 2 million live messages a month, 2 active projects ([pricing](https://supabase.com/pricing.md)). A project with low activity over 7 days is paused, and a person must press Resume. A few requests a day usually count as enough ([pausing](https://supabase.com/docs/guides/platform/free-project-pausing)) | Misses need 1. A daily visit by a job helps, but no page promises it |
+| Neon, Free | Projects are not paused for inactivity. Only the computing part sleeps, after 5 minutes, and the next request wakes it, typically within a few hundred milliseconds ([answer by Neon](https://neon.com/faqs/does-neon-pause-inactive-projects)). 100 compute hours, 1 GB and 5 GB traffic a month for each project ([pricing](https://neon.com/pricing.md)). At the smallest size that is 400 hours awake ([plans](https://neon.com/docs/introduction/plans.md)). When the hours or the traffic are used up, it stops until the next month ([usage](https://neon.com/docs/introduction/usage-metrics)). Frankfurt is available ([regions](https://neon.com/docs/introduction/regions)) | Not chosen. The way out if Supabase pauses |
+| Supabase, Free | Database, login and live updates in one. 500 MB, 200 live connections, 2 million live messages a month, 2 active projects ([pricing](https://supabase.com/pricing.md)). A project with low activity over 7 days is paused, and a person must press Resume. A few requests a day usually count as enough ([pausing](https://supabase.com/docs/guides/platform/free-project-pausing)) | **Chosen,** with a daily job against the pause. No page promises that this is enough, so ARCH-102 tests it |
 | Supabase, Pro | Never paused. From $25 a month ([pricing](https://supabase.com/pricing.md)) | Fits everything except the price |
 | Cloudflare D1, Free | 5 GB, 5 million rows read and 100,000 written a day. Beyond that, errors until midnight UTC ([pricing](https://developers.cloudflare.com/d1/platform/pricing/index.md)). The page names no pause for inactivity | Fits only with Cloudflare as host |
 | Firebase, Spark | 1 GiB, 50,000 reads and 20,000 writes a day. Its server functions need the paid plan ([pricing](https://firebase.google.com/pricing?hl=EN)) | Weak. Not made for data with many relations, and dice still need another host |
@@ -189,30 +189,31 @@ An own domain of the kind `.com` costs about $11 to $12 a year at the cheaper sh
 
 ### The choice
 
-**Vercel Hobby, Neon Free in Frankfurt, Better Auth, Brevo without an own domain, and pages that ask every 3 seconds.** Cost: nothing. The address of the app ends in `vercel.app`.
+**Vercel Hobby, Supabase Free as the database, Better Auth, Brevo without an own domain, and pages that ask every 3 seconds.** Cost: nothing. The address of the app ends in `vercel.app`.
 
 Reasons:
 
-1. It is the only free combination here where the database's maker says it does not pause and wakes by itself. A grader waits a moment instead of finding a stopped app.
+1. The owner has the accounts already and knows both services. The daily job of ARCH-91 lowers the risk of a pause.
 2. The database is ordinary Postgres and the login is a library. Both can move to another host.
 3. Passwords and data stay in one database, so deletion and download are simple.
-4. A 4 hour evening with 7 people makes about 34,000 requests, by our own count (7 people, one every 3 seconds). That is 3 percent of the month at the host, and 4 to 5 of the 400 hours at the database.
+4. A 4 hour evening with 7 people makes about 34,000 requests, by our own count (7 people, one every 3 seconds). That is 3 percent of the free requests of a month at the host.
 
 What it costs us:
 
 - Verification mails can land in spam, and then a new user is stuck until they look there. A domain can still be added later without changing the code.
-- Login, permissions and live updates are ours to build and test. Supabase brings more of this ready-made.
-- An open page that asks forever would use up the 400 hours in 17 days. ARCH-25 prevents that. The compute size is fixed at the smallest.
-- Free restore reaches back only 6 hours ([plans](https://neon.com/docs/introduction/plans.md)). See ARCH-Q3.
+- Login, permissions and live updates are ours to build and test. Supabase has its own, but its login does not know usernames, and permissions would then live in two places.
+- The database is paused after about a week of low activity, and then a person must press Resume. ARCH-91 and ARCH-102 are there to prevent and to test that. Supabase sends a mail about a week before a pause, and a paused project can be resumed for a year. No page promises that a daily visit is enough.
+- The free plan has no copies of the database that we could restore ([backups](https://supabase.com/docs/guides/platform/backups)). See ARCH-104.
 - The host may end free plans or unused accounts. The code must therefore also start on any ordinary Node server (ARCH-8).
 
-**Second choice:** Vercel with Supabase Free and a daily job that uses the database. Less to build, but the app can be found paused, and then a person must press Resume. With Supabase Pro this risk is gone, for $25 a month.
+**Way out:** if the check of ARCH-102 finds the database paused, the owner decides between Neon Free, which wakes by itself, and Supabase Pro for $25 a month. Both are ordinary Postgres, so only the address of the database changes (ARCH-7).
 
 **Must hold with this choice**
 
-- **ARCH-100.** Host and database run in the same part of Europe: Frankfurt.
+- **ARCH-100.** Host and database run in the same part of Europe: Frankfurt. The app gets a new, empty project at Vercel and at Supabase, in the owner's accounts. No data from another project is copied into it.
+- **ARCH-106.** The database can be reached only through our server. The public interface that Supabase opens for browsers is switched off, and a test shows that a request with the public key reads nothing.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, with the same daily job, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104.** A copy of the database is made before each change of its structure and once a week while people play. It is encrypted, not in the repository, and deleted after 30 days. [Open: ARCH-Q3]
