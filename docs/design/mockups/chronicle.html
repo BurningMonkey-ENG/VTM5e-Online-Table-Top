@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash over Harbour, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="chronicle.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<details class="mock-bar">
+  <summary>Mockup: show another state of this page</summary>
+  <p>Storyteller</p>
+  <div class="cluster"><button type="button" data-view="storyteller" aria-pressed="true">Storyteller</button><button type="button" data-view="new" aria-pressed="false">New, no players</button><button type="button" data-view="approved" aria-pressed="false">Just approved</button><button type="button" data-view="rule-saved" aria-pressed="false">Rule saved</button><button type="button" data-view="archived" aria-pressed="false">Archived</button></div>
+  <p>Player</p>
+  <div class="cluster"><button type="button" data-view="player" aria-pressed="false">Player, approved</button><button type="button" data-view="player-new" aria-pressed="false">Player, just joined</button><button type="button" data-view="player-waiting" aria-pressed="false">Player, waiting</button><button type="button" data-view="player-back" aria-pressed="false">Player, sent back</button><button type="button" data-view="player-archived" aria-pressed="false">Player, archived</button></div>
+  <p>When it goes wrong</p>
+  <div class="cluster"><button type="button" data-view="approve-gone" aria-pressed="false">Taken back meanwhile</button><button type="button" data-view="rule-failed" aria-pressed="false">Rule not saved</button><button type="button" data-view="slow" aria-pressed="false">Slow</button><button type="button" data-view="failed" aria-pressed="false">Page failed</button><button type="button" data-view="no-access" aria-pressed="false">No permission</button><button type="button" data-view="removed" aria-pressed="false">Player was removed</button><button type="button" data-view="st-offline" aria-pressed="false">Offline</button></div>
+  <p><a href="index.html">All mockups</a></p>
+</details>
+<header class="site-header" data-for="member">
+  <div class="site-bar">
+    <a class="brand" href="characters.html">V5 Table</a>
+    <nav class="site-nav" aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="site-account">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of lanternkeep"><span dir="auto">lanternkeep</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+    <button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu">
+      <svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+<dialog class="side-menu" id="menu" aria-label="Menu">
+  <div class="side-menu-body">
+    <button class="button" type="button" data-close>Close</button>
+    <nav aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav>
+    <div class="side-menu-foot">
+      <a class="text-link quiet" href="index.html#text-pages">Privacy policy</a>
+      <a class="text-link quiet name" href="account.html" aria-label="Account of lanternkeep"><span dir="auto">lanternkeep</span></a>
+      <a class="text-link strong" href="login.html">Log out</a>
+    </div>
+  </div>
+</dialog>
+
+<main class="page" id="content">
+<!-- State: Storyteller -->
+<div class="screen" id="storyteller" data-user="lanternkeep">
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Odile Marsh</bdi></a><br><span class="quiet">Malkavian, from tidewick. Sent today 19:40. 35 XP from earlier play</span></span><span class="actions"><button class="button" type="button" data-open="back-dialog" aria-label="Send back Odile Marsh">Send back</button><button class="button primary" type="button" data-open="approve-dialog" aria-label="Approve Odile Marsh">Approve</button></span></li><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button">Decline</button><button class="button primary" type="button">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2><a class="button" href="xp.html">Award XP</a></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove nightowl">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove marrow">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saffron">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove oldlamp">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saltwick">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="st-inv">Invite link</label><span class="input-row breaks"><input class="input" id="st-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="st-invh"><button class="button" type="button">Copy link</button></span><p class="hint" id="st-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="st-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="st-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="st-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="st-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: New, no players -->
+<div class="screen" id="new" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Low Water Court</h1><p class="quiet">You are the Storyteller. No players yet</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><div class="banner success" role="status"><div class="banner-body"><p>Your chronicle is ready. Send the link to your players next.</p></div></div><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="nw-inv">Invite link</label><span class="input-row breaks"><input class="input" id="nw-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="nw-invh"><button class="button primary" type="button">Copy link</button></span><p class="hint" id="nw-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Characters and players</h2></div>
+<div class="empty"><h3>Nobody is here yet</h3><p>Players appear once they open your link. Their characters wait here for your approval.</p></div>
+</section></div><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="nw-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="nw-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="nw-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="nw-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: Just approved -->
+<div class="screen" id="approved" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<div class="banner success" role="status"><div class="banner-body"><p>Approved. <bdi>Odile Marsh</bdi> can roll now, and tidewick sees it.</p></div></div><ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button">Decline</button><button class="button primary" type="button">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2><a class="button" href="xp.html">Award XP</a></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove nightowl">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove marrow">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saffron">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove oldlamp">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saltwick">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="ap-inv">Invite link</label><span class="input-row breaks"><input class="input" id="ap-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="ap-invh"><button class="button" type="button">Copy link</button></span><p class="hint" id="ap-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="ap-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="ap-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="ap-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="ap-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: Rule saved -->
+<div class="screen" id="rule-saved" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Odile Marsh</bdi></a><br><span class="quiet">Malkavian, from tidewick. Sent today 19:40. 35 XP from earlier play</span></span><span class="actions"><button class="button" type="button" data-open="back-dialog" aria-label="Send back Odile Marsh">Send back</button><button class="button primary" type="button" data-open="approve-dialog" aria-label="Approve Odile Marsh">Approve</button></span></li><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button">Decline</button><button class="button primary" type="button">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2><a class="button" href="xp.html">Award XP</a></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove nightowl">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove marrow">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saffron">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove oldlamp">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saltwick">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="rs-inv">Invite link</label><span class="input-row breaks"><input class="input" id="rs-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="rs-invh"><button class="button" type="button">Copy link</button></span><p class="hint" id="rs-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="rs-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="rs-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p><span class="save-note saved" role="status">Saved</span></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="rs-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="rs-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: Archived -->
+<div class="screen" id="archived" data-user="lanternkeep" hidden>
+<div class="banner"><div class="banner-body"><p>This chronicle is archived. You can read everything. Nobody can roll or change it.</p></div></div><div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller</p></div><span class="badge">Archived</span></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Characters and players</h2></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span>None</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span>None</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span>None</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span>None</span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span>None</span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section><p class="mock-note"><b>Note to the owner:</b> The rules do not say if an archived chronicle can be opened again. If it can, the button goes in the message at the top.</p>
+</div>
+
+<!-- State: Player, approved -->
+<div class="screen" id="player" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are a player. Storyteller: lanternkeep</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player" aria-current="page">Chronicle</a><a href="roll-log.html">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Your character</h2></div>
+<div class="panel raised stack"><div class="cluster"><h3><bdi>Eleanor Ashdown</bdi></h3><span class="badge approved">Approved</span></div><p>Hunger 2, 15 XP left. Trackers and rolls are on the sheet.</p><div class="actions"><a class="button primary" href="sheet.html">Open sheet and roll</a><a class="button" href="xp.html">Spend XP</a></div></div>
+</section><div class="columns"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2></div>
+<dl class="facts"><dt>Dice</dt><dd>Homebrew dice</dd><dt>Difficulty</dt><dd>You see it, and if you passed</dd><dt>Spending XP</dt><dd>Waits until the Storyteller accepts it</dd></dl><p class="quiet">Only the Storyteller changes these.</p>
+</section><section class="stack">
+<div class="section-head"><h2>Who is here</h2></div>
+<ul class="list"><li class="row"><span class="row-title"><bdi>lanternkeep</bdi></span><span>Storyteller</span></li><li class="row"><span class="row-title"><bdi>nightowl</bdi></span><span class="quiet">You</span></li><li class="row"><span class="row-title"><bdi>marrow</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saffron</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>oldlamp</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saltwick</bdi></span><span class="quiet">Player</span></li></ul>
+</section></div><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Leave</h2></div>
+<p>You can take your character with you as a draft. The Storyteller keeps a copy of an approved one.</p><div><button class="button danger" type="button" data-open="leave-dialog">Leave chronicle</button></div>
+</section>
+</div>
+
+<!-- State: Player, just joined -->
+<div class="screen" id="player-new" data-user="nightowl" hidden>
+<div class="banner success" role="status"><div class="banner-body"><p>You joined Ash over Harbour. Send a character next.</p></div></div><div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are a player. Storyteller: lanternkeep</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player" aria-current="page">Chronicle</a><a href="roll-log.html">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Your character</h2></div>
+<p>Choose a draft to send. The Storyteller approves it before you can roll with it here.</p><ul class="list"><li class="row"><span><span class="row-title"><bdi>Eleanor Ashdown</bdi></span><br><span class="quiet">Nosferatu. Every step is done</span></span><a class="button primary" href="#player-waiting">Send for approval</a></li><li class="row"><span><span class="row-title"><bdi>Ines Corvane</bdi></span><br><span class="quiet">Brujah. Skills and merits are not finished</span></span><a class="button" href="create.html">Finish it first</a></li></ul><div><a class="button" href="create.html">Create a new character</a></div>
+</section><div class="columns"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2></div>
+<dl class="facts"><dt>Dice</dt><dd>Homebrew dice</dd><dt>Difficulty</dt><dd>You see it, and if you passed</dd><dt>Spending XP</dt><dd>Waits until the Storyteller accepts it</dd></dl><p class="quiet">Only the Storyteller changes these.</p>
+</section><section class="stack">
+<div class="section-head"><h2>Who is here</h2></div>
+<ul class="list"><li class="row"><span class="row-title"><bdi>lanternkeep</bdi></span><span>Storyteller</span></li><li class="row"><span class="row-title"><bdi>nightowl</bdi></span><span class="quiet">You</span></li><li class="row"><span class="row-title"><bdi>marrow</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saffron</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>oldlamp</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saltwick</bdi></span><span class="quiet">Player</span></li></ul>
+</section></div><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Leave</h2></div>
+<p>You can take your character with you as a draft. The Storyteller keeps a copy of an approved one.</p><div><button class="button danger" type="button" data-open="leave-dialog">Leave chronicle</button></div>
+</section>
+</div>
+
+<!-- State: Player, waiting -->
+<div class="screen" id="player-waiting" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are a player. Storyteller: lanternkeep</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player" aria-current="page">Chronicle</a><a href="roll-log.html">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Your character</h2></div>
+<div class="panel raised stack"><div class="cluster"><h3><bdi>Eleanor Ashdown</bdi></h3><span class="badge">Waiting for approval</span></div><p>Sent today 19:40. The Storyteller looks at it next. Until then you can make practice rolls.</p><div class="actions"><a class="button" href="sheet.html">Open sheet</a><a class="button" href="#player-new">Take it back</a></div></div>
+</section><div class="columns"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2></div>
+<dl class="facts"><dt>Dice</dt><dd>Homebrew dice</dd><dt>Difficulty</dt><dd>You see it, and if you passed</dd><dt>Spending XP</dt><dd>Waits until the Storyteller accepts it</dd></dl><p class="quiet">Only the Storyteller changes these.</p>
+</section><section class="stack">
+<div class="section-head"><h2>Who is here</h2></div>
+<ul class="list"><li class="row"><span class="row-title"><bdi>lanternkeep</bdi></span><span>Storyteller</span></li><li class="row"><span class="row-title"><bdi>nightowl</bdi></span><span class="quiet">You</span></li><li class="row"><span class="row-title"><bdi>marrow</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saffron</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>oldlamp</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saltwick</bdi></span><span class="quiet">Player</span></li></ul>
+</section></div><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Leave</h2></div>
+<p>You can take your character with you as a draft. The Storyteller keeps a copy of an approved one.</p><div><button class="button danger" type="button" data-open="leave-dialog">Leave chronicle</button></div>
+</section>
+</div>
+
+<!-- State: Player, sent back -->
+<div class="screen" id="player-back" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are a player. Storyteller: lanternkeep</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player" aria-current="page">Chronicle</a><a href="roll-log.html">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Your character</h2></div>
+<div class="banner"><div class="banner-body"><p>lanternkeep sent this back: “Haven 3 is too much for a new arrival. Take 1, and tell me who your Mawla is.”</p></div></div><div class="panel raised stack"><div class="cluster"><h3><bdi>Eleanor Ashdown</bdi></h3><span class="badge draft">Draft</span></div><p>Change what the Storyteller asks for, then send it again.</p><div class="actions"><a class="button primary" href="create.html">Edit character</a><a class="button" href="#player-waiting">Send for approval</a></div></div>
+</section><div class="columns"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2></div>
+<dl class="facts"><dt>Dice</dt><dd>Homebrew dice</dd><dt>Difficulty</dt><dd>You see it, and if you passed</dd><dt>Spending XP</dt><dd>Waits until the Storyteller accepts it</dd></dl><p class="quiet">Only the Storyteller changes these.</p>
+</section><section class="stack">
+<div class="section-head"><h2>Who is here</h2></div>
+<ul class="list"><li class="row"><span class="row-title"><bdi>lanternkeep</bdi></span><span>Storyteller</span></li><li class="row"><span class="row-title"><bdi>nightowl</bdi></span><span class="quiet">You</span></li><li class="row"><span class="row-title"><bdi>marrow</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saffron</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>oldlamp</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saltwick</bdi></span><span class="quiet">Player</span></li></ul>
+</section></div><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Leave</h2></div>
+<p>You can take your character with you as a draft. The Storyteller keeps a copy of an approved one.</p><div><button class="button danger" type="button" data-open="leave-dialog">Leave chronicle</button></div>
+</section>
+</div>
+
+<!-- State: Player, archived -->
+<div class="screen" id="player-archived" data-user="nightowl" hidden>
+<div class="banner"><div class="banner-body"><p>lanternkeep archived this chronicle. You can read everything. Nobody can roll or change it.</p></div></div><div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are a player. Storyteller: lanternkeep</p></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player" aria-current="page">Chronicle</a><a href="roll-log.html">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Your character</h2></div>
+<div class="panel raised stack"><div class="cluster"><h3><bdi>Eleanor Ashdown</bdi></h3><span class="badge approved">Approved</span></div><p>To read only.</p><div class="actions"><a class="button" href="sheet.html">Open sheet</a></div></div>
+</section><div class="columns"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2></div>
+<dl class="facts"><dt>Dice</dt><dd>Homebrew dice</dd><dt>Difficulty</dt><dd>You see it, and if you passed</dd><dt>Spending XP</dt><dd>Waits until the Storyteller accepts it</dd></dl><p class="quiet">Only the Storyteller changes these.</p>
+</section><section class="stack">
+<div class="section-head"><h2>Who is here</h2></div>
+<ul class="list"><li class="row"><span class="row-title"><bdi>lanternkeep</bdi></span><span>Storyteller</span></li><li class="row"><span class="row-title"><bdi>nightowl</bdi></span><span class="quiet">You</span></li><li class="row"><span class="row-title"><bdi>marrow</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saffron</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>oldlamp</bdi></span><span class="quiet">Player</span></li><li class="row"><span class="row-title"><bdi>saltwick</bdi></span><span class="quiet">Player</span></li></ul>
+</section></div><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li></ul>
+</section><section class="stack">
+<div class="section-head"><h2>Leave</h2></div>
+<p>You can take your character with you as a draft. The Storyteller keeps a copy of an approved one.</p><div><button class="button danger" type="button" data-open="leave-dialog">Leave chronicle</button></div>
+</section>
+</div>
+
+<!-- State: Taken back meanwhile -->
+<div class="screen" id="approve-gone" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<div class="banner error" role="alert"><div class="banner-body"><p>Not approved. tidewick took <bdi>Odile Marsh</bdi> back a moment ago.</p><a class="button" href="#storyteller">Refresh list</a></div></div><ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Odile Marsh</bdi></a><br><span class="quiet">Malkavian, from tidewick. Sent today 19:40. 35 XP from earlier play</span></span><span class="actions"><button class="button" type="button" data-open="back-dialog" aria-label="Send back Odile Marsh">Send back</button><button class="button primary" type="button" data-open="approve-dialog" aria-label="Approve Odile Marsh">Approve</button></span></li><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button">Decline</button><button class="button primary" type="button">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2><a class="button" href="xp.html">Award XP</a></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove nightowl">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove marrow">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saffron">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove oldlamp">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saltwick">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="ag-inv">Invite link</label><span class="input-row breaks"><input class="input" id="ag-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="ag-invh"><button class="button" type="button">Copy link</button></span><p class="hint" id="ag-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="ag-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="ag-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="ag-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="ag-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: Rule not saved -->
+<div class="screen" id="rule-failed" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Odile Marsh</bdi></a><br><span class="quiet">Malkavian, from tidewick. Sent today 19:40. 35 XP from earlier play</span></span><span class="actions"><button class="button" type="button" data-open="back-dialog" aria-label="Send back Odile Marsh">Send back</button><button class="button primary" type="button" data-open="approve-dialog" aria-label="Approve Odile Marsh">Approve</button></span></li><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button">Decline</button><button class="button primary" type="button">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2><a class="button" href="xp.html">Award XP</a></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove nightowl">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove marrow">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saffron">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove oldlamp">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="text-link" type="button" data-open="remove-dialog" aria-label="Remove saltwick">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<div class="field"><label for="rf-inv">Invite link</label><span class="input-row breaks"><input class="input" id="rf-inv" readonly value="https://v5table.example/join/amber-tide-41" aria-describedby="rf-invh"><button class="button" type="button">Copy link</button></span><p class="hint" id="rf-invh">Works until 10 January. Everyone with the link can join, so send it only to your players.</p></div><div class="actions"><button class="button" type="button" data-open="newlink-dialog">Make a new link</button><button class="button" type="button">Turn off</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><div class="banner error" role="alert"><div class="banner-body"><p>The dice rule was not saved. The chronicle still uses homebrew dice.</p><button class="button" type="button">Try again</button></div></div><label class="check"><input type="radio" name="rf-dice" checked> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="rf-dice"> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="rf-dif" checked> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="rf-dif"> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" data-open="archive-dialog">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button danger" type="button" data-open="delete-dialog">Delete chronicle</button></div></div></div>
+</section>
+</div>
+
+<!-- State: Slow -->
+<div class="screen" id="slow" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1></div></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><div class="stack" aria-busy="true"><p class="sr-only" role="status">Loading</p><span class="skeleton title-line"></span><span class="skeleton"></span><span class="skeleton short"></span><span class="skeleton block"></span><span class="skeleton block"></span></div><div class="banner"><div class="banner-body"><p>This takes longer than usual.</p><a class="button" href="#storyteller">Try again</a></div></div>
+</div>
+
+<!-- State: Page failed -->
+<div class="screen" id="failed" data-user="lanternkeep" hidden>
+<div class="page-head"><div class="stack tight"><h1>Chronicle</h1></div></div><div class="banner error" role="alert"><div class="banner-body"><p>This chronicle did not load. Nothing is lost.</p><a class="button" href="#storyteller">Try again</a></div></div>
+</div>
+
+<!-- State: No permission -->
+<div class="screen" id="no-access" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>No access</h1></div></div><div class="banner error" role="alert"><div class="banner-body"><p>You cannot open this page. It belongs to a chronicle you are not in, or it no longer exists.</p><a class="button" href="chronicles.html">Go to my chronicles</a></div></div>
+</div>
+
+<!-- State: Player was removed -->
+<div class="screen" id="removed" data-user="nightowl" hidden>
+<div class="page-head"><div class="stack tight"><h1>You are no longer in Ash over Harbour</h1></div></div><p>The Storyteller removed you. You keep <bdi>Eleanor Ashdown</bdi> as a draft.</p><div><a class="button primary" href="characters.html">Go to my characters</a></div>
+</div>
+
+<!-- State: Offline -->
+<div class="screen" id="st-offline" data-user="lanternkeep" hidden>
+<div class="banner offline" role="status"><div class="banner-body"><p>You are offline. You can read this page. Saving works again once you are back.</p></div></div><div class="page-head"><div class="stack tight"><h1>Ash over Harbour</h1><p class="quiet">You are the Storyteller. 5 players, 4 approved characters</p></div><a class="button" href="dashboard.html">Open dashboard</a></div><nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html" aria-current="page">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav><section class="stack">
+<div class="section-head"><h2>Waiting for you</h2></div>
+<ul class="list"><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Odile Marsh</bdi></a><br><span class="quiet">Malkavian, from tidewick. Sent today 19:40. 35 XP from earlier play</span></span><span class="actions"><button class="button" type="button" aria-disabled="true">Send back</button><button class="button" type="button" aria-disabled="true">Approve</button></span></li><li class="row"><span><a class="row-title" href="sheet.html"><bdi>Tomas Reyl</bdi></a><br><span class="quiet">marrow wants to buy Brawl 3 for 9 XP. 12 XP left</span></span><span class="actions"><button class="button" type="button" aria-disabled="true">Decline</button><button class="button" type="button" aria-disabled="true">Accept</button></span></li><li class="row"><span><span class="row-title"><bdi>Wren Halloway</bdi></span><br><span class="quiet">quietus left the chronicle yesterday. You keep a copy of the sheet as it was.</span></span><span class="actions"><a class="button" href="sheet.html">Open copy</a><button class="button" type="button">Got it</button></span></li></ul>
+</section><div class="columns with-aside"><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Characters and players</h2></div>
+<table class="table" role="table"><caption class="sr-only">Characters and players in Ash over Harbour</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Character</th><th role="columnheader" scope="col">Clan</th><th role="columnheader" scope="col">Player</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Action</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Eleanor Ashdown</bdi></a></th><td role="cell" data-label="Clan"><span>Nosferatu</span></td><td role="cell" data-label="Player"><span><bdi>nightowl</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="button" type="button" aria-disabled="true">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Tomas Reyl</bdi></a></th><td role="cell" data-label="Clan"><span>Brujah</span></td><td role="cell" data-label="Player"><span><bdi>marrow</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="button" type="button" aria-disabled="true">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>ليلى</bdi></a></th><td role="cell" data-label="Clan"><span>Toreador</span></td><td role="cell" data-label="Player"><span><bdi>saffron</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="button" type="button" aria-disabled="true">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row"><a href="sheet.html"><bdi>Mina Voss</bdi></a></th><td role="cell" data-label="Clan"><span>Ventrue</span></td><td role="cell" data-label="Player"><span><bdi>oldlamp</bdi></span></td><td role="cell" data-label="Status"><span><span class="badge approved">Approved</span></span></td><td role="cell" data-label="Action"><span><button class="button" type="button" aria-disabled="true">Remove player</button></span></td></tr>
+<tr role="row"><th role="rowheader" scope="row">No character yet</th><td role="cell" data-label="Clan"><span>None</span></td><td role="cell" data-label="Player"><span><bdi>saltwick</bdi></span></td><td role="cell" data-label="Status"><span>None</span></td><td role="cell" data-label="Action"><span><button class="button" type="button" aria-disabled="true">Remove player</button></span></td></tr>
+</tbody></table>
+</section><section class="stack">
+<div class="section-head"><h2>Invite players</h2></div>
+<p class="quiet">You need a connection to make or copy a link.</p><div class="actions"><button class="button" type="button" aria-disabled="true">Copy link</button><button class="button" type="button" aria-disabled="true">Make a new link</button></div>
+</section><section class="stack">
+<div class="section-head"><h2>Shared notes</h2></div>
+<ul class="list"><li><a class="row" href="notes.html"><span><span class="row-title">Who we met at the chapel</span><br><span class="quiet">Eleanor Ashdown, 13 December</span></span><span class="small">Everyone in the chronicle</span></a></li><li><a class="row" href="notes.html"><span><span class="row-title">What Eleanor wants from the harbour master</span><br><span class="quiet">Eleanor Ashdown, 14 December</span></span><span class="small">Only you and nightowl</span></a></li></ul>
+</section></div><div class="stack loose"><section class="stack">
+<div class="section-head"><h2>Rules at this table</h2><span class="quiet">Each change is saved at once</span></div>
+<div class="stack loose">
+<fieldset class="plain-set stack tight"><legend class="label">Dice</legend><label class="check"><input type="radio" name="of-dice" checked disabled> <span>Homebrew dice</span></label><label class="check"><input type="radio" name="of-dice" disabled> <span>Default V5 dice</span></label><p class="small quiet">Counts from the next roll. Older rolls keep their result.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Difficulty</legend><label class="check"><input type="radio" name="of-dif" checked disabled> <span>Players see the difficulty and if they passed</span></label><label class="check"><input type="radio" name="of-dif" disabled> <span>Players see only that there is a difficulty</span></label><p class="small quiet">You always see both. You can change it for a single roll in the roll log.</p></fieldset>
+<fieldset class="plain-set stack tight"><legend class="label">Spending XP</legend><label class="check"><input type="checkbox" checked disabled> <span>Ask me before a player spends XP</span></label><p class="small quiet">A spend then waits here until you accept it. The XP is held meanwhile.</p></fieldset>
+</div>
+</section></div></div><section class="stack">
+<div class="section-head"><h2>End this chronicle</h2></div>
+<div class="columns"><div class="stack tight"><h3>Archive</h3><p>Everything stays, but only to read. Nobody can roll or change a sheet.</p><div><button class="button" type="button" aria-disabled="true">Archive chronicle</button></div></div><div class="stack tight"><h3>Delete</h3><p>The roll log, homebrew list and map are gone for good. Players keep their characters as drafts.</p><div><button class="button" type="button" aria-disabled="true">Delete chronicle</button></div></div></div>
+</section>
+</div>
+</main>
+
+<dialog class="dialog" id="approve-dialog" aria-labelledby="approve-dialog-t"><div class="dialog-body">
+  <h2 id="approve-dialog-t">Approve Odile Marsh?</h2>
+  <ul class="bullets"><li>35 XP from earlier play count from now on.</li><li>Dots lock. They change through XP, or by you.</li><li>tidewick can roll in this chronicle.</li></ul>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Not yet</button><a class="button primary" href="#approved">Approve</a></div>
+</div></dialog>
+<dialog class="dialog" id="back-dialog" aria-labelledby="back-dialog-t"><div class="dialog-body">
+  <h2 id="back-dialog-t">Send Odile Marsh back?</h2>
+  <p>It becomes a draft again. tidewick can change it and send it once more.</p><div class="field"><label for="back-why">What should change?</label><textarea class="input" id="back-why" dir="auto" aria-describedby="back-whyh"></textarea><p class="hint" id="back-whyh">tidewick reads this.</p></div>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Cancel</button><button class="button primary" type="button" data-close>Send back</button></div>
+</div></dialog>
+<dialog class="dialog" id="newlink-dialog" aria-labelledby="newlink-dialog-t"><div class="dialog-body">
+  <h2 id="newlink-dialog-t">Make a new link?</h2>
+  <p>The old link stops working at once. People who joined stay.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Keep the old link</button><button class="button primary" type="button" data-close>Make a new link</button></div>
+</div></dialog>
+<dialog class="dialog" id="remove-dialog" aria-labelledby="remove-dialog-t"><div class="dialog-body">
+  <h2 id="remove-dialog-t">Remove nightowl?</h2>
+  <p>They keep <bdi>Eleanor Ashdown</bdi> as a draft. You keep a copy of the sheet as it is now.</p><p>An invite link that still works lets them back in.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Keep player</button><button class="button danger" type="button" data-close>Remove player</button></div>
+</div></dialog>
+<dialog class="dialog" id="archive-dialog" aria-labelledby="archive-dialog-t"><div class="dialog-body">
+  <h2 id="archive-dialog-t">Archive Ash over Harbour?</h2>
+  <p>Players can still read everything. Nobody can roll, spend XP or change a sheet.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Keep playing</button><a class="button primary" href="#archived">Archive chronicle</a></div>
+</div></dialog>
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-dialog-t"><div class="dialog-body">
+  <h2 id="delete-dialog-t">Delete Ash over Harbour?</h2>
+  <p>This cannot be undone.</p><ul class="bullets"><li>Gone: the roll log, homebrew list, map and your notes.</li><li>Players keep their characters as drafts.</li></ul><div class="field"><label for="del-name">Type the name of the chronicle to confirm</label><input class="input" id="del-name" type="text" dir="auto" value="" aria-describedby="del-nameh"><p class="hint" id="del-nameh">Ash over Harbour</p></div>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Keep chronicle</button><a class="button danger" href="chronicles.html">Delete chronicle</a></div>
+</div></dialog>
+<dialog class="dialog" id="leave-dialog" aria-labelledby="leave-dialog-t"><div class="dialog-body">
+  <h2 id="leave-dialog-t">Leave Ash over Harbour?</h2>
+  <p>You keep a draft of <bdi>Eleanor Ashdown</bdi>. The Storyteller keeps a copy of the sheet as it is now, and gets a notice.</p><p>Notes you did not share go with you.</p>
+  <div class="dialog-actions"><button class="button" type="button" data-close autofocus>Stay</button><a class="button danger" href="chronicles.html">Leave chronicle</a></div>
+</div></dialog>
+
+<footer class="site-footer">
+  <img src="dark-pack-logo.png" alt="Dark Pack" width="96">
+  <div class="stack tight">
+    <p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+    <nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav>
+  </div>
+</footer>
+<script src="shared.js"></script>
+<script>
+// For the mockup only: shows one state at a time. The address keeps the state, so index.html can link to it.
+const views = [...document.querySelectorAll(".screen")];
+const picks = [...document.querySelectorAll("[data-view]")];
+function show(id) {
+  const next = views.find((view) => view.id === id) ?? views[0];
+  document.querySelector("dialog[open]")?.close();
+  for (const view of views) view.hidden = view !== next;
+  for (const pick of picks) pick.setAttribute("aria-pressed", pick.dataset.view === next.id);
+  for (const part of document.querySelectorAll("[data-for]")) part.hidden = part.dataset.for !== (next.dataset.user ? "member" : "visitor");
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + next.dataset.user);
+    name.firstElementChild.textContent = next.dataset.user;
+  }
+}
+for (const pick of picks) pick.addEventListener("click", () => { history.replaceState(null, "", "#" + pick.dataset.view); show(pick.dataset.view); });
+addEventListener("hashchange", () => { if (views.some((view) => "#" + view.id === location.hash)) { show(location.hash.slice(1)); scrollTo(0, 0); } });
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in, V5 Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze:wght@700&display=swap">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="chronicle.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<details class="mock-bar">
+  <summary>Mockup: show another state of this page</summary>
+  <p>Steps</p>
+  <div class="cluster"><button type="button" data-view="log-in" aria-pressed="true">Log in</button><button type="button" data-view="sign-up" aria-pressed="false">Sign up</button><button type="button" data-view="check-email" aria-pressed="false">Check your email</button><button type="button" data-view="sent-again" aria-pressed="false">Email sent again</button><button type="button" data-view="verified" aria-pressed="false">Email verified</button><button type="button" data-view="reset" aria-pressed="false">Reset password</button><button type="button" data-view="reset-sent" aria-pressed="false">Reset link sent</button><button type="button" data-view="new-password" aria-pressed="false">Choose a new password</button><button type="button" data-view="password-saved" aria-pressed="false">Password saved</button></div>
+  <p>When it goes wrong</p>
+  <div class="cluster"><button type="button" data-view="login-wrong" aria-pressed="false">Wrong password</button><button type="button" data-view="login-unverified" aria-pressed="false">Email not verified</button><button type="button" data-view="login-many" aria-pressed="false">Too many tries</button><button type="button" data-view="login-slow" aria-pressed="false">Slow</button><button type="button" data-view="login-failed" aria-pressed="false">No answer</button><button type="button" data-view="sign-up-wrong" aria-pressed="false">Sign-up errors</button><button type="button" data-view="link-expired" aria-pressed="false">Link expired or used</button><button type="button" data-view="login-offline" aria-pressed="false">Offline</button></div>
+  <p><a href="index.html">All mockups</a></p>
+</details>
+<header class="site-header" data-for="visitor"><div class="site-bar">
+  <a class="brand" href="login.html">V5 Table</a>
+  <div class="site-visitor"><a class="text-link" href="dice-tray.html">Dice tray</a><a class="button" href="login.html">Log in</a></div>
+</div></header>
+
+<main class="page" id="content">
+<!-- State: Log in -->
+<div class="screen" id="log-in">
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="field"><label for="l-name">Username or email</label><input class="input" id="l-name" type="text" dir="auto" value="" autocomplete="username"></div>
+<div class="field"><label for="l-pw">Password</label><span class="input-row"><input class="input" id="l-pw" type="password" value="" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<a class="button primary wide" href="characters.html">Log in</a>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Sign up -->
+<div class="screen" id="sign-up" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in">Log in</a><a href="#sign-up" aria-current="page">Sign up</a></nav>
+<form class="stack">
+<h2>Sign up</h2>
+<div class="field"><label for="s-name">Username</label><input class="input" id="s-name" type="text" dir="auto" value="" aria-describedby="s-nameh" autocomplete="username"><p class="hint" id="s-nameh">Other people see this name. It does not have to be your own.</p></div>
+<div class="field"><label for="s-mail">Email</label><input class="input" id="s-mail" type="email" value="" aria-describedby="s-mailh" autocomplete="email"><p class="hint" id="s-mailh">For login, verifying, a new password and deleting your account. Nobody else sees it.</p></div>
+<div class="field"><label for="s-pw">Password</label><span class="input-row"><input class="input" id="s-pw" type="password" value="" aria-describedby="s-pwh" autocomplete="new-password"><button class="button" type="button" aria-label="Show password">Show</button></span><p class="hint" id="s-pwh">At least 10 characters.</p></div>
+<div><label class="check"><input type="checkbox"> <span>I am 16 or older</span></label>
+<label class="check"><input type="checkbox"> <span>Keep me logged in</span></label></div>
+<a class="button primary wide" href="#check-email">Sign up</a>
+<p class="small quiet">The <a href="index.html#text-pages">privacy policy</a> says what we keep, why and for how long.</p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Check your email -->
+<div class="screen" id="check-email" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Check your email</h1></div></div><p>We sent a link to <b>moth@mail.example</b>. Open it to verify the address. The link works for 24 hours.</p><p>Nothing there? Look in the spam folder first.</p><div class="actions"><a class="button" href="#sent-again">Send it again</a><a class="button" href="#sign-up">Use another address</a></div><p class="quiet">You can close this page. <a href="#verified">Mockup: open the link</a></p></div>
+</div>
+
+<!-- State: Email sent again -->
+<div class="screen" id="sent-again" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Check your email</h1></div></div><div class="banner success" role="status"><div class="banner-body"><p>Sent again. Only the newest link works.</p></div></div><p>We sent a link to <b>moth@mail.example</b>.</p><div class="actions"><button class="button" type="button" aria-disabled="true" aria-describedby="again-why">Send it again</button><a class="button" href="#sign-up">Use another address</a></div><p class="quiet" id="again-why">You can send it once more in 58 seconds.</p></div>
+</div>
+
+<!-- State: Email verified -->
+<div class="screen" id="verified" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Your email is verified</h1></div></div><p>You can log in now.</p><a class="button primary" href="#log-in">Log in</a></div>
+</div>
+
+<!-- State: Reset password -->
+<div class="screen" id="reset" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Reset your password</h1></div></div><p>We send you a link to choose a new one.</p><form class="stack"><div class="field"><label for="r-mail">Email of your account</label><input class="input" id="r-mail" type="email" value="" autocomplete="email"></div><div class="actions"><a class="button primary" href="#reset-sent">Send the link</a><a class="button" href="#log-in">Back to log in</a></div></form></div>
+</div>
+
+<!-- State: Reset link sent -->
+<div class="screen" id="reset-sent" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Check your email</h1></div></div><p>If <b>moth@mail.example</b> belongs to an account, a link is on its way. It works for 1 hour.</p><div class="actions"><button class="button" type="button">Send it again</button><a class="button" href="#log-in">Back to log in</a></div><p class="quiet"><a href="#new-password">Mockup: open the link</a></p></div>
+</div>
+
+<!-- State: Choose a new password -->
+<div class="screen" id="new-password" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>Choose a new password</h1></div></div><form class="stack"><div class="field"><label for="n-pw">New password</label><span class="input-row"><input class="input" id="n-pw" type="password" value="" aria-describedby="n-pwh" autocomplete="new-password"><button class="button" type="button" aria-label="Show new password">Show</button></span><p class="hint" id="n-pwh">At least 10 characters.</p></div><a class="button primary" href="#password-saved">Save new password</a></form></div>
+</div>
+
+<!-- State: Password saved -->
+<div class="screen" id="password-saved" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<div class="banner success" role="status"><div class="banner-body"><p>Your new password is saved. Log in with it.</p></div></div><nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="field"><label for="ps-name">Username or email</label><input class="input" id="ps-name" type="text" dir="auto" value="" autocomplete="username"></div>
+<div class="field"><label for="ps-pw">Password</label><span class="input-row"><input class="input" id="ps-pw" type="password" value="" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<a class="button primary wide" href="characters.html">Log in</a>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Wrong password -->
+<div class="screen" id="login-wrong" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="banner error" role="alert"><div class="banner-body"><p>The username or password is not right. Check both, or reset your password.</p></div></div><div class="field"><label for="w-name">Username or email</label><input class="input" id="w-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
+<div class="field"><label for="w-pw">Password</label><span class="input-row"><input class="input" id="w-pw" type="password" value="example" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<a class="button primary wide" href="characters.html">Log in</a>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Email not verified -->
+<div class="screen" id="login-unverified" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="banner error" role="alert"><div class="banner-body"><p>Verify your email first. The link is in the email we sent you.</p><a class="button" href="#sent-again">Send a new link</a></div></div><div class="field"><label for="u-name">Username or email</label><input class="input" id="u-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
+<div class="field"><label for="u-pw">Password</label><span class="input-row"><input class="input" id="u-pw" type="password" value="example" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<a class="button primary wide" href="characters.html">Log in</a>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Too many tries -->
+<div class="screen" id="login-many" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="banner error" role="alert"><div class="banner-body"><p>Too many tries. Wait 15 minutes, or reset your password.</p></div></div><div class="field"><label for="m-name">Username or email</label><input class="input" id="m-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
+<div class="field"><label for="m-pw">Password</label><span class="input-row"><input class="input" id="m-pw" type="password" value="example" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<button class="button wide" type="button" aria-disabled="true">Log in</button>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Slow -->
+<div class="screen" id="login-slow" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="field"><label for="sl-name">Username or email</label><input class="input" id="sl-name" type="text" dir="auto" value="moth" disabled autocomplete="username"></div>
+<div class="field"><label for="sl-pw">Password</label><span class="input-row"><input class="input" id="sl-pw" type="password" value="example" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" disabled>Show</button></span></div>
+<div><label class="check"><input type="checkbox" disabled> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<button class="button primary wide" type="button" aria-disabled="true" aria-busy="true">Logging in</button>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form><div class="banner"><div class="banner-body"><p>This takes longer than usual. You can wait, or try again.</p><a class="button" href="#log-in">Try again</a></div></div>
+</div>
+</div>
+</div>
+
+<!-- State: No answer -->
+<div class="screen" id="login-failed" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="banner error" role="alert"><div class="banner-body"><p>You are not logged in. The server did not answer. Try again.</p></div></div><div class="field"><label for="f-name">Username or email</label><input class="input" id="f-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
+<div class="field"><label for="f-pw">Password</label><span class="input-row"><input class="input" id="f-pw" type="password" value="example" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
+<div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<a class="button primary wide" href="characters.html">Log in</a>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Sign-up errors -->
+<div class="screen" id="sign-up-wrong" hidden>
+<div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<div class="banner error" role="alert"><div class="banner-body"><p>You have no account yet. 4 things below need a change.</p></div></div><nav class="tabs" aria-label="Log in or sign up"><a href="#log-in">Log in</a><a href="#sign-up" aria-current="page">Sign up</a></nav>
+<form class="stack">
+<h2>Sign up</h2>
+<div class="field"><label for="e-name">Username</label><input class="input" id="e-name" type="text" dir="auto" value="nightowl" aria-describedby="e-nameh e-namee" aria-invalid="true" autocomplete="username"><p class="hint" id="e-nameh">Other people see this name. It does not have to be your own.</p><p class="field-error" id="e-namee">This username is taken. Try another one.</p></div>
+<div class="field"><label for="e-mail">Email</label><input class="input" id="e-mail" type="email" value="moth.example" aria-describedby="e-mailh e-maile" aria-invalid="true" autocomplete="email"><p class="hint" id="e-mailh">For login, verifying, a new password and deleting your account. Nobody else sees it.</p><p class="field-error" id="e-maile">Enter an email address with an @.</p></div>
+<div class="field"><label for="e-pw">Password</label><span class="input-row"><input class="input" id="e-pw" type="password" value="secret" aria-describedby="e-pwh e-pwe" aria-invalid="true" autocomplete="new-password"><button class="button" type="button" aria-label="Show password">Show</button></span><p class="hint" id="e-pwh">At least 10 characters.</p><p class="field-error" id="e-pwe">Add 4 more characters.</p></div>
+<div><label class="check"><input type="checkbox" aria-invalid="true" aria-describedby="e-age"> <span>I am 16 or older</span></label><p class="field-error" id="e-age">Confirm this to sign up. The app is for people of 16 and older.</p>
+<label class="check"><input type="checkbox"> <span>Keep me logged in</span></label></div>
+<a class="button primary wide" href="#check-email">Sign up</a>
+<p class="small quiet">The <a href="index.html#text-pages">privacy policy</a> says what we keep, why and for how long.</p>
+</form>
+</div>
+</div>
+</div>
+
+<!-- State: Link expired or used -->
+<div class="screen" id="link-expired" hidden>
+<div class="stack form"><div class="page-head"><div class="stack tight"><h1>This link does not work any more</h1></div></div><p>It is too old, or it was used before. Nothing changed in your account.</p><div class="actions"><a class="button primary" href="#sent-again">Send a new link</a><a class="button" href="#log-in">Log in</a></div></div>
+</div>
+
+<!-- State: Offline -->
+<div class="screen" id="login-offline" hidden>
+<div class="banner offline" role="status"><div class="banner-body"><p>You are offline. Login and sign-up work again once you are back.</p></div></div><div class="front">
+<div class="stack try">
+<h1>V5 Table</h1>
+<p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
+<div class="dice-line" aria-hidden="true"><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></div>
+<p>Only want to roll? You need no account for that.</p>
+<p><a class="button" href="dice-tray.html">Open the dice tray</a></p>
+</div>
+<div class="stack">
+<nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
+<form class="stack">
+<h2>Log in</h2>
+<div class="field"><label for="o-name">Username or email</label><input class="input" id="o-name" type="text" dir="auto" value="" disabled autocomplete="username"></div>
+<div class="field"><label for="o-pw">Password</label><span class="input-row"><input class="input" id="o-pw" type="password" value="" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" disabled>Show</button></span></div>
+<div><label class="check"><input type="checkbox" disabled> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
+<button class="button wide" type="button" aria-disabled="true">Log in</button>
+<p><a class="text-link" href="#reset">Forgot your password?</a></p>
+</form>
+</div>
+</div>
+</div>
+</main>
+
+
+
+<footer class="site-footer">
+  <img src="dark-pack-logo.png" alt="Dark Pack" width="96">
+  <div class="stack tight">
+    <p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p>
+    <nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav>
+  </div>
+</footer>
+<script src="shared.js"></script>
+<script>
+// For the mockup only: shows one state at a time. The address keeps the state, so index.html can link to it.
+const views = [...document.querySelectorAll(".screen")];
+const picks = [...document.querySelectorAll("[data-view]")];
+function show(id) {
+  const next = views.find((view) => view.id === id) ?? views[0];
+  document.querySelector("dialog[open]")?.close();
+  for (const view of views) view.hidden = view !== next;
+  for (const pick of picks) pick.setAttribute("aria-pressed", pick.dataset.view === next.id);
+  for (const part of document.querySelectorAll("[data-for]")) part.hidden = part.dataset.for !== (next.dataset.user ? "member" : "visitor");
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + next.dataset.user);
+    name.firstElementChild.textContent = next.dataset.user;
+  }
+}
+for (const pick of picks) pick.addEventListener("click", () => { history.replaceState(null, "", "#" + pick.dataset.view); show(pick.dataset.view); });
+addEventListener("hashchange", () => { if (views.some((view) => "#" + view.id === location.hash)) { show(location.hash.slice(1)); scrollTo(0, 0); } });
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
