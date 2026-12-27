@@ -98,6 +98,8 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 
 /* Notes: people wrote these, so line breaks stay. */
 .note-text { white-space: pre-line; }
+.note-nav, .note-flip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.note-nav { justify-content: space-between; max-width: 44rem; }
 .readers { display: grid; gap: var(--s2); border: 0; margin: 0; padding: 0; }
 .readers legend { margin-bottom: var(--s2); padding: 0; }
 .readers .check { align-items: start; padding: var(--s2); border: var(--border) solid var(--edge); }

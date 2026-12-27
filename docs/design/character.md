@@ -106,7 +106,8 @@ Serves DoD-11.
   - No chronicle: only "Only me" can be chosen, and the page says why.
   - Failed: not saved also means not shared.
   - Two versions: keep one, or both.
-- **Reading someone's note** (`#reading`): title, writer, date, who can read it, text, Back. If sharing stopped, the page says "No longer shared".
+- **An open note:** "Back to notes" and "Previous" and "Next" stand above it, with its place, such as "2 of 3". The order is that of the list. At the first and last note, that button is dashed. While a note is being edited, only Save and Cancel leave it.
+- **Reading someone's note** (`#reading`): the same buttons, for the notes that this reader may open. Then title, writer, date, who can read it, text. If sharing stopped, the page says "No longer shared".
 - **Order of importance:** the sheet's head, then title, date, who can read it. In the form: text, readers, Save.
 - **Interaction, against sharing by accident:**
   1. Every new note starts at "Only me". The last choice is never remembered.
@@ -114,4 +115,4 @@ Serves DoD-11.
   3. The Save button says who gets it: "Save and share with 6 others".
   4. Sharing with more people asks again, with their names.
   5. Notes do not save while typing, so nobody reads half a sentence.
-- **Feedback:** each note carries its readers in words. Stop sharing warns that people may have read it already.
+- **Feedback:** each note carries its readers in words. "Change who can read it" opens the same three choices as a new note, and says that people may have read it already.
