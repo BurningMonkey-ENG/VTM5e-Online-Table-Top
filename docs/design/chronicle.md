@@ -61,10 +61,12 @@ Serves DoD-13.
 
 - **Flow:** add an entry, edit it, or retire it. If a player picks an entry just after it was retired, it is not added and their other choices stay.
 - **Order:** name, kind, dots, what it does, who has it, status. Retired entries last.
-- **Dice:** a stepper from -5 to +5, starting at 0, and a separate field "When it applies". Players tick the entry when it fits.
+- **Range of dots:** the Storyteller sets the lowest and the highest number of dots, from 1 to 5. The form then shows one line for each number of dots: what it gives, and its dice. For example, Harbour Paths from 1 to 3 dots gives +1, +2 or +3 dice at the docks.
+- **What counts:** only the line for the dots on the sheet. Lines are not added up. Someone who takes the entry starts at the lowest number and pays for all those dots.
+- **Dice:** a stepper from -5 to +5 for each line, starting at 0, and one field "When it applies". Players tick the entry when it fits.
 - **Interaction:** one form for adding and editing. It asks for the writer's own words, never book text. Retiring asks first and names the sheets that keep it. Players see no buttons.
 - **Feedback:** a name that exists already is named below its field.
-- **When it goes wrong:** slow and failed offer Try again. If saving failed, the form keeps what was typed. An empty list says what homebrew is for. An entry without a name or dots is not saved, and the field says why.
+- **When it goes wrong:** slow and failed offer Try again. If saving failed, the form keeps what was typed. An empty list says what homebrew is for. An entry without a name is not saved, and the field says why.
 
 ## 6. Map: `map.html`
 

@@ -199,7 +199,7 @@ select.input:dir(rtl) { background-position-x: 0.875rem; }
 .dots.editable button:hover { background: var(--line); }
 .dots.editable button:focus-visible { outline-offset: -3px; }
 .dots.editable button:disabled { background: none; cursor: not-allowed; }
-.dots.editable button:disabled > .dot { border: var(--border) dashed var(--edge); }
+.dot.over, .dots.editable button:disabled > .dot { border: var(--border) dashed var(--edge); }
 
 .trait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s3); width: 100%; min-height: var(--touch); padding: var(--s1) var(--s2); border: 0; border-bottom: var(--border) solid var(--line); background: none; text-align: start; }
 button.trait { cursor: pointer; }
