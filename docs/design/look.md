@@ -16,14 +16,16 @@ Players and Storytellers use this in a dark room, in the middle of a story, ofte
 | edge | `#7c7c85` | 4.73 | 3.64 | Borders of fields |
 | bone | `#f4f4f2` | 17.75 | 13.67 | Text, buttons, focus |
 | ash | `#b4b4ba` | 9.47 | 7.30 | Secondary and disabled text |
-| blood | `#c4142a` | 3.24 | 2.50 | Hunger, selection, errors |
+| blood | `#c4142a` | 3.24 | 2.50 | Hunger, selection, errors, bestial and messy |
+| wound | `#4a0d16` | 1.27 | | Only behind a failure, with a blood border |
+| gold | `#e6b450` | 10.25 | 7.89 | Only for crits |
 
 - On blood, only bone text: 5.48. Ash reaches 2.92 there, so never use it.
-- On bone, only night text: 17.75.
+- On bone, only night text: 17.75. On gold, only night text: 10.25. On wound, only bone text: 14.02.
 - Blood is a fill or a border, never text. On panel, blood needs a bone border.
 - Text needs 4.5, borders and controls 3.
 - Red always comes with a second sign: a word, an icon, a tick or a shape.
-- There is no green or yellow. Icon and wording tell success from failure.
+- There is no green. Gold is only for crits, so it stays rare.
 
 ## Type
 
@@ -87,10 +89,23 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |
 | List, table | Normal, hover, focus. Name first, status last |
 | Die | Eight faces. Normal, rolling, can be picked, picked, cannot be picked |
-| Result | The word, then the net score, then counts, then dice. Red for messy and bestial, always with the word |
+| Result | Icon and word, then the net score, then counts, then dice. Five looks, described below |
 | Log entry | Who and result, what made the pool, dice, then time, roller and ruleset. New ones carry a badge |
 
 **Dice.** Hunger dice are red and filled, without an outline. Normal dice are black with a bone outline. The fill and the outline still show in grey. The owner approved these drawings. Do not change them. In default V5, a normal 1 uses the blank face. Each die has a text name, such as "Hunger die, skull".
+
+**Results.** Failure and bestial are red, and bestial is the loudest thing on the page.
+
+| Result | Colour | Icon and frame |
+| --- | --- | --- |
+| Success | Bone | Tick, no frame |
+| Clean crit | Gold | Star, no frame |
+| Messy crit | Gold with blood | Fangs on a red tile, thick red frame |
+| Failure | Wound, the dark red | Cross, thin red frame |
+| Bestial failure | Blood, the bright red | Large skull, larger word, thick bone frame, more height |
+| Net score only | Panel grey | No icon. A small flag names a crit |
+
+A failed roll with a crit looks like a failure and names the crit in its second line. Each look has its own icon, word and frame, so it also works without colour.
 
 **Hidden difficulty.** Players read "difficulty hidden" and "Pass not shown". The net score stays. Nothing may hint at the answer, also not a colour.
 

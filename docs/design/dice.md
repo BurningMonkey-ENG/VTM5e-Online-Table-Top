@@ -6,7 +6,7 @@ Parts and colours come from `look.md`. Mockups: `mockups/dice-tray.html`, `roll-
 
 - **Order:** the word, the net score, flags, margin. Then counts, the sum in words, dice, and what the player can do next.
 - Successes include crits. Skulls get brackets only after a skull was rerolled, as in "0 [2] skulls".
-- Red only for messy and bestial. Dice carry a tag: Bonus or Reroll.
+- Success is white, a clean crit gold, a messy crit gold framed in red, a failure dark red, and bestial bright red with a skull and a white frame. `look.md` has the table. Dice carry a tag: Bonus or Reroll.
 - 8 dice in a row, 5 on phones. Hunger dice first, bonus dice last. After 10 dice the page grows. Dice never scroll in a box.
 - Flags only inform.
 
