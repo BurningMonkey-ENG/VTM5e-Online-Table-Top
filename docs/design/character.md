@@ -43,7 +43,7 @@ Serves DoD-3, DoD-7.
   3. Separate areas at the bottom, described below.
 - **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
 - **Specialties:** beside the name of their skill, in smaller text, in every list of skills. Where the row has no room, the whole specialty moves below the name.
-- **Place of the roll panel:** a bar at the bottom, always in view, shows the pool and "Check and roll" at every width, so the sheet keeps its full width. The panel opens from it: beside the sheet from 1280, over the page below that. What the panel holds is in `mockups/roll-from-sheet.html`.
+- **Place of the roll panel:** a bar at the bottom, always in view, shows the pool and "Check and roll" at every width, so the sheet keeps its full width. A trait and its number never part at the end of a line. The panel opens from it: beside the sheet from 1280, over the page below that. What the panel holds is in `mockups/roll-from-sheet.html`.
 - **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
 
 ### The areas at the bottom

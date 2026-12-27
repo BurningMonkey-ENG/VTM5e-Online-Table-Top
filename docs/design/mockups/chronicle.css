@@ -43,15 +43,20 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 .front .dice-line { display: grid; grid-template-columns: repeat(5, minmax(0, 5rem)); gap: var(--s2); }
 .front .tabs { width: 100%; }
 .front .tabs > * { flex-basis: 50%; }
-@media (width >= 48rem) { .front { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: var(--s12); } }
-@media (width < 48rem) { .front .dice-line { grid-template-columns: repeat(5, 2.5rem); } .front > .try { order: 2; } }
+/* The form comes first in the page, so the tab key follows what is seen, on a phone and beside the text. */
+@media (width >= 48rem) {
+  .front { grid-template: "about enter" auto "about try" 1fr / minmax(0, 1fr) minmax(0, 28rem); column-gap: var(--s12); }
+  .front > .enter { grid-area: enter; }
+  .front > .about { grid-area: about; }
+  .front > .try { grid-area: try; }
+}
+@media (width < 48rem) { .front .dice-line { grid-template-columns: repeat(5, 2.5rem); } }
 
 /* ---------- Dashboard ---------- */
 
 .page.wide { max-width: 110rem; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: var(--s4); }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--s3); padding: var(--s3); border: var(--border) solid var(--line); }
-.card.is-open { border-color: var(--bone); }
 .card .facts { align-items: center; gap: var(--s1) var(--s3); }
 .card .facts dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s2); }
 .card .boxes { flex-wrap: nowrap; gap: 0.1875rem; }
@@ -82,6 +87,7 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 }
 @media (width >= 48rem) {
   .only-phone { display: none; }
+  .card.is-open { border-color: var(--bone); }
   .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scroller { max-height: max(26rem, calc(100dvh - 4rem)); padding: var(--s3); overflow-y: auto; border: var(--border) solid var(--line); scrollbar-color: var(--ash) transparent; }
   .scroller:focus-visible { outline-offset: 0; }

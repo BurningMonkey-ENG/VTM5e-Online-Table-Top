@@ -32,7 +32,7 @@ Serves DoD-2, DoD-18, DoD-19.
 
 **Interaction:** Numbers can be typed or stepped. The button counts the dice, as in "Roll 5 dice". Changing a number does not change the last result.
 
-**Feedback:** Fields lock and dice tumble while rolling. Then the page moves to the result, and a screen reader reads word, score and flags.
+**Feedback:** Fields lock and dice tumble while rolling. Then the result scrolls into view if it is not there already, also on a phone and after bonus dice or a reroll. The focus stays on the button. A screen reader reads word, score and flags.
 
 ## 2. Roll from the sheet
 
@@ -64,7 +64,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19. For approved sheets.
 - Before: the picked traits, what applies, modifier, the pool with every part, difficulty, Roll.
 - After: the result, bonus dice, Willpower, the pool, New roll, Roll log.
 
-**Interaction:** The panel has no trait list. The sheet does the picking. A specialty shows only with its own skill.
+**Interaction:** A bar at the bottom of the panel keeps the difficulty and the Roll button in view, at every width. If Roll is off, the reason stands in the bar. The panel has no trait list. The sheet does the picking. A specialty shows only with its own skill.
 
 **Feedback:** The count changes with each tick. After a reroll, the Willpower boxes change and "1 Willpower damage marked" shows. With a hidden difficulty, the player reads "Difficulty hidden", "Net score" and "Pass not shown". When the chronicle decides difficulties at the table, the panel says so before the roll. After it, "Net score" stands with "Compare it with the difficulty". Crits, and in homebrew dice failures at 0 and bestial below 0, show as always, because no difficulty changes them. In default V5, or with "Skulls subtract" off, bestial depends on failing, so a roll with a hunger 1 reads "Bestial if it fails".
 

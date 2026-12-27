@@ -7,7 +7,7 @@ Mockups are in `mockups/`. Common states follow `look.md`.
 Serves DoD-2, DoD-5, DoD-17.
 
 - **Flow:** sign up, open the emailed link, log in. For a lost password: enter the email, open the link, choose a new one, log in. An expired or used link offers a new one. An unverified user is told so at login, with a button to send the link again.
-- **Order:** login or sign-up form, then what the app is, then the way to the dice tray. The header links to the tray too.
+- **Order:** login or sign-up form, then what the app is, then the way to the dice tray. The header links to the tray too. The tab key follows this order at every width. From 768, the text stands at the left, and the form at the right with the way to the tray below it.
 - **Interaction:** two tabs with their own address. Sign-up asks for username, email, password and age 16 or older. "Keep me logged in" starts unticked.
 - **Feedback:** a wrong login never says which part was wrong. Asking for a reset never says if the email is known. Sign-up errors stand below their field, with a count above.
 - **When it goes wrong:** a slow login offers another try after 10 seconds. If it failed, the name typed stays. Empty or wrong fields are named below them. After too many tries, the page says how long to wait.
@@ -54,7 +54,7 @@ Serves DoD-3, DoD-9, DoD-12, DoD-18. Storyteller only.
 - **Order:** a notice about spent XP with "Got it", then cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet, top to bottom: the name, who the character is (clan, generation and age, predator type, concept, sire, ambition, desire), trackers, Storyteller notes, traits, Blood Potency. Then separate areas: Weapons, Equipment, Convictions and touchstones, Appearance and history, XP. They are read-only here, and "Edit sheet" changes them. An empty area says so, such as "No weapons yet". The difficulty for the next roll stands above the log.
 - **Interaction:** a card opens and closes its sheet. Opening a third replaces the one opened first. Each sheet scrolls by itself, so the log stays in view.
 - **The Storyteller's edit:** "Edit sheet" opens the whole sheet for changes after approval. They cost no XP.
-- **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. From 768 wide, two sheets with the log below. From 1280, the log beside them.
+- **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. Each card says "Open sheet", which goes to that sheet. Closing is only for wider screens. From 768 wide, two sheets with the log below. From 1280, the log beside them.
 - **Feedback:** new rolls carry a badge and do not move the focus. If one card fails, the others still work.
 - **When it goes wrong:** slow shows grey cards. A tracker that was not saved says so beside it. Without approved characters, a box leads to the chronicle. A difficulty needs a character first.
 

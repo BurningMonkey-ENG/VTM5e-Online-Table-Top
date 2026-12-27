@@ -9,6 +9,8 @@
 
 .plain { min-width: 0; margin: 0; padding: 0; border: 0; }
 
+[aria-label="Result"] { scroll-margin-block: var(--s4); }
+
 /* What made the pool */
 .pool { border-top: var(--border) solid var(--line); }
 .pool > div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s1) 0; border-bottom: var(--border) solid var(--line); }
@@ -25,6 +27,7 @@
 /* The roll panel. On wide screens it opens beside the sheet, below that it takes the sheet's place. */
 .roll-panel { max-width: 40rem; }
 .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); }
+@media (width >= 48rem) { .roll-panel > .roll-bar { margin-bottom: calc(-1 * var(--s4)); } } /* Down to the panel's edge */
 .sheet-behind { display: none; }
 .sheet-behind .trait { background: var(--blood); }
 .sheet-behind .trait-name::before { content: "\2713\A0" / ""; }

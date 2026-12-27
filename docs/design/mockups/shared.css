@@ -53,6 +53,7 @@ body {
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
+legend { padding: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 svg { display: block; }
 a { color: inherit; text-underline-offset: 0.2em; }
@@ -61,6 +62,7 @@ h1, h2, h3, p, li, td, dd { overflow-wrap: anywhere; }
 h1, .title { font: 700 var(--text-title) / 1 var(--font-display); }
 h2, .heading { font: 700 var(--text-section) / 1.1 var(--font-display); }
 h3, .subheading { font: 700 var(--text-large) / 1.25 var(--font-text); }
+h3.label { font: 700 var(--text-body) / 1.45 var(--font-text); }
 .small { font-size: var(--text-small); }
 .quiet { color: var(--ash); }
 .number { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
@@ -245,6 +247,15 @@ button.trait:focus-visible { outline-offset: -3px; }
   .boxes button { width: var(--touch); }
 }
 
+/* ---------- Bar at the bottom ---------- */
+
+/* Always in view: the pool and "Check and roll" on the sheet, the XP left, and the Roll button in the roll panel. */
+.roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
+.roll-bar > :first-child { min-width: 0; line-height: 1.25; }
+.roll-bar .button { flex: none; }
+@media (width < 48rem) { .roll-bar .button.roll { padding-inline: var(--s3); font-size: var(--text-large); } }
+html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
+
 /* ---------- Status badge ---------- */
 
 .badge { display: inline-flex; align-items: center; gap: 0.375rem; flex: none; min-height: 1.75rem; padding: 0 var(--s2); border: var(--border) solid var(--edge); color: var(--bone); font-size: var(--text-small); font-weight: 700; line-height: 1.2; white-space: nowrap; }
@@ -299,6 +310,7 @@ button.trait:focus-visible { outline-offset: -3px; }
 /* ---------- Lists and tables ---------- */
 
 .list { border-top: var(--border) solid var(--line); }
+.section-head + .list { border-top: 0; } /* The heading has its own line. */
 .list > li { border-bottom: var(--border) solid var(--line); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); min-height: 3.5rem; padding: var(--s2); text-decoration: none; }
 .row > :first-child { min-width: 0; }

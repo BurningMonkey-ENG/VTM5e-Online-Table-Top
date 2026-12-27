@@ -41,15 +41,18 @@ Grenze 700 for titles, results and the roll button. Alegreya Sans 400 and 700 fo
 
 Numbers are lining figures, so they stand level. Sentence case everywhere.
 
+Headings go down one level at a time, also when a part looks small. The level says where a part belongs, and the step says how large it looks.
+
 ## Space, borders, shape
 
 - Space goes in steps of 4px: 4, 8, 12, 16, 24, 32, 48.
 - Corners are square. Borders are 2px. No shadows, no gradients.
-- A bone line under a section heading, a faint line between rows.
+- A bone line under a section heading, a faint line between rows. A list right below a heading has no line of its own at the top.
 - Boxes only around things that belong together, such as the roll panel.
 
 ## Focus and touch
 
+- The tab key follows what is seen, at every width. Never change the order with CSS alone.
 - Focus is a 3px bone outline, 3px outside the part. It sits inside where parts touch each other. On bone it is night.
 - Nothing that floats may cover the focused part.
 - Touch targets are at least 44 by 44px. Links inside a sentence are the exception. With a mouse on a wide screen, dots and boxes may be narrower.
@@ -79,6 +82,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Button | Normal, hover, pressed, focus, busy, disabled. One filled button for each area. Red fill only for steps that destroy or leave something |
 | Field | Empty, filled, focus, error, disabled. Label above, hint or error below. Never only a placeholder |
 | Checkbox, radio | Off, on, disabled. Nothing starts ticked in a roll |
+| Bar at the bottom | Always in view, at every width. Holds the one button that matters most, with what it counts or why it is off beside it |
 | Stepper | Normal, at a limit, typing, disabled. The number can be typed. A limit stops one button, not both |
 | Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |
