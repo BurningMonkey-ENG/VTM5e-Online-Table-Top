@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-27: Set up the empty app and its gates
+
+- **Goal:** an app that starts, and checks that stop a bad change, before the first feature.
+- **What the agent did:** set up Next.js with one page, a local Postgres for tests, browser tests and two jobs on GitHub. Then it broke each gate on purpose: a wrong type, a careless comparison, an invented key in a file and in a commit, a table without its database file, a database file older than the one before, too little contrast, two main headings, and 338 KB of code. Each one was stopped, and each was taken back.
+- **Instructions that mattered:** no feature before the owner says that building starts. A gate counts only after it was seen to fail.
+- **What went wrong:** the formatter also rewrote the tables in `CLAUDE.md`, so it now leaves texts alone. `next dev` wrote its own file with rules for agents into the repository, which is switched off. An invented GitHub key was not recognised, so the test uses keys of the services this app needs. Whether real GitHub keys are found is left to secretlint and to GitHub's own protection.
+- **Decisions:** the agents left out what has no use yet: the look and the fonts, a command for a local database beside the tests, and the first table. They come with the turn that needs them. Everything here is the agents' proposal until the owner merges it.
+
 ## 2026-12-27: Chose tools, skills and MCP servers
 
 - **Goal:** settle what the app is built with, and which extra help the agents get, before the first line of code.
