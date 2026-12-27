@@ -262,7 +262,7 @@ Boxes keep their place while the page is open. After loading, or after a change 
 
 **C-47. Accept the loss** takes 1 Humanity, not below 0, and removes the stains without a roll. It needs at least 1 stain. The app does not check for more stains than empty boxes.
 
-**C-52. Full trackers.** Official V5 also takes 2 dice from pools when Health (physical pools) or Willpower (social and mental pools) is full of damage. The app does not take them by itself. The sheet says that the tracker is full, and the player adds −2 as a modifier. [Open: CH18]
+**C-52. Full trackers.** V5 takes 2 dice from pools when Health (physical pools) or Willpower (social and mental pools) is full of damage. The app does this by itself. Section 3 of [dice-rules.md](dice-rules.md) has the rule and its cases. CHAR-81 says who is told.
 
 ## 7. Homebrew entries
 
@@ -276,7 +276,7 @@ Boxes keep their place while the page is open. After loading, or after a change 
 6. Raising goes to the next possible number and costs 3 XP for each dot between.
 7. A flaw costs no XP and gives none.
 
-**C-49. An entry that a player types** during creation has a kind, a name, 1 to 5 dots, dice from −5 to +5 and "When it applies". It costs what a listed entry costs. A name that is in the official list for that kind is refused, and the page offers the listed entry. After approval, nobody can buy a typed entry. [Open: CH11]
+**C-49. An entry that a player types** during creation has a kind, a name, 1 to 5 dots, dice from −5 to +5 and "When it applies". It costs what a listed entry costs. A name that is in the official list for that kind is refused, and the page offers the listed entry. After approval, nobody can buy a typed entry. A player who wants one talks to the Storyteller outside the app, and the Storyteller adds it to the homebrew list if they agree.
 
 **C-50. Dice of entries**
 

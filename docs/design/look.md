@@ -89,7 +89,7 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |
 | List, table | Normal, hover, focus. Name first, status last |
 | Die | Eight faces. Normal, rolling, can be picked, picked, cannot be picked |
-| Result | Icon and word, then the net score, then counts, then dice. Five looks, described below |
+| Result | Icon and word, then the net score, then counts, then dice. Six looks, described below |
 | Log entry | Who and result, what made the pool, dice, then time, roller and ruleset. New ones carry a badge |
 
 **Dice.** Hunger dice are red and filled, without an outline. Normal dice are black with a bone outline. The fill and the outline still show in grey. The owner approved these drawings. Do not change them. In default V5, a normal 1 uses the blank face. Each die has a text name, such as "Hunger die, skull".
@@ -101,11 +101,12 @@ No page scrolls sideways. Dice go up to 8 in a row where they fit. After two row
 | Success | Bone | Tick, no frame |
 | Clean crit | Gold | Star, no frame |
 | Messy crit | Gold with blood | Fangs on a red tile, thick red frame |
+| Minor success: a crit below the difficulty | Panel grey with a gold frame | Star, thin gold frame. Second line: "The Storyteller decides" |
 | Failure | Wound, the dark red | Cross, thin red frame |
 | Bestial failure | Blood, the bright red | Large skull, larger word, thick bone frame, more height |
 | Net score only | Panel grey | No icon. A small flag names a crit |
 
-A failed roll with a crit looks like a failure and names the crit in its second line. Each look has its own icon, word and frame, so it also works without colour.
+A bestial roll with a crit looks bestial and names the crit in its second line. Each look has its own icon, word and frame, so it also works without colour.
 
 **Hidden difficulty.** Players read "difficulty hidden" and "Pass not shown". The net score stays. Nothing may hint at the answer, also not a colour.
 

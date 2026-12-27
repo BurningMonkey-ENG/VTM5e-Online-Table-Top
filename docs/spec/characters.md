@@ -71,7 +71,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 
 **CHAR-9. Deleting a draft.** The player can delete a draft, from the draft and from their list. The app asks first, with the name. The sheet and its notes go for good, shared ones too. Notes that stayed behind in a chronicle (CHAR-69) stay there. A waiting or approved character has to be taken back first. [Open: CH8]
 
-**CHAR-10. One character for each chronicle.** A player has at most one waiting or approved character in a chronicle. Sending a second one is refused, with the name of the first. Drafts have no limit in number. The Storyteller cannot send a character to their own chronicle. [Open: CH10]
+**CHAR-10. More than one character.** One character for each player in a chronicle is normal, and more should be avoided, but the Storyteller decides. A player who sends a second one reads that they already have one there, with its name. The Storyteller reads the same beside Approve, with: "Do not play both at the same table." This version does not know tables (framing, section 4), so it cannot check that itself. Drafts have no limit in number. The Storyteller cannot send a character to their own chronicle. [Open: CH10]
 
 **CHAR-11. Returning.** A player can send a draft to the chronicle it came from, or to another one that they are in.
 
@@ -132,7 +132,7 @@ Serves DoD-7.
 1. a needed field is empty,
 2. a limit is broken (C-28),
 3. the player is not in the chronicle, or it is archived,
-4. CHAR-10 applies,
+4. the player is the Storyteller of that chronicle (CHAR-10),
 5. a homebrew entry has a number of dots that its list no longer has.
 
 The page lists every reason, each with a link to its step. The draft stays whole.
@@ -157,13 +157,15 @@ Serves DoD-3 and DoD-7.
 
 **CHAR-31. Humanity and stains** change together in one dialog, with Save. The player and the Storyteller can set any value in the range, in every state that they can change. The app asks for no reason and refuses only values out of range. [Open: CH7]
 
-**CHAR-32. Heal, Remorse, sleep and Accept the loss** are for approved characters. The player presses them. The Storyteller can also reset Willpower after a day's sleep, and changes the other trackers by hand. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
+**CHAR-32. Heal, Remorse, sleep and Accept the loss** are for approved characters. The player presses them, or the Storyteller for them, for example when the player is away. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
 
-**CHAR-33.** The Rouse check of Heal and the Remorse roll appear in the chronicle's roll log, with the character and the player. The player and the Storyteller also see the dice and what changed. Others see only that it happened, because trackers are not for them (PERM-105). [Open: DICE-Q11]
+**CHAR-33.** The Rouse check of Heal and the Remorse roll appear in the chronicle's roll log for the character's player and the Storyteller, with the dice and what changed. Other players do not see them at all, because trackers are not for them (PERM-105).
 
 **CHAR-34. Undo beside a tracker** puts back the value from before the last change by the same person. It is offered until the page is loaded again, and refused when someone else changed that tracker since. It does not undo Heal, Remorse or a Willpower reroll, because their dice stay in the log.
 
 **CHAR-35. When someone else changes a tracker,** the sheet shows the new value, who set it and when, within 5 seconds.
+
+**CHAR-81. A tracker full of damage** (C-52) is told to both sides within 5 seconds. The sheet says "Health is full: −2 dice on physical rolls", or "Willpower is full: −2 dice on social and mental rolls", beside the tracker for as long as it lasts. The Storyteller sees the same on the dashboard card, and gets a notice that names the character. The notice goes with "Got it", or by itself when the tracker is no longer full.
 
 **CHAR-36. Weapons, equipment, convictions and touchstones** are lists. Add, Edit and Remove work for the player and the Storyteller, and Remove asks first. A weapon or an item needs a name. "How many" is a whole number from 0 to 9,999 and starts at 1.
 
@@ -361,13 +363,11 @@ The recommended answer is what the text says now.
 | CH7 | How is Humanity edited? | The player and the Storyteller set it freely, in every state. The Storyteller sees the start value when approving | CHAR-19, CHAR-31 |
 | CH8 | Can a player delete a draft? | Yes, after a question | CHAR-9 |
 | CH9 | Can a player take back an approved character and stay in the chronicle, for example to play a new one? | Yes. The Storyteller keeps a copy and gets a notice | CHAR-5 |
-| CH10 | Can one player have two characters in one chronicle, or the Storyteller a character in their own? | No to both | CHAR-10 |
-| CH11 | Can a player buy a merit that they type themselves after approval? | No. The Storyteller puts it in the homebrew list first, because purchases need no approval | C-49 |
+| CH10 | Can the Storyteller have a character in their own chronicle? | No | CHAR-10 |
 | CH12 | Does editing a homebrew entry change sheets that have it? Can a retired one be raised or come back? | Edits count at once, but dots in use stay. A retired one cannot be raised, and can come back | CHAR-56, CHAR-57 |
 | CH13 | What happens to homebrew entries when a character goes to another chronicle? | They stay as typed entries, and the new Storyteller checks them | CHAR-60 |
 | CH14 | What happens to shared notes when a player leaves? | They stay readable and cannot be changed. The player keeps an own copy | CHAR-69 |
 | CH15 | Can players who join later read older notes for everyone? | Yes | CHAR-62 |
 | CH16 | Does a waiting character stay when its player deletes the account? | No, it goes with the drafts | CHAR-5 |
 | CH17 | What if the Storyteller lowers the start XP below what is spent? | XP left stops at 0 | CHAR-39 |
-| CH18 | Does the app take 2 dice by itself when Health or Willpower is full of damage? | No, the player adds −2, as with the dice for stains | C-52 |
 | CH19 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it with XP later? | Yes, from the start | C-15 |

@@ -77,7 +77,7 @@ Serves DoD-16.
 
 ### Characters in a chronicle
 
-- **PERM-60.** A player has at most one waiting or approved character in a chronicle (CHAR-10). [Open: CH10]
+- **PERM-60.** A player can have more than one character in a chronicle if the Storyteller approves each one (CHAR-10). Section 7 counts for each of them.
 - **PERM-61.** A character is in one chronicle at most. A finished draft can be sent to any chronicle its owner is in.
 - **PERM-62.** The player can take a waiting character back. It becomes a draft and the Storyteller can no longer read it. No copy is made.
 - **PERM-63.** A player can take an approved character back and stay in the chronicle, for example to play a new one. The first column of section 7 counts for it, with two differences: the membership stays, and shared notes stay shared (CHAR-69). [Open: CH9]
@@ -184,7 +184,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-H11 | Send a character back with a reason | No | No | No | Yes | It is waiting |
 | PERM-H12 | Read an approved sheet | No | No | Own | Yes | |
 | PERM-H13 | Change Health, Willpower, Hunger, Humanity and stains, and undo that | No | No | Own | Yes | Approved |
-| PERM-H14 | Heal, roll Remorse, accept the loss of Humanity | No | No | Own | No | Approved |
+| PERM-H14 | Heal, roll Remorse, accept the loss of Humanity | No | No | Own | Yes | Approved |
 | PERM-H23 | Reset Willpower after a day's sleep | No | No | Own | Yes | Approved |
 | PERM-H15 | Change concept, sire, ambition, desire, convictions, touchstones, appearance and history | No | No | Own | Yes | Approved |
 | PERM-H16 | Add, change or remove weapons and equipment | No | No | Own | Yes | Approved |
@@ -209,9 +209,9 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Id | Action | Visitor | Outsider | Player | Storyteller | When |
 | --- | --- | --- | --- | --- | --- | --- |
 | PERM-R1 | Practice roll from a sheet that is not approved | No | Own | Own | No | |
-| PERM-R2 | Roll from an approved sheet | No | No | Own | No | [Open: PERM-Q10] |
-| PERM-R3 | Roll waiting bonus dice, reroll with Willpower | No | No | Own | No | The roll allows it |
-| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | |
+| PERM-R2 | Roll from an approved sheet | No | No | Own | Yes | Approved. The Storyteller also for a character without a player |
+| PERM-R3 | Roll waiting bonus dice, reroll with Willpower | No | No | Own | Yes | The roll allows it |
+| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | Heal and Remorse only of one's own character. The Storyteller reads all |
 | PERM-R5 | See a shown difficulty and if a roll passed | No | No | Yes | Yes | |
 | PERM-R6 | See a hidden difficulty and if a roll passed | No | No | No | Yes | |
 | PERM-R7 | Set or remove the difficulty for a character's next roll, hide or show it | No | No | No | Yes | Not decided at the table |
@@ -279,12 +279,12 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 - **PERM-110.** Live updates follow the same rules. If only a hidden thing changed, what a player's browser receives is the same as if nothing changed.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
-- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. For Heal and Remorse the log says only that it happened (DICE-79). The join page says that rolls are seen.
+- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Heal and Remorse rolls (DICE-79). The join page says that rolls are seen.
 
 ## 6. Storyteller notes, dashboard and map
 
 - **PERM-120.** Each approved sheet has one text for Storyteller notes. The Storyteller saves it with a button. It moves to the copy when the character leaves.
-- **PERM-121.** The dashboard has one card for each approved character, also for one without a player. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
+- **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player, and says when that player has another character in the chronicle. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
 
 **The map, small version.** Serves DoD-14.
 
@@ -335,6 +335,5 @@ Questions with ids that start with "CH" are in [characters.md](characters.md).
 | PERM-Q3 | Can an archived chronicle be opened again? What becomes of characters that wait when it is archived? | Yes, by the Storyteller. Waiting characters become drafts | PERM-82, PERM-83, PERM-142 |
 | PERM-Q4 | Do new NPCs, factions and links on the map start hidden? | Yes. A secret shown by mistake cannot be taken back | PERM-133 |
 | PERM-Q6 | Who sees usernames? | Only people in the same chronicle, and whoever holds a working invite sees the Storyteller's | PERM-111 |
-| PERM-Q10 | Can the Storyteller roll for an approved character of a player, or one without a player? | Not in this version. No screen has it | PERM-R2, PERM-R3 |
 | PERM-Q11 | May the app get three small buttons the design lacks: delete a draft, delete a copy or a character without a player, delete a link on the map? | Yes. Without them these things can never be removed | PERM-H5, PERM-H21, PERM-M5 |
 | PERM-Q12 | Are the login details right: username form, 10 tries then 15 minutes, 12 hours and 30 days, no change of username or email, no "Keep me logged in" at sign-up? | As written | PERM-11, PERM-23 to PERM-25, PERM-33 |

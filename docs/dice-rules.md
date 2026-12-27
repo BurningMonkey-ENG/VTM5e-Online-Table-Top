@@ -5,8 +5,9 @@ Every rule of the dice, with numbered cases. Each case needs a test with the sam
 - The 72 base cases are P1 to P12, S1 to S7, T1 to T8, B1 to B8, W1 to W9, R1 to R4, M1 to M4, D1 to D5, V1 to V7 and E1 to E8.
 - Cases H1 to H46 cover the four homebrew rules that can be switched off, and cases where bonus dice and Willpower meet.
 - Cases A1 to A19 cover what a player and the Storyteller read.
+- Cases F1 to F9 cover a tracker that is full of damage.
 
-A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The text beside it is the recommended answer and counts for now. All of them are listed at the end of `spec/dice.md`.
+A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The text beside it is the recommended answer and counts for now. All of them are listed at the end of `spec/dice.md`.
 
 ## 1. Terms
 
@@ -71,7 +72,8 @@ A roll needs an attribute, or a merit or background. Flaws cannot be rolled. The
 3. The Blood Potency bonus, if the other trait is a Discipline: 0 at Blood Potency 0 and 1, 1 at 2 and 3, 2 at 4 and 5, 3 at 6 and 7, 4 at 8 and 9, 5 at 10.
 4. 1 die if the specialty is ticked and the picked skill has one. Never more than 1.
 5. The dice of every ticked merit, background and flaw, from −5 to +5 each. An entry that is rolled for its dots does not add its dice as well.
-6. The modifier.
+6. −2 dice when a tracker is full of damage, see below.
+7. The modifier.
 
 If the sum is below 1, the pool is 1 (E6).
 
@@ -92,6 +94,31 @@ The example character has Dexterity 3, Stealth 2 with the specialty Crowds, Braw
 | P11 | Dexterity and the merit, which has 1 dot | 4 | The merit rolled for its dots does not add its dice as well |
 | P12 | P1 with two merits, +2 dice and +1 die | 8 | Every ticked entry counts, and their dice add up |
 
+### A tracker full of damage
+
+A tracker is full when every one of its boxes has damage, superficial or aggravated. The app then takes 2 dice by itself:
+
+- Health is full: rolls with Strength, Dexterity or Stamina.
+- Willpower is full: rolls with any of the other six attributes.
+
+A roll has at most one attribute, so it never loses more than 2 dice this way. A merit or background that is rolled without an attribute loses none. The table can correct a case that does not fit with the modifier. Rouse checks and Remorse rolls lose nothing.
+
+Reference: V5 core rulebook, pages 127, 158 and 218.
+
+The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxes and 4 Willpower boxes. Damage not named is none.
+
+| Case | Damage | Picked | Dice | What it checks |
+| --- | --- | --- | --- | --- |
+| F1 | Health 5 superficial | Dexterity and Stealth | 3 | Full Health takes 2 dice from a physical roll |
+| F2 | Health 3 superficial, 2 aggravated | Dexterity and Stealth | 3 | Both kinds of damage fill the tracker |
+| F3 | Health 4 superficial | Dexterity and Stealth | 5 | One empty box is enough to lose nothing |
+| F4 | Health 5 superficial | Manipulation and Stealth | 4 | Health does not touch a social roll |
+| F5 | Willpower 4 superficial | Manipulation and Stealth | 2 | Full Willpower takes 2 dice from a social or mental roll |
+| F6 | Willpower 4 superficial | Dexterity and Stealth | 5 | Willpower does not touch a physical roll |
+| F7 | Both full | Dexterity and Stealth | 3 | Never more than 2 dice |
+| F8 | Both full | Haven alone | 3 | No attribute, nothing lost |
+| F9 | Health 5 superficial | Dexterity and Stealth, modifier −4 | 1 | The pool stays at least 1 |
+
 ## 4. Hunger dice
 
 Hunger dice = the smaller of Hunger and pool. Normal dice = pool minus hunger dice. Bonus dice come on top and do not change this split (E4).
@@ -110,7 +137,9 @@ Hunger dice = the smaller of Hunger and pool. Normal dice = pool minus hunger di
 - "Skulls subtract" on: the net score is below 0. Such a roll always fails, because a difficulty is at least 1.
 - "Skulls subtract" off: the roll failed, and at least one hunger die shows 1. Hunger bonus dice count too.
 
-**The result word** is the first that fits: Bestial (failure), Failure, Messy crit, Clean crit, Success. If a failed roll has a crit, the crit flag is shown as well. A missed difficulty does not remove it. [Open: DICE-Q1]
+**Minor success:** a roll with a crit misses its difficulty and is not bestial. It is not a plain failure. The Storyteller decides what it is worth. The app names it, shows the crit and how far below the difficulty it is, and decides nothing.
+
+**The result word** is the first that fits: Bestial (failure), Minor success, Failure, Messy crit, Clean crit, Success. A bestial roll with a crit shows the crit flag as well.
 
 The result column names every flag of the roll. A crit without "failed" has passed.
 
@@ -146,7 +175,7 @@ With "10s give bonus dice" on:
 - Each 10 offers one bonus die of the same kind as the die that shows it. The player chooses whether to roll it.
 - A bonus die follows every rule in this file. A 10 on it offers another, without a limit.
 - Each die has at most one bonus die waiting. It starts to wait when the die lands on 10. It stops when the bonus die is rolled, or when the die is rerolled.
-- A die that lands on 10 again after a reroll offers a new bonus die, also if its earlier one was rolled. [Open: DICE-Q2]
+- A die that lands on 10 again after a reroll offers a new bonus die, also if its earlier one was rolled.
 - If several 10s of one kind have a bonus die waiting and the player rolls only one, it is the one of the earliest die in the roll. Dice are in the order they were rolled. [Open: DICE-Q3]
 
 "Declined" means that the bonus die is not rolled. It then keeps waiting.
@@ -264,7 +293,7 @@ Two results can still show while the pass is unknown:
 
 | Situation | "Skulls subtract" on | "Skulls subtract" off |
 | --- | --- | --- |
-| Hidden | Below 0 the player reads "Bestial failure" in place of "Net score" and "Pass not shown". At 0 the player still reads only the net score. [Open: DICE-Q4] | The player never gets Failure, bestial or "Bestial if it fails", whatever the net score is. If the roll is bestial, the Storyteller also reads "Only you see bestial" |
+| Hidden | Below 0 the player reads "Bestial failure" in place of "Net score" and "Pass not shown". At 0 the player still reads only the net score | The player never gets Failure, bestial or "Bestial if it fails", whatever the net score is. If the roll is bestial, the Storyteller also reads "Only you see bestial" |
 | At the table | Below 0 everyone reads "Bestial failure". At 0 everyone reads "Failure" | Everyone reads only the net score, also at 0. If a hunger die shows 1, "Bestial if it fails" stands beside it. [Open: DICE-Q4] |
 
 A crit flag never depends on the difficulty, so it reveals nothing.
@@ -286,8 +315,8 @@ A crit flag never depends on the difficulty, so it reveals nothing.
 | A11 | All on | N7 N8 N1 | 2, hidden | 1 | Net score | Failure, failed by 1 |
 | A12 | All on | N3 | 2, hidden | 0 | Net score | Failure, failed by 2 |
 | A13 | All on | N1 | 2, hidden | −1 | Bestial | Bestial, failed by 3 |
-| A14 | All on | N10 N10 | 5, hidden | 4 | Net score, clean crit | Failure, clean crit, failed by 1 |
-| A15 | All on | N10 N10 | 5, visible | 4 | Failure, clean crit, failed by 1 | The same |
+| A14 | All on | N10 N10 | 5, hidden | 4 | Net score, clean crit | Minor success, clean crit, 1 below |
+| A15 | All on | N10 N10 | 5, visible | 4 | Minor success, clean crit, 1 below | The same |
 | A16 | All off | N7 H1 | 3, hidden | 1 | Net score | Bestial, failed by 2, only you see bestial |
 | A17 | All off | N7 H1 | 1, hidden | 1 | Net score | Success, passed by 0 |
 | A18 | All off | N3 H1 | 1, hidden | 0 | Net score | Bestial, failed by 1, only you see bestial |
@@ -350,7 +379,7 @@ The rules column names what is off. Every other homebrew rule is on. Short names
 | H29 | None | N10 N10 | bonus N7; reroll second N10 to N3 | None | 2 | Success | 0 |
 | H30 | None | N10 N10 H10 | rules switched to all off; bonus H1 | None | 4 | Clean crit | 2 |
 
-- H24 depends on DICE-Q2. H25 shows that an unused bonus die is not counted twice. H27 gives E2 its numbers.
+- H24: the new 10 offers a new bonus die. H25 shows that an unused bonus die is not counted twice. H27 gives E2 its numbers.
 - H28 and H29 depend on DICE-Q3: the bonus die that was rolled belongs to the first N10.
 - H30: the chronicle switches the rules between the two steps. The roll keeps its own. [Open: DICE-Q5]
 
@@ -360,21 +389,21 @@ One roll under every set: N10 N10 H10 N1 H1, difficulty 6, nothing rerolled, no 
 
 | Case | Off | Net | Result | Waiting | Second reroll |
 | --- | --- | --- | --- | --- | --- |
-| H31 | None | 3 | Failure, clean crit, failed by 3 | 3 | Yes |
+| H31 | None | 3 | Minor success, clean crit, 3 below | 3 | Yes |
 | H32 | Skulls | 5 | Bestial, clean crit, failed by 1 | 3 | Yes |
-| H33 | Bonus | 3 | Failure, clean crit, failed by 3 | 0 | Yes |
-| H34 | Willpower | 3 | Failure, clean crit, failed by 3 | 3 | No |
-| H35 | Clean | 3 | Failure, messy crit, failed by 3 | 3 | Yes |
+| H33 | Bonus | 3 | Minor success, clean crit, 3 below | 0 | Yes |
+| H34 | Willpower | 3 | Minor success, clean crit, 3 below | 3 | No |
+| H35 | Clean | 3 | Minor success, messy crit, 3 below | 3 | Yes |
 | H36 | Skulls, Bonus | 5 | Bestial, clean crit, failed by 1 | 0 | Yes |
 | H37 | Skulls, Willpower | 5 | Bestial, clean crit, failed by 1 | 3 | No |
 | H38 | Skulls, Clean | 5 | Bestial, messy crit, failed by 1 | 3 | Yes |
-| H39 | Bonus, Willpower | 3 | Failure, clean crit, failed by 3 | 0 | No |
-| H40 | Bonus, Clean | 3 | Failure, messy crit, failed by 3 | 0 | Yes |
-| H41 | Willpower, Clean | 3 | Failure, messy crit, failed by 3 | 3 | No |
+| H39 | Bonus, Willpower | 3 | Minor success, clean crit, 3 below | 0 | No |
+| H40 | Bonus, Clean | 3 | Minor success, messy crit, 3 below | 0 | Yes |
+| H41 | Willpower, Clean | 3 | Minor success, messy crit, 3 below | 3 | No |
 | H42 | Skulls, Bonus, Willpower | 5 | Bestial, clean crit, failed by 1 | 0 | No |
 | H43 | Skulls, Bonus, Clean | 5 | Bestial, messy crit, failed by 1 | 0 | Yes |
 | H44 | Skulls, Willpower, Clean | 5 | Bestial, messy crit, failed by 1 | 3 | No |
-| H45 | Bonus, Willpower, Clean | 3 | Failure, messy crit, failed by 3 | 0 | No |
+| H45 | Bonus, Willpower, Clean | 3 | Minor success, messy crit, 3 below | 0 | No |
 | H46 | Skulls, Bonus, Willpower, Clean | 5 | Bestial, messy crit, failed by 1 | 0 | No |
 
 H46 is default V5: the test runs V1 to V7 with the four rules switched off one by one, and gets the same results as with "default V5" chosen.

@@ -29,11 +29,11 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | --- | --- | --- |
 | DoD-1 Dice rules | dice-rules.md, DICE-5 to DICE-11 | A test for each case |
 | DoD-2 Tray | DICE-19 to DICE-24 | Tests, and a tester counts by hand |
-| DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-95, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
+| DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-98, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
 | DoD-4 Hidden difficulty | DICE-43 to DICE-58, PERM-100 to PERM-112 | A test reads what the browser receives |
 | DoD-5 Accounts | PERM-10 to PERM-33 | Tests, and a tester with a real mailbox |
 | DoD-6 Creation | C-1 to C-30, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
-| DoD-7 Approval | CHAR-5 to CHAR-40 | Tests, then a tester |
+| DoD-7 Approval | CHAR-5 to CHAR-40, CHAR-81 | Tests, then a tester |
 | DoD-8 XP | C-31 to C-37, CHAR-41 to CHAR-52 | Tests, then a tester |
 | DoD-9 Permissions | The table in spec/permissions.md | One direct request for each row and column |
 | DoD-10 Leaving | PERM section 7 | A test for each row |
@@ -97,18 +97,22 @@ The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real
 | A roll or purchase counts twice after a lost answer | Keys for requests, DICE-59 to DICE-68 |
 | A player and the Storyteller overwrite each other, or block each other | Versions for each part, CHAR-71 to CHAR-73 |
 | A login link leads to another site | PERM-27 |
-| The app sleeps or is paused when a grader opens it | ARCH-86, tested over days |
+| The database is paused when a grader opens the app | A daily job (ARCH-91), and a quiet copy that shows whether that is enough (ARCH-102) |
 | Verification mails land in spam | ARCH-103: cannot be ruled out without a domain. The page says to look there. Tested before turn 2 ends |
 | Features grow one by one, and promised ones are missing | A new request changes framing.md first |
 | A button is missing and nobody says why | A disabled action has its reason beside it |
 
 ## 6. Where the specification adds to the design
 
-The design files stay as approved. These points were missing there or did not agree. They are built as written here.
+The design files stay as approved, except one new row for a result in `look.md`. These points were missing there or did not agree. They are built as written here.
 
 | Point | Rule |
 | --- | --- |
 | Buttons to delete a draft, a copy or a character without a player, and a link on the map | PERM-Q11, CHAR-9 |
+| "Roll for this character" for the Storyteller, on the dashboard card and the sheet | DICE-96 |
+| A sign on the sheet and the dashboard card, and a notice, when Health or Willpower is full | CHAR-81 |
+| A warning when a player sends a second character | CHAR-10 |
+| The look of a minor success | `design/look.md` |
 | "Continue this roll" in the log, after the panel was closed | DICE-33 |
 | A draft with a missing power or empty story can be sent. The page lists what is missing. Two states of the chronicle page say otherwise | CHAR-22 |
 | An invite link serves any number of people. One state says "used up" | PERM-53 |
@@ -122,7 +126,15 @@ The design files stay as approved. These points were missing there or did not ag
 | Date | What | By |
 | --- | --- | --- |
 | 27 December 2026 | First version, written from the approved framing and design | Agents, for the owner's approval |
-| 27 December 2026 | Runs on Vercel, Neon, Better Auth and Brevo, without buying a domain | The owner |
+| 27 December 2026 | Runs on Vercel, Supabase, Better Auth and Brevo, without buying a domain. The first two are accounts the owner already has | The owner |
+| 27 December 2026 | A net score below 0 is always shown as bestial. Below the difficulty without that is a plain failure | The owner |
+| 27 December 2026 | A crit that misses the difficulty is a minor success, and the Storyteller decides what it is worth | The owner |
+| 27 December 2026 | A rerolled 10 that shows 10 again offers another bonus die | The owner |
+| 27 December 2026 | Two characters of one player in one chronicle are possible when the Storyteller approves, but never at the same table | The owner |
+| 27 December 2026 | The Storyteller can roll for a player's character | The owner |
+| 27 December 2026 | Only the Storyteller adds homebrew merits after approval | The owner |
+| 27 December 2026 | A tracker full of damage takes 2 dice by itself, and player and Storyteller are told | The owner |
+| 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
 
 ### Questions for the owner
 
@@ -130,13 +142,5 @@ Each file ends with its open questions and the answer that counts until the owne
 
 | # | Question | Recommended | Id |
 | --- | --- | --- | --- |
-| 1 | Is a net score below 0 shown as bestial to the player when the difficulty is hidden? It tells them that the roll failed | Yes. Every difficulty is at least 1, so the score alone already tells them | A13, DICE-Q4 |
-| 2 | A roll has a crit but misses the difficulty. Does it still say "crit"? | Yes, as a failure that names the crit | DICE-Q1 |
-| 3 | A 10 is rerolled with Willpower and shows a 10 again. Does it offer another bonus die? | Yes | DICE-Q2 |
-| 4 | Can one player have two characters in the same chronicle at the same time? | No. They can take one back and send another | CH10, CH9 |
-| 5 | Can the Storyteller roll for a player's character, for example when the player is away? | Not in this version | PERM-Q10 |
-| 6 | Can a player buy a merit that is in no list, without asking? | No. The Storyteller adds it to the homebrew list first | CH11 |
-| 7 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP? | From the start | CH19 |
-| 8 | Health or Willpower is full of damage. Does the app take 2 dice by itself? | No. The player adds −2, as with stains | CH18 |
-| 9 | What do other players see of Heal and Remorse in the log? | Only that it happened | DICE-Q11 |
-| 10 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |
+| 1 | Can a Caitiff start with Thin-Blood Alchemy, or only learn it later with XP, or not at all? | Decided once the owner has read core rulebook pages 105 and 282 | CH19 |
+| 2 | Who copies the database once a week? | The owner, with one command | ARCH-Q3 |

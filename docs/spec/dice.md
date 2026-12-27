@@ -4,7 +4,7 @@ What the app does with dice. The rules of the game, their terms and every number
 
 Serves DoD-1 to DoD-4, and the dice parts of DoD-9, DoD-12, DoD-18, DoD-19 and DoD-20. Who may do what is in the permission table in `permissions.md`.
 
-A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The text beside it counts for now. Section 13 lists them all.
+A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The text beside it counts for now. Section 13 lists them all.
 
 ## 1. Kinds of rolls
 
@@ -38,7 +38,7 @@ A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The tex
 | Remorse roll | Number of empty Humanity boxes without a stain, Humanity, faces | The number of dice needed, the new Humanity |
 
 - **DICE-8.** A roll in the engine holds the four rules and every die. A die has its kind, whether it is a start die or a bonus die, which die offered it, every face it has shown in order, and whether its bonus die waits. The last face counts. The roll also holds how many rerolls were made.
-- **DICE-9.** The full result holds: net score; counts of successes, fails, skulls, crits and pairs; all skulls the roll has had; whether a skull was rerolled; passed or failed; by how much, if there is a difficulty; crit flag (none, clean, messy); bestial yes or no; "bestial if it fails" yes or no; bonus dice waiting, normal and hunger; whether another reroll is allowed by the rules. With "at the table", passed or failed is left out, except that a roll that fails under every difficulty may be named a failure as section 12 of `../dice-rules.md` says.
+- **DICE-9.** The full result holds: net score; counts of successes, fails, skulls, crits and pairs; all skulls the roll has had; whether a skull was rerolled; passed, failed or minor success; by how much, if there is a difficulty; crit flag (none, clean, messy); bestial yes or no; "bestial if it fails" yes or no; bonus dice waiting, normal and hunger; whether another reroll is allowed by the rules. With "at the table", passed or failed is left out, except that a roll that fails under every difficulty may be named a failure as section 12 of `../dice-rules.md` says.
 - **DICE-10.** The engine refuses the following. A refusal names its reason and leaves the roll as it was:
 
 | Step | Refused when |
@@ -83,16 +83,20 @@ A mark such as [Open: DICE-Q1] means that the owner has not decided yet. The tex
 
 ## 6. Roll from a sheet (DoD-3)
 
-- **DICE-25.** The picks are those of section 3 in `../dice-rules.md`. Nothing starts ticked. Nothing is added that the player did not pick, except the Blood Potency bonus of a picked Discipline.
+- **DICE-25.** The picks are those of section 3 in `../dice-rules.md`. Nothing starts ticked. Nothing is added that the player did not pick, except the Blood Potency bonus of a picked Discipline and the −2 dice for a tracker full of damage.
 - **DICE-26.** The panel lists as tickable: the specialties of the picked skill, and every merit, background and flaw with dice other than 0. An entry that is rolled for its dots is not tickable. Entries without dice are named as adding no dice. Several specialties of one skill can be ticked, but add 1 die together (P6).
 - **DICE-27.** The dice of a homebrew entry are those of the line for the dots on the sheet. How lines work is in the character part of the specification.
-- **DICE-28.** Before the roll, the panel shows each part with its name and dice, the pool, how many of its dice are hunger dice, and the difficulty: the number and "Set by the Storyteller", "Difficulty hidden", "No difficulty", or "Decided in play, at the table".
-- **DICE-29.** The browser sends only which traits and entries are picked, and the modifier. The server reads dots, dice, Blood Potency, Hunger, rules and difficulty as they are at that moment and builds the pool from them. If they differ from what the panel showed, the server's values count and the result shows them.
+- **DICE-28.** Before the roll, the panel shows each part with its name and dice, the pool, how many of its dice are hunger dice, "Health is full: −2 dice" or the same for Willpower if it counts, and the difficulty: the number and "Set by the Storyteller", "Difficulty hidden", "No difficulty", or "Decided in play, at the table".
+- **DICE-29.** The browser sends only which traits and entries are picked, and the modifier. The server reads dots, dice, damage, Blood Potency, Hunger, rules and difficulty as they are at that moment and builds the pool from them. If they differ from what the panel showed, the server's values count and the result shows them.
 - **DICE-30.** The server refuses a pick that is not on the sheet, and rolls nothing.
 - **DICE-31.** A character has at most one open roll: the latest table roll. The next table roll of that character closes it. Closed rolls take no more bonus dice or rerolls. Practice rolls close nothing.
 - **DICE-32.** The open roll also closes when the character stops being approved in that chronicle.
 - **DICE-33.** After closing the panel or reloading, the player opens the character's open roll again from its entry in the log, with "Continue this roll". Only someone who may roll for the character sees this. [Open: DICE-Q10]
 - **DICE-34.** A practice roll says "Practice roll. Not in the log. Nothing is marked." If an answer is lost, DICE-24 counts.
+
+- **DICE-96.** *The Storyteller rolls for a player*, for example when the player is away. "Roll for this character" stands on the dashboard card and on the sheet of every approved character, also of one without a player. It opens the same panel. Everything counts as if the player had rolled: Hunger, the difficulty for the next roll, bonus dice, rerolls with their Willpower damage. The log names the character and "Rolled by the Storyteller".
+- **DICE-97.** The player and the Storyteller can both continue the open roll of a character. DICE-66 decides when they do it at the same moment.
+- **DICE-98.** What a full tracker takes off stands in the log as a part of the pool, "Impaired −2". Everyone who reads the log sees that part, as they see the hunger dice.
 
 ## 7. Bonus dice and Willpower as steps
 
@@ -178,7 +182,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 
 | Part | Content |
 | --- | --- |
-| Who | Chronicle, character with its name at the time, the user who rolled |
+| Who | Chronicle, character with its name at the time, the user who rolled, and whether that was the Storyteller |
 | When | Time of the roll, time of the last change |
 | Pool | Each part in order: kind, name and dice at the time of the roll. The modifier. The final pool. Hunger at the time of the roll |
 | Rules | Each of the four homebrew rules, on or off |
@@ -194,7 +198,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 - **DICE-76.** A new entry carries "New". An entry whose shown content changed carries "Changed". Entries that arrive do not move the focus or the scroll position. If the reader is further down, "1 new roll" offers to show it.
 - **DICE-77.** When the live connection stops, the log says "Not live" with the time of the last update. When it is back, everything that was missed appears, once and in the right place.
 - **DICE-78.** The log first loads at least the 20 newest rolls. "Show older rolls" loads more until the first roll. No roll is skipped or shown twice.
-- **DICE-79.** The Rouse check of Heal and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Other players see only that it happened: the number of Remorse dice and the change would give away Humanity. [Open: DICE-Q11]
+- **DICE-79.** The Rouse check of Heal and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Only the character's player and the Storyteller get these entries. Other players receive nothing, not even that there was one.
 
 ### How a result reads
 
@@ -222,14 +226,11 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 
 | Id | Question | Counts for now | Used in |
 | --- | --- | --- | --- |
-| DICE-Q1 | Does a roll still show its crit when it misses the difficulty? | Yes, as a failure with the crit named in the second line. Without this, a missing flag would reveal a hidden failure | Dice rules 5, A14, A15, H9, H18 to H46 |
-| DICE-Q2 | A 10 is rerolled and shows 10 again, after its bonus die was rolled. Is there another bonus die? | Yes, the new 10 offers one | Dice rules 6, H24 |
 | DICE-Q3 | Two 10s wait and the player rolls one bonus die. Which 10 did it belong to? It matters if one of them is rerolled later | The earliest one in the roll | Dice rules 6, H28, H29 |
-| DICE-Q4 | A net score of 0 fails under every difficulty. Do players read "Failure"? | Hidden: no, only the net score. At the table: yes with "Skulls subtract" on, no with it off. "Bestial if it fails" shows only at the table, not for a hidden difficulty | Dice rules 12, A2, A9, A10, A12, A18 |
+| DICE-Q4 | A net score of 0 fails under every difficulty. Do players read "Failure"? (Below 0 is decided: always bestial.) | Hidden: no, only the net score. At the table: yes with "Skulls subtract" on, no with it off. "Bestial if it fails" shows only at the table, not for a hidden difficulty | Dice rules 12, A2, A9, A10, A12, A18 |
 | DICE-Q5 | Bonus dice still wait when the Storyteller switches the rules. Can they be rolled? | Yes, under the old rules, until the next roll | DICE-91, H30 |
 | DICE-Q6 | What are the smallest and largest numbers? | The table in DICE-15 | DICE-15 to DICE-18 |
 | DICE-Q7 | Which rules does a practice roll use when the character is in no chronicle? | All four homebrew rules | DICE-2 |
 | DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all four | DICE-88 |
 | DICE-Q9 | Can a roll that was made without a difficulty in the app get one after the chronicle switches back? | No | DICE-58 |
 | DICE-Q10 | How does a player get back to the open roll after closing the panel? | "Continue this roll" on its entry in the log | DICE-33 |
-| DICE-Q11 | What do other players see of Heal and Remorse in the log? | That it happened. Only the player and the Storyteller see the dice and what changed | DICE-79, CHAR-33 |
