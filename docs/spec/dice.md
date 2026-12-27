@@ -15,7 +15,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | Table roll | Approved sheet in a chronicle that is not archived | Yes | Yes | The rules of the chronicle at the moment of the roll | Set by the Storyteller, or decided at the table |
 
 - **DICE-1.** Of these three, only a table roll is stored. The server keeps no record of tray and practice rolls, and they never appear in a log.
-- **DICE-2.** A practice roll uses the rules of the chronicle that the character waits in. A draft that names a chronicle uses the rules of that one. A draft without a chronicle uses all four homebrew rules. [Open: DICE-Q7]
+- **DICE-2.** A practice roll uses the rules of the chronicle that the character waits in. A draft that names a chronicle uses the rules of that one. A draft without a chronicle uses all five homebrew rules. [Open: DICE-Q7]
 - **DICE-3.** Whether a roll is a practice roll or a table roll follows from the status of the character on the server, not from what the browser says.
 - **DICE-4.** In an archived chronicle nobody can make a table roll, add a step or change a difficulty. The log stays readable.
 
@@ -29,7 +29,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | --- | --- | --- |
 | Build a pool | Picked traits with their dots, Blood Potency, ticked entries with their dice, specialty yes or no, modifier | The pool, and its parts in order, with "Raised to the smallest pool" as a part if E6 applied |
 | Split a pool | Pool, Hunger | Number of hunger dice and normal dice |
-| Start a roll | The four rules, each on or off; the faces of the hunger dice; the faces of the normal dice | A roll |
+| Start a roll | The four scoring rules, each on or off; the faces of the hunger dice; the faces of the normal dice | A roll |
 | Roll bonus dice | A roll; how many normal and how many hunger bonus dice; their faces | The roll with the new dice, or a refusal |
 | Reroll with Willpower | A roll; which dice; their new faces | The roll with the new faces, or a refusal |
 | Score for the Storyteller | A roll; difficulty: none, a number with visible or hidden, or "at the table" | The full result (DICE-9) |
@@ -37,7 +37,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | Rouse check | Hunger, one face | The new Hunger |
 | Remorse roll | Number of empty Humanity boxes without a stain, Humanity, faces | The number of dice needed, the new Humanity |
 
-- **DICE-8.** A roll in the engine holds the four rules and every die. A die has its kind, whether it is a start die or a bonus die, which die offered it, every face it has shown in order, and whether its bonus die waits. The last face counts. The roll also holds how many rerolls were made.
+- **DICE-8.** A roll in the engine holds the four scoring rules and every die. A die has its kind, whether it is a start die or a bonus die, which die offered it, every face it has shown in order, and whether its bonus die waits. The last face counts. The roll also holds how many rerolls were made.
 - **DICE-9.** The full result holds: net score; counts of successes, fails, skulls, crits and pairs; all skulls the roll has had; whether a skull was rerolled; passed, failed or minor success; by how much, if there is a difficulty; crit flag (none, clean, messy); bestial yes or no; "bestial if it fails" yes or no; bonus dice waiting, normal and hunger; whether another reroll is allowed by the rules. With "at the table", passed or failed is left out, except that a roll that fails under every difficulty may be named a failure as section 12 of `../dice-rules.md` says.
 - **DICE-10.** The engine refuses the following. A refusal names its reason and leaves the roll as it was:
 
@@ -74,7 +74,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 
 ## 5. Dice tray (DoD-2)
 
-- **DICE-19.** Anyone opens the tray without an account. It has dice, Hunger, modifier, difficulty and the choice between homebrew (all four rules on) and default V5 (all four off). It starts on homebrew. A link opens the rules.
+- **DICE-19.** Anyone opens the tray without an account. It has dice, Hunger, modifier, difficulty and the choice between homebrew (all five rules on) and default V5 (all five off). It starts on homebrew. A link opens the rules.
 - **DICE-20.** The pool is dice plus modifier, at least 1. Hunger is taken from the final pool. The page says so when a pool was raised to 1, and when every die is a hunger die because Hunger is higher than the pool.
 - **DICE-21.** The Roll button counts the final pool, as in "Roll 5 dice" and "Roll 1 die".
 - **DICE-22.** Bonus dice and rerolls work as in sections 6 and 7 of `../dice-rules.md`. The tray marks nothing.
@@ -83,7 +83,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 
 ## 6. Roll from a sheet (DoD-3)
 
-- **DICE-25.** The picks are those of section 3 in `../dice-rules.md`. Nothing starts ticked. Nothing is added that the player did not pick, except the Blood Potency bonus of a picked Discipline and the −2 dice for a tracker full of damage.
+- **DICE-25.** The picks are those of section 3 in `../dice-rules.md`. Nothing starts ticked. Nothing is added that the player did not pick, except the Blood Potency bonus of a picked Discipline and, with "Full trackers take no dice" off, the −2 dice for a tracker full of damage.
 - **DICE-26.** The panel lists as tickable: the specialties of the picked skill, and every merit, background and flaw with dice other than 0. An entry that is rolled for its dots is not tickable. Entries without dice are named as adding no dice. Several specialties of one skill can be ticked, but add 1 die together (P6).
 - **DICE-27.** The dice of a homebrew entry are those of the line for the dots on the sheet. How lines work is in the character part of the specification.
 - **DICE-28.** Before the roll, the panel shows each part with its name and dice, the pool, how many of its dice are hunger dice, "Health is full: −2 dice" or the same for Willpower if it counts, and the difficulty: the number and "Set by the Storyteller", "Difficulty hidden", "No difficulty", or "Decided in play, at the table".
@@ -185,7 +185,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | Who | Chronicle, character with its name at the time, the user who rolled, and whether that was the Storyteller |
 | When | Time of the roll, time of the last change |
 | Pool | Each part in order: kind, name and dice at the time of the roll. The modifier. The final pool. Hunger at the time of the roll |
-| Rules | Each of the four homebrew rules, on or off |
+| Rules | Each of the five homebrew rules, on or off |
 | Dice | For each die: position, kind, start or bonus, which die offered it, every face it has shown in order, whether its bonus die waits |
 | Steps | Each step in order with its time and key: bonus dice, or a reroll with the dice picked |
 | Difficulty | The difficulty rule of the chronicle at the time. Then none, or the number and whether it is hidden |
@@ -211,15 +211,15 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 
 ## 12. Dice rules of a chronicle
 
-- **DICE-86.** A new chronicle has all four homebrew rules on, unless the Storyteller picks default V5 while creating it.
-- **DICE-87.** Only the Storyteller switches rules, for one chronicle at a time: each of the four alone on the rules page, or all at once with "Homebrew dice" or "Default V5 dice" on the chronicle page. The server refuses anyone else.
-- **DICE-88.** Choosing "Default V5 dice" turns all four off. Choosing "Homebrew dice" turns all four on, also if some were off before. [Open: DICE-Q8] A chronicle with one to three rules on shows as "Homebrew dice", with the number of rules that are off.
-- **DICE-89.** Changing the rules asks first. The four settings are saved together, or none. If saving failed, the ticks stay, and the page says which rules still count.
+- **DICE-86.** A new chronicle has all five homebrew rules on, unless the Storyteller picks default V5 while creating it.
+- **DICE-87.** Only the Storyteller switches rules, for one chronicle at a time: each of the five alone on the rules page, or all at once with "Homebrew dice" or "Default V5 dice" on the chronicle page. The server refuses anyone else.
+- **DICE-88.** Choosing "Default V5 dice" turns all five off. Choosing "Homebrew dice" turns all five on, also if some were off before. [Open: DICE-Q8] A chronicle with one to four rules on shows as "Homebrew dice", with the number of rules that are off.
+- **DICE-89.** Changing the rules asks first. The five settings are saved together, or none. If saving failed, the ticks stay, and the page says which rules still count.
 - **DICE-90.** A change counts from the next roll. The server's order decides: a roll that the server carried out before the change has the old rules.
 - **DICE-91.** A roll keeps its rules for all its later steps and results. Bonus dice that wait can still be rolled, and rerolls follow the old rules, until the next roll closes it. [Open: DICE-Q5]
 - **DICE-92.** Each change that was saved puts one line in the log with the time. It names the new state: "homebrew dice", "default V5 dice", or each rule that was switched and whether it is on or off now. Saving without a change puts no line.
 - **DICE-93.** Each entry names its own rules as "homebrew dice", "default V5 dice", or "homebrew dice" with the names of the rules that were off.
-- **DICE-94.** Everyone can read the rules, also a visitor without an account. The link in a chronicle shows the rules as they are there, with "Off at this table" beside each rule that is off and what counts in its place. From the tray, all four show as on.
+- **DICE-94.** Everyone can read the rules, also a visitor without an account. The link in a chronicle shows the rules as they are there, with "Off at this table" beside each rule that is off and what counts in its place. From the tray, all five show as on.
 - **DICE-95.** A player who has the roll panel open sees the new rules named there within 5 seconds, or at the latest with the result.
 
 ## 13. Open questions
@@ -230,7 +230,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | DICE-Q4 | A net score of 0 fails under every difficulty. Do players read "Failure"? (Below 0 is decided: always bestial.) | Hidden: no, only the net score. At the table: yes with "Skulls subtract" on, no with it off. "Bestial if it fails" shows only at the table, not for a hidden difficulty | Dice rules 12, A2, A9, A10, A12, A18 |
 | DICE-Q5 | Bonus dice still wait when the Storyteller switches the rules. Can they be rolled? | Yes, under the old rules, until the next roll | DICE-91, H30 |
 | DICE-Q6 | What are the smallest and largest numbers? | The table in DICE-15 | DICE-15 to DICE-18 |
-| DICE-Q7 | Which rules does a practice roll use when the character is in no chronicle? | All four homebrew rules | DICE-2 |
-| DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all four | DICE-88 |
+| DICE-Q7 | Which rules does a practice roll use when the character is in no chronicle? | All five homebrew rules | DICE-2 |
+| DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all five | DICE-88 |
 | DICE-Q9 | Can a roll that was made without a difficulty in the app get one after the chronicle switches back? | No | DICE-58 |
 | DICE-Q10 | How does a player get back to the open roll after closing the panel? | "Continue this roll" on its entry in the log | DICE-33 |

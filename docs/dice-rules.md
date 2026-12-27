@@ -3,9 +3,9 @@
 Every rule of the dice, with numbered cases. Each case needs a test with the same id (DoD-1). What the app does around the dice is in `spec/dice.md`.
 
 - The 72 base cases are P1 to P12, S1 to S7, T1 to T8, B1 to B8, W1 to W9, R1 to R4, M1 to M4, D1 to D5, V1 to V7 and E1 to E8.
-- Cases H1 to H46 cover the four homebrew rules that can be switched off, and cases where bonus dice and Willpower meet.
+- Cases H1 to H46 cover the homebrew rules for scoring dice when they are switched off, and cases where bonus dice and Willpower meet.
 - Cases A1 to A19 cover what a player and the Storyteller read.
-- Cases F1 to F9 cover a tracker that is full of damage.
+- Cases F1 to F11 cover a tracker that is full of damage.
 
 A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The text beside it is the recommended answer and counts for now. All of them are listed at the end of `spec/dice.md`.
 
@@ -43,9 +43,9 @@ In every table, **N** is a normal die and **H** is a hunger die, so "N10 H1" mea
 
 With "Skulls subtract" off, and so in default V5, a 1 on a normal die shows blank, because it has no effect.
 
-## 2. The four homebrew rules
+## 2. The five homebrew rules
 
-Each rule is on or off, separately. All four on is "homebrew". All four off is "default V5". A roll keeps the rules it was made with, also for its later steps.
+Each rule is on or off, separately. All five on is "homebrew". All five off is "default V5". A roll keeps the rules it was made with, also for its later steps.
 
 | Rule | Short name | On | Off |
 | --- | --- | --- | --- |
@@ -53,6 +53,9 @@ Each rule is on or off, separately. All four on is "homebrew". All four off is "
 | 10s give bonus dice | Bonus | Each 10 offers one bonus die of the same kind | Nothing is offered |
 | Willpower as often as you like | Willpower | No limit on rerolls for each roll | One reroll for each roll |
 | Normal 10s keep a crit clean | Clean | A crit is clean when at least two normal dice show 10. Otherwise it is messy | A crit is messy when at least one hunger die shows 10. Otherwise it is clean |
+| Full trackers take no dice | Full | A tracker full of damage changes no roll | A tracker full of damage takes 2 dice, as section 3 says |
+
+The first four change how dice are rolled and scored. The fifth only changes the pool, so it never touches a result by itself, and it does nothing in the dice tray.
 
 The undamaged Willpower on the sheet limits rerolls under both settings (section 7).
 
@@ -61,7 +64,8 @@ Unless a table names other rules:
 - P, S, T, B, W and D cases use homebrew.
 - V cases use default V5.
 - E cases say which rules they are about. Without a name, they hold for every set of rules.
-- R and M cases do not depend on the four rules.
+- R and M cases do not depend on these rules.
+- F cases say which rule they are about.
 
 ## 3. Building a pool from the sheet
 
@@ -72,7 +76,7 @@ A roll needs an attribute, or a merit or background. Flaws cannot be rolled. The
 3. The Blood Potency bonus, if the other trait is a Discipline: 0 at Blood Potency 0 and 1, 1 at 2 and 3, 2 at 4 and 5, 3 at 6 and 7, 4 at 8 and 9, 5 at 10.
 4. 1 die if the specialty is ticked and the picked skill has one. Never more than 1.
 5. The dice of every ticked merit, background and flaw, from −5 to +5 each. An entry that is rolled for its dots does not add its dice as well.
-6. −2 dice when a tracker is full of damage, see below.
+6. −2 dice when a tracker is full of damage, only with "Full trackers take no dice" off, and so in default V5. See below.
 7. The modifier.
 
 If the sum is below 1, the pool is 1 (E6).
@@ -96,7 +100,7 @@ The example character has Dexterity 3, Stealth 2 with the specialty Crowds, Braw
 
 ### A tracker full of damage
 
-A tracker is full when every one of its boxes has damage, superficial or aggravated. The app then takes 2 dice by itself:
+A tracker is full when every one of its boxes has damage, superficial or aggravated. With "Full trackers take no dice" on, nothing happens. With it off, the app takes 2 dice by itself:
 
 - Health is full: rolls with Strength, Dexterity or Stamina.
 - Willpower is full: rolls with any of the other six attributes.
@@ -105,7 +109,7 @@ A roll has at most one attribute, so it never loses more than 2 dice this way. A
 
 Reference: V5 core rulebook, pages 127, 158 and 218.
 
-The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxes and 4 Willpower boxes. Damage not named is none.
+The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxes and 4 Willpower boxes. Damage not named is none. In F1 to F9 the rule is off.
 
 | Case | Damage | Picked | Dice | What it checks |
 | --- | --- | --- | --- | --- |
@@ -118,6 +122,8 @@ The character has Dexterity 3, Stealth 2, Manipulation 2, Haven 3, 5 Health boxe
 | F7 | Both full | Dexterity and Stealth | 3 | Never more than 2 dice |
 | F8 | Both full | Haven alone | 3 | No attribute, nothing lost |
 | F9 | Health 5 superficial | Dexterity and Stealth, modifier −4 | 1 | The pool stays at least 1 |
+| F10 | Health 5 superficial, rule on | Dexterity and Stealth | 5 | Homebrew ignores a full tracker |
+| F11 | Both full, rule on | Manipulation and Stealth | 4 | Homebrew ignores both |
 
 ## 4. Hunger dice
 
@@ -253,7 +259,7 @@ The difficulty can be set before or after the roll. It never changes the dice or
 
 ## 11. Default V5 and edge cases
 
-All four homebrew rules are off: 1s do not subtract, 10s offer nothing, one reroll for each roll, and any hunger 10 in a crit makes it messy.
+All five homebrew rules are off: 1s do not subtract, 10s offer nothing, one reroll for each roll, any hunger 10 in a crit makes it messy, and a full tracker takes 2 dice (F1 to F9).
 
 | Case | Dice | Difficulty | Net | Result |
 | --- | --- | --- | --- | --- |
@@ -298,7 +304,7 @@ Two results can still show while the pass is unknown:
 
 A crit flag never depends on the difficulty, so it reveals nothing.
 
-"All on" and "all off" name the four homebrew rules.
+"All on" and "all off" name the homebrew rules.
 
 | Case | Rules | Dice | Difficulty | Net | Player sees | Storyteller sees |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -383,7 +389,9 @@ The rules column names what is off. Every other homebrew rule is on. Short names
 - H28 and H29 depend on DICE-Q3: the bonus die that was rolled belongs to the first N10.
 - H30: the chronicle switches the rules between the two steps. The roll keeps its own. [Open: DICE-Q5]
 
-### All sixteen sets of rules
+### All sixteen sets of the scoring rules
+
+"Full trackers take no dice" is left out here, because it does not change scoring.
 
 One roll under every set: N10 N10 H10 N1 H1, difficulty 6, nothing rerolled, no bonus dice rolled. "Second reroll" says whether a second Willpower may be spent. No case is bestial while skulls subtract, because the net score is not below 0.
 
@@ -406,4 +414,4 @@ One roll under every set: N10 N10 H10 N1 H1, difficulty 6, nothing rerolled, no 
 | H45 | Bonus, Willpower, Clean | 3 | Minor success, messy crit, 3 below | 0 | No |
 | H46 | Skulls, Bonus, Willpower, Clean | 5 | Bestial, messy crit, failed by 1 | 0 | No |
 
-H46 is default V5: the test runs V1 to V7 with the four rules switched off one by one, and gets the same results as with "default V5" chosen.
+H46 is default V5: the test runs V1 to V7 with the rules switched off one by one, and gets the same results as with "default V5" chosen.

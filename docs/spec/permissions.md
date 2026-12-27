@@ -66,7 +66,7 @@ Serves DoD-16.
 
 ### Creating and inviting
 
-- **PERM-50.** Any logged-in user can create a chronicle with a name and a choice of homebrew or default V5 dice. Homebrew means all four rules on. Difficulty starts at "Players see the difficulty and if they passed".
+- **PERM-50.** Any logged-in user can create a chronicle with a name and a choice of homebrew or default V5 dice. Homebrew means all five rules on. Difficulty starts at "Players see the difficulty and if they passed".
 - **PERM-51.** A new chronicle has a working invite link at once.
 - **PERM-52.** A chronicle has at most one working invite link. "Make a new link" stops the old one at once. "Turn off" leaves none. People who joined stay.
 - **PERM-53.** A link works for 14 days after it was made, for any number of people. [Open: PERM-Q1]
@@ -77,7 +77,7 @@ Serves DoD-16.
 
 ### Characters in a chronicle
 
-- **PERM-60.** A player can have more than one character in a chronicle if the Storyteller approves each one (CHAR-10). Section 7 counts for each of them.
+- **PERM-60.** A player has at most one waiting or approved character in a chronicle (CHAR-10).
 - **PERM-61.** A character is in one chronicle at most. A finished draft can be sent to any chronicle its owner is in.
 - **PERM-62.** The player can take a waiting character back. It becomes a draft and the Storyteller can no longer read it. No copy is made.
 - **PERM-63.** A player can take an approved character back and stay in the chronicle, for example to play a new one. The first column of section 7 counts for it, with two differences: the membership stays, and shared notes stay shared (CHAR-69). [Open: CH9]
@@ -284,7 +284,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 ## 6. Storyteller notes, dashboard and map
 
 - **PERM-120.** Each approved sheet has one text for Storyteller notes. The Storyteller saves it with a button. It moves to the copy when the character leaves.
-- **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player, and says when that player has another character in the chronicle. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
+- **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
 
 **The map, small version.** Serves DoD-14.
 

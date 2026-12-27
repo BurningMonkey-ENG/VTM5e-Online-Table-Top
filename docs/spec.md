@@ -104,14 +104,14 @@ The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real
 
 ## 6. Where the specification adds to the design
 
-The design files stay as approved, except one new row for a result in `look.md`. These points were missing there or did not agree. They are built as written here.
+The design files stay as approved, except one new row for a result in `look.md` and one for a rule in `dice.md`. These points were missing there or did not agree. They are built as written here.
 
 | Point | Rule |
 | --- | --- |
 | Buttons to delete a draft, a copy or a character without a player, and a link on the map | PERM-Q11, CHAR-9 |
 | "Roll for this character" for the Storyteller, on the dashboard card and the sheet | DICE-96 |
-| A sign on the sheet and the dashboard card, and a notice, when Health or Willpower is full | CHAR-81 |
-| A warning when a player sends a second character | CHAR-10 |
+| A sign on the sheet and the dashboard card, and a notice, when Health or Willpower is full and that takes dice | CHAR-81 |
+| A fifth switch on the dice rules page: "Full trackers take no dice" | Dice rules 2 |
 | The look of a minor success | `design/look.md` |
 | "Continue this roll" in the log, after the panel was closed | DICE-33 |
 | A draft with a missing power or empty story can be sent. The page lists what is missing. Two states of the chronicle page say otherwise | CHAR-22 |
@@ -130,10 +130,10 @@ The design files stay as approved, except one new row for a result in `look.md`.
 | 27 December 2026 | A net score below 0 is always shown as bestial. Below the difficulty without that is a plain failure | The owner |
 | 27 December 2026 | A crit that misses the difficulty is a minor success, and the Storyteller decides what it is worth | The owner |
 | 27 December 2026 | A rerolled 10 that shows 10 again offers another bonus die | The owner |
-| 27 December 2026 | Two characters of one player in one chronicle are possible when the Storyteller approves, but never at the same table | The owner |
+| 27 December 2026 | One character for each player in a chronicle. Extra ones stay drafts outside it. Two at different tables can come when a chronicle has several tables | The owner |
 | 27 December 2026 | The Storyteller can roll for a player's character | The owner |
 | 27 December 2026 | Only the Storyteller adds homebrew merits after approval | The owner |
-| 27 December 2026 | A tracker full of damage takes 2 dice by itself, and player and Storyteller are told | The owner |
+| 27 December 2026 | A fifth homebrew rule ignores trackers full of damage. With it off, as in default V5, they take 2 dice by themselves, and player and Storyteller are told | The owner |
 | 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
 
 ### Questions for the owner

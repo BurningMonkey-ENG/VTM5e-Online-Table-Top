@@ -262,7 +262,7 @@ Boxes keep their place while the page is open. After loading, or after a change 
 
 **C-47. Accept the loss** takes 1 Humanity, not below 0, and removes the stains without a roll. It needs at least 1 stain. The app does not check for more stains than empty boxes.
 
-**C-52. Full trackers.** V5 takes 2 dice from pools when Health (physical pools) or Willpower (social and mental pools) is full of damage. The app does this by itself. Section 3 of [dice-rules.md](dice-rules.md) has the rule and its cases. CHAR-81 says who is told.
+**C-52. Full trackers.** V5 takes 2 dice from pools when Health (physical pools) or Willpower (social and mental pools) is full of damage. Homebrew dice ignore this. In a chronicle that switches "Full trackers take no dice" off, or uses default V5, the app takes them by itself. Section 3 of [dice-rules.md](dice-rules.md) has the rule and its cases. CHAR-81 says who is told.
 
 ## 7. Homebrew entries
 

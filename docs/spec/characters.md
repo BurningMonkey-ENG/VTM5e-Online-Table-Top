@@ -71,7 +71,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 
 **CHAR-9. Deleting a draft.** The player can delete a draft, from the draft and from their list. The app asks first, with the name. The sheet and its notes go for good, shared ones too. Notes that stayed behind in a chronicle (CHAR-69) stay there. A waiting or approved character has to be taken back first. [Open: CH8]
 
-**CHAR-10. More than one character.** One character for each player in a chronicle is normal, and more should be avoided, but the Storyteller decides. A player who sends a second one reads that they already have one there, with its name. The Storyteller reads the same beside Approve, with: "Do not play both at the same table." This version does not know tables (framing, section 4), so it cannot check that itself. Drafts have no limit in number. The Storyteller cannot send a character to their own chronicle. [Open: CH10]
+**CHAR-10. One character for each chronicle.** A player has at most one waiting or approved character in a chronicle. Sending a second one is refused, with the name of the first. Extra characters stay with the player as drafts, not approved and outside the chronicle, in any number. To change characters, the player takes the first one back (CHAR-5) and sends the other. The Storyteller cannot send a character to their own chronicle. [Open: CH10]
 
 **CHAR-11. Returning.** A player can send a draft to the chronicle it came from, or to another one that they are in.
 
@@ -132,7 +132,7 @@ Serves DoD-7.
 1. a needed field is empty,
 2. a limit is broken (C-28),
 3. the player is not in the chronicle, or it is archived,
-4. the player is the Storyteller of that chronicle (CHAR-10),
+4. the player already has a waiting or approved character there, or is its Storyteller (CHAR-10),
 5. a homebrew entry has a number of dots that its list no longer has.
 
 The page lists every reason, each with a link to its step. The draft stays whole.
@@ -165,7 +165,7 @@ Serves DoD-3 and DoD-7.
 
 **CHAR-35. When someone else changes a tracker,** the sheet shows the new value, who set it and when, within 5 seconds.
 
-**CHAR-81. A tracker full of damage** (C-52) is told to both sides within 5 seconds. The sheet says "Health is full: −2 dice on physical rolls", or "Willpower is full: −2 dice on social and mental rolls", beside the tracker for as long as it lasts. The Storyteller sees the same on the dashboard card, and gets a notice that names the character. The notice goes with "Got it", or by itself when the tracker is no longer full.
+**CHAR-81. A tracker full of damage** (C-52) is told to both sides within 5 seconds, in a chronicle where it takes dice. In homebrew dice it takes none, and nobody gets a sign or a notice. The sheet says "Health is full: −2 dice on physical rolls", or "Willpower is full: −2 dice on social and mental rolls", beside the tracker for as long as it lasts. The Storyteller sees the same on the dashboard card, and gets a notice that names the character. The notice goes with "Got it", or by itself when the tracker is no longer full or the rule is switched on.
 
 **CHAR-36. Weapons, equipment, convictions and touchstones** are lists. Add, Edit and Remove work for the player and the Storyteller, and Remove asks first. A weapon or an item needs a name. "How many" is a whole number from 0 to 9,999 and starts at 1.
 
