@@ -1,6 +1,6 @@
 # Project rules
 
-A first version. The full one is written from the specification in phase 4.
+A short start. The full version is written from the specification in phase 4.
 
 ## Phases
 
