@@ -1,6 +1,6 @@
 # Framing: V5 Table
 
-Draft for the owner's approval. Scope, test numbers and recommended answers are proposals until then.
+Approved by the owner on 27 December 2026. Later changes are named in the devlog.
 
 ## 1. Problem
 
@@ -49,7 +49,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | Requests to remove a left-behind character | Later. Until then, a contact form |
 | XP from earlier play | Keep (DoD-6) |
 
-**Planned earlier, never built:** roll log filters and a button to report content come later. The contact form covers reports until then.
+**Also later:** roll log filters and a button to report content come later. The contact form covers reports until then.
 
 **If time allows, in this order:** Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
@@ -57,15 +57,15 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 A tester who did not write the code checks each item. Everything in it must be seen.
 
-- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all 72 cases, P1 to E8. Each has a test with the same id, and all pass when the tester runs them.
+- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all cases: the 72 from P1 to E8, and those for switched rules, difficulty at the table and trackers full of damage. Each has a test with the same id, and all pass when the tester runs them.
 - **DoD-2. Tray.** A visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
 - **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. The Storyteller switches the chronicle to default V5, and the next roll in the log says so. Players can read the homebrew rules. The Storyteller switches a single one off, and the next roll follows that.
-- **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed. In a chronicle that decides difficulties at the table, the app shows no difficulty at all, and rolls show the net score.
+- **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed. The one exception is a net score below 0, which fails under every difficulty. In a chronicle that decides difficulties at the table, the app shows no difficulty at all, and rolls show the net score.
 - **DoD-5. Accounts.** A new user signs up, verifies the email, logs in by username and by email, and resets the password. Sign-up asks to confirm an age of 16 or older. Without "Keep me logged in", closing the browser ends the login.
 - **DoD-6. Creation.** A new player completes every step without help. Dots stop at the limits in `docs/character-rules.md`, and the server refuses a request beyond them. XP from earlier play can be entered, and the Storyteller sees the amount before approving.
 - **DoD-7. Approval.** A player joins by invite link and sends a character. The Storyteller approves it. The player can then change trackers, weapons, equipment and story texts, but not dots.
 - **DoD-8. XP.** The Storyteller awards XP, the player buys a dot at the shown price, and the Storyteller undoes it. The log shows every step. Buying needs no approval. The Storyteller gets a notice of each purchase and acknowledges it.
-- **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
+- **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec/permissions.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
 - **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
 - **DoD-11. Notes.** A player writes one private note, one for the Storyteller and one for the chronicle. The Storyteller sees the second and third, another player only the third, and an outsider none.
 - **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
@@ -97,8 +97,8 @@ These answers are proposals. Approving this document accepts them, except where 
 | # | Question | Recommended answer |
 | --- | --- | --- |
 | Q1 | Is the scope in section 4 right? | Yes |
-| Q2 | May existing material be reused? | Only name lists and our own dice drawings, named in the commit |
-| Q3 | Do the name and look stay? | Yes |
+| Q2 | May the owner's own material be used? | Only name lists and our own dice drawings, named in the commit |
+| Q3 | Are the name and the look right? | Yes |
 | Q4 | Who sets a difficulty? | Only the Storyteller |
 | Q5 | Is there a list of homebrew merits? | Start empty |
 | Q6 | Which host and database? | Decide with the specification. The app must never need waking by hand |

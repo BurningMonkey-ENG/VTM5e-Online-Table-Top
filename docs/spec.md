@@ -1,0 +1,146 @@
+# Specification: V5 Table
+
+What the app must do, exact enough to build and test it without asking. The specification changes before the code does. Every change gets a line in section 7.
+
+| File | Holds | Ids |
+| --- | --- | --- |
+| This file | The five parts in short, what is built when, decisions | |
+| [dice-rules.md](dice-rules.md) | Every dice rule, case by case | P, S, T, B, W, R, M, D, V, E, H, A |
+| [character-rules.md](character-rules.md) | Limits, prices and lists, with test cases | C |
+| [spec/dice.md](spec/dice.md) | Rolling, the roll log, difficulty, rule switches | DICE |
+| [spec/characters.md](spec/characters.md) | Sheets, approval, XP, homebrew, notes | CHAR |
+| [spec/permissions.md](spec/permissions.md) | Accounts, chronicles, who may do what, map, dashboard | PERM |
+| [spec/data.md](spec/data.md) | What is stored and why, privacy, legal duties | DATA |
+| [spec/architecture.md](spec/architecture.md) | Boundaries, conflicts, accessibility, speed, choice of tools | ARCH |
+
+**When two texts differ:** a decision of the owner comes first, then [framing.md](framing.md), then these files, then the design. Whoever finds a difference reports it and does not choose silently.
+
+## 1. Goal and reason
+
+Our table loses time to slow rolls, rule mistakes and characters that are not at hand. V5 Table keeps the sheets, rolls the table's own dice rules and shows every roll to everyone at once. It works when a Storyteller and at least two players run a whole session with it and nobody has to leave the app to go on (DoD-20).
+
+Who it is for, what is in scope and what is not is in [framing.md](framing.md).
+
+## 2. Success criteria
+
+The definition of done in [framing.md](framing.md) decides when the project is finished. This table shows where the rules for each item are.
+
+| Done when | Rules | Checked by |
+| --- | --- | --- |
+| DoD-1 Dice rules | dice-rules.md, DICE-5 to DICE-11 | A test for each case |
+| DoD-2 Tray | DICE-19 to DICE-24 | Tests, and a tester counts by hand |
+| DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-98, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
+| DoD-4 Hidden difficulty | DICE-43 to DICE-58, PERM-100 to PERM-112 | A test reads what the browser receives |
+| DoD-5 Accounts | PERM-10 to PERM-33 | Tests, and a tester with a real mailbox |
+| DoD-6 Creation | C-1 to C-30, C-53, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
+| DoD-7 Approval | CHAR-5 to CHAR-40, CHAR-81 | Tests, then a tester |
+| DoD-8 XP | C-31 to C-37, CHAR-41 to CHAR-52 | Tests, then a tester |
+| DoD-9 Permissions | The table in spec/permissions.md | One direct request for each row and column |
+| DoD-10 Leaving | PERM section 7 | A test for each row |
+| DoD-11 Notes | CHAR-61 to CHAR-70, PERM-N rows | Tests with four accounts |
+| DoD-12 Dashboard | PERM-120, PERM-121, ARCH-21 | A tester |
+| DoD-13 Homebrew list | CHAR-53 to CHAR-60 | Tests, then a tester |
+| DoD-14 Map | PERM-130 to PERM-136 | A test reads what a player receives, then a phone |
+| DoD-15 to DoD-17 Privacy | spec/data.md | Tests, and reading the pages against the table |
+| DoD-18, DoD-19 Phone, accessibility | ARCH-70 to ARCH-79 | Automatic check on each pull request, then by hand |
+| DoD-20 Real session | ARCH-80 to ARCH-92 | The session itself |
+| DoD-21 to DoD-24 Path and release | Section 4 | A person who was not part of the work |
+
+## 3. Architecture in short
+
+The full text is in [spec/architecture.md](spec/architecture.md). These hold whatever tools are used:
+
+1. The dice engine and the character limits are pure. They know nothing of pages, database, time or chance (ARCH-1, ARCH-2).
+2. The server throws every die (ARCH-3).
+3. The server or database checks every read and change. What no row of the permission table allows is refused (ARCH-4).
+4. One place turns a roll into what a player may see (ARCH-6).
+5. Code that knows a provider stays in its own folder, so it can be replaced (ARCH-7).
+6. A request that arrives twice counts once (ARCH-50 to ARCH-54).
+
+The owner chose the tools. The comparison behind them is in section 7 of that file.
+
+## 4. How it is checked
+
+**Order.** Tests are written from these files before the code, by an agent that has not seen the code. Then another agent builds. A third one, which wrote neither, reviews the result against the specification.
+
+**Gates on every pull request.** It cannot merge while one fails.
+
+| Gate | Catches |
+| --- | --- |
+| Type check and linter | Mistakes in the code |
+| Tests of the rules | A changed dice, limit or price rule |
+| Tests of the permission table | A right that is too wide or too narrow |
+| Accessibility check | WCAG 2.2 AA errors |
+| Search for secrets, also before each commit | Keys and passwords |
+| Review by the owner | Everything else |
+
+**Does a test notice?** In each turn, at least three rules are broken on purpose, one each for dice, limits and permissions. A test must fail each time. The result goes into the devlog.
+
+**Three turns.** Each starts with a change to this file and ends with a tag.
+
+| Turn | Dates | Builds | Ends with |
+| --- | --- | --- | --- |
+| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
+| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19 |
+| Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
+
+The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
+
+## 5. Known pitfalls
+
+| Pitfall | What prevents it |
+| --- | --- |
+| A rule is guessed. Likely ones: one Willpower for each roll, a rerolled skull that loses its −1, messy decided by any hunger 10 | The cases in dice-rules.md. Unclear means ask |
+| Limits differ between page and server | Written once, the same C-T cases on both sides |
+| A hidden difficulty leaks through a colour, a badge, a live update or the download | DICE-43 to DICE-48, tested on what the browser receives |
+| A roll or purchase counts twice after a lost answer | Keys for requests, DICE-59 to DICE-68 |
+| A player and the Storyteller overwrite each other, or block each other | Versions for each part, CHAR-71 to CHAR-73 |
+| A login link leads to another site | PERM-27 |
+| The app sleeps or is paused when a grader opens it | A database that wakes by itself, and a quiet copy that tests it over days (ARCH-86, ARCH-102) |
+| Verification mails land in spam | ARCH-103: cannot be ruled out without a domain. The page says to look there. Tested before turn 2 ends |
+| Features grow one by one, and promised ones are missing | A new request changes framing.md first |
+| A button is missing and nobody says why | A disabled action has its reason beside it |
+
+## 6. Where the specification adds to the design
+
+The design files stay as approved, except one new row for a result in `look.md` and one for a rule in `dice.md`. These points were missing there or did not agree. They are built as written here.
+
+| Point | Rule |
+| --- | --- |
+| Buttons to delete a draft, a copy or a character without a player, and a link on the map | PERM-Q11, CHAR-9 |
+| "Roll for this character" for the Storyteller, on the dashboard card and the sheet | DICE-96 |
+| A sign on the sheet and the dashboard card, and a notice, when Health or Willpower is full and that takes dice | CHAR-81 |
+| A fifth switch on the dice rules page: "Full trackers take no dice" | Dice rules 2 |
+| The look of a minor success | `design/look.md` |
+| "Continue this roll" in the log, after the panel was closed | DICE-33 |
+| A draft with a missing power or empty story can be sent. The page lists what is missing. Two states of the chronicle page say otherwise | CHAR-22 |
+| An invite link serves any number of people. One state says "used up" | PERM-53 |
+| The promise to remove a copy after 30 days is not shown in this version | Framing, extras |
+| "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
+| The footer also says that this is not official material | DATA-93 |
+| A character with more XP buys Blood Potency in the origin step | CHAR-13 |
+
+## 7. Decisions and changes
+
+| Date | What | By |
+| --- | --- | --- |
+| 27 December 2026 | First version, written from the approved framing and design | Agents, for the owner's approval |
+| 27 December 2026 | Runs on Vercel, Neon, Better Auth and Brevo, without buying a domain. Neon, because it can restore an earlier state | The owner |
+| 27 December 2026 | A net score below 0 is always shown as bestial. Below the difficulty without that is a plain failure | The owner |
+| 27 December 2026 | A crit that misses the difficulty is a minor success, and the Storyteller decides what it is worth | The owner |
+| 27 December 2026 | A rerolled 10 that shows 10 again offers another bonus die | The owner |
+| 27 December 2026 | One character for each player in a chronicle. Extra ones stay drafts outside it. Two at different tables can come when a chronicle has several tables | The owner |
+| 27 December 2026 | The Storyteller can roll for a player's character | The owner |
+| 27 December 2026 | Only the Storyteller adds homebrew merits after approval | The owner |
+| 27 December 2026 | A fifth homebrew rule ignores trackers full of damage. With it off, as in default V5, they take 2 dice by themselves, and player and Storyteller are told | The owner |
+| 27 December 2026 | A Caitiff can start with any Discipline, also Thin-Blood Alchemy. A new Caitiff has Suspect 1 and no Status | The core rulebook, pages 107 and 282 to 287, which the owner showed |
+| 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
+
+### Questions for the owner
+
+Each file ends with its open questions and the answer that counts until the owner decides. Approving this specification accepts those answers. These change the game or give the owner work, so they need a real answer:
+
+| # | Question | Recommended | Id |
+| --- | --- | --- | --- |
+| 1 | Is a weekly copy outside the database service wanted? | Yes, made by itself in a private repository | ARCH-Q3 |

@@ -1,0 +1,133 @@
+# Data and privacy
+
+This file says what the app stores, why, who sees it and for how long. [permissions.md](permissions.md) says who may do what, and what happens to things when people leave. The fields of a roll are in [dice.md](dice.md), those of a sheet in the character specification.
+
+Serves DoD-15, DoD-16, DoD-17. This is a baseline, not legal advice.
+
+Text after "[Open: ...]" is the recommended answer. It counts until the owner decides otherwise.
+
+## 1. What is stored and how it relates
+
+| Id | Thing | Belongs to | Holds |
+| --- | --- | --- | --- |
+| DATA-1 | Account | | Username, email, whether it is verified, password as a hash, day of sign-up, day the age was confirmed, version of the policy notice that was closed |
+| DATA-2 | Login | One account | A secret key as a hash, start, last use, end |
+| DATA-3 | Email link | One account | Its purpose, a hash, its end, whether it was used |
+| DATA-4 | Chronicle | One Storyteller account | Name, dice rules, difficulty rule, active or archived, dates |
+| DATA-5 | Membership | One account and one chronicle | Day of joining. Each pair exists once |
+| DATA-6 | Invite link | One chronicle | The link, when it was made, when it ends |
+| DATA-7 | Character | One account or none, and one chronicle or none | The sheet, state, chronicle it is marked for, reason it was sent back, version, who last changed each tracker and when, and what C-29 needs to recognise a sheet that was approved before |
+| DATA-8 | XP line | One character | Who, when, what, change, balance, undone or not |
+| DATA-9 | Roll | One chronicle and one character | What made the pool, dice, rerolls, rules used, difficulty and whether it is hidden, who rolled, when |
+| DATA-10 | Player note | One character and its writer | Title, text, readers, dates, version |
+| DATA-11 | Shared note left behind | One chronicle | The text, readers and character name of a note whose writer left |
+| DATA-12 | Storyteller notes | One character or copy, and the Storyteller | One text |
+| DATA-13 | Copy of a sheet | One chronicle | The sheet, XP log, player's username, day |
+| DATA-14 | Homebrew entry | One chronicle | Name, kind, text and dice for each number of dots, retired or not |
+| DATA-15 | Map box and link | One chronicle | Name and kind, or type and two ends. Hidden or shown |
+| DATA-16 | Notice | One account | What happened, to whom, when, acknowledged or not |
+| DATA-17 | Contact message | Nobody | Topic, text, optional email, date |
+| DATA-18 | Counter against abuse | Nobody | A keyed hash of the network address or name, a number, its end |
+| DATA-19 | Mark of a request | One account | An id that stops a request from counting twice, and its answer. See [architecture.md](architecture.md) |
+
+- **DATA-20.** Practice rolls and rolls in the tray are never stored.
+- **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
+- **DATA-22.** An approved character without a player has no account. No trace of the old account is left on it.
+
+## 2. Personal data
+
+People may type personal things in any free text. So free texts count as personal data of their writer.
+
+"Download" and "Deletion" say whether the data download holds it, and whether deleting the account removes it.
+
+| Id | Data | Why | Who sees it | How long | Risk if it leaks | Download | Deletion |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DATA-30 | Username | To log in, and so others know who plays | People in the same chronicle. See PERM-111 | Until the account is deleted | Links a person to their play, if they use the name elsewhere | Yes | Yes |
+| DATA-31 | Email | Login, verification, new password, deletion | Only the person | Until the account is deleted | Spam, false mails, link to a real person | Yes | Yes |
+| DATA-32 | Password, only as a hash | Login | Nobody | Until it is changed or the account is deleted | Someone could guess weak passwords | No, the file says that one exists | Yes |
+| DATA-33 | Day the age was confirmed. No birthday | To show that the app asked | Only the person | Until the account is deleted | Very low | Yes | Yes |
+| DATA-34 | Logins and email links | To stay logged in, and to prove who owns the email | Nobody | Until they end or are used, at most 1 day longer | Someone could use an open login | No | Yes |
+| DATA-35 | Characters, XP log | To play | The person. The Storyteller, once sent | Until deleted, see PERM section 7 | Low, unless someone wrote real things in it | Yes | Drafts and waiting ones. Approved ones stay without the name |
+| DATA-36 | Copies of sheets | The Storyteller can go on with the story | The Storyteller | Until the Storyteller deletes the copy or the chronicle | As above | The file names them, with chronicle and day | Name removed |
+| DATA-37 | Rolls | Shared log | Everyone in the chronicle | Until the chronicle is deleted | Shows on which evenings someone played | Yes, own rolls | Name removed |
+| DATA-38 | Player notes | To remember the story | Those the writer chose | Until the writer or the account is deleted | Private thoughts could be read | Yes | Yes, private ones. Shared ones stay without the name |
+| DATA-39 | Storyteller notes | To prepare the story | Only the Storyteller | Until the chronicle or the copy is deleted | Could hold remarks about a player | The Storyteller's own file has the text. A player's file only names the character | Yes, with the Storyteller's chronicles |
+| DATA-40 | Chronicles one runs, with homebrew and map | To play | People in the chronicle, except hidden parts | Until deleted | Low | Yes, in the Storyteller's file | Yes |
+| DATA-41 | Membership | To know who may read what | People in the chronicle | Until the player leaves | Shows who plays with whom | Yes, own ones | Yes |
+| DATA-42 | Notices | To tell people what changed | Only the person | Until 30 days after "Got it" or closing | Low | No, the same facts are in the logs | Yes |
+| DATA-43 | Contact message and optional email | To answer | The person who runs the site | 6 months [Open: DATA-Q2] | Shows a problem someone had | No, it is not tied to an account | No. The policy says so, and that people can ask |
+| DATA-44 | Network address | To slow down attacks | Nobody in readable form | As a keyed hash, at most 24 hours. The host keeps its own short logs | Rough place of a person | No | Ends by itself |
+
+- **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
+- **DATA-46.** Unverified accounts go after 7 days (PERM-17).
+- **DATA-47.** Things whose time is over are deleted by a job that runs once a day. "At most" times in this file allow for one extra day.
+- **DATA-48.** Backups can still hold deleted data for at most 30 days. The policy says so. After a backup is put back, accounts deleted since then are deleted again before the app opens. To make that possible, the app keeps the random id of a deleted account for 30 days, and nothing else about it.
+
+## 3. The data download
+
+- **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed), every character of the user with full sheet and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules and their own Storyteller notes.
+- **DATA-52.** For each character or copy about which a Storyteller wrote notes, it says "A Storyteller has notes on this character". It gives no text, no length and no date.
+- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, or invite links. A Storyteller's file does not hold sheets of players.
+- **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
+- **DATA-55.** Only the logged-in owner can fetch the file. If the app stores it to be fetched later, it is deleted after 24 hours.
+- **DATA-56.** Making the file changes nothing. It can be made again at any time, up to 5 times in an hour.
+
+## 4. What is never stored, logged or sent
+
+- **DATA-60.** Never stored: a password in readable form, a birthday, a real name, a location, a full network address, payment data, files or pictures that people upload.
+- **DATA-61.** Never in a log or an error report: passwords, emails, login keys, email links, invite links, texts people wrote, sheets, hidden difficulties. A log line may hold time, kind of request, answer code, duration, and a random id of the request.
+- **DATA-62.** No analytics, no advertising, no tracking, no fonts or scripts loaded from other companies in the visitor's browser.
+- **DATA-63.** The only cookies are those needed for login. So no cookie banner is needed, and the policy names them.
+- **DATA-64.** Texts and sheets are never sent to an AI service or sold or given to anyone.
+- **DATA-65.** Test data is invented. Real data never goes to tests, previews or the repository.
+- **DATA-66.** Mails hold only the username, what the mail is for and the link. No mail holds a password, a sheet or a note. There are no newsletters and no tracking of opened mails or links.
+
+## 5. Privacy policy
+
+- **DATA-70.** Every page links to it, for visitors too. It can be read without an account.
+- **DATA-71.** It has one table with a row for each kind of data in section 2: what, why, who sees it, how long, what the risk is.
+- **DATA-72.** It also says, in plain words:
+
+| Part | Content |
+| --- | --- |
+| Who runs the site | See DATA-73 |
+| Reason in law | Account and play: to give the service people asked for. Counters against abuse: a legitimate interest in keeping the app safe. Email in the contact form: consent |
+| Companies that process data | The host, the database and the mail service, each by name, with the place of the data, and that some are companies from outside the EU |
+| Who could look | The person who runs the site can reach the database for technical reasons, and does so only to fix a problem or answer a request |
+| Rights | See, correct, download, delete, object, and complain to a data protection authority. Where each is found in the app. A request through the form is answered within one month |
+| Decisions by machines | None |
+| Age | 16 or older |
+| What stays | Approved characters, shared notes, rolls and copies stay without the name |
+
+- **DATA-73.** The policy names the site, not its owner, as the owner decided. It says that one private person runs it without a company, and that the contact form reaches that person. The [European Commission's list](https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/principles-gdpr/what-information-must-be-given-individuals-whose-data-collected_en) (read 27 December 2026) asks who is responsible and how to contact them, so this may not be enough. [Open: DATA-Q1]
+- **DATA-74.** The policy has a version and a date. When its meaning changes, every user sees a notice on the account page and on the first page after login, with what is new, until they close it. New users do not see notices about older versions. Fixing a spelling error makes no notice.
+- **DATA-75.** A change that stores a new kind of personal data updates section 2 of this file, the policy, the download and the deletion in the same pull request.
+
+## 6. Terms, accessibility page and contact form
+
+- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Accounts that break this can be closed. The Storyteller and the site can see what the policy says they see.
+- **DATA-81.** The accessibility page names the goal (WCAG 2.2 AA), known gaps, the day of the last check, and the contact form.
+- **DATA-82.** The contact form has a topic from a list, a message of 1 to 5,000 characters and an optional email. The topics are: a question, something does not work, report a person or a text, remove a character I left behind, my personal data.
+- **DATA-83.** The page says "sent" only once the message is stored. A job forwards it to the owner's mailbox and tries again if that fails, so no message is lost when the mail service is down.
+- **DATA-84.** The owner's address, and that of the app's mail account at another company, is not in any page, script, answer or error.
+- **DATA-85.** If a logged-in person sends the form, their username is not added. The page says to write it, if it matters.
+- **DATA-86.** One network address can send 5 messages in an hour. A message with more than 5 links is refused with the reason.
+- **DATA-87.** For "Remove a character I left behind", the owner of the site asks for proof through the email of the account, before anything is removed. The request with a 30 day limit comes later.
+
+## 7. Dark Pack duties
+
+Source: the [Dark Pack agreement](https://www.paradoxinteractive.com/games/world-of-darkness/community/dark-pack-agreement), read on 27 December 2026 in a stored copy. The direct page was not reachable from this workplace, so the owner reads it again before launch.
+
+- **DATA-90.** The app is free. No fees, purchases, donations or advertising.
+- **DATA-91.** Every page shows the Dark Pack logo, unchanged, with a text name for screen readers.
+- **DATA-92.** Every page shows Paradox's notice exactly once, in the wording of the design. The policy and the terms do not repeat it.
+- **DATA-93.** Every page also says that this is not official World of Darkness material. The agreement asks for this statement. Text: "V5 Table is a fan project. It is not official World of Darkness material." The mockups do not have it yet.
+- **DATA-94.** No rulebook text and no official art except the logo. Names, dots and numbers only. The forms for homebrew ask for the writer's own words.
+
+## 8. Open questions
+
+| Id | Question | Counts until decided | Depends on it |
+| --- | --- | --- | --- |
+| DATA-Q1 | May the policy leave out who runs the site? | It names the site and says one private person runs it. EU guidance asks for more, so the owner should ask the course or a data protection office | DATA-73 |
+| DATA-Q2 | How long do contact messages and unused accounts stay? | Messages 6 months. Accounts until their owner deletes them | DATA-43, DATA-45 |

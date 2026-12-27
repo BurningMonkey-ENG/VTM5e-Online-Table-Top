@@ -97,7 +97,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19.
 Serves DoD-1, DoD-3.
 
 - **User flow:** anyone opens the rules from the dice tray, the roll panel, the roll log or the chronicle. The Storyteller can switch each homebrew rule on or off for one chronicle, then saves.
-- **The rules:** a new chronicle has all four on. With all four off, the dice are default V5.
+- **The rules:** a new chronicle has all five on. With all five off, the dice are default V5.
 
 | Rule | On | Off |
 | --- | --- | --- |
@@ -105,8 +105,9 @@ Serves DoD-1, DoD-3.
 | 10s give bonus dice | Each 10 offers one more die of the same kind | No bonus dice |
 | Willpower as often as you like | No limit for each roll | One reroll for each roll |
 | Normal 10s keep a crit clean | Two normal 10s make it clean | Any hunger 10 in a crit makes it messy |
+| Full trackers take no dice | Full Health or Willpower changes no roll | Full Health takes 2 dice from physical rolls, full Willpower 2 from social and mental ones |
 
-- **Order of importance:** for players, what always counts, then the four rules, then results. For the Storyteller, the four ticks come first.
+- **Order of importance:** for players, what always counts, then the five rules, then results. For the Storyteller, the five ticks come first.
 - **Interaction:** the text below a tick changes with it. Saving asks first. The change counts from the next roll, a line in the roll log marks it, and every roll keeps the rules it was made with.
 - **Feedback:** players see "Off at this table" beside a rule that is off, with what counts in its place.
 - **When it goes wrong:** not saved keeps the ticks, says which rules still count and offers Try again. Offline, the rules can be read but not changed.
