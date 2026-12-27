@@ -13,6 +13,11 @@
 .trait > .trait-name { flex: 1 1 auto; min-width: 0; }
 .trait > .dots { flex: none; }
 .trait:not(:has(.editable)) { flex-wrap: nowrap; } /* A long second line wraps beside the dots, not above them. */
+/* Off, but still in the tab order, with the reason linked. */
+.trait[aria-disabled="true"] { color: var(--ash); cursor: not-allowed; }
+button.trait[aria-disabled="true"]:hover, .boxes button[aria-disabled="true"]:hover { background: none; }
+.trait[aria-disabled="true"] .dot, .boxes button[aria-disabled="true"] .box { border: var(--border) dashed var(--edge); }
+.boxes button[aria-disabled="true"] { cursor: not-allowed; }
 h1[tabindex="-1"]:focus { outline: 0; } /* Focus goes here when the page changes. It is not a control. */
 .group-name { color: var(--ash); font-weight: 700; }
 
@@ -55,6 +60,7 @@ details.group > summary > :first-child { flex: 1 0 auto; }
 .roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
 .roll-bar > :first-child { min-width: 0; line-height: 1.25; }
 .roll-bar .button { flex: none; }
+@media (width < 48rem) { .roll-bar .button.roll { padding-inline: var(--s3); font-size: var(--text-large); } }
 html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 @media (width >= 80rem) { .roll-bar { display: none; } }
 @media (width < 80rem) { .roll-slot { display: none; } }

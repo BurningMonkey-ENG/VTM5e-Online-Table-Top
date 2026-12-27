@@ -7,8 +7,6 @@
 .mock-label { padding: var(--s2) var(--s4) 0; color: var(--ash); font-size: var(--text-small); }
 .has-js .state:not(.current) { display: none; }
 
-/* Traits to pick, in as many columns as fit */
-.trait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); column-gap: var(--s6); }
 .plain { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 /* What made the pool */
@@ -24,17 +22,23 @@
 .log-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); }
 .log-change { padding-block: var(--s3); border-bottom: var(--border) solid var(--line); text-align: center; font-weight: 700; }
 
-/* Phones: the roll button stays in reach while the lists scroll. */
-.roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
-.roll-bar .button { flex: none; }
-@media (width < 48rem) {
-  html { scroll-padding-bottom: 6rem; } /* So the bar never covers the focused part */
-  .picker.done { display: none; } /* After a roll the result comes first. "New roll" brings the lists back. */
+/* The roll panel. On wide screens it opens beside the sheet, below that it takes the sheet's place. */
+.roll-panel { max-width: 40rem; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s4); }
+.sheet-behind { display: none; }
+.sheet-behind .trait { background: var(--blood); }
+.sheet-behind .trait-name::before { content: "\2713\A0" / ""; }
+@media (width < 48rem) { .roll-panel { padding: 0; border: 0; } } /* The panel fills the phone */
+@media (width < 80rem) { .columns.roll-page { grid-template-columns: minmax(0, 1fr); } }
+@media (width >= 80rem) {
+  .columns.roll-page { grid-template-columns: minmax(0, 1fr) 34rem; } /* Room for 8 dice in a row */
+  .sheet-behind { display: grid; padding: var(--s4); border: 1px dashed var(--edge); }
 }
-@media (width >= 48rem) { .roll-bar, .phone-only { display: none; } }
-@media (width >= 80rem) { .columns.roll-page { grid-template-columns: minmax(0, 1fr) 31rem; } } /* Room for 8 dice in a row */
+@media (width >= 48rem) { .phone-only { display: none; } }
 
-/* A picked trait stays readable while it cannot be changed: ash is too faint on blood. */
-.trait[aria-pressed="true"]:disabled { color: var(--bone); }
-.trait[aria-pressed="true"]:disabled .dot { border: var(--border) solid var(--bone); }
-.trait[aria-pressed="true"]:disabled .dot.on { background: var(--bone); }
+/* The page grows with the dice. No scroll box, but long rolls keep their row numbers. */
+.dice-row:has(> :nth-child(11)) { max-height: none; overflow: visible; }
+
+/* A die that cannot be picked keeps its focus, so the reason can be read. */
+.die-pick[aria-disabled="true"] { cursor: not-allowed; }
+.die-pick[aria-disabled="true"]:not([aria-pressed="true"]) { border-color: transparent; background: none; }

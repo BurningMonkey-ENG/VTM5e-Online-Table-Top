@@ -10,15 +10,17 @@ Serves DoD-2, DoD-5, DoD-17.
 - **Order:** login or sign-up form, then what the app is, then the way to the dice tray. The header links to the tray too.
 - **Interaction:** two tabs with their own address. Sign-up asks for username, email, password and age 16 or older. "Keep me logged in" starts unticked.
 - **Feedback:** a wrong login never says which part was wrong. Asking for a reset never says if the email is known. Sign-up errors stand below their field, with a count above.
+- **When it goes wrong:** a slow login offers another try after 10 seconds. If it failed, the name typed stays. Empty or wrong fields are named below them. After too many tries, the page says how long to wait.
 
 ## 2. Chronicles: `chronicles.html`
 
 Serves DoD-7, DoD-10.
 
 - **Flow:** create one, or open an invite link. A visitor logs in or signs up first, then returns to the invite. An expired, replaced or archived invite says that nothing happened, and to ask the Storyteller.
-- **Order:** chronicles you run, with what waits for you. Then those you play in, with your character. Archived ones last.
+- **Order:** chronicles you run, with what waits for you. Then those you play in, with your character and its status. Archived ones last.
 - **Interaction:** each row opens the chronicle. Creating asks only for a name and the dice rules.
 - **Feedback:** creating leads to the new chronicle with its invite link ready. Joining leads to "Send a character next".
+- **When it goes wrong:** slow shows grey shapes, then Try again. If the list failed, nothing is lost. An empty list explains joining and creating. A text that is not an invite link is named below the field.
 
 ## 3. Chronicle: `chronicle.html`
 
@@ -28,7 +30,9 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 
 - **Flow:** approve what waits, or send it back with a reason. Invite, set rules, remove players, archive, delete. Approving fails if the player just took the character back.
 - **Order:** "Waiting for you" (characters with XP from earlier play, XP spends, notices about leaving), then characters and players, invite link, shared notes, rules, and last archive and delete.
-- **Interaction:** each rule is saved as soon as it changes. Approve, remove, archive, delete and a new invite link ask first. Deleting asks to type the name.
+- **Interaction:** a rule is saved as soon as it changes. Only the dice rule asks first. Approve, decline, remove, archive, delete, a new invite link and turning it off ask first. A reason for declining is optional. Deleting asks to type the name.
+- **Hiding difficulties:** the rule sets where the tick "Hide it from players" starts on each roll. The Storyteller can change it for one roll. The dice rule and this one are set only on this page. The roll log shows the dice rule and links here.
+- **XP and copies:** "Award XP" asks for the character first. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
 **Player**
@@ -37,16 +41,19 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
 - **Order:** your character with its next step, the rules, who is here, shared notes, leaving.
 - **Interaction:** rules are text, not disabled controls. Leaving asks first and says what stays behind.
 - **Feedback:** the badge and one sentence say what happens next. An archived chronicle says at the top that it is only to read.
+- **When it goes wrong:** slow and failed offer Try again. A new chronicle has no players, so the invite link comes first. An unfinished draft says what is missing, and cannot be sent.
 
 ## 4. Dashboard: `dashboard.html`
 
 Serves DoD-3, DoD-9, DoD-12, DoD-18. Storyteller only.
 
 - **Flow:** scan the cards, open one or two sheets, change a tracker or write a note while rolls arrive. If live updates stop, the log says "Not live" with the time of the last one. If a player changes the same tracker first, their value stays and a message says so.
-- **Order:** cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet: trackers, Storyteller notes, traits, story and XP.
+- **Order:** cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet: trackers, Storyteller notes, traits, story and XP. The difficulty for the next roll stands above the log.
 - **Interaction:** a card opens and closes its sheet. Opening a third replaces the one opened first. Each sheet scrolls by itself, so the log stays in view.
-- **On phones:** three tabs: Characters, Sheets, Rolls. One sheet at a time, with a list to switch. From 768 wide, two sheets with the log below. From 1280, the log beside them.
+- **The Storyteller's edit:** "Edit sheet" opens the whole sheet for changes after approval. They cost no XP.
+- **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. From 768 wide, two sheets with the log below. From 1280, the log beside them.
 - **Feedback:** new rolls carry a badge and do not move the focus. If one card fails, the others still work.
+- **When it goes wrong:** slow shows grey cards. A tracker that was not saved says so beside it. Without approved characters, a box leads to the chronicle. A difficulty needs a character first.
 
 ## 5. Homebrew: `homebrew.html`
 
@@ -54,8 +61,10 @@ Serves DoD-13.
 
 - **Flow:** add an entry, edit it, or retire it. If a player picks an entry just after it was retired, it is not added and their other choices stay.
 - **Order:** name, kind, dots, what it does, who has it, status. Retired entries last.
+- **Dice:** a stepper from -5 to +5, starting at 0, and a separate field "When it applies". Players tick the entry when it fits.
 - **Interaction:** one form for adding and editing. It asks for the writer's own words, never book text. Retiring asks first and names the sheets that keep it. Players see no buttons.
 - **Feedback:** a name that exists already is named below its field.
+- **When it goes wrong:** slow and failed offer Try again. If saving failed, the form keeps what was typed. An empty list says what homebrew is for. An entry without a name or dots is not saved, and the field says why.
 
 ## 6. Map: `map.html`
 
@@ -67,6 +76,7 @@ Serves DoD-14. This is the small version, and the first cut if time runs short.
 - **List:** a tab with the same links as sentences, such as "Aldous Fenn is the sire of ...", and the same buttons. It works by keyboard and screen reader.
 - **On phones:** the whole map fits the width and the page scrolls down.
 - **Feedback:** the Storyteller sees hidden parts dashed, with the word "hidden". The player's browser never receives them.
+- **When it goes wrong:** slow and failed offer Try again. An empty map says that approved characters appear by themselves. An NPC needs a name.
 
 ## 7. Account and contact: `account.html`
 
@@ -76,6 +86,7 @@ Serves DoD-15, DoD-16, DoD-17.
 - **Order:** login details, data, deletion, contact. A notice about a changed policy comes first, until it is closed.
 - **Interaction:** deletion starts only here. The last page lists what goes and what stays, by name. In the contact form, an email is optional.
 - **Feedback:** the download names characters with Storyteller notes, never the text. A contact message that was not sent stays in the field.
+- **When it goes wrong:** a slow download can be left alone and is ready later. A failed one changes nothing. An empty message or missing topic is named below its field.
 
 ## Open questions
 
@@ -83,5 +94,5 @@ Serves DoD-15, DoD-16, DoD-17.
 2. What happens to a chronicle when its Storyteller deletes the account?
 3. Can an archived chronicle be opened again?
 4. Does editing a homebrew entry change sheets that already have it? Can a retired one return?
-5. Is hiding the difficulty a rule for the chronicle, a choice for each roll, or both?
-6. Do new boxes and links on the map start hidden?
+5. Do new boxes and links on the map start hidden?
+6. If a player deletes the account, does a character that still waits for approval stay or go?

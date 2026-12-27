@@ -192,10 +192,10 @@
 <nav class="tabs" aria-label="Log in or sign up"><a href="#log-in" aria-current="page">Log in</a><a href="#sign-up">Sign up</a></nav>
 <form class="stack">
 <h2>Log in</h2>
-<div class="banner error" role="alert"><div class="banner-body"><p>Too many tries. Wait 15 minutes, or reset your password.</p></div></div><div class="field"><label for="m-name">Username or email</label><input class="input" id="m-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
+<div class="banner error" role="alert"><div class="banner-body"><p id="login-many-why">Too many tries. Wait 15 minutes, or reset your password.</p></div></div><div class="field"><label for="m-name">Username or email</label><input class="input" id="m-name" type="text" dir="auto" value="moth" autocomplete="username"></div>
 <div class="field"><label for="m-pw">Password</label><span class="input-row"><input class="input" id="m-pw" type="password" value="example" autocomplete="current-password"><button class="button" type="button" aria-label="Show password">Show</button></span></div>
 <div><label class="check"><input type="checkbox"> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
-<button class="button wide" type="button" aria-disabled="true">Log in</button>
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="login-many-why">Log in</button>
 <p><a class="text-link" href="#reset">Forgot your password?</a></p>
 </form>
 </div>
@@ -217,11 +217,11 @@
 <form class="stack">
 <h2>Log in</h2>
 <div class="field"><label for="sl-name">Username or email</label><input class="input" id="sl-name" type="text" dir="auto" value="moth" disabled autocomplete="username"></div>
-<div class="field"><label for="sl-pw">Password</label><span class="input-row"><input class="input" id="sl-pw" type="password" value="example" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" disabled>Show</button></span></div>
+<div class="field"><label for="sl-pw">Password</label><span class="input-row"><input class="input" id="sl-pw" type="password" value="example" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" aria-disabled="true" aria-describedby="login-slow-why">Show</button></span></div>
 <div><label class="check"><input type="checkbox" disabled> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
-<button class="button primary wide" type="button" aria-disabled="true" aria-busy="true">Logging in</button>
+<button class="button primary wide" type="button" aria-disabled="true" aria-describedby="login-slow-why" aria-busy="true">Logging in</button>
 <p><a class="text-link" href="#reset">Forgot your password?</a></p>
-</form><div class="banner"><div class="banner-body"><p>This takes longer than usual. You can wait, or try again.</p><a class="button" href="#log-in">Try again</a></div></div>
+</form><div class="banner"><div class="banner-body"><p id="login-slow-why">This takes longer than usual. You can wait, or try again.</p><a class="button" href="#log-in">Try again</a></div></div>
 </div>
 </div>
 </div>
@@ -283,7 +283,7 @@
 
 <!-- State: Offline -->
 <div class="screen" id="login-offline" hidden>
-<div class="banner offline" role="status"><div class="banner-body"><p>You are offline. Login and sign-up work again once you are back.</p></div></div><div class="front">
+<div class="banner offline" role="status"><div class="banner-body"><p id="login-offline-why">You are offline. Login and sign-up work again once you are back.</p></div></div><div class="front">
 <div class="stack try">
 <h1>V5 Table</h1>
 <p>Character sheets, dice and a shared roll log for a Vampire: The Masquerade table. Free, in your browser.</p>
@@ -296,9 +296,9 @@
 <form class="stack">
 <h2>Log in</h2>
 <div class="field"><label for="o-name">Username or email</label><input class="input" id="o-name" type="text" dir="auto" value="" disabled autocomplete="username"></div>
-<div class="field"><label for="o-pw">Password</label><span class="input-row"><input class="input" id="o-pw" type="password" value="" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" disabled>Show</button></span></div>
+<div class="field"><label for="o-pw">Password</label><span class="input-row"><input class="input" id="o-pw" type="password" value="" disabled autocomplete="current-password"><button class="button" type="button" aria-label="Show password" aria-disabled="true" aria-describedby="login-offline-why">Show</button></span></div>
 <div><label class="check"><input type="checkbox" disabled> <span>Keep me logged in</span></label><p class="small quiet">Leave this off on a shared device. Closing the browser then logs you out.</p></div>
-<button class="button wide" type="button" aria-disabled="true">Log in</button>
+<button class="button wide" type="button" aria-disabled="true" aria-describedby="login-offline-why">Log in</button>
 <p><a class="text-link" href="#reset">Forgot your password?</a></p>
 </form>
 </div>

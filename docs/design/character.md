@@ -4,7 +4,7 @@ Mockups are in `mockups/`. The bar under the header switches states. Problem sta
 
 All screens serve DoD-18 to DoD-20.
 
-**Everywhere.** Loading shows grey shapes, and after 10 seconds Try again. Offline can be read, not changed. A failed save keeps what was typed, at the place it failed. A refusal says what the server kept and why. A change made elsewhere never overwrites silently.
+**Everywhere.** Loading shows grey shapes, and after 10 seconds Try again. Offline can be read, not changed. A failed save keeps what was typed, at the place it failed. A refusal says what the server kept and why. A change made elsewhere never overwrites silently. A button that is off keeps its focus and links to its reason.
 
 ## Characters (`characters.html`)
 
@@ -32,26 +32,37 @@ Serves DoD-6, DoD-7, DoD-13.
 
 Serves DoD-3, DoD-7.
 
-- **User flow:** change a tracker, or pick an attribute and one other trait, then roll. A merit or background can be rolled alone.
+- **User flow:** change a tracker, or pick an attribute and one other trait, then "Check and roll". A merit or background can be rolled alone.
   - Not approved yet: practice rolls only, and the page says why.
   - Archived chronicle: read only.
+  - Empty or unfinished: an empty part says "None yet" and where dots come from. A Discipline without its power, or an empty story field, is named with a button to fill it.
   - Player and Storyteller change the same tracker: the first one counts. The other person sees the new value and who set it.
-- **Order of importance:** trackers (Hunger, Health, Willpower, Humanity), roll, attributes, skills, Disciplines, merits, flaws, Blood Potency, story.
-- **Interaction:** tap boxes for Health, Willpower and Hunger. Humanity and stains change in a dialog. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs.
-- **Place of the roll panel:** from 1280, the right column, 26rem wide, which stays in view. Below that, a bar at the bottom shows the pool and the Roll button. The panel opens from it over the page. What the panel holds is in `mockups/roll-from-sheet.html`.
-- **Feedback:** "Saved" beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
+- **Order of importance:** trackers (Hunger, Health, Willpower, Humanity), roll, attributes, skills, Disciplines, merits and backgrounds, flaws, Blood Potency, story.
+- **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs.
+- **Place of the roll panel:** from 1280, the right column, 26rem wide, which stays in view. Below that, a bar at the bottom shows the pool and "Check and roll". The panel opens from it over the page. What the panel holds is in `mockups/roll-from-sheet.html`.
+- **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
+
+### The Storyteller's edit and the copy
+
+- **Edit sheet** (`#storyteller-edit`): after approval, the Storyteller changes dots, origin and story. It costs no XP, and creation limits do not apply. Each change is saved at once, with Undo.
+  - Refused: the player took the character back. The dot returns to its last saved value.
+  - Changed meanwhile: two texts stand side by side to choose from. For a dot, the first change counts.
+- **Copy** (`#copy`): when a player leaves, the Storyteller keeps a read-only copy, with its date and the player's name.
 
 ## XP (`xp.html`)
 
 Serves DoD-8.
 
-- **User flow:** see XP left, tap a price, confirm. The dot is on the sheet at once. If the chronicle asks for approval, the XP is held and the player can take it back. The Storyteller accepts, declines, awards or undoes.
-  - No answer: the app checks whether the dot was bought, so nobody pays twice.
-  - Refused: too little XP, or the dot changed meanwhile. Nothing is paid.
+- **User flow:** see XP left, tap a price, ask. The XP is held until the Storyteller accepts, and the player can take it back. The Storyteller accepts, declines with an optional reason, awards or undoes.
+  - The chronicle does not ask: the price buys the dot at once, after one question.
+  - No answer: the app checks whether the request, award or undo arrived, so nothing counts twice.
+  - Refused: too little XP, or the dot changed meanwhile. No XP is held.
   - Undo refused: something was bought on top, or the award is spent.
+  - Empty: 0 XP still shows the prices, and an empty log says what comes there.
+  - Unfinished: a paid Discipline dot without a power links to the sheet. An award without a reason is not sent.
 - **Order of importance:** XP left, waiting request, traits with prices, log.
 - **Interaction:** each button is the price of the next dot. A price too high is dashed and says how much is missing. A filter hides those. Groups start closed on phones. The dialog shows the price and what is left. Undo buttons show only for the Storyteller, and ask first.
-- **Feedback:** the message names the dot, the price and the XP left. The log keeps every line with who, when, change and balance. Undone lines stay.
+- **Feedback:** the message names the dot, the price and the XP left. The log keeps every line with who asked, who accepted, when, change and balance. Undone lines stay.
 
 ## Notes (`notes.html`)
 
@@ -61,11 +72,12 @@ Serves DoD-11.
   - No chronicle: only "Only me" can be chosen, and the page says why.
   - Failed: not saved also means not shared.
   - Two versions: keep one, or both.
+- **Reading someone's note** (`#reading`): title, writer, date, who can read it, text, Back. If sharing stopped, the page says "No longer shared".
 - **Order of importance:** title, date, who can read it. In the form: text, readers, Save.
 - **Interaction, against sharing by accident:**
   1. Every new note starts at "Only me". The last choice is never remembered.
   2. Each choice names the readers.
-  3. The Save button says who gets it: "Save and share with 3 others".
+  3. The Save button says who gets it: "Save and share with 6 others".
   4. Sharing with more people asks again, with their names.
   5. Notes do not save while typing, so nobody reads half a sentence.
 - **Feedback:** each note carries its readers in words. Stop sharing warns that people may have read it already.

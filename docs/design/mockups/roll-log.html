@@ -13,25 +13,24 @@
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <!-- Mockup only: the state switch. Not part of the app. -->
-<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="player">1. Player, live</option><option value="arriving">2. Player, a new roll arrives while reading below</option><option value="player-switched">3. Player, after the switch to default V5</option><option value="storyteller">4. Storyteller, live</option><option value="set-difficulty">5. Storyteller, a difficulty after the roll</option><option value="difficulty-failed">6. Storyteller, the difficulty was not saved</option><option value="switch">7. Storyteller, switching the rules</option><option value="storyteller-switched">8. Storyteller, after the switch</option><option value="empty">9. Empty</option><option value="loading">10. Loading</option><option value="slow">11. Slow, after 10 seconds</option><option value="failed">12. Failed to load</option><option value="live-lost">13. Live connection lost</option><option value="offline">14. Offline, Storyteller</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
-<header class="site-header"><div class="site-bar"><a class="brand" href="index.html">V5 Table</a><nav class="site-nav" aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current=page>Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="site-account"><a class="text-link quiet" href="#">Privacy policy</a><a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><button class="text-link strong" type="button">Log out</button></div><button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button></div></header>
-<dialog class="side-menu" id="menu" aria-label="Menu"><div class="side-menu-body"><button class="button" type="button" data-close>Close</button><nav aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current=page>Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="side-menu-foot"><a class="text-link quiet" href="#">Privacy policy</a><a class="text-link quiet name" href="#" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><button class="text-link strong" type="button">Log out</button></div></div></dialog>
+<div class="mock" role="group" aria-label="Mockup states"><label for="mock-pick" class="small quiet">Mockup only: choose a state</label><div class="mock-row"><button class="button" type="button" id="mock-prev" aria-label="Previous state">←</button><select class="input" id="mock-pick"><option value="player">1. Player, live</option><option value="arriving">2. Player, a new roll arrives while reading below</option><option value="player-switched">3. Player, after the switch to default V5</option><option value="storyteller">4. Storyteller, live</option><option value="set-difficulty">5. Storyteller, a difficulty after the roll</option><option value="difficulty-failed">6. Storyteller, the difficulty was not saved</option><option value="storyteller-switched">7. Storyteller, after the switch</option><option value="empty">8. Empty</option><option value="loading">9. Loading</option><option value="slow">10. Slow, after 10 seconds</option><option value="failed">11. Failed to load</option><option value="live-lost">12. Live connection lost</option><option value="offline">13. Offline, Storyteller</option></select><button class="button" type="button" id="mock-next" aria-label="Next state">→</button></div></div>
+<header class="site-header"><div class="site-bar"><a class="brand" href="characters.html">V5 Table</a><nav class="site-nav" aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="site-account"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div><button class="button menu-button" type="button" aria-haspopup="dialog" data-open="menu"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg>Menu</button></div></header>
+<dialog class="side-menu" id="menu" aria-label="Menu"><div class="side-menu-body"><button class="button" type="button" data-close>Close</button><nav aria-label="Main"><a href="characters.html">Characters</a><a href="chronicles.html" aria-current="page">Chronicles</a><a href="dice-tray.html">Dice tray</a></nav><div class="side-menu-foot"><a class="text-link quiet" href="index.html#text-pages">Privacy policy</a><a class="text-link quiet name" href="account.html" aria-label="Account of nightowl"><span dir="auto">nightowl</span></a><a class="text-link strong" href="login.html">Log out</a></div></div></dialog>
 <main id="content" tabindex="-1">
 <!-- State 1: Player, live -->
-<div class="state" id="player">
-<p class="mock-label">Mockup state 1 of 14: Player, live</p>
+<div class="state" id="player" data-user="nightowl">
+<p class="mock-label">Mockup state 1 of 13: Player, live</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html#player">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>Eleanor Ashdown</bdi> <span class="badge">Changed</span></p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -47,8 +46,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
 <p class="log-result"><span>Net score <b>1</b></span><span class="small">Pass not shown</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -59,48 +58,47 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2</p></div>
 <p class="log-result red"><span>Bestial failure <b>−1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:02, homebrew dice</p></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Mina Voss</bdi> </p>
-<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
+<p class="log-name"><bdi>Mina Voss</bdi></p>
+<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
 <p class="log-result red"><span>Success <b>5</b></span><span class="small">Messy crit</span><span class="small">Passed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="5 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">oldlamp, today 20:55, homebrew dice</p></li></ol><p>
 <button class="button" type="button">Show older rolls</button></p></section></div></div>
 
 <!-- State 2: Player, a new roll arrives while reading below -->
-<div class="state" id="arriving">
-<p class="mock-label">Mockup state 2 of 14: Player, a new roll arrives while reading below</p>
+<div class="state" id="arriving" data-user="nightowl">
+<p class="mock-label">Mockup state 2 of 13: Player, a new roll arrives while reading below</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <section class="stack" aria-label="Rolls">
 <div class="banner" role="status">
 <div class="banner-body"><p>1 new roll</p>
 <button class="button" type="button">Show it</button></div></div>
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html#player">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>ليلى</bdi> <span class="badge new">New</span></p>
-<p class="quiet">Wits 2 + Awareness 2</p></div>
+<p class="quiet">Wits 2 + Awareness 2</p></div>
 <p class="log-result"><span>Success <b>1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
@@ -111,8 +109,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -128,8 +126,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
 <p class="log-result"><span>Net score <b>1</b></span><span class="small">Pass not shown</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -140,71 +138,71 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2</p></div>
 <p class="log-result red"><span>Bestial failure <b>−1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:02, homebrew dice</p></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Mina Voss</bdi> </p>
-<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
+<p class="log-name"><bdi>Mina Voss</bdi></p>
+<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
 <p class="log-result red"><span>Success <b>5</b></span><span class="small">Messy crit</span><span class="small">Passed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="5 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">oldlamp, today 20:55, homebrew dice</p></li></ol><p>
 <button class="button" type="button">Show older rolls</button></p></section></div></div>
 
 <!-- State 3: Player, after the switch to default V5 -->
-<div class="state" id="player-switched">
-<p class="mock-label">Mockup state 3 of 14: Player, after the switch to default V5</p>
+<div class="state" id="player-switched" data-user="nightowl">
+<p class="mock-label">Mockup state 3 of 13: Player, after the switch to default V5</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Default V5 dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html#player">Default V5</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>Eleanor Ashdown</bdi> <span class="badge new">New</span></p>
-<p class="quiet">Dexterity 3 + Stealth 2</p></div>
+<p class="quiet">Dexterity 3 + Stealth 3</p></div>
 <p class="log-result red"><span>Success <b>5</b></span><span class="small">Messy crit</span></p></div>
-<ul class="dice-row compact" aria-label="5 dice rolled">
+<ul class="dice-row compact" aria-label="6 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:27, default V5 dice</p></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2, difficulty hidden</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2, difficulty hidden</p></div>
 <p class="log-result"><span>Net score <b>2</b></span><span class="small">Pass not shown</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
 <li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:24, default V5 dice</p></li>
 <li class="log-change">The Storyteller switched to default V5 dice<br><span class="log-meta">Today 21:20</span></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -220,8 +218,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
 <p class="log-result"><span>Net score <b>1</b></span><span class="small">Pass not shown</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -232,22 +230,21 @@
 <button class="button" type="button">Show older rolls</button></p></section></div></div>
 
 <!-- State 4: Storyteller, live -->
-<div class="state" id="storyteller">
-<p class="mock-label">Mockup state 4 of 14: Storyteller, live</p>
+<div class="state" id="storyteller" data-user="lanternkeep">
+<p class="mock-label">Mockup state 4 of 13: Storyteller, live</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#storyteller-tools" data-jump>Next difficulty and dice rules</a></p>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html#storyteller" aria-current="page">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav>
+<p class="phone-only"><a class="button wide" href="#storyteller-tools" data-jump>Set the next difficulty</a></p>
 <div class="columns with-aside">
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi> <span class="badge">Changed</span></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -260,13 +257,12 @@
 <li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
 <p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -274,68 +270,63 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2</p></div>
 <p class="log-result red"><span>Bestial failure <b>−1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:02, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Set difficulty for Tomas Reyl, 21:02">Set difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Set difficulty for Tomas Reyl, 21:02">Set difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Mina Voss</bdi> </p>
-<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
+<p class="log-name"><bdi>Mina Voss</bdi></p>
+<p class="quiet">Charisma 3 + Persuasion 2, difficulty 4</p></div>
 <p class="log-result red"><span>Success <b>5</b></span><span class="small">Messy crit</span><span class="small">Passed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="5 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">oldlamp, today 20:55, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Mina Voss, 20:55">Change difficulty</button></div></li></ol><p>
-<button class="button" type="button">Show older rolls</button></p></section><aside class="stack loose" id="storyteller-tools" tabindex="-1" aria-label="Storyteller controls">
+<div><button class="button" type="button" aria-label="Change difficulty for Mina Voss, 20:55">Change difficulty</button></div></li></ol><p>
+<button class="button" type="button">Show older rolls</button></p></section>
+<aside class="stack loose" id="storyteller-tools" tabindex="-1" aria-label="Storyteller controls">
 <div class="panel stack">
 <h2>Difficulty for the next roll</h2>
-<div class="field"><label for="storyteller-who">Character</label><select class="input" id="storyteller-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
+<div class="field"><label for="storyteller-who">Character</label><select class="input" id="storyteller-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option><option>ليلى</option><option>Mina Voss</option></select></div>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox"> Hide it from players</label>
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word">
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<div><label class="check"><input type="checkbox"> Hide it from players</label>
+<p class="quiet small">Your chronicle shows difficulties to players, so this starts off. <a href="chronicle.html">Change it in the chronicle</a>.</p></div>
 <button class="button primary" type="button">Set difficulty</button>
-<p class="quiet small">It counts for one roll, then it is empty again.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="storyteller-rs" checked> Homebrew dice</label><label class="check"><input type="radio" name="storyteller-rs"> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
+<p class="quiet small">It counts for one roll, then it is empty again.</p></div></aside></div></div></div>
 
 <!-- State 5: Storyteller, a difficulty after the roll -->
-<div class="state" id="set-difficulty">
-<p class="mock-label">Mockup state 5 of 14: Storyteller, a difficulty after the roll</p>
+<div class="state" id="set-difficulty" data-user="lanternkeep">
+<p class="mock-label">Mockup state 5 of 13: Storyteller, a difficulty after the roll</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#set-difficulty-tools" data-jump>Next difficulty and dice rules</a></p>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html#storyteller" aria-current="page">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav>
+<p class="phone-only"><a class="button wide" href="#set-difficulty-tools" data-jump>Set the next difficulty</a></p>
 <div class="columns with-aside">
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>ليلى</bdi> <span class="badge new">New</span></p>
-<p class="quiet">Wits 2 + Awareness 2</p></div>
+<p class="quiet">Wits 2 + Awareness 2</p></div>
 <p class="log-result"><span>Success <b>1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
@@ -345,10 +336,10 @@
 <p class="log-meta">saffron, today 21:17, homebrew dice</p>
 <div class="panel stack">
 <h3>Difficulty for this roll</h3>
-<div class="stack tight">
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Difficulty">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="2">
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox" checked> Hide it from players</label>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<label class="check"><input type="checkbox" checked> Hide it from players</label>
 <p class="quiet small">Hidden: players see that there is a difficulty, but not the number or if the roll passed.</p>
 <div class="cluster">
 <button class="button primary" type="button">Save difficulty</button>
@@ -356,8 +347,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -370,13 +361,12 @@
 <li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
 <p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -384,39 +374,36 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
-<button class="button" type="button">Show older rolls</button></p></section><aside class="stack loose" id="set-difficulty-tools" tabindex="-1" aria-label="Storyteller controls">
+<div><button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
+<button class="button" type="button">Show older rolls</button></p></section>
+<aside class="stack loose" id="set-difficulty-tools" tabindex="-1" aria-label="Storyteller controls">
 <div class="panel stack">
 <h2>Difficulty for the next roll</h2>
-<div class="field"><label for="set-difficulty-who">Character</label><select class="input" id="set-difficulty-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
+<div class="field"><label for="set-difficulty-who">Character</label><select class="input" id="set-difficulty-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option><option>ليلى</option><option>Mina Voss</option></select></div>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox"> Hide it from players</label>
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word">
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<div><label class="check"><input type="checkbox"> Hide it from players</label>
+<p class="quiet small">Your chronicle shows difficulties to players, so this starts off. <a href="chronicle.html">Change it in the chronicle</a>.</p></div>
 <button class="button primary" type="button">Set difficulty</button>
-<p class="quiet small">It counts for one roll, then it is empty again.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="set-difficulty-rs" checked> Homebrew dice</label><label class="check"><input type="radio" name="set-difficulty-rs"> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
+<p class="quiet small">It counts for one roll, then it is empty again.</p></div></aside></div></div></div>
 
 <!-- State 6: Storyteller, the difficulty was not saved -->
-<div class="state" id="difficulty-failed">
-<p class="mock-label">Mockup state 6 of 14: Storyteller, the difficulty was not saved</p>
+<div class="state" id="difficulty-failed" data-user="lanternkeep">
+<p class="mock-label">Mockup state 6 of 13: Storyteller, the difficulty was not saved</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#difficulty-failed-tools" data-jump>Next difficulty and dice rules</a></p>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html#storyteller" aria-current="page">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav>
+<p class="phone-only"><a class="button wide" href="#difficulty-failed-tools" data-jump>Set the next difficulty</a></p>
 <div class="columns with-aside">
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>ليلى</bdi> <span class="badge new">New</span></p>
-<p class="quiet">Wits 2 + Awareness 2</p></div>
+<p class="quiet">Wits 2 + Awareness 2</p></div>
 <p class="log-result"><span>Success <b>1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
@@ -426,12 +413,11 @@
 <p class="log-meta">saffron, today 21:17, homebrew dice</p>
 <div class="panel stack">
 <h3>Difficulty for this roll</h3>
-<div class="banner error" role="alert">
-<div class="banner-body"><p>The difficulty was not saved. Players still see no difficulty.</p></div></div>
-<div class="stack tight">
+<p class="field-error" role="alert">The difficulty was not saved. Players still see no difficulty.</p>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
 <button class="button" type="button" aria-label="Lower Difficulty">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="2">
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox" checked> Hide it from players</label>
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<label class="check"><input type="checkbox" checked> Hide it from players</label>
 <p class="quiet small">Hidden: players see that there is a difficulty, but not the number or if the roll passed.</p>
 <div class="cluster">
 <button class="button primary" type="button">Try again</button>
@@ -439,8 +425,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -453,13 +439,12 @@
 <li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
 <p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -467,136 +452,65 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
-<button class="button" type="button">Show older rolls</button></p></section><aside class="stack loose" id="difficulty-failed-tools" tabindex="-1" aria-label="Storyteller controls">
+<div><button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
+<button class="button" type="button">Show older rolls</button></p></section>
+<aside class="stack loose" id="difficulty-failed-tools" tabindex="-1" aria-label="Storyteller controls">
 <div class="panel stack">
 <h2>Difficulty for the next roll</h2>
-<div class="field"><label for="difficulty-failed-who">Character</label><select class="input" id="difficulty-failed-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
+<div class="field"><label for="difficulty-failed-who">Character</label><select class="input" id="difficulty-failed-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option><option>ليلى</option><option>Mina Voss</option></select></div>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox"> Hide it from players</label>
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word">
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<div><label class="check"><input type="checkbox"> Hide it from players</label>
+<p class="quiet small">Your chronicle shows difficulties to players, so this starts off. <a href="chronicle.html">Change it in the chronicle</a>.</p></div>
 <button class="button primary" type="button">Set difficulty</button>
-<p class="quiet small">It counts for one roll, then it is empty again.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="difficulty-failed-rs" checked> Homebrew dice</label><label class="check"><input type="radio" name="difficulty-failed-rs"> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
+<p class="quiet small">It counts for one roll, then it is empty again.</p></div></aside></div></div></div>
 
-<!-- State 7: Storyteller, switching the rules -->
-<div class="state" id="switch">
-<p class="mock-label">Mockup state 7 of 14: Storyteller, switching the rules</p>
+<!-- State 7: Storyteller, after the switch -->
+<div class="state" id="storyteller-switched" data-user="lanternkeep">
+<p class="mock-label">Mockup state 7 of 13: Storyteller, after the switch</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#switch-tools" data-jump>Next difficulty and dice rules</a></p>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html#storyteller" aria-current="page">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav>
+<p class="phone-only"><a class="button wide" href="#storyteller-switched-tools" data-jump>Set the next difficulty</a></p>
 <div class="columns with-aside">
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Homebrew dice</b></p></div>
-<ol class="list">
-<li class="log-entry">
-<div class="log-head">
-<div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
-<p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
-<ul class="dice-row compact" aria-label="9 dice rolled">
-<li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh, rerolled"><use href="#die-normal-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull, rerolled"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh crit, bonus die"><use href="#die-normal-crit"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
-<p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
-<li class="log-entry">
-<div class="log-head">
-<div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
-<p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
-<ul class="dice-row compact" aria-label="4 dice rolled">
-<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
-<p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
-<button class="button" type="button">Show older rolls</button></p></section><aside class="stack loose" id="switch-tools" tabindex="-1" aria-label="Storyteller controls">
-<div class="panel" role="group" aria-labelledby="sw-t">
-<p class="quiet small">Shown as a dialog over the page</p>
-<div class="dialog" style="display:block;position:static;margin:0;width:100%">
-<div class="dialog-body">
-<h2 id="sw-t">Switch to default V5 dice?</h2><p>New rolls get no bonus dice, and skulls take nothing away. Willpower rerolls once for each roll.</p><p>Rolls in the log keep their homebrew rules. Players see that you switched.</p>
-<div class="dialog-actions">
-<button class="button is-focus" type="button">Keep homebrew</button>
-<button class="button primary" type="button">Switch rules</button></div></div></div></div>
-<div class="panel stack">
-<h2>Difficulty for the next roll</h2>
-<div class="field"><label for="switch-who">Character</label><select class="input" id="switch-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
-<div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox"> Hide it from players</label>
-<button class="button primary" type="button">Set difficulty</button>
-<p class="quiet small">It counts for one roll, then it is empty again.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="switch-rs" checked> Homebrew dice</label><label class="check"><input type="radio" name="switch-rs"> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
-
-<!-- State 8: Storyteller, after the switch -->
-<div class="state" id="storyteller-switched">
-<p class="mock-label">Mockup state 8 of 14: Storyteller, after the switch</p>
-<div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#storyteller-switched-tools" data-jump>Next difficulty and dice rules</a></p>
-<div class="columns with-aside">
-<section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p><b>Default V5 dice</b></p></div>
+<div class="log-tools"><p><span class="save-note saved">Live. New rolls appear by themselves.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html">Default V5</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
 <p class="log-name"><bdi>Eleanor Ashdown</bdi> <span class="badge new">New</span></p>
-<p class="quiet">Dexterity 3 + Stealth 2</p></div>
+<p class="quiet">Dexterity 3 + Stealth 3</p></div>
 <p class="log-result red"><span>Success <b>5</b></span><span class="small">Messy crit</span></p></div>
-<ul class="dice-row compact" aria-label="5 dice rolled">
+<ul class="dice-row compact" aria-label="6 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh crit"><use href="#die-normal-crit"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:27, default V5 dice</p>
-<div>
-<button class="button" type="button" aria-label="Set difficulty for Eleanor Ashdown, 21:27">Set difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Set difficulty for Eleanor Ashdown, 21:27">Set difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2, difficulty 3, hidden from players</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2, difficulty 3, hidden from players</p></div>
 <p class="log-result red"><span>Bestial failure <b>2</b></span><span class="small">Failed by 1</span><span class="small">Only you see bestial</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
 <li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:24, default V5 dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Tomas Reyl, 21:24">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Tomas Reyl, 21:24">Change difficulty</button></div></li>
 <li class="log-change">The Storyteller switched to default V5 dice<br><span class="log-meta">Today 21:20</span></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -609,13 +523,12 @@
 <li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
 <p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -623,90 +536,86 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
-<button class="button" type="button">Show older rolls</button></p></section><aside class="stack loose" id="storyteller-switched-tools" tabindex="-1" aria-label="Storyteller controls">
+<div><button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li></ol><p>
+<button class="button" type="button">Show older rolls</button></p></section>
+<aside class="stack loose" id="storyteller-switched-tools" tabindex="-1" aria-label="Storyteller controls">
 <div class="panel stack">
 <h2>Difficulty for the next roll</h2>
-<div class="field"><label for="storyteller-switched-who">Character</label><select class="input" id="storyteller-switched-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
+<div class="field"><label for="storyteller-switched-who">Character</label><select class="input" id="storyteller-switched-who"><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option><option>ليلى</option><option>Mina Voss</option></select></div>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word>
-<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div></div><label class="check"><input type="checkbox"> Hide it from players</label>
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word">
+<button class="button" type="button" aria-label="Raise Difficulty">+</button></span></div>
+<div><label class="check"><input type="checkbox"> Hide it from players</label>
+<p class="quiet small">Your chronicle shows difficulties to players, so this starts off. <a href="chronicle.html">Change it in the chronicle</a>.</p></div>
 <button class="button primary" type="button">Set difficulty</button>
-<p class="quiet small">It counts for one roll, then it is empty again.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="storyteller-switched-rs"> Homebrew dice</label><label class="check"><input type="radio" name="storyteller-switched-rs" checked> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
+<p class="quiet small">It counts for one roll, then it is empty again.</p></div></aside></div></div></div>
 
-<!-- State 9: Empty -->
-<div class="state" id="empty">
-<p class="mock-label">Mockup state 9 of 14: Empty</p>
+<!-- State 8: Empty -->
+<div class="state" id="empty" data-user="nightowl">
+<p class="mock-label">Mockup state 8 of 13: Empty</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <div class="empty">
-<h3>No rolls yet</h3><p>Approved characters roll from their sheet. Their rolls show here for the whole table.</p><a class="button primary" href="characters.html">Go to your characters</a></div></div></div>
+<h2>No rolls yet</h2><p>Approved characters roll from their sheet. Their rolls show here for the whole table.</p><a class="button primary" href="characters.html">Go to your characters</a></div></div></div>
 
-<!-- State 10: Loading -->
-<div class="state" id="loading">
-<p class="mock-label">Mockup state 10 of 14: Loading</p>
+<!-- State 9: Loading -->
+<div class="state" id="loading" data-user="nightowl">
+<p class="mock-label">Mockup state 9 of 13: Loading</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <div aria-busy="true">
 <p class="sr-only" role="status">Loading rolls</p>
 <ol class="list">
 <li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
 <li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
-<li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li></ol></div></div></div>
+<li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
+</ol></div></div></div>
 
-<!-- State 11: Slow, after 10 seconds -->
-<div class="state" id="slow">
-<p class="mock-label">Mockup state 11 of 14: Slow, after 10 seconds</p>
+<!-- State 10: Slow, after 10 seconds -->
+<div class="state" id="slow" data-user="nightowl">
+<p class="mock-label">Mockup state 10 of 13: Slow, after 10 seconds</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<div class="banner " role="status">
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
+<div class="banner" role="status">
 <div class="banner-body"><p>The rolls take longer than usual to load.</p>
 <button class="button" type="button">Try again</button></div></div>
 <ol class="list" aria-hidden="true">
 <li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
 <li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
-<li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li></ol></div></div>
+<li class="log-entry"><span class="skeleton title-line"></span><span class="skeleton short"></span><span class="skeleton"></span></li>
+</ol></div></div>
 
-<!-- State 12: Failed to load -->
-<div class="state" id="failed">
-<p class="mock-label">Mockup state 12 of 14: Failed to load</p>
+<!-- State 11: Failed to load -->
+<div class="state" id="failed" data-user="nightowl">
+<p class="mock-label">Mockup state 11 of 13: Failed to load</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <div class="banner error" role="alert">
 <div class="banner-body"><p>The rolls could not be loaded. No roll is lost.</p>
-<button class="button" type="button">Try again</button></div></div></div></div>
+<button class="button" type="button">Try again</button></div></div>
+</div></div>
 
-<!-- State 13: Live connection lost -->
-<div class="state" id="live-lost">
-<p class="mock-label">Mockup state 13 of 14: Live connection lost</p>
+<!-- State 12: Live connection lost -->
+<div class="state" id="live-lost" data-user="nightowl">
+<p class="mock-label">Mockup state 12 of 13: Live connection lost</p>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html#player">Chronicle</a><a href="roll-log.html#player" aria-current="page">Roll log</a><a href="homebrew.html#player">Homebrew</a><a href="map.html#player">Map</a></nav>
 <section class="stack" aria-label="Rolls">
-<div class="banner " role="status">
+<div class="banner" role="status">
 <div class="banner-body"><p>Live updates stopped, so new rolls may be missing. We keep trying.</p>
 <button class="button" type="button">Reconnect now</button></div></div>
-<div class="log-tools"><p><span class="save-note failed">Not live. Last update 21:15.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note failed">Not live. Last update 21:15.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html#player">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -722,8 +631,8 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty hidden</p></div>
 <p class="log-result"><span>Net score <b>1</b></span><span class="small">Pass not shown</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -734,36 +643,35 @@
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2</p></div>
 <p class="log-result red"><span>Bestial failure <b>−1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:02, homebrew dice</p></li></ol><p>
 <button class="button" type="button">Show older rolls</button></p></section></div></div>
 
-<!-- State 14: Offline, Storyteller -->
-<div class="state" id="offline">
-<p class="mock-label">Mockup state 14 of 14: Offline, Storyteller</p>
+<!-- State 13: Offline, Storyteller -->
+<div class="state" id="offline" data-user="lanternkeep">
+<p class="mock-label">Mockup state 13 of 13: Offline, Storyteller</p>
 <div class="banner offline" role="status">
 <div class="banner-body"><p>You are offline. You can read this page. Rolling and saving work again once you are back.</p></div></div>
 <div class="page">
-<div class="page-head">
-<div><p><a class="text-link" href="chronicle.html"><bdi>Ash over Harbour</bdi></a></p><h1>Roll log</h1></div>
-<p class="quiet">Newest first</p></div>
-<p class="phone-only"><a class="button wide" href="#offline-tools" data-jump>Next difficulty and dice rules</a></p>
+<div class="page-head"><div class="stack tight"><h1>Roll log</h1><p class="quiet"><bdi>Ash over Harbour</bdi></p></div><p class="quiet">Newest first</p></div>
+<nav class="place-nav" aria-label="In this chronicle"><a href="chronicle.html">Chronicle</a><a href="dashboard.html">Dashboard</a><a href="roll-log.html#storyteller" aria-current="page">Roll log</a><a href="homebrew.html">Homebrew</a><a href="map.html">Map</a></nav>
+<p class="phone-only"><a class="button wide" href="#offline-tools" data-jump>Set the next difficulty</a></p>
 <div class="columns with-aside">
 <section class="stack" aria-label="Rolls">
-<div class="log-tools"><p><span class="save-note failed">Not live. Last update 21:15.</span></p><p><b>Homebrew dice</b></p></div>
+<div class="log-tools"><p><span class="save-note failed">Not live. Last update 21:15.</span></p><p>Dice rules: <a class="text-link strong" href="chronicle.html">Homebrew</a></p></div>
 <ol class="list">
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Eleanor Ashdown</bdi> </p>
-<p class="quiet">Dexterity 3 + Stealth 2 + Crowds 1, difficulty 3</p></div>
+<p class="log-name"><bdi>Eleanor Ashdown</bdi></p>
+<p class="quiet">Dexterity 3 + Stealth 3, difficulty 3</p></div>
 <p class="log-result"><span>Success <b>7</b></span><span class="small">Clean crit</span><span class="small">Passed by 4</span></p></div>
 <ul class="dice-row compact" aria-label="9 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, ankh crit with fangs"><use href="#die-hunger-crit"/></svg></li>
@@ -776,13 +684,12 @@
 <li><svg class="die" role="img" aria-label="Hunger die, ankh, bonus die"><use href="#die-hunger-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, ankh, bonus die, rerolled"><use href="#die-normal-ankh"/></svg></li></ul>
 <p class="log-meta">nightowl, today 21:14, homebrew dice, 3 bonus dice, 1 Willpower spent, 1 [2] skulls</p>
-<div>
-<button class="button" type="button" aria-disabled="true" aria-label="Change difficulty for Eleanor Ashdown, 21:14">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for Eleanor Ashdown, 21:14" aria-disabled="true" aria-describedby="offline-off">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>ليلى</bdi> </p>
-<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
+<p class="log-name"><bdi>ليلى</bdi></p>
+<p class="quiet">Resolve 2 + Composure 2, difficulty 2, hidden from players</p></div>
 <p class="log-result"><span>Failure <b>1</b></span><span class="small">Failed by 1</span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
@@ -790,36 +697,34 @@
 <li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li>
 <li><svg class="die" role="img" aria-label="Normal die, blank"><use href="#die-normal-blank"/></svg></li></ul>
 <p class="log-meta">saffron, today 21:10, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-disabled="true" aria-label="Change difficulty for ليلى, 21:10">Change difficulty</button></div></li>
+<div><button class="button" type="button" aria-label="Change difficulty for ليلى, 21:10" aria-disabled="true" aria-describedby="offline-off">Change difficulty</button></div></li>
 <li class="log-entry">
 <div class="log-head">
 <div>
-<p class="log-name"><bdi>Tomas Reyl</bdi> </p>
-<p class="quiet">Strength 2 + Brawl 2</p></div>
+<p class="log-name"><bdi>Tomas Reyl</bdi></p>
+<p class="quiet">Strength 2 + Brawl 2</p></div>
 <p class="log-result red"><span>Bestial failure <b>−1</b></span></p></div>
 <ul class="dice-row compact" aria-label="4 dice rolled">
 <li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, skull"><use href="#die-normal-skull"/></svg></li>
-<li><svg class="die" role="img" aria-label="Normal die, ankh"><use href="#die-normal-ankh"/></svg></li></ul>
+<li><svg class="die" role="img" aria-label="Hunger die, skull"><use href="#die-hunger-skull"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, ankh"><use href="#die-hunger-ankh"/></svg></li>
+<li><svg class="die" role="img" aria-label="Hunger die, blank"><use href="#die-hunger-blank"/></svg></li></ul>
 <p class="log-meta">marrow, today 21:02, homebrew dice</p>
-<div>
-<button class="button" type="button" aria-disabled="true" aria-label="Set difficulty for Tomas Reyl, 21:02">Set difficulty</button></div></li></ol></section><aside class="stack loose" id="offline-tools" tabindex="-1" aria-label="Storyteller controls">
+<div><button class="button" type="button" aria-label="Set difficulty for Tomas Reyl, 21:02" aria-disabled="true" aria-describedby="offline-off">Set difficulty</button></div></li></ol><p>
+<button class="button" type="button" aria-disabled="true" aria-describedby="offline-off">Show older rolls</button></p></section>
+<aside class="stack loose" id="offline-tools" tabindex="-1" aria-label="Storyteller controls">
 <div class="panel stack">
 <h2>Difficulty for the next roll</h2>
-<div class="field"><label for="offline-who">Character</label><select class="input" id="offline-who" disabled><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option></select></div>
-<div class="stack tight">
+<div class="field"><label for="offline-who">Character</label><select class="input" id="offline-who" disabled><option>Choose a character</option><option>Eleanor Ashdown</option><option>Tomas Reyl</option><option>ليلى</option><option>Mina Voss</option></select></div>
 <div class="stepper" role="group" aria-label="Difficulty"><span class="label">Difficulty</span><span class="stepper-controls">
-<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class=word disabled>
-<button class="button" type="button" aria-label="Raise Difficulty" aria-disabled="true">+</button></span></div></div><label class="check"><input type="checkbox" disabled> Hide it from players</label>
-<button class="button primary" type="button" aria-disabled="true">Set difficulty</button>
-<p class="quiet small">You are offline. Changes need a connection.</p></div>
-<div class="panel">
-<fieldset class="plain stack tight"><legend class="heading">Dice rules</legend><label class="check"><input type="radio" name="offline-rs" checked disabled> Homebrew dice</label><label class="check"><input type="radio" name="offline-rs" disabled> Default V5 dice</label>
-<p class="quiet small">Counts for new rolls. Old rolls keep their rules.</p></fieldset></div></aside></div></div></div>
+<button class="button" type="button" aria-label="Lower Difficulty" aria-disabled="true">−</button><input type="text" inputmode="numeric" autocomplete="off" aria-label="Difficulty" value="None" class="word" disabled>
+<button class="button" type="button" aria-label="Raise Difficulty" aria-disabled="true">+</button></span></div>
+<div><label class="check"><input type="checkbox" disabled> Hide it from players</label>
+<p class="quiet small">Your chronicle shows difficulties to players, so this starts off. <a href="chronicle.html">Change it in the chronicle</a>.</p></div>
+<button class="button primary" type="button" aria-disabled="true" aria-describedby="offline-off">Set difficulty</button>
+<p class="quiet" id="offline-off">You are offline. Changes need a connection.</p></div></aside></div></div></div>
 </main>
-<footer class="site-footer"><img src="dark-pack-logo.png" alt="Dark Pack" width="96"><div class="stack tight"><p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p><nav aria-label="Legal"><a class="text-link" href="#">Privacy policy</a><a class="text-link" href="#">Terms</a><a class="text-link" href="#">Accessibility</a><a class="text-link" href="#">Contact</a></nav></div></footer>
+<footer class="site-footer"><img src="dark-pack-logo.png" alt="Dark Pack" width="96"><div class="stack tight"><p>Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.</p><nav aria-label="Legal"><a class="text-link" href="index.html#text-pages">Privacy policy</a><a class="text-link" href="index.html#text-pages">Terms</a><a class="text-link" href="index.html#text-pages">Accessibility</a><a class="text-link" href="account.html#contact">Contact</a></nav></div></footer>
 <script src="shared.js"></script>
 <script>
 // Mockup only: shows one state at a time. Without JavaScript every state shows, one below the other.
@@ -828,6 +733,10 @@ document.documentElement.classList.add("has-js");
 function show(id) {
   const i = Math.max(0, states.findIndex((s) => s.id === id));
   states.forEach((s, n) => s.classList.toggle("current", n === i));
+  for (const name of document.querySelectorAll(".text-link.name")) {
+    name.setAttribute("aria-label", "Account of " + states[i].dataset.user);
+    name.firstElementChild.textContent = states[i].dataset.user;
+  }
   pick.value = states[i].id; history.replaceState(null, "", "#" + states[i].id);
 }
 const step = (by) => show(states[(states.indexOf(document.querySelector(".state.current")) + by + states.length) % states.length].id);

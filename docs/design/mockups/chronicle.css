@@ -1,6 +1,5 @@
 /* Parts that only the account, chronicle and Storyteller mockups use. Load it after shared.css. */
 
-[hidden] { display: none !important; }
 .screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
 
 /* ---------- Not part of the design: picks a state, and marks notes to the owner ---------- */
@@ -15,9 +14,6 @@
 .mock-bar .cluster button:hover { background: var(--panel); }
 .mock-bar .cluster button[aria-pressed="true"] { background: var(--bone); color: var(--night); }
 .mock-note { padding: var(--s2) var(--s3); border: 1px dashed var(--edge); color: var(--ash); font-size: var(--text-small); }
-
-/* ---------- Pages inside a chronicle ---------- */
-
 
 /* ---------- Small shared shapes ---------- */
 
@@ -63,6 +59,9 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 .pane { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-width: 0; }
 .pane-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding-bottom: var(--s2); border-bottom: var(--border) solid var(--bone); }
 .pane .trait { min-height: 2.125rem; padding-inline: 0; }
+.pane .badge { white-space: nowrap; }
+.boxes button[aria-disabled="true"] { background: none; cursor: not-allowed; }
+.boxes button[aria-disabled="true"] .box { border: var(--border) dashed var(--edge); }
 .dash-tabs { display: none; }
 @media (width < 48rem) {
   .dash-tabs { display: flex; }
