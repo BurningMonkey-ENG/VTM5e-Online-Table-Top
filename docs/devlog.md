@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-27: Designed every screen before writing code
+
+- **Goal:** design files that the owner can approve, and that the building phase is given.
+- **What the agent did:** one sub-agent settled the look and the shared parts. Three more then designed the dice, character and chronicle screens at the same time, each with its own files. A fifth, which had designed nothing, reviewed everything. Three fixed what it found.
+- **Instructions that mattered:** keep the owner's own dice drawings.
+- **What went wrong:** the designers worked apart, so the same example character had different traits on different screens. The review also found steps without a screen, actions that could not be undone and did not ask first, and a long way to a roll on a phone. The look designer had added a mark to the hunger dice, which was taken out again.
+- **Decisions:** the owner chose the dice. The other design choices are the agents' proposals until the owner approves them. Open questions are listed in the design files.
+
 ## 2026-12-27: Described the project before building it
 
 - **Goal:** follow the course's path from the first commit, and agree on what the app is for before designing it.
