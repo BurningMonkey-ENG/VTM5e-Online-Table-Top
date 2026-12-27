@@ -23,7 +23,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | --- | --- |
 | Homebrew and default V5 dice, tray without an account | DoD-1 to DoD-4 |
 | Accounts | DoD-5 |
-| Sheets: creation steps, limits, approval, trackers | DoD-6, DoD-7 |
+| Sheets: creation steps, limits, approval, trackers, weapons and equipment | DoD-6, DoD-7 |
 | XP: awards, spending, undo, log | DoD-8 |
 | Chronicles: invites, permissions, live log | DoD-3, DoD-7, DoD-9, DoD-10 |
 | Player notes * | DoD-11 |
@@ -63,7 +63,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed.
 - **DoD-5. Accounts.** A new user signs up, verifies the email, logs in by username and by email, and resets the password. Sign-up asks to confirm an age of 16 or older. Without "Keep me logged in", closing the browser ends the login.
 - **DoD-6. Creation.** A new player completes every step without help. Dots stop at the limits in `docs/character-rules.md`, and the server refuses a request beyond them. XP from earlier play can be entered, and the Storyteller sees the amount before approving.
-- **DoD-7. Approval.** A player joins by invite link and sends a character. The Storyteller approves it. The player can then change trackers, but not dots.
+- **DoD-7. Approval.** A player joins by invite link and sends a character. The Storyteller approves it. The player can then change trackers, weapons, equipment and story texts, but not dots.
 - **DoD-8. XP.** The Storyteller awards XP, the player buys a dot at the shown price, and the Storyteller undoes it. The log shows every step. Buying needs no approval. The Storyteller gets a notice of each purchase and acknowledges it.
 - **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
 - **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
