@@ -66,12 +66,12 @@ Serves DoD-8.
   - Empty: 0 XP still shows the prices, and an empty log says what comes there.
   - Unfinished: a paid Discipline dot without a power links to the sheet. An award without a reason is not sent.
 - **Order of importance:** XP left with a waiting request, traits with their buttons, log.
-- **The button:** only the price of the next dot, such as "9 XP". Screen readers hear "Buy Stealth 4 for 12 XP". The buttons stand under each other: below the dots from 1280, beside them on smaller screens. They are 44px high on touch.
+- **The button:** only the price of the next dot, such as "9 XP". Screen readers hear "Buy Stealth 4 for 12 XP". It stands on the same line as the dots, so a row is as high as during play. A tap counts in the whole height of the row, 44px.
 
 | The next dot | Dots | In the button's place |
 | --- | --- | --- |
 | Can be paid | Empty | The button |
-| Too expensive | Empty | Dashed button, with "5 XP too few" beside it or under the name |
+| Too expensive | Empty | Dashed button. Screen readers also hear "5 XP too few" |
 | Asked for | Empty | "Waiting" |
 | At the maximum | As they are | "Full" |
 
