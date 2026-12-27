@@ -2,13 +2,13 @@
 
 The newest entry comes first.
 
-## 2026-12-27: Chose tools and skills, and no MCP server
+## 2026-12-27: Chose tools, skills and MCP servers
 
 - **Goal:** settle what the app is built with, and which extra help the agents get, before the first line of code.
 - **What the agent did:** two sub-agents worked at the same time. One chose language, framework and test tools, and built a throwaway app outside the repository to see that the versions work together. The other judged six MCP servers and several existing skills, and wrote four project skills. A third one tried the skill for writing tests on 17 dice cases.
 - **Instructions that mattered:** connect only what this project uses. Write a skill only for a procedure that comes back and where a skipped step hurts.
 - **What went wrong:** Better Auth's defaults do not fit the specification. For example, it refuses usernames in Arabic script. The decision lists seven settings that need a test. The trial showed that the skill did not say what to do with a half-described interface, and that the specification used two names for the same result and for the same line in the log. The other three skills are untested, because there is no code to try them on.
-- **Decisions:** all choices are the agents' proposals until the owner merges them. Some pages about servers and skills were read only as summaries, and the decision says which.
+- **Decisions:** the agents advised against MCP servers. The owner chose to add all six, so each got as few rights as it allows: only reading for GitHub and Neon, no SQL on the online database, and a question before every call to Vercel. The owner also named seven skills and methods to look at, and the decision compares them with similar ones. The other choices are the agents' proposals until the owner merges them. Some pages about servers and skills were read only as summaries, and the decision says which.
 
 ## 2026-12-27: Wrote the rules for agents, and tested them
 
