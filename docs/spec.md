@@ -5,7 +5,7 @@ What the app must do, exact enough to build and test it without asking. The spec
 | File | Holds | Ids |
 | --- | --- | --- |
 | This file | The five parts in short, what is built when, decisions | |
-| [dice-rules.md](dice-rules.md) | Every dice rule, case by case | P, S, T, B, W, R, M, D, V, E, H, A |
+| [dice-rules.md](dice-rules.md) | Every dice rule, case by case | P, F, S, T, B, W, R, M, D, V, E, A, H |
 | [character-rules.md](character-rules.md) | Limits, prices and lists, with test cases | C |
 | [spec/dice.md](spec/dice.md) | Rolling, the roll log, difficulty, rule switches | DICE |
 | [spec/characters.md](spec/characters.md) | Sheets, approval, XP, homebrew, notes | CHAR |
@@ -113,6 +113,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | A sign on the sheet and the dashboard card, and a notice, when Health or Willpower is full and that takes dice | CHAR-81 |
 | A fifth switch on the dice rules page: "Full trackers take no dice" | Dice rules 2 |
 | The look of a minor success | `design/look.md` |
+| Limits that stay when the Storyteller edits an approved character | C-28 |
 | "Continue this roll" in the log, after the panel was closed | DICE-33 |
 | A draft with a missing power or empty story can be sent. The page lists what is missing. Two states of the chronicle page say otherwise | CHAR-22 |
 | An invite link serves any number of people. One state says "used up" | PERM-53 |
@@ -125,7 +126,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 
 | Date | What | By |
 | --- | --- | --- |
-| 27 December 2026 | First version, written from the approved framing and design | Agents, for the owner's approval |
+| 27 December 2026 | First version, written from the approved framing and design. The owner merged it, which accepts the recommended answers at the end of each file, also the weekly copy of the database | The owner |
 | 27 December 2026 | Runs on Vercel, Neon, Better Auth and Brevo, without buying a domain. Neon, because it can restore an earlier state | The owner |
 | 27 December 2026 | A net score below 0 is always shown as bestial. Below the difficulty without that is a plain failure | The owner |
 | 27 December 2026 | A crit that misses the difficulty is a minor success, and the Storyteller decides what it is worth | The owner |
@@ -137,10 +138,6 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 27 December 2026 | A Caitiff can start with any Discipline, also Thin-Blood Alchemy. A new Caitiff has Suspect 1 and no Status | The core rulebook, pages 107 and 282 to 287, which the owner showed |
 | 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
 
-### Questions for the owner
+### Open questions
 
-Each file ends with its open questions and the answer that counts until the owner decides. Approving this specification accepts those answers. These change the game or give the owner work, so they need a real answer:
-
-| # | Question | Recommended | Id |
-| --- | --- | --- | --- |
-| 1 | Is a weekly copy outside the database service wanted? | Yes, made by itself in a private repository | ARCH-Q3 |
+None that change the game are left. The smaller ones stand at the end of each file with the answer that counts. The owner can still change one, and that is a new line in the table above.
