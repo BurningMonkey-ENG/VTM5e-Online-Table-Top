@@ -136,6 +136,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 27 December 2026 | Only the Storyteller adds homebrew merits after approval | The owner |
 | 27 December 2026 | A fifth homebrew rule ignores trackers full of damage. With it off, as in default V5, they take 2 dice by themselves, and player and Storyteller are told | The owner |
 | 27 December 2026 | A Caitiff can start with any Discipline, also Thin-Blood Alchemy. A new Caitiff has Suspect 1 and no Status | The core rulebook, pages 107 and 282 to 287, which the owner showed |
+| 27 December 2026 | The log and the roll panel use the same words for a full tracker (DICE-98) | Agents, after a trial of the skill for tests |
 | 27 December 2026 | Other players see nothing of a character's Heal and Remorse rolls. The Storyteller sees all | The owner |
 
 ### Open questions
