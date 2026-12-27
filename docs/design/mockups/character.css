@@ -9,6 +9,9 @@
 
 /* Second line under a trait's name. Ash is too faint on blood, so a picked row turns it bone. */
 .trait-sub { display: block; color: var(--ash); font-size: var(--text-small); }
+/* A specialty stands beside its skill, and moves below it as a whole when there is no room. */
+.specialty { display: inline-block; color: var(--ash); font-size: var(--text-small); }
+.trait[aria-pressed="true"] .specialty { color: var(--bone); }
 .trait[aria-pressed="true"] .trait-sub { color: var(--bone); }
 .trait > .trait-name { flex: 1 1 auto; min-width: 0; }
 .trait > .dots { flex: none; }
@@ -55,14 +58,11 @@ details[open] > summary::after { content: "\2212" / ""; }
 }
 
 /* The sheet: where the roll panel opens. The bar also shows the XP left. */
-.roll-slot { display: grid; gap: var(--s4); padding: var(--s4); border: var(--border) dashed var(--edge); }
 .roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
 .roll-bar > :first-child { min-width: 0; line-height: 1.25; }
 .roll-bar .button { flex: none; }
 @media (width < 48rem) { .roll-bar .button.roll { padding-inline: var(--s3); font-size: var(--text-large); } }
 html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
-@media (width >= 80rem) { .roll-bar { display: none; } }
-@media (width < 80rem) { .roll-slot { display: none; } }
 
 /* Who the character is, under the name. Short, so the trackers still fit on the first phone screen. */
 .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s4); line-height: 1.25; }
@@ -82,19 +82,15 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 
 /* Spending XP: the sheet's own rows, as high as they are there, with the price on the same line. */
 .spend { flex-wrap: nowrap; gap: 0 var(--s2); padding-block: 0; }
-.spend > .button, .spend > .slot { flex: none; width: 3.75rem; min-width: 0; padding: 0; font-size: var(--text-small); text-align: center; }
+.spend > .button, .spend > .slot { flex: none; width: 3.375rem; min-width: 0; padding: 0; font-size: var(--text-small); text-align: center; }
 .spend > .button { position: relative; gap: 0; min-height: 1.875rem; white-space: pre; }
 .spend > .button::after { content: ""; position: absolute; inset: -0.5625rem -0.25rem; } /* A tap counts in the whole height of the row. */
 .spend > .button[aria-busy="true"]::before { width: 0.75em; height: 0.75em; margin-inline-end: var(--s1); }
 .spend > .slot { font-weight: 700; }
-.xp-left { font: 700 3.5rem / 1 var(--font-display); font-variant-numeric: lining-nums; }
 .tracker-line { display: flex; flex-wrap: wrap; gap: 0 var(--s6); }
 .tracker-line > div { display: flex; gap: var(--s2); }
 .tracker-line dt { color: var(--ash); }
 .tracker-line dd { font-weight: 700; }
-@media (width < 80rem) { .xp-slot { display: none; } }
-/* The price needs room beside the dots, so the XP column is narrower than the roll panel. */
-@media (width >= 80rem) { .columns.with-aside:has(.xp-slot) { grid-template-columns: minmax(0, 1fr) 15rem; } }
 
 /* Notes: people wrote these, so line breaks stay. */
 .note-text { white-space: pre-line; }

@@ -42,7 +42,8 @@ Serves DoD-3, DoD-7.
   2. Trackers (Hunger, Health, Willpower, Humanity), attributes, skills, Disciplines, merits and backgrounds, flaws, Blood Potency. The roll stays in view.
   3. Separate areas at the bottom, described below.
 - **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
-- **Place of the roll panel:** from 1280, the right column, 26rem wide, which stays in view. Below that, a bar at the bottom shows the pool and "Check and roll". The panel opens from it over the page. What the panel holds is in `mockups/roll-from-sheet.html`.
+- **Specialties:** beside the name of their skill, in smaller text, in every list of skills. Where the row has no room, the whole specialty moves below the name.
+- **Place of the roll panel:** a bar at the bottom, always in view, shows the pool and "Check and roll" at every width, so the sheet keeps its full width. The panel opens from it: beside the sheet from 1280, over the page below that. What the panel holds is in `mockups/roll-from-sheet.html`.
 - **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
 
 ### The areas at the bottom
@@ -76,7 +77,7 @@ Serves DoD-8.
 - **The same sheet:** Spend XP is a mode of the sheet, not a list of its own. Page head, order, columns and dots are those of play mode. Only this differs:
   - The trackers take one line. They, the block under the name and the areas at the bottom are changed in Play.
   - Each trait has one button for its next dot.
-  - The roll panel makes place for the XP left.
+  - The bar at the bottom shows the XP left in place of the roll.
   - All groups are open. Changing between Play and Spend XP keeps the reader at the same group.
 - **User flow:** find the trait, tap its button, answer one short question. The dot is bought at once, and the XP is the player's to spend. The Storyteller gets a notice that says who bought what, for how much, and presses "Got it". It asks for no decision, and the dot counts from the start. The Storyteller awards XP, and can undo a purchase or an award.
   - No answer: the app checks whether the purchase, award or undo arrived, so nothing counts twice. The trait's button says "Checking".
@@ -94,7 +95,7 @@ Serves DoD-8.
 | At the maximum | As they are | "Full" |
 
 - **Something new:** a button at the end of its own group adds a specialty, Discipline, ritual, merit or background. The dialog asks which one and shows the price. Flaws have no button. A homebrew entry with a range offers only those dots, and dots above it are dashed.
-- **XP left:** always in view. From 1280 it stands in the right column, below that in a bar at the bottom.
+- **XP left:** always in view. It stands in a bar at the bottom, at every width.
 - **Log:** below the areas at the bottom, with a link beside the XP left. It keeps every line with who bought, awarded or undid it, when, change and balance. Undone lines stay. Undo buttons show only for the Storyteller, and ask first.
 - **Feedback:** the question guards against a mistaken tap: "Awareness 3 for 9 XP? You will have 6 left." The message names the dot, the price and the XP left, and says who can undo it.
 

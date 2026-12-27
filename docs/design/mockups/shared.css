@@ -191,7 +191,7 @@ select.input:dir(rtl) { background-position-x: 0.875rem; }
 
 /* ---------- Dots and trait rows ---------- */
 
-.dots { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.dots { display: flex; flex-wrap: wrap; gap: 0.1875rem; }
 .dot { display: block; flex: none; width: 1.125rem; height: 1.125rem; border: var(--border) solid var(--bone); border-radius: 50%; }
 .dot.on, [aria-pressed="true"] > .dot { background: var(--bone); }
 .dots.editable { gap: 0; max-width: calc(5 * var(--touch)); }
