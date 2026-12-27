@@ -58,6 +58,14 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 .panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .pane { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-width: 0; }
 .pane-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding-bottom: var(--s2); border-bottom: var(--border) solid var(--bone); }
+.pane .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
+.pane .who dt { color: var(--ash); font-size: var(--text-small); }
+.pane .who dd { line-height: 1.25; }
+.pane .sheet-areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+.pane .sheet-areas > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); padding-top: var(--s3); border-top: var(--border) solid var(--bone); }
+.pane .sheet-areas li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s4); padding-block: var(--s1); }
+.pane .sheet-areas li + li { border-top: var(--border) solid var(--line); }
+.pane .sheet-areas li > .small { flex-basis: 100%; }
 .pane .trait { min-height: 2.125rem; padding-inline: 0; }
 .pane .badge { white-space: nowrap; }
 .boxes button[aria-disabled="true"] { background: none; cursor: not-allowed; }

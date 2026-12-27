@@ -64,6 +64,22 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 @media (width >= 80rem) { .roll-bar { display: none; } }
 @media (width < 80rem) { .roll-slot { display: none; } }
 
+/* Who the character is, under the name. Short, so the trackers still fit on the first phone screen. */
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s4); line-height: 1.25; }
+.who dt { color: var(--ash); font-size: var(--text-small); }
+@media (width >= 48rem) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--s8); } }
+
+/* The areas at the bottom: weapons, equipment, convictions, appearance and history. */
+.sheet-areas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.sheet-areas .section-head { flex-wrap: nowrap; align-items: center; }
+.sheet-areas .section-head > .button { flex: none; }
+.amount { flex: none; font-weight: 700; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--s8); }
+@media (width >= 48rem) {
+  .sheet-areas, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .half { width: calc(50% - var(--s4)); }
+}
+
 /* Spending XP: the sheet's own rows, as high as they are there, with the price on the same line. */
 .spend { flex-wrap: nowrap; gap: 0 var(--s2); padding-block: 0; }
 .spend > .button, .spend > .slot { flex: none; width: 3.75rem; min-width: 0; padding: 0; font-size: var(--text-small); text-align: center; }
