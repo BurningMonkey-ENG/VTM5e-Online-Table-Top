@@ -58,7 +58,16 @@ details[open] > summary::after { content: "\2212" / ""; }
   .stay { position: sticky; top: var(--s4); }
 }
 
-/* Who the character is, under the name. Short, so the trackers still fit on the first phone screen. */
+/* Who the character is, under the name. On phones the facts fold, so Hunger and Health fit on the first screen. */
+.story > summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--touch); line-height: 1.25; cursor: pointer; }
+.story-short { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.story[open] .story-short { visibility: hidden; height: 0; } /* The facts below say it all. */
+.story[open] > .who { margin-top: var(--s2); }
+@media (width >= 48rem) {
+  .story > summary { display: none; }
+  .story::details-content { content-visibility: visible; }
+  .story > .who, .story[open] > .who { margin-top: 0; }
+}
 .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s4); line-height: 1.25; }
 .who dt { color: var(--ash); font-size: var(--text-small); }
 @media (width >= 48rem) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--s8); } }

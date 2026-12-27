@@ -61,7 +61,7 @@ Headings go down one level at a time, also when a part looks small. The level sa
 
 | From | Layout |
 | --- | --- |
-| 360 | One column. Side menu. Table rows become blocks. 5 dice in a row |
+| 360 | One column. Side menu. Table rows become blocks with a label on each line, or short rows where the words need no label. 5 dice in a row |
 | 768 | Two columns. Top bar |
 | 1280 | Up to three columns, or a page with a panel beside it |
 

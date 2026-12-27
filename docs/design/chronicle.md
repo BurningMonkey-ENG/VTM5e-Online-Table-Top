@@ -35,6 +35,7 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
   - *Players see it:* the Storyteller sets difficulties in the app. "Hide it from players" starts off on each roll.
   - *Players see only that there is one:* the same, but the tick starts on. In both, the Storyteller can change it for one roll.
   - *Decided in play, at the table:* the app has no difficulty. The form and the buttons for it are gone from the dashboard and the roll log. Rolls show the net score, and people compare it themselves. It counts from the next roll. Older rolls keep their difficulty, and one that was set for a next roll is dropped.
+- **Players on phones:** one short row each: character, clan and player, status, and "Manage". Manage opens the sheet or removes the player, which still asks first. From 768, "Remove player" stands in the table.
 - **XP and copies:** "Award XP" asks for the character first. Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
@@ -64,6 +65,7 @@ Serves DoD-13.
 
 - **Flow:** add an entry, edit it, or retire it. If a player picks an entry just after it was retired, it is not added and their other choices stay.
 - **Order:** name, kind, dots, what it does, who has it, status. Retired entries last.
+- **On phones:** a short entry: name, kind and dots on one line, what it does, then who has it beside the buttons. Only a retired entry carries a badge.
 - **Dots:** the Storyteller ticks which numbers of dots exist, from 1 to 5. The form then shows one line for each ticked number: what it gives, and its dice. The two are separate, so 2 dots can give 1 die. For example, Harbour Paths has 1, 2 and 3 dots and gives +1, +2 or +3 dice at the docks. Silver tongue has only 2 and 4 dots, and gives +1 or +2 dice on Social rolls.
 - **What counts:** only the line for the dots on the sheet. Lines are not added up.
 - **Price:** all the dots, paid at once. Someone who takes the entry can start at any ticked number. Raising it goes to the next ticked number.

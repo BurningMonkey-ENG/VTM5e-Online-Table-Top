@@ -37,6 +37,39 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
 @media (48rem <= width < 80rem) { .columns.with-aside:has(.table) { grid-template-columns: minmax(0, 1fr); } }
 @media (width >= 80rem) { .columns.with-aside:has(.table) { grid-template-columns: minmax(0, 1fr) 22rem; } }
 
+/* On phones, players and homebrew entries are short rows. The labels go, because the words speak for themselves. */
+@media (width < 48rem) {
+  .not-phone, .table.short .is-none { display: none; }
+  .table.short tbody tr { display: grid; align-items: center; gap: 0 var(--s3); }
+  .table.short tbody :is(th, td) { display: block; padding: 0; text-align: start; }
+  .table.short td::before { content: none; }
+  .table.short tbody th { grid-area: name; line-height: 1.25; }
+  .people tbody tr { grid-template: "name status action" auto "player status action" auto / minmax(0, 1fr) auto auto; }
+  .table.short [data-label="Clan"] { display: none; } /* It stands before the player's name. */
+  .people [data-label="Player"] { grid-area: player; }
+  .people [data-label="Status"] { grid-area: status; }
+  .people [data-label="Status"] .badge { max-width: 7rem; white-space: normal; }
+  .people [data-label="Action"] { grid-area: action; }
+  .people [data-label="Player"] { color: var(--ash); font-size: var(--text-small); }
+
+  .entries tbody tr { grid-template: "name name status" auto "kind dots dots" auto "what what what" auto "sheet sheet action" auto / max-content minmax(0, 1fr) auto; }
+  .entries [data-label="Status"] { grid-area: status; }
+  .entries tr:has(.is-none) > th { grid-column: 1 / -1; }
+  .entries [data-label="Kind"] { grid-area: kind; margin-inline-end: calc(var(--s1) - var(--s3)); }
+  .entries [data-label="Kind"]::after { content: ","; }
+  .entries [data-label="Dots"] { grid-area: dots; }
+  .entries [data-label="What it does"] { grid-area: what; }
+  .entries [data-label="On the sheet of"] { grid-area: sheet; }
+  .entries [data-label="Action"] { grid-area: action; }
+  .entries .actions { flex-wrap: nowrap; }
+  .entries :is([data-label="Kind"], [data-label="Dots"], [data-label="On the sheet of"]) { color: var(--ash); }
+  .entries [data-label="On the sheet of"] { font-size: var(--text-small); }
+}
+
+@media (width < 22.5rem) {
+  .people tbody tr { grid-template: "name action" auto "player action" auto "status action" auto / minmax(0, 1fr) auto; }
+}
+
 /* ---------- Front page ---------- */
 
 .front { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); align-items: start; }

@@ -38,7 +38,7 @@ Serves DoD-3, DoD-7.
   - Empty or unfinished: an empty part says "None yet" and where dots come from. A Discipline without its power, or an empty story field, is named with a button to fill it.
   - Player and Storyteller change the same tracker: the first one counts. The other person sees the new value and who set it.
 - **Order of importance**, the same in Play, Spend XP, the Storyteller's edit and the copy:
-  1. Name, status and chronicle. Directly below, who the character is: clan, generation and age, predator type, concept, sire, ambition, desire. It is a short block, 3 columns wide or 2 on phones, with a small edit link. Then the tabs.
+  1. Name, status and chronicle. Directly below, who the character is: clan, generation and age, predator type, concept, sire, ambition, desire. It is a short block, 3 columns wide or 2 on phones, with a small edit link. On phones it is folded: clan, generation, age and concept stay in view, and a tap on "Story" opens all of it. It starts open when a field is empty, and in the Storyteller's edit. From 768 it is always open. Then the tabs.
   2. Trackers (Hunger, Health, Willpower, Humanity), attributes, skills, Disciplines, merits and backgrounds, flaws, Blood Potency. The roll stays in view.
   3. Separate areas at the bottom, described below.
 - **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
