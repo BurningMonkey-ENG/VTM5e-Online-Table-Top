@@ -96,7 +96,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 
 - **DICE-96.** *The Storyteller rolls for a player*, for example when the player is away. "Roll for this character" stands on the dashboard card and on the sheet of every approved character, also of one without a player. It opens the same panel. Everything counts as if the player had rolled: Hunger, the difficulty for the next roll, bonus dice, rerolls with their Willpower damage. The log names the character and "Rolled by the Storyteller".
 - **DICE-97.** The player and the Storyteller can both continue the open roll of a character. DICE-66 decides when they do it at the same moment.
-- **DICE-98.** What a full tracker takes off stands in the log as a part of the pool, "Impaired −2". Everyone who reads the log sees that part, as they see the hunger dice.
+- **DICE-98.** What a full tracker takes off stands in the log as a part of the pool, with the same words as on the panel: "Health is full: −2 dice", or the same for Willpower. Everyone who reads the log sees that part, as they see the hunger dice.
 
 ## 7. Bonus dice and Willpower as steps
 

@@ -2,7 +2,7 @@
 
 V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-**Stage:** framing, design and specification are approved. No app code exists yet. Next come skills and MCP servers, then the set-up pull request, then building in three turns. Write no app code before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
+**Stage:** framing, design and specification are approved. No app code exists yet. Tools and skills are chosen. Next comes the set-up pull request, then building in three turns. Write no app code before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
 
 ## Read first
 
@@ -21,6 +21,7 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 | Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, sections 2 and 7, CHAR-5 to CHAR-11 and CHAR-69 in `docs/spec/characters.md`, and `docs/spec/data.md`, section 2 |
 | Stored data, download, logs, mails, legal pages | `docs/spec/data.md` |
 | Folders, database, live updates, errors, hosting | `docs/spec/architecture.md` |
+| Tools and versions, login settings, new skills or servers | `docs/decisions/` |
 | Text that people type | `docs/spec/characters.md`, section 10, and `docs/spec/architecture.md`, section 4 |
 | Any screen | `docs/design/look.md`, the mockup in `docs/design/mockups/`, and `docs/spec/architecture.md`, section 5 |
 
@@ -61,14 +62,16 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 
 **Three roles, three agents:**
 
-1. The first writes tests from the specification, before the code and without seeing any. A test carries the id of its case or rule.
+1. The first writes tests from the specification with the skill `spec-tests`, before the code and without seeing any. A test carries the id of its case or rule.
 2. The second builds until the tests pass. Never weaken or delete a test to pass. If a test and the specification differ, report it.
-3. The third wrote neither. It reviews the result against the specification.
+3. The third wrote neither. It reviews the result against the specification with the skill `spec-review`.
+
+**Skills by others:** use `ponytail` while building, and `mobile-native` and `break-ui` on screens. This file and the specification win over them. `ponytail` never replaces a test from `spec-tests`. Do not edit them. Their source is in `docs/decisions/0002-skills-and-mcp.md`.
 
 **A turn** is one round of building with a fixed content, listed in `docs/spec.md`, section 4. It starts with a change to that file. It ends with:
 
 - its DoD items checked by someone who did not write the code,
-- at least three rules broken on purpose, one each for dice, limits and permissions, with a failing test each time, and the result in the devlog,
+- at least three rules broken on purpose, one each for dice, limits and permissions, with a failing test each time, and the result in the devlog (skill `break-rules`),
 - the owner's merge and the version tag.
 
 ## Gates before a push
@@ -87,7 +90,7 @@ Ask with the ids, the possible answers and a recommendation. Go on with work tha
 - A request changes the scope or skips a phase, such as filters for the roll log or house prices for XP, which `docs/framing.md` puts later.
 - Something in scope has to be cut because time runs short. The owner decides about cuts on 9 January, in the order of `docs/framing.md`.
 - The work needs an account, a secret, a payment, a new outside service or the private repository for copies (ARCH-104).
-- The language, framework, linter or test tools are not chosen yet. Propose them before the set-up.
+- A tool, skill or MCP server is needed that `docs/decisions/` does not name.
 
 A deadline is never a reason to weaken a test or skip a gate.
 
@@ -105,7 +108,7 @@ A deadline is never a reason to weaken a test or skip a gate.
 
 - **Guessed dice rules.** Agents get these wrong: one Willpower for each roll (E1), a rerolled skull that loses its −1 (W2), messy decided by any hunger 10 (T5). Each of the five homebrew rules switches alone, so never code only "homebrew or default".
 - **"Full" trackers.** Full Health means full of damage, not unhurt (F1 to F11).
-- **A leaked hidden difficulty.** A colour, a badge, an empty field, a time of change or the download can tell. Test what the browser receives, not what the page shows (DICE-43 to DICE-48).
+- **A leaked hidden difficulty.** A colour, a badge, an empty field, a time of change or the download can tell. Test what the browser receives, not what the page shows (DICE-43 to DICE-48, skill `player-view`).
 - **Different limits in page and server.** Run the same C-T cases on both.
 - **A roll or purchase that counts twice.** Give each intention its own id. Never send it again by itself after a lost answer (ARCH-50 to ARCH-54, DICE-59 to DICE-68).
 - **Changes that overwrite or block each other.** Refuse an old version and keep what was typed (CHAR-71 to CHAR-73).
