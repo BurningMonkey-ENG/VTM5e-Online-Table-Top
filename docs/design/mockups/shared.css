@@ -407,3 +407,12 @@ body :is(h1, h2, h3, b, .title, .heading, .subheading, .brand, .button, .result-
   .dot.on, [aria-pressed="true"] > .dot, .box.full, .box.hunger, .check input:checked { forced-color-adjust: none; background: CanvasText; }
   .trait[aria-pressed="true"], .tabs > [aria-selected="true"], .side-menu nav a[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+
+/* ---------- Menu inside a chronicle ---------- */
+
+.place-nav { display: flex; flex-wrap: wrap; gap: 0 var(--s6); border-bottom: var(--border) solid var(--line); }
+.place-nav a { display: inline-flex; align-items: center; min-width: var(--touch); min-height: var(--touch); margin-bottom: -2px; border-bottom: 3px solid transparent; font-weight: 700; text-decoration: none; }
+.place-nav a:hover { border-bottom-color: var(--edge); }
+.place-nav a[aria-current] { border-bottom-color: var(--bone); }
+
+[hidden] { display: none !important; }
