@@ -1,57 +1,15 @@
 import { createHmac } from "node:crypto";
-import { and, eq, gt, inArray, lte, sql } from "drizzle-orm";
-import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { Pool } from "pg";
-import { counter } from "@/database/schema";
+import { DatabaseBusy, withTries } from "@/database/tries";
 
 export type Counters = { pool: Pool; secret: string };
 
-type Tries = {
-  /** When each try that still counts ends, the earliest first. */
-  ends: Date[];
-  add: (endsAt: Date) => Promise<unknown>;
-  /** Lets all of them end at the same time. */
-  endAllAt: (endsAt: Date) => Promise<unknown>;
-};
+/** How long to wait when too much is asked at once. */
+export const BUSY_SECONDS = 5;
 
-/**
- * Hands the tries of one address to `decide`, while no other request can change them. Throws when
- * the database cannot be reached.
- */
-export async function withTries<T>(
-  { pool, secret }: Counters,
-  limit: string,
-  address: string,
-  now: Date,
-  decide: (tries: Tries) => Promise<T>,
-): Promise<T> {
-  const keyHash = createHmac("sha256", secret).update(`${limit}:${address}`).digest("hex");
-  return drizzle(pool).transaction(async (db) => {
-    await db.execute(sql`select pg_advisory_xact_lock(hashtextextended(${keyHash}, 0))`);
-    await deleteEnded(db, now);
-    const mine = eq(counter.keyHash, keyHash);
-    const rows = await db
-      .select({ endsAt: counter.endsAt })
-      .from(counter)
-      .where(and(mine, gt(counter.endsAt, now)))
-      .orderBy(counter.endsAt);
-    return decide({
-      ends: rows.map((row) => row.endsAt),
-      add: (endsAt) => db.insert(counter).values({ keyHash, endsAt }),
-      endAllAt: (endsAt) => db.update(counter).set({ endsAt }).where(mine),
-    });
-  });
-}
-
-/** DATA-44: nothing stays longer than it counts. Skips rows that another request is deleting. */
-function deleteEnded(db: Pick<NodePgDatabase, "delete" | "select">, now: Date) {
-  const ended = db
-    .select({ id: counter.id })
-    .from(counter)
-    .where(lte(counter.endsAt, now))
-    .for("update", { skipLocked: true });
-  return db.delete(counter).where(inArray(counter.id, ended));
-}
+/** DATA-44: the database never holds the address itself. */
+export const keyOf = ({ secret }: Counters, limit: string, address: string) =>
+  createHmac("sha256", secret).update(`${limit}:${address}`).digest("hex");
 
 export const secondsUntil = (end: Date, now: Date) =>
   Math.ceil((end.getTime() - now.getTime()) / 1000);
@@ -68,13 +26,15 @@ export async function countRoll(
   now: Date,
 ): Promise<number | null> {
   try {
-    return await withTries(counters, "roll", address, now, async ({ ends, add }) => {
+    const key = keyOf(counters, "roll", address);
+    return await withTries(counters.pool, key, now, async ({ ends, add }) => {
       if (ends.length >= 30 && ends[0]) return secondsUntil(ends[0], now);
       await add(after(now, 60));
       return null;
     });
-  } catch {
-    console.error("The database cannot be reached. Rolls are not counted.");
+  } catch (error) {
+    if (error instanceof DatabaseBusy) return BUSY_SECONDS;
+    console.error("The database cannot be used. Rolls are not counted.");
     return null;
   }
 }

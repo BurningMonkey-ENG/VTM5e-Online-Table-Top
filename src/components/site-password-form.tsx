@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useRef, useState } from "react";
+import { useOnline } from "./online";
 import { send } from "./send";
 
 /** PERM-A20. On its own page, and in a dialog when the password ended meanwhile (ARCH-33). */
@@ -8,15 +9,21 @@ export function SitePasswordForm({ onOpen }: { onOpen: () => void }) {
   const field = useRef<HTMLInputElement>(null);
   const [isShown, setIsShown] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
   const [error, setError] = useState("");
+  const isOnline = useOnline();
+  const isOff = isBusy || !isOnline;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (isBusy) return;
+    if (isOff) return;
     setIsBusy(true);
     setError("");
-    const answer = await send("/api/site-password", { password: field.current?.value ?? "" });
+    const answer = await send("/api/site-password", { password: field.current?.value ?? "" }, () =>
+      setIsSlow(true),
+    );
     setIsBusy(false);
+    setIsSlow(false);
     if (answer.kind === "done") return onOpen();
     setError(answer.kind === "lost" ? "No answer came. Try again." : answer.message);
     field.current?.focus();
@@ -54,11 +61,18 @@ export function SitePasswordForm({ onOpen }: { onOpen: () => void }) {
       <button
         className="button primary"
         type="submit"
-        aria-disabled={isBusy || undefined}
+        aria-disabled={isOff || undefined}
         aria-busy={isBusy || undefined}
+        aria-describedby={isOnline ? undefined : "go-on-note"}
       >
         Go on
       </button>
+      {!isOnline && (
+        <p className="quiet" id="go-on-note">
+          You are offline. The password needs a connection.
+        </p>
+      )}
+      <p role="status">{isSlow && "This takes longer than usual. We are still waiting."}</p>
     </form>
   );
 }

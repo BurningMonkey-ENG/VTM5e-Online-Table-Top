@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AppLink } from "@/components/app-link";
 import { Header } from "@/components/header";
 import { PageTitle } from "@/components/page-title";
 
@@ -15,9 +15,9 @@ export default function NotFound() {
             <PageTitle>Not found</PageTitle>
             <p>There is no page at this address.</p>
             <p>
-              <Link className="button" href="/">
+              <AppLink className="button" href="/">
                 Go to the front page
-              </Link>
+              </AppLink>
             </p>
           </div>
         </div>

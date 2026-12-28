@@ -1,8 +1,7 @@
+import { count } from "@/count";
 import type { Die, ScoringRules, StorytellerScore } from "./engine";
 
 // How a roll reads (DICE-80 to DICE-84). As pure as the engine.
-
-export const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 export type Face = "blank" | "skull" | "ankh" | "crit";
 

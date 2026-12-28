@@ -6,10 +6,11 @@ import { useOnline } from "./online";
 export function OfflineBar() {
   if (useOnline()) return null;
   return (
-    <div className="banner offline" role="status">
+    <div className="banner offline" role="status" id="offline-bar">
       <div className="banner-body">
         <p>
-          You are offline. You can read this page. Rolling and saving work again once you are back.
+          You are offline. You can read this page. Rolling, saving and other pages work again once
+          you are back.
         </p>
       </div>
     </div>

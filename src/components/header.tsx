@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AppLink } from "@/components/app-link";
 
 /** The top bar for visitors. Before the site password it is only the name (docs/design/look.md). */
 export function Header({ closed = false }: { closed?: boolean }) {
@@ -13,17 +13,17 @@ export function Header({ closed = false }: { closed?: boolean }) {
           <span className="brand">V5 Table</span>
         ) : (
           <>
-            <Link className="brand" href="/">
+            <AppLink className="brand" href="/">
               V5 Table
-            </Link>
+            </AppLink>
             <div className="site-visitor">
-              <Link
+              <AppLink
                 className="text-link"
                 href="/dice-tray"
                 aria-current={path === "/dice-tray" ? "page" : undefined}
               >
                 Dice tray
-              </Link>
+              </AppLink>
             </div>
           </>
         )}

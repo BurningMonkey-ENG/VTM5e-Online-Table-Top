@@ -1,9 +1,11 @@
+import { connection } from "next/server";
 import { Header } from "@/components/header";
 import { PageTitle } from "@/components/page-title";
 import { ThisPagesPassword } from "./this-pages-password";
 
 /** src/proxy.ts shows this page at every address until the site password was entered (PERM-3). */
-export default function SitePasswordPage() {
+export default async function SitePasswordPage() {
+  await connection(); // Never kept in a cache, because it stands at every address.
   return (
     <>
       <Header closed />

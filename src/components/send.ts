@@ -4,9 +4,13 @@ export type Answer =
   | { kind: "lost" }
   | { kind: "refused"; code: string; message: string };
 
-/** Sends once and never again by itself (DICE-24). After 30 seconds it gives up. */
-export async function send(path: string, body: unknown): Promise<Answer> {
+/**
+ * Sends once and never again by itself (DICE-24). After 10 seconds without an answer it calls
+ * `onSlow` (ARCH-30), and after 30 it gives up.
+ */
+export async function send(path: string, body: unknown, onSlow: () => void): Promise<Answer> {
   const stop = new AbortController();
+  const slow = setTimeout(onSlow, 10_000);
   const timer = setTimeout(() => stop.abort(), 30_000);
   try {
     const response = await fetch(path, {
@@ -21,6 +25,7 @@ export async function send(path: string, body: unknown): Promise<Answer> {
   } catch {
     return { kind: "lost" };
   } finally {
+    clearTimeout(slow);
     clearTimeout(timer);
   }
 }

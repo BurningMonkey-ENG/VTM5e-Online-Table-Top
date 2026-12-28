@@ -83,6 +83,11 @@
   }
 }
 
+.text-link[aria-disabled="true"] {
+  color: var(--ash);
+  cursor: not-allowed;
+}
+
 /* On phones, the page feels like an app and not like a document. */
 button,
 a,

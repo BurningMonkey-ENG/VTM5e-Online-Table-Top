@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { OfflineBar } from "@/components/offline-bar";
 import logo from "@/images/dark-pack-logo.png";
 import "./shared.css";
 import "./dice.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#content">
           Skip to content
         </a>
+        <OfflineBar />
         {children}
         <footer className="site-footer">
           <Image src={logo} alt="Dark Pack" />

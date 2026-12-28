@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { count } from "@/count";
 import type { Die, Kind, ScoringRules } from "@/dice/engine";
-import { count, type Face, faceOf, isRerolled, nameOf } from "@/dice/text";
+import { type Face, faceOf, isRerolled, nameOf } from "@/dice/text";
 import drawings from "@/images/dice.svg";
 
 export function DieDrawing({ kind, face, name }: { kind: Kind; face: Face; name?: string }) {

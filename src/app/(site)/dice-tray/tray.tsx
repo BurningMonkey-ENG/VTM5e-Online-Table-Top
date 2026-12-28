@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AppLink } from "@/components/app-link";
 import { TumblingDice } from "@/components/dice-row";
 import { useOnline } from "@/components/online";
 import { send } from "@/components/send";
 import { SitePasswordForm } from "@/components/site-password-form";
+import { count } from "@/count";
 import {
   DEFAULT_V5,
   type Difficulty,
@@ -18,7 +19,6 @@ import {
   splitPool,
   startRoll,
 } from "@/dice/engine";
-import { count } from "@/dice/text";
 import { type Limits, NumberField, read } from "./number-field";
 import { accepted, RestOfResult, ResultBox, type Step } from "./result";
 
@@ -31,7 +31,8 @@ const DIFFICULTY: Limits = { name: "Difficulty", from: 1, to: 20, none: true };
 /** What shows. It keeps its rules and difficulty, whatever the fields say now (DICE-23). */
 type Shown = { id: number; roll: Roll; difficulty: Difficulty };
 type Busy = { what: "roll"; dice: Record<Kind, number> } | { what: "step" };
-type Problem = { text: string; note?: string; retry?: () => void };
+/** `retry` names what to do again. It uses the fields as they are then (DICE-18). */
+type Problem = { text: string; note?: string; retry?: "roll" | Step };
 
 /** The tray has no hidden difficulties, so the visitor sees everything. */
 const scoreOf = ({ roll, difficulty }: Shown) => accepted(scoreForStoryteller(roll, difficulty));
@@ -80,14 +81,12 @@ export function Tray() {
     number: number,
     use: (faces: number[]) => void,
     lost: Problem,
-    retry: () => void,
+    retry: "roll" | Step,
   ) {
     setBusy(what);
     setIsSlow(false);
     setProblem(null);
-    const slow = setTimeout(() => setIsSlow(true), 10_000);
-    const answer = await send("/api/roll", { dice: number });
-    clearTimeout(slow);
+    const answer = await send("/api/roll", { dice: number }, () => setIsSlow(true));
     setBusy(null);
     setIsSlow(false);
     if (answer.kind === "lost") return setProblem(lost);
@@ -122,7 +121,7 @@ export function Tray() {
         text: "No answer came. That roll is lost and does not count. Nothing was rolled again.",
         note: "Your numbers are still here. Roll when you are ready.",
       },
-      roll,
+      "roll",
     );
   }
 
@@ -142,8 +141,15 @@ export function Tray() {
         text: `No answer came. ${isBonus ? "That bonus roll" : "That reroll"} is lost and does not count. Nothing was rolled again.`,
         note: "Your dice are as they were. You can press the button again.",
       },
-      () => takeStep(step),
+      step,
     );
+  }
+
+  // A step needs only the connection. A roll needs right numbers too.
+  const isRetryOff = !isOnline || (problem?.retry === "roll" && !!wrong);
+  function tryAgain() {
+    if (problem?.retry === "roll") roll();
+    else if (problem?.retry) takeStep(problem.retry);
   }
 
   const isRolling = busy?.what === "roll";
@@ -173,9 +179,9 @@ export function Tray() {
             </label>
           ))}
           <p>
-            <Link className="text-link" href="/dice-rules">
+            <AppLink className="text-link" href="/dice-rules">
               Read the homebrew rules
-            </Link>
+            </AppLink>
           </p>
         </fieldset>
         <NumberField limits={DICE} typed={dice} onType={setDice} isLocked={!!busy} />
@@ -226,7 +232,13 @@ export function Tray() {
                   {problem.text} {problem.retry && problem.note}
                 </p>
                 {problem.retry && (
-                  <button className="button" type="button" onClick={problem.retry}>
+                  <button
+                    className="button"
+                    type="button"
+                    aria-disabled={isRetryOff || undefined}
+                    aria-describedby={isRetryOff ? "roll-note" : undefined}
+                    onClick={tryAgain}
+                  >
                     Try again
                   </button>
                 )}

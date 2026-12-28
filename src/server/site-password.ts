@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
-import { after, type Counters, secondsUntil, withTries } from "./counters";
+import { DatabaseBusy, DatabaseUnreachable, withTries } from "@/database/tries";
+import { after, BUSY_SECONDS, type Counters, keyOf, secondsUntil } from "./counters";
 import type { Site } from "./settings";
 
 export const PASS_COOKIE = "v5-site";
@@ -51,7 +52,8 @@ export async function trySitePassword({
   const open = { open: true, pass: makePass(site, now) } as const;
   const wrong = { open: false, waitSeconds: null } as const;
   try {
-    return await withTries(counters, "site-password", address, now, async (tries) => {
+    const key = keyOf(counters, "site-password", address);
+    return await withTries(counters.pool, key, now, async (tries) => {
       const [end] = tries.ends;
       if (tries.ends.length >= WRONG_TRIES && end) {
         return { open: false, waitSeconds: secondsUntil(end, now) };
@@ -62,7 +64,9 @@ export async function trySitePassword({
       if (tries.ends.length + 1 === WRONG_TRIES) await tries.endAllAt(waitEnds);
       return wrong;
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof DatabaseBusy) return { open: false, waitSeconds: BUSY_SECONDS };
+    if (!(error instanceof DatabaseUnreachable)) throw error;
     console.error("The database cannot be reached. Wrong site passwords are not counted.");
     await wait(1000);
     return isRight ? open : wrong;

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { count } from "@/count";
 import { drawFaces } from "@/server/chance";
 import { countRoll } from "@/server/counters";
 import { addressOf, handle } from "@/server/entry";
@@ -14,7 +15,7 @@ export const POST = handle("PERM-A3", shape, async ({ dice }, request) => {
   const { counters } = app();
   const wait = counters && (await countRoll(counters, addressOf(request), new Date()));
   if (wait) {
-    const message = `Too many rolls in a short time. Nothing was rolled. Wait ${wait} ${wait === 1 ? "second" : "seconds"}, then roll again.`;
+    const message = `Too many rolls in a short time. Nothing was rolled. Wait ${count(wait, "second")}, then roll again.`;
     return tellToWait("too-many-rolls", message, wait);
   }
   return NextResponse.json({ faces: drawFaces(dice) });

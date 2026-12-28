@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { count } from "@/count";
 import { addressOf, handle } from "@/server/entry";
 import { refuse, tellToWait } from "@/server/refusals";
 import { app } from "@/server/running";
@@ -16,8 +17,12 @@ export const POST = handle("PERM-A20", shape, async ({ password }, request) => {
   const answer = await trySitePassword({ site, counters, address, typed: password, now });
   if (!answer.open) {
     if (answer.waitSeconds === null) return refuse("wrong-password");
-    const minutes = Math.ceil(answer.waitSeconds / 60);
-    const message = `Too many wrong tries. Wait ${minutes} ${minutes === 1 ? "minute" : "minutes"}, then try again.`;
+    const { waitSeconds } = answer;
+    const time =
+      waitSeconds < 60
+        ? count(waitSeconds, "second")
+        : count(Math.ceil(waitSeconds / 60), "minute");
+    const message = `Too many tries. Wait ${time}, then try again.`;
     return tellToWait("too-many-tries", message, answer.waitSeconds);
   }
   const opened = NextResponse.json({ ok: true });

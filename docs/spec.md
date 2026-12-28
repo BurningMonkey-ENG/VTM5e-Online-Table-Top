@@ -177,6 +177,8 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | One shared password stands in front of the site (DoD-35, PERM-3 to PERM-9) | The owner, after advice of the course instructor. That the legal pages and the contact form stay open was on the card the owner answered. The details: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 | 28 December 2026 | Building starts, four days before the plan | The owner |
+| 28 December 2026 | Case A20: a crit at a net score of 0, decided at the table, reads "Failure" with the crit flag. Section 12 of the dice rules already said so | Agents, until the owner merges it |
+| 28 December 2026 | A stepper at its limit gives no reason, because the number shows it (ARCH-78) | Agents, until the owner merges it |
 | 28 December 2026 | Turn 1 comes in two parts. A counter against abuse holds one row for each try, so that "within 15 minutes" is exact (DATA-18). Rolls in the tray go on without counting when the database cannot be reached (ARCH-92) | Agents, until the owner merges it |
 
 ### Open questions

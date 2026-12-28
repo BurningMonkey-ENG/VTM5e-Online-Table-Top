@@ -2,8 +2,9 @@
 
 import { type ReactNode, type Ref, useEffect, useRef, useState } from "react";
 import { DiceRow } from "@/components/dice-row";
+import { count } from "@/count";
 import type { Outcome, Roll, StorytellerScore, Word } from "@/dice/engine";
-import { count, moreOf, signed, sumOf } from "@/dice/text";
+import { moreOf, signed, sumOf } from "@/dice/text";
 
 const LOOKS: Record<Word, string> = {
   "Bestial failure": "bestial",

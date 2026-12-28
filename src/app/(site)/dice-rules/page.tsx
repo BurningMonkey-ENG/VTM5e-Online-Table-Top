@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AppLink } from "@/components/app-link";
 import { PageTitle } from "@/components/page-title";
 import { openPage } from "@/server/entry";
 
@@ -73,9 +73,9 @@ export default async function DiceRules() {
         </p>
       </section>
       <p>
-        <Link className="button" href="/dice-tray">
+        <AppLink className="button" href="/dice-tray">
           Back to the dice tray
-        </Link>
+        </AppLink>
       </p>
     </div>
   );

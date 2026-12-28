@@ -5,6 +5,7 @@ process.env.NEXT_TELEMETRY_DISABLED = "1";
 
 export default {
   poweredByHeader: false,
+  skipProxyUrlNormalize: true, // The proxy sees addresses as they were sent (PERM-3).
   images: { unoptimized: true },
   // PERM-9: search engines are asked not to list anything.
   headers: async () => [
