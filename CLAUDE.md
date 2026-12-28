@@ -2,7 +2,7 @@
 
 V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-**Stage:** framing, design and specification are approved. No app code exists yet. Tools and skills are chosen. Next comes the set-up pull request, then building in three turns. Write no app code before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
+**Stage:** framing, design and specification are approved. Tools and skills are chosen. The app is set up: one empty page and the gates. Next comes building in three turns. Write no feature before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
 
 ## Read first
 
@@ -76,9 +76,24 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 
 ## Gates before a push
 
-**Commands:** none exist yet. The set-up pull request replaces this paragraph with the real ones. Until then, do not guess a command or claim that a gate passed.
+**Commands,** on Node 24 (`.nvmrc`):
 
-`docs/spec.md`, section 4, lists the gates. Once they exist, run them all before each push. Never switch one off to merge.
+| Command | Does |
+| --- | --- |
+| `npm ci` | Installs, and switches on the search for secrets before each commit |
+| `npm run dev` | Starts the app at http://localhost:3000 |
+| `npm run check` | Runs all gates below, one after the other |
+| `npm run types`, `npm run lint`, `npm run secrets` | Type check, linter and format, search for secrets |
+| `npm test` | All tests outside `tests/browser`, on a local Postgres that starts by itself. One file: `npx vitest run <file>` |
+| `npm run test:browser` | Builds, then runs `tests/browser`: accessibility, headings, size of the code |
+| `npm run format` | Repairs format and simple findings |
+| `npm run db:migration` | Writes the next database file after a change of `src/database/schema.ts` |
+
+- Add each new page and state, with its status, to the list in `tests/browser/pages.spec.ts`.
+- In a cloud container, set `CHROMIUM_PATH=/opt/pw-browsers/chromium`. Only Chromium runs there. GitHub also runs Firefox and WebKit.
+- The documentation of the installed Next.js is in `node_modules/next/dist/docs/`.
+
+`docs/spec.md`, section 4, lists the gates. Run them all before each push. Never switch one off to merge.
 
 ## Stop and ask the owner
 

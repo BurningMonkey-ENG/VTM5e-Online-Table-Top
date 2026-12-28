@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-27: Set up the empty app and its gates
+
+- **Goal:** an app that starts, and checks that stop a bad change, before the first feature.
+- **What the agent did:** set up Next.js with one page, a local Postgres for tests, browser tests and two jobs on GitHub. Then it broke each gate on purpose: a wrong type, a careless comparison, an invented key in a file and in a commit, a table without its database file, a database file older than the one before, too little contrast, two main headings, and 338 KB of code. Each one was stopped, and each was taken back.
+- **Instructions that mattered:** no feature before the owner says that building starts. A gate counts only after it was seen to fail.
+- **What went wrong:** a second agent, which had not written it, reviewed the work and found gates that only seemed to work. The comparison of schema and database files caught the first table and then nothing more, because drizzle-kit reports success after an error. A late database file could slip in before one that was merged. Tests outside one folder were skipped in silence, and a mistyped page address passed as the "not found" page. All of these are fixed and were tried again. Earlier, the formatter rewrote the tables in `CLAUDE.md`, so it now leaves texts alone, and `next dev` wrote its own rules for agents into the repository, which is switched off.
+- **Still open:** GitHub does not yet stop a merge when a check fails (DoD-23). The owner has to make the two jobs required for `main`.
+- **Decisions:** the agents left out what has no use yet: Better Auth, Zod, `@vercel/functions`, the look and the fonts, a command for a local database beside the tests, and the first table. They come with the turn that needs them. Everything here is the agents' proposal until the owner merges it.
 ## 2026-12-27: Tabs for the Storyteller on phones
 
 - **Goal:** Give the Storyteller the same short pages on phones as the players.

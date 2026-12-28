@@ -1,0 +1,8 @@
+#!/bin/sh
+# Looks for secrets in what is about to be committed, not in what lies in the folder.
+root=$(cd "$(dirname "$0")/.." && pwd)
+staged=$(mktemp -d) || exit 1
+trap 'rm -rf "$staged"' EXIT
+git diff --cached --name-only --diff-filter=d -z | git checkout-index -z --stdin --prefix="$staged/" || exit 1
+[ -z "$(ls -A "$staged")" ] && exit 0
+cd "$staged" && "$root/node_modules/.bin/secretlint" --no-gitignore --secretlintrc "$root/.secretlintrc.json" "**/*"

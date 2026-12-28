@@ -25,7 +25,7 @@ Already decided: Vercel Hobby, Neon Free, Better Auth, Brevo, and pages that ask
 | Browser tests | [Playwright](https://registry.npmjs.org/@playwright/test/1.66.1) | 1.66.1 | Several users at once, phone sizes, Chromium, Firefox and WebKit |
 | Accessibility check | [@axe-core/playwright](https://registry.npmjs.org/@axe-core/playwright/4.14.1) | 4.14.1 | Runs inside the browser tests, with the WCAG 2.2 AA rules |
 | Linter and formatter | [Biome](https://registry.npmjs.org/@biomejs/biome/2.6.12) | 2.6.12 | One tool for both, with rules for React, Next.js and accessibility |
-| Search for secrets | [secretlint](https://registry.npmjs.org/secretlint/15.4.0) and its [pattern rule](https://registry.npmjs.org/@secretlint/secretlint-rule-pattern/13.1.0) | 15.4.0, 13.1.0 | One command, started by a Git hook in the repository and again in CI. GitHub's push protection is switched on as well |
+| Search for secrets | [secretlint](https://registry.npmjs.org/secretlint/15.4.0). Its pattern rule is built in, found at set-up | 15.4.0 | One command, started by a Git hook in the repository and again in CI. GitHub's push protection is switched on as well |
 | CI | GitHub Actions, [checkout](https://github.com/actions/checkout/releases) and [setup-node](https://github.com/actions/setup-node/releases) | v7.0.1, v7.1.0 | About 4 to 6 minutes for each pull request. This is an estimate |
 | Node and packages | [Node.js](https://nodejs.org/dist/index.json) LTS with the npm it brings | 24.24.0, npm 11.21.3 | Supported by every tool here. Vercel offers 24 and 26. Set `engines` to `24.x`, or Vercel takes 26 |
 
@@ -41,7 +41,7 @@ A throwaway app outside the repository was built with these versions, on Node 22
 | Any Node server (ARCH-8) | Holds. Built and started without Vercel. No Vercel storage or image service is used |
 | Local database (ARCH-101) | Holds. Postgres 18.7 started in under 1 second in a cloud container, without Docker. As root it needs the setting `createPostgresUser`. Two purchases at the same time were handled one after the other |
 | Daily job (ARCH-91) | Holds. Hobby allows one run a day, at any minute of the chosen hour. The job is an ordinary address with a secret, so any scheduler can call it. Vercel calls cron jobs a legacy feature and plans to move them |
-| Nothing from other companies | Holds. Fonts are files in our repository, loaded with `next/font/local`. Do not use `next/font/google`. Switch off the usage reports of Next.js with `NEXT_TELEMETRY_DISABLED=1` |
+| Nothing from other companies | Holds. Fonts are files in our repository, loaded with `next/font/local`. Do not use `next/font/google`. The usage reports of Next.js are switched off in `next.config.ts` |
 
 ## Settings that must not be forgotten
 
