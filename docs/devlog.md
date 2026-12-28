@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: Protected main, and made commits format themselves
+
+- **Goal:** no merge while a check fails, and fewer checks that fail only because of format or the wrong Node version.
+- **What the agent did:** gave the owner the steps for GitHub and checked the result there. Commits now format their own files. `npm ci` stops on any Node version except 24, and `CLAUDE.md` says where a cloud container keeps it.
+- **Instructions that mattered:** the owner agreed to Node 24 for the cloud and to automatic formatting.
+- **What went wrong:** the first plan was a hook of Claude Code that formats after each edit. A trial showed that cloud sessions do not run it, because they do not trust hooks from a repository. The Git hook works for everyone. The cloud settings did not have to change either, because Node 24 was already installed there and only not used.
+- **Decisions:** the owner made both checks required on `main` and switched on alerts for security holes and malware. The owner chose not to need an approval, because GitHub does not let people approve their own pull requests. How the formatting works is the agents' proposal until the owner merges it.
+
 ## 2026-12-28: One shared password in front of the site
 
 - **Goal:** keep strangers out of a course project.
