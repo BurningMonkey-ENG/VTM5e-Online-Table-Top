@@ -1,13 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
 
 let folder: string;
 const git = (...args: string[]) => spawnSync("git", args, { cwd: folder, encoding: "utf8" });
-const commit = () =>
-  git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "x");
+const commit = (...files: string[]) =>
+  git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "x", ...files);
 
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), "v5-table-secrets-"));
@@ -57,3 +57,40 @@ test("a commit with a half finished file still goes through", () => {
   git("add", ".");
   expect(commit().status).toBe(0);
 }, 30_000);
+
+test("a commit takes no other file along, and accepts names in every script", () => {
+  for (const name of ["[id]", "i"]) {
+    mkdirSync(join(folder, name));
+    writeFileSync(join(folder, name, "page.ts"), "export const   a = 1");
+  }
+  writeFileSync(join(folder, "\u05e9\u05dd.ts"), "export const   a = 1");
+  git("--literal-pathspecs", "add", "[id]", "\u05e9\u05dd.ts");
+  expect(commit().status).toBe(0);
+  const files = git("ls-tree", "-r", "-z", "--name-only", "HEAD")
+    .stdout.split("\0")
+    .filter(Boolean);
+  expect(files.sort()).toEqual(["[id]/page.ts", "\u05e9\u05dd.ts"]);
+}, 30_000);
+
+test("a commit of one named file leaves nothing staged", () => {
+  writeFileSync(join(folder, "a.ts"), "export const a = 1;\n");
+  git("add", ".");
+  commit();
+  writeFileSync(join(folder, "a.ts"), "export const   a = 2");
+  expect(commit("a.ts").status).toBe(0);
+  expect(git("status", "--short").stdout).toBe("");
+}, 30_000);
+
+// Windows allows links only to administrators.
+test.skipIf(process.platform === "win32")(
+  "a commit does not write through a link",
+  () => {
+    const target = join(folder, ".git", "outside.ts");
+    writeFileSync(target, "export const   a = 1");
+    symlinkSync(target, join(folder, "link.ts"));
+    git("add", ".");
+    expect(commit().status).toBe(0);
+    expect(readFileSync(target, "utf8")).toBe("export const   a = 1");
+  },
+  30_000,
+);
