@@ -8,7 +8,7 @@ The newest entry comes first.
 - **What the agent did:** specified how the person who runs the site closes an account, a block list for its address, what happens with sexual images of minors, and a mark for chronicles with mature content.
 - **Instructions that mattered:** "a blacklist to ban and delete users who break the terms", and "a toggle on the table to be noted as has mature content".
 - **What went wrong:** deleting everything at once, as first asked, would also destroy what the police may need. So the worst images stay locked until an authority or adviser answers. What the law asks here was not settled from summaries, and the owner checks it before images are switched on (DATA-Q3). A block list stops an address, not a person, and the specification says so.
-- **Decisions:** the owner asked for all of it. The agents propose 30 days for an objection, 5 years for the block list (DATA-Q4), and that the mark only informs and does not ask for an age of 18 (PERM-Q15).
+- **Decisions:** the owner asked for all of it. The owner also decided on three strikes, and that an address stays on the block list for good. The agents propose 30 days for an objection, one exception to the three strikes for sexual images of minors, and that the mark only informs and does not ask for an age of 18 (PERM-Q15).
 
 ## 2026-12-28: Weapons in rolls, scenes, a coterie page, snippets and images
 

@@ -95,7 +95,7 @@ The next nine count only if the feature is built before 18 January. The owner de
 - **DoD-30. Modifiers for a scene.** The Storyteller gives two characters −1 die for a scene, and a player switches on a homebrew entry for the scene. Their next rolls contain these parts by name, until the Storyteller ends the scene.
 - **DoD-31. Coterie page.** Two players and the Storyteller change the same list of equipment and the same note. The history says who changed what and when, with the old and the new text, and an older version of the note can be brought back.
 - **DoD-32. Images and reports.** The Storyteller adds a photo to a story note, marks a sentence, ticks the photo and shows both to one player. The stored file no longer holds the place where it was taken. The other player cannot open it, also not by its address. The first player reports it. It is gone for players at once, and after the decision both sides read what was decided and why.
-- **DoD-33. Closed accounts.** The person who runs the site closes an account for breaking the terms. Every login of it ends at once, its images and snippets are gone for everyone, and the same email cannot sign up again. After 30 days without a successful objection the account is deleted. Images are never switched on before this works.
+- **DoD-33. Closed accounts.** The first and second time that something of an account is removed for breaking the terms, its owner reads "Strike 1 of 3" and "Strike 2 of 3". The third closes the account. Every login of it ends at once, its images and snippets are gone for everyone, and the same email can never sign up again. After 30 days without a successful objection the account is deleted. Images are never switched on before this works.
 
 ## 6. Out of scope
 

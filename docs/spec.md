@@ -162,8 +162,9 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The weapon in use counts in the roll. It belongs to what must be ready | The owner |
 | 28 December 2026 | Shared equipment and shared notes for the group, with who changed what. Modifiers for a scene, also from homebrew. Snippets that the Storyteller shows to players (DoD-29 to DoD-31) | The owner |
 | 28 December 2026 | The Storyteller marks a part of a note to share it, also with images. Images that are not allowed can be reported (DoD-32) | The owner |
-| 28 December 2026 | Accounts that break the terms can be closed and deleted, with a block list for their address (DoD-33). A chronicle can be marked as having mature content (DoD-34) | The owner |
+| 28 December 2026 | Accounts that break the terms can be closed and deleted, with a block list for their address. That happens at the third strike, and the address stays on the list for good (DoD-33). A chronicle can be marked as having mature content (DoD-34) | The owner |
 | 28 December 2026 | Images are switched on only together with reports and closed accounts. The mark for mature content belongs to what must be ready | Agents, until the owner merges it |
+| 28 December 2026 | A confirmed sexual image of a minor closes the account the first time, without three strikes | Agents, until the owner merges it |
 | 28 December 2026 | Those of DoD-29 to DoD-32 are built only if time allows, in the order of framing.md | Agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-219, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
