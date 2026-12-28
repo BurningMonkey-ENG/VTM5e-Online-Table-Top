@@ -82,7 +82,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-21. History.** At least three spiral turns each show a specification change, a devlog heading and a Git tag. Commits fall on at least 5 days over at least 2 weeks.
 - **DoD-22. Documents.** A new person runs the app using only `README.md`. `CLAUDE.md` is in the root, under 200 lines. `docs/report.md` exists.
 - **DoD-23. Gates.** A test pull request with a type, lint or test error cannot merge. A commit with a fake secret is blocked.
-- **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
+- **DoD-24. Online.** After the site password, the app opens at the address in `README.md`, from a device that never used it. The owner gives the graders the password outside the repository, and `README.md` says that they have it from the owner. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
 
 - **DoD-34. Mature content.** The Storyteller marks a chronicle as having mature content. A visitor with the invite link reads that before joining, and joining asks to confirm it. Players who are in it already get a notice.
 - **DoD-35. Site password.** Someone who opens the address, an invite link or an emailed link on a new device sees only a page that asks for the shared password. With a wrong one nothing else opens, also not by a direct request. With the right one they land where they were going. The legal pages and the contact form open without it. The password is not in the repository.

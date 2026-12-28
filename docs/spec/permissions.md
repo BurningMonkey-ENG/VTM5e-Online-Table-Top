@@ -8,7 +8,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 | Word | Meaning |
 | --- | --- |
-| Visitor | Someone who is not logged in |
+| Visitor | Someone who entered the site password and is not logged in |
 | Outsider | A logged-in user who is not in this chronicle and does not own the thing asked for. People who left or were removed are outsiders. So is the Storyteller of another chronicle |
 | Player | A user who joined this chronicle. For things that belong to a person, "Own" means only that person, also outside any chronicle |
 | Storyteller | The one user who created this chronicle |
@@ -21,13 +21,13 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 ### The site password
 
-Serves DoD-35. The site is a course project, so it is not open to everyone. "Visitor" in this file means someone who has entered the site password and is not logged in. It is no account and gives no other right.
+Serves DoD-35. The site is a course project, so it is not open to everyone. It is no account and gives no other right.
 
 - **PERM-3.** One password is shared by everyone who may use the site. The person who runs the site gives it out. Without it, every page, request and live connection is refused, also for someone who is logged in, and the answer tells nothing about what stands behind it. An invite link gets the same page whether it works or not.
-- **PERM-4.** Open without it: the page that asks for it, the privacy policy, data retention and removal, terms, the accessibility page, the contact form, the files these pages need, and the address of ARCH-90. Nothing else. A new page or request is closed until it is added to this list.
-- **PERM-5.** The right password opens the site in this browser for 30 days, or until the password is changed. Then the person goes on to the address they opened, only inside the app (PERM-27). An emailed link is not used up before the password is entered. Logging out does not ask for it again.
-- **PERM-6.** After 10 wrong tries from one network address within 15 minutes, that address waits 15 minutes. Browsers that are open already are not affected. Right tries do not count, so a class behind one address can all come in.
-- **PERM-7.** The password has at least 12 characters. It stands only in the settings of the host (ARCH-10), never in the repository, a page, an address, a log or a mail of the app. Changing it there closes the site in every browser at once until the new one is entered. Accounts and logins stay.
+- **PERM-4.** Open without it: the page that asks for it, the privacy policy, data retention and removal, terms, the accessibility page, the contact form, the files these pages need, the address of ARCH-90, and the address of the daily job (ARCH-91), which only its own secret opens. Nothing else. A new page or request is closed until it is added to this list.
+- **PERM-5.** The right password opens the site in this browser for 30 days, or until the password is changed. The cookie for it is signed by the server with a secret of its own and tied to the current password. The server checks both and the end each time, so one that is made up, changed or too old counts as none. Then the person goes on to the address they opened. An address outside the app leads to the front page instead. An emailed link is not used up before the password is entered. Logging out does not ask for it again.
+- **PERM-6.** After 10 wrong tries from one network address within 15 minutes, that address waits 15 minutes. The right password does not help during the wait. Browsers that are open already are not affected. Right tries do not count, so a class behind one address can all come in, as long as fewer than 10 tries were wrong.
+- **PERM-7.** The password has at least 16 characters and is made by chance. A shorter one counts as missing (PERM-8). It stands only in the settings of the host (ARCH-10), never in the repository, a page, an address, a log or a mail of the app. Once it is changed there and the app has started again with it, the site is closed in every browser until the new one is entered. Accounts and logins stay. Only the main address of the app is open to the public. The host closes the addresses of older and test versions, so none of them still takes an old password.
 - **PERM-8.** The person who runs the site can switch the password off with a setting of its own. If the password is missing and that setting is not there, the app does not start. On one's own computer the example settings switch it off (ARCH-8).
 - **PERM-9.** Every page asks search engines not to list it.
 
@@ -130,17 +130,18 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **Yes:** allowed. **No:** refused. **Own:** allowed for the person's own things, refused for those of others.
 - "When" names what must also be true. If it is not, the request is refused for everyone.
 - **PERM-90.** A refused request changes nothing and sends no notice.
-- **PERM-91.** A refusal is one of four, and never tells more:
+- **PERM-91.** A refusal is one of five, and never tells more:
 
 | Answer | When |
 | --- | --- |
+| Site password first | It was not entered in this browser. The answer is the same for every address, also for one that does not exist |
 | Log in first | A visitor asks for something that needs an account |
 | Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S9. Or a member, also the Storyteller, asks for a sheet, note, snippet, copy, recap or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
 - **PERM-92.** An action that is in no row is refused.
-- **PERM-94.** Before any row counts, the site password was entered. Rows PERM-A1, PERM-A2 and PERM-A20 are the exceptions. In PERM-A1, the front page is not one.
+- **PERM-94.** Before any row counts, the site password was entered. The exceptions are PERM-A20 and what PERM-4 lists.
 - **PERM-93.** Every row that changes something in a chronicle also needs a chronicle that is not archived. PERM-81 lists the only exceptions.
 
 ### Public pages and accounts

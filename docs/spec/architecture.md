@@ -35,7 +35,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-30.** After 10 seconds without an answer, the page says so. Where sending twice does no harm, it offers Try again. A table roll, purchase, award or undo has no Try again and is never sent again by itself: the page goes on waiting as in DICE-62, and then offers "Check for the result" as in DICE-63. A lost tray or practice roll does not count, and the visitor can press again (DICE-24).
 - **ARCH-31.** Every change happens completely or not at all.
 - **ARCH-32.** A refusal has a fixed code and a sentence. The sentence says what the server kept and why. An unexpected error shows a plain sentence and a short number to quote in the contact form, never technical details.
-- **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
+- **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it. The same holds for the site password: when it ended or was changed, the open page asks for it in place, and a live log says why it stopped.
 - **ARCH-34.** If one part of a page fails, the others still work.
 - **ARCH-35.** Offline, a bar says so and everything that needs the server is disabled. Pages already open can be read.
 - **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, snippets, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
@@ -141,7 +141,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. Login says that it does not work now.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Login says that it does not work now.
 
 ## 7. Choice of tools
 
@@ -229,7 +229,7 @@ What it costs us:
 
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt. The app gets a new, empty project at each. No data from another project is copied into it.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.

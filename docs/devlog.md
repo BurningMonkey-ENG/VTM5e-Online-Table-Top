@@ -7,7 +7,7 @@ The newest entry comes first.
 - **Goal:** keep strangers out of a course project.
 - **What the agent did:** specified a shared password that stands before everything except the legal pages and the contact form (DoD-35, PERM-3 to PERM-9). It is built in the first turn, before the app goes online.
 - **Instructions that mattered:** the instructor's advice to "hide the site behind some simple auth", and the owner's yes to one shared password.
-- **What went wrong:** REVIEW
+- **What went wrong:** in the first draft, the password would also have stopped the daily job that deletes old data, and anyone could have made the cookie by hand. A second agent found these and seven more points, also in the page on data removal. All are fixed, and the fixes were not reviewed again. There is no mockup of the password page yet.
 - **Decisions:** the owner chose the shared password. The agents propose the details: 30 days for each browser, 10 wrong tries, and that a missing password stops the app from starting instead of opening it.
 
 ## 2026-12-28: The instructor's answers about the law
@@ -15,15 +15,15 @@ The newest entry comes first.
 - **Goal:** put the answers of the course instructor into the specification.
 - **What the agent did:** closed the question whether the policy may leave out the owner's name (DATA-Q1). Added a page that says how long data stays and how to have it removed, also for people without an account (DATA-76, DATA-77).
 - **Instructions that mattered:** the site needs "a procedure for removing one's data from site upon request", explained in a "Data retention policy" document.
-- **What went wrong:** two questions are only partly answered: the block list without an end (DATA-Q4), and what to do with sexual content about minors (DATA-Q3). No second agent reviewed this change.
-- **Decisions:** the instructor answered, and the owner passed it on. The agents chose the contact form instead of a mail address, because the owner's address stays hidden (DATA-84). Whether the site goes behind a password, as the instructor suggests for a course project, is for the owner to decide.
+- **What went wrong:** two questions are only partly answered: the block list without an end (DATA-Q4), and what to do with sexual content about minors (DATA-Q3). A second agent reviewed it together with the next entry.
+- **Decisions:** the instructor answered, and the owner passed it on. The agents chose the contact form instead of a mail address, because the owner's address stays hidden (DATA-84). Whether the site goes behind a password, as the instructor suggests for a course project, was for the owner to decide. The next entry has the answer.
 
 ## 2026-12-28: A disclaimer in the terms
 
 - **Goal:** say clearly who is responsible for what people write.
 - **What the agent did:** added a disclaimer to the content of the terms (DATA-88).
 - **Instructions that mattered:** "could we just place a non liability disclaimer?"
-- **What went wrong:** nothing in the text, but no adviser has read it, and no second agent reviewed this small change.
+- **What went wrong:** nothing in the text, but no adviser has read it. A second agent read it later and found nothing.
 - **Decisions:** the owner asked for it. The agents kept the reports and blocked accounts beside it, because a disclaimer does not free a site from acting on what it knows.
 
 ## 2026-12-28: No way to download what others wrote

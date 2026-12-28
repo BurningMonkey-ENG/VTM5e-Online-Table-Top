@@ -92,8 +92,8 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 
 | Turn | Dates | Builds | Ends with |
 | --- | --- | --- | --- |
-| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 |
-| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, DoD-9 for the rows built so far, DoD-24 without its deadline part |
+| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, accessibility page, contact form, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 without invite and emailed links |
+| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, the rest of DoD-35, DoD-9 for the rows built so far, DoD-24 without its deadline part |
 | 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-33 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
