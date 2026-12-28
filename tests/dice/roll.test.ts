@@ -601,6 +601,7 @@ test.each<ReaderCase>([
     { word: "Bestial failure", margin: -1, onlyYou: true },
   ],
   ["A19", DEFAULT_V5, "N7 H1", visible(3), 1, { word: "Bestial failure", margin: -2 }],
+  ["A20", HOMEBREW, "N10 N10 N1 N1 N1 N1", "table", 0, { word: "Failure", crit: "clean" }],
 ])("%s: what each reader sees", (_id, rules, dice, difficulty, net, seen, all = seen) => {
   const roll = start(rules, dice);
   const isHidden = typeof difficulty === "object" && difficulty?.hidden === true;
