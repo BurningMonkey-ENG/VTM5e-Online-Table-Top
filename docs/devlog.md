@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: A disclaimer in the terms
+
+- **Goal:** say clearly who is responsible for what people write.
+- **What the agent did:** added a disclaimer to the content of the terms (DATA-88).
+- **Instructions that mattered:** "could we just place a non liability disclaimer?"
+- **What went wrong:** nothing in the text, but no adviser has read it, and no second agent reviewed this small change.
+- **Decisions:** the owner asked for it. The agents kept the reports and blocked accounts beside it, because a disclaimer does not free a site from acting on what it knows.
+
 ## 2026-12-28: No way to download what others wrote
 
 - **Goal:** shared texts should not leave the app through a button.

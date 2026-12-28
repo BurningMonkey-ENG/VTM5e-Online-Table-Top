@@ -169,6 +169,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The damage of a weapon is how far the roll beats the difficulty plus the number of the weapon | The owner |
 | 28 December 2026 | Links to other sites open on purpose and show nothing inside the app (ARCH-66 to ARCH-68) | Agents, until the owner merges it |
 | 28 December 2026 | The app offers no way to download texts or images by others. The download of one's own data stays | The owner. That one's own data stays, and that marking text is not switched off: agents, until the owner merges it |
+| 28 December 2026 | The terms get a disclaimer (DATA-88). It comes beside the reports, not in place of them | The owner asked for the disclaimer. That the reports stay: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
 ### Open questions
