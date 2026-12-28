@@ -2,13 +2,13 @@
 
 The newest entry comes first.
 
-## 2026-12-28: Closed accounts and a mark for mature content
+## 2026-12-28: Blocked accounts and a mark for mature content
 
 - **Goal:** if images can be shared and reported, someone has to be able to act on it.
-- **What the agent did:** specified how the person who runs the site closes an account, a block list for its address, what happens with sexual images of minors, and a mark for chronicles with mature content.
-- **Instructions that mattered:** "a blacklist to ban and delete users who break the terms", and "a toggle on the table to be noted as has mature content".
-- **What went wrong:** deleting everything at once, as first asked, would also destroy what the police may need. So the worst images stay locked until an authority or adviser answers. What the law asks here was not settled from summaries, and the owner checks it before images are switched on (DATA-Q3). A block list stops an address, not a person, and the specification says so.
-- **Decisions:** the owner asked for all of it. The owner also decided on three strikes, and that an address stays on the block list for good. The agents propose 30 days for an objection, one exception to the three strikes for sexual images of minors, and that the mark only informs and does not ask for an age of 18 (PERM-Q15).
+- **What the agent did:** specified three strikes, blocked accounts, appeals, a block list for addresses, what happens with sexual images of minors, and a mark for chronicles with mature content.
+- **Instructions that mattered:** emails are added "after breaking the rules over 2 times, from 3rd strike", "cannot start another table, and cannot access their old tables, but allow for appeal", and deleting the account "won't remove them from blacklist". Also "a toggle on the table to be noted as has mature content".
+- **What went wrong:** in the first draft, one false report of the worst kind would have closed a Storyteller's account and archived every chronicle before anyone had looked. A second agent found this and six more points, among them that strikes could be wiped by deleting the account. All are fixed, and the fixes were not reviewed again. The first draft also deleted closed accounts after 30 days. The owner's later messages replaced that. What the law asks was not settled from summaries, and the owner checks it before images are switched on (DATA-Q3). A block list stops an address, not a person.
+- **Decisions:** the owner decided on three strikes, what a blocked account cannot do, the appeal, and that an address stays on the list for good. The agents propose one exception to the three strikes for confirmed sexual images of minors, that strikes of a deleted account count for 1 year (DATA-Q5), and that the mark for mature content only informs (PERM-Q15).
 
 ## 2026-12-28: Weapons in rolls, scenes, a coterie page, snippets and images
 

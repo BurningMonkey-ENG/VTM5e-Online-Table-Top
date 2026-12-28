@@ -10,7 +10,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 | Id | Thing | Belongs to | Holds |
 | --- | --- | --- | --- |
-| DATA-1 | Account | | Username, email, whether it is verified, password as a hash, day of sign-up, day the age was confirmed, strikes with reason and day, open or closed with reason and day of deletion, version of the policy notice that was closed, which of the two tutorials were shown |
+| DATA-1 | Account | | Username, email, whether it is verified, password as a hash, day of sign-up, day the age was confirmed, strikes with reason and day, blocked or not with the reason, appeals with their text and decision, version of the policy notice that was closed, which of the two tutorials were shown |
 | DATA-2 | Login | One account | A secret key as a hash, start, last use, end |
 | DATA-3 | Email link | One account | Its purpose, a hash, its end, whether it was used |
 | DATA-4 | Chronicle | One Storyteller account | Name, dice rules, difficulty rule, mature content or not, active or archived, dates |
@@ -39,7 +39,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-100 | Image | One chronicle | The new file made by the server, its description, the notes and snippets that show it, day, held back or not |
 | DATA-101 | Report | One snippet or image, and the account that sent it | Reason, free text, a copy of the reported title and text or the image, day, decision with its reason and day |
 | DATA-104 | Entry on the block list | Nobody | A keyed hash of the email, the day it was added |
-| DATA-106 | Line in the list of decisions | Nobody | Number, day, what was decided, reason from the list |
+| DATA-106 | Strikes of a deleted account | Nobody | A keyed hash of the email, the number, the day it ends |
+| DATA-108 | List of decisions, kept by the tool outside the database | Nobody | What PERM-219 names |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -73,19 +74,19 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-59 | Equipment and notes of the coterie, with who changed what | To keep things together, and to see what happened to them | Everyone in the chronicle | Until deleted for good or the chronicle is deleted. Things that were removed 90 days | Shows who wrote what and when | Yes: one's own changes, with the text one wrote. The Storyteller's file has the whole page, without the usernames of others | Name removed. The texts stay |
 | DATA-102 | Images | To show players a part of the story | The Storyteller, and the readers of a snippet with it. The person who runs the site, if it is reported | As in PERM-209 | Could show a person or give away the story | Yes, in the Storyteller's file, as encoded text. Each can also be saved from its note | Yes, with the Storyteller's chronicles, except in an open report (PERM-166) |
 | DATA-103 | Reports | To remove what is not allowed, and to tell both sides | The person who runs the site. The Storyteller reads the reason and the decision, not who sent it | 6 months after the decision. The copy of what was reported as in PERM-209 | Shows that someone complained | Yes, one's own reports | Name removed |
-| DATA-105 | Block list | So that a closed account does not come back with the same address | Nobody in readable form | For good, as the owner decided. Only an accepted objection ends it [Open: DATA-Q4] | Low. It cannot be read, but someone who has the key can test an address | No. The page of a closed account says that the address is on it | No. It outlives the account, and the policy says so |
-| DATA-107 | Strikes, and why an account was closed | To tell the person, and to answer an objection | The person, and who runs the site | Until the account is deleted. The list of decisions, without a name, 5 years | Could harm the person's name | Yes | Yes |
+| DATA-105 | Block list | So that a blocked person does not come back with the same address | Nobody in readable form | For good, as the owner decided. Only an accepted appeal ends it [Open: DATA-Q4] | Low. It cannot be read, but someone who has the key can test an address | No. The page of a blocked account says that the address is on it | No. It outlives the account. The policy and the page for deletion say so |
+| DATA-107 | Strikes, blocks and appeals | To tell the person, and to decide an appeal | The person, and who runs the site | Until the account is deleted. The number of strikes 1 year longer as a hash [Open: DATA-Q5]. The list of decisions without a name as long as the block list | Could harm the person's name | Yes | Yes, except the hash |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
 - **DATA-46.** Unverified accounts go after 7 days (PERM-17).
 - **DATA-47.** Things whose time is over are deleted by a job that runs once a day. "At most" times in this file allow for one extra day.
-- **DATA-48.** Backups can still hold deleted data for at most 30 days. The policy says so. After a backup is put back, accounts deleted since then are deleted again before the app opens, and accounts closed since then are closed again. To make that possible, the app keeps the random id of a deleted account for 30 days, and nothing else about it.
+- **DATA-48.** Backups can still hold deleted data for at most 30 days. The policy says so. After a backup is put back, accounts deleted since then are deleted again before the app opens, and strikes, blocks and the block list are applied again from the tool's list (PERM-219). To make that possible, the app keeps the random id of a deleted account for 30 days, and nothing else about it except what DATA-105 and DATA-107 name.
 
 ## 3. The data download
 
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
-- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the images with their descriptions, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page. Reports the user sent, with the decision.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown, strikes, blocks and appeals), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the images with their descriptions, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page. Reports the user sent, with the decision.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
 - **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. The one exception is the coterie page in a Storyteller's file, without usernames. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
@@ -98,7 +99,7 @@ People may type personal things in any free text. So free texts count as persona
 - **DATA-61.** Never in a log or an error report: passwords, emails, login keys, email links, invite links, texts people wrote, words they searched for, sheets, hidden difficulties. Search words never stand in an address, because hosts log those. A log line may hold time, kind of request, answer code, duration, and a random id of the request.
 - **DATA-62.** No analytics, no advertising, no tracking, no fonts or scripts loaded from other companies in the visitor's browser.
 - **DATA-63.** The only cookies are those needed for login. So no cookie banner is needed, and the policy names them.
-- **DATA-64.** Texts, images and sheets are never sent to an AI service or sold or given to anyone.
+- **DATA-64.** Texts, images and sheets are never sent to an AI service or sold or given to anyone. The one exception is what the law asks for, such as PERM-218, and the policy names it.
 - **DATA-65.** Test data is invented. Real data never goes to tests, previews or the repository.
 - **DATA-66.** Mails hold only the username, what the mail is for and the link. No mail holds a password, a sheet, a note or an image. There are no newsletters and no tracking of opened mails or links.
 
@@ -115,7 +116,7 @@ People may type personal things in any free text. So free texts count as persona
 | Companies that process data | The host, the database and the mail service, each by name, with the place of the data, and that some are companies from outside the EU |
 | Who could look | The person who runs the site can reach the database for technical reasons, and does so only to fix a problem, answer a request or decide on a report |
 | Rights | See, correct, download, delete, object, and complain to a data protection authority. Where each is found in the app. A request through the form is answered within one month |
-| Decisions by machines | None |
+| Decisions by machines | None about a person. A reported image or snippet is hidden at once by the app, and after a report of PERM-218 adding images and snippets waits. A person decides |
 | Age | 16 or older |
 | What stays | Approved characters, shared notes, texts on a coterie page, rolls and copies stay without the name |
 
@@ -125,7 +126,7 @@ People may type personal things in any free text. So free texts count as persona
 
 ## 6. Terms, accessibility page and contact form
 
-- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Images follow the list in PERM-203. The terms name that list, how to report, who decides and how to object. Accounts that break this can be closed and deleted, and their address blocked (PERM-212 to PERM-217). The terms name the three strikes, say what counts as one, how long an objection is possible, and that sexual images of minors are reported to the police. The Storyteller and the site can see what the policy says they see.
+- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Images follow the list in PERM-203. The terms name that list, how to report, who decides and how to object. Accounts that break this get strikes, and the third blocks them and their address (PERM-212 to PERM-217). The terms name the three strikes, say what counts as one, how to appeal, and that sexual images of minors are reported to the police. The Storyteller and the site can see what the policy says they see.
 - **DATA-81.** The accessibility page names the goal (WCAG 2.2 AA), known gaps, the day of the last check, and the contact form.
 - **DATA-82.** The contact form has a topic from a list, a message of 1 to 5,000 characters and an optional email. The topics are: a question, something does not work, report a person or a text, remove a character I left behind, my personal data.
 - **DATA-83.** The page says "sent" only once the message is stored. A job forwards it to the owner's mailbox and tries again if that fails, so no message is lost when the mail service is down.
@@ -152,3 +153,4 @@ Source: the [Dark Pack agreement](https://www.paradoxinteractive.com/games/world
 | DATA-Q2 | How long do contact messages and unused accounts stay? | Messages 6 months. Accounts until their owner deletes them | DATA-43, DATA-45 |
 | DATA-Q3 | What does the law ask of a site that stores other people's images? | Before images are switched on, the owner checks this with the course or an adviser. EU rules for sites that host content ask at least for an easy way to report, an answer to the one who reported, reasons for the one whose content is removed, and word to the authorities when a life is in danger ([summary](https://crc.bg/en/rubrics/824/obligations-for-providers-of-hosting-services), read 28 December 2026). PERM-205 to PERM-208 and PERM-212 to PERM-216 cover the first three. The owner also asks what to do and what never to do with sexual images of minors: whom to tell, how long to keep the image, and if a check of each new image against lists of known ones is needed. That check would be an outside service. Until this is checked, snippets have text only | DATA-102, PERM-200 |
 | DATA-Q4 | May an address stay on the block list without an end? | Yes, as the owner decided. EU privacy rules ask for a reason to keep data that long, so the owner asks about it together with DATA-Q3. The keyed hash keeps the risk small | DATA-105, PERM-217 |
+| DATA-Q5 | Do strikes stay when someone deletes the account and signs up again with the same address? | Yes, for 1 year, as a keyed hash. Otherwise deleting the account after the second strike would start again at zero | DATA-107, PERM-220 |

@@ -136,7 +136,7 @@ Serves DoD-29. The rules are PERM-182 to PERM-189.
 - **The Storyteller** sees "Reported: official art. Players cannot see this until it was checked" on the snippet, and the decision as a notice.
 - **When it goes wrong:** a file that is too large or no image is named with the reason before anything is sent, and the note stays. If an upload fails, the description stays. If a report was not sent, the page says so and keeps it.
 
-**Closed account.** Serves DoD-33. After the login, one page: "Your account is closed", the reason, the day it will be deleted, "Download my data" and "Object", which opens the contact form. Calm words, no blame. A notice about a strike says what was removed, why, "Strike 1 of 3", what the third does, and how to object.
+**Blocked account.** Serves DoD-33. After the login, one page: "Your account is blocked", the reason, "Appeal", "Download my data" and "Delete my account". Deleting says that the address stays blocked. An appeal that waits shows its day. Calm words, no blame. A notice about a strike says what was removed, why, "Strike 1 of 3", what the third does, and has the button "Appeal".
 
 ## 11. Coterie page: no mockup yet
 

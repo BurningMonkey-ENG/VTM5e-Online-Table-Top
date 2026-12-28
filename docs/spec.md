@@ -53,7 +53,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
 | DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
-| DoD-33 Closed accounts | PERM-212 to PERM-219, PERM-S17, PERM-S18 | Tests with invented accounts and harmless pictures only |
+| DoD-33 Blocked accounts | PERM-212 to PERM-220, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless pictures only |
 | DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
 | DoD-32 Images and reports | PERM-200 to PERM-211, PERM-S12 to PERM-S16, ARCH-106 | Tests with files that hold a place or are no image, one request for each account, then a tester |
 
@@ -162,11 +162,11 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The weapon in use counts in the roll. It belongs to what must be ready | The owner |
 | 28 December 2026 | Shared equipment and shared notes for the group, with who changed what. Modifiers for a scene, also from homebrew. Snippets that the Storyteller shows to players (DoD-29 to DoD-31) | The owner |
 | 28 December 2026 | The Storyteller marks a part of a note to share it, also with images. Images that are not allowed can be reported (DoD-32) | The owner |
-| 28 December 2026 | Accounts that break the terms can be closed and deleted, with a block list for their address. That happens at the third strike, and the address stays on the list for good (DoD-33). A chronicle can be marked as having mature content (DoD-34) | The owner |
-| 28 December 2026 | Images are switched on only together with reports and closed accounts. The mark for mature content belongs to what must be ready | Agents, until the owner merges it |
-| 28 December 2026 | A confirmed sexual image of a minor closes the account the first time, without three strikes | Agents, until the owner merges it |
+| 28 December 2026 | The third strike for breaking the terms blocks an account. It can start no chronicle and open none of its old ones, but can appeal and be deleted. Its address stays on a block list for good, also after the deletion (DoD-33). A chronicle can be marked as having mature content (DoD-34) | The owner |
+| 28 December 2026 | Images are switched on only together with reports and blocked accounts. The mark for mature content belongs to what must be ready | Agents, until the owner merges it |
+| 28 December 2026 | A confirmed sexual image of a minor blocks the account the first time, without three strikes. Strikes of a deleted account count for 1 year | Agents, until the owner merges it |
 | 28 December 2026 | Those of DoD-29 to DoD-32 are built only if time allows, in the order of framing.md | Agents, until the owner merges it |
-| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-219, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
+| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
 ### Open questions
 

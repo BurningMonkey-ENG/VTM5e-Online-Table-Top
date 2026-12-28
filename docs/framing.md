@@ -52,7 +52,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 **Also later:** roll log filters and a button to report other content, such as a player's note. The contact form covers those until then. Snippets and images get their own button (DoD-32).
 
-**If time allows, in this order:** story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), images in story notes and snippets together with a way to report them (DoD-32) and to close accounts for good (DoD-33), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
+**If time allows, in this order:** story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), images in story notes and snippets together with a way to report them (DoD-32) and to block accounts (DoD-33), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
 ## 5. Definition of done
 
@@ -95,7 +95,7 @@ The next nine count only if the feature is built before 18 January. The owner de
 - **DoD-30. Modifiers for a scene.** The Storyteller gives two characters −1 die for a scene, and a player switches on a homebrew entry for the scene. Their next rolls contain these parts by name, until the Storyteller ends the scene.
 - **DoD-31. Coterie page.** Two players and the Storyteller change the same list of equipment and the same note. The history says who changed what and when, with the old and the new text, and an older version of the note can be brought back.
 - **DoD-32. Images and reports.** The Storyteller adds a photo to a story note, marks a sentence, ticks the photo and shows both to one player. The stored file no longer holds the place where it was taken. The other player cannot open it, also not by its address. The first player reports it. It is gone for players at once, and after the decision both sides read what was decided and why.
-- **DoD-33. Closed accounts.** The first and second time that something of an account is removed for breaking the terms, its owner reads "Strike 1 of 3" and "Strike 2 of 3". The third closes the account. Every login of it ends at once, its images and snippets are gone for everyone, and the same email can never sign up again. After 30 days without a successful objection the account is deleted. Images are never switched on before this works.
+- **DoD-33. Blocked accounts.** The first and second time that something of an account is removed for breaking the terms, its owner reads "Strike 1 of 3" and "Strike 2 of 3". The third blocks the account: it can start no chronicle and open none of its old ones. The person can appeal, download their data and delete the account. The same email can never sign up again, also after the deletion, unless an appeal was accepted. Images are never switched on before this works.
 
 ## 6. Out of scope
 

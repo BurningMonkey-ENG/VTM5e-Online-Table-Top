@@ -98,6 +98,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Text of a snippet | 5,000 |
 | Description of an image | 300 |
 | Text of a report | 1,000 |
+| Text of an appeal | 1,000 |
 | Name of a modifier for a scene, who carries an item | 120 |
 | Text of a coterie note | 10,000 |
 | Note of a coterie item | 600 |
