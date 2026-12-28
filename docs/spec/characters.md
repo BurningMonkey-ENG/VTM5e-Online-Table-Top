@@ -157,11 +157,13 @@ Serves DoD-3 and DoD-7.
 
 **CHAR-31. Humanity and stains** change together in one dialog, with Save. The player and the Storyteller can set any value in the range, in every state that they can change. The app asks for no reason and refuses only values out of range. [Open: CH7]
 
-**CHAR-32. Heal, Remorse, sleep and Accept the loss** are for approved characters. The player presses them, or the Storyteller for them, for example when the player is away. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
+**CHAR-32. Heal, Rouse check, Remorse, sleep and Accept the loss** are for approved characters. The player presses them, or the Storyteller for them, for example when the player is away. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
 
-**CHAR-33.** The Rouse check of Heal and the Remorse roll appear in the chronicle's roll log for the character's player and the Storyteller, with the dice and what changed. Other players do not see them at all, because trackers are not for them (PERM-105).
+**CHAR-82. Rouse check.** A button beside Hunger rolls one Rouse check (R1 to R8), for a power, a Blood Surge, waking up or anything else that uses the Blood. Its question names what can happen to Hunger. If the character's Blood Potency allows a second die (C-38), the question has a tick "For a Discipline power up to level 2", with the right number, which starts unticked. Hunger changes at once with the die. The check adds nothing to a pool: Blood Surge dice are still entered as a modifier. At Hunger 5 the button is off, and the sheet says that the Storyteller decides what happens. [Open: CH18]
 
-**CHAR-34. Undo beside a tracker** puts back the value from before the last change by the same person. It is offered until the page is loaded again, and refused when someone else changed that tracker since. It does not undo Heal, Remorse or a Willpower reroll, because their dice stay in the log.
+**CHAR-33.** Every Rouse check, also that of Heal, and the Remorse roll appear in the chronicle's roll log for the character's player and the Storyteller, with the dice and what changed. Other players do not see them at all, because trackers are not for them (PERM-105).
+
+**CHAR-34. Undo beside a tracker** puts back the value from before the last change by the same person. It is offered until the page is loaded again, and refused when someone else changed that tracker since. It does not undo Heal, a Rouse check, Remorse or a Willpower reroll, because their dice stay in the log.
 
 **CHAR-35. When someone else changes a tracker,** the sheet shows the new value, who set it and when, within 5 seconds.
 
@@ -183,7 +185,7 @@ Serves DoD-8. Prices are in C-31 to C-37.
 
 **CHAR-41. XP left** is the sum of all changes in the log. It is never below 0.
 
-**CHAR-42. Awards.** The Storyteller gives 1 to 500 XP to one approved character, with a reason. The player reads the amount and the reason in the log. No approval, no message to close.
+**CHAR-42. Awards.** The Storyteller gives 1 to 500 XP to one or more approved characters of the chronicle, with one amount and one reason for all. Either every picked character gets it or none does. Each gets a line in its own log, and each line can be undone by itself. The player reads the amount and the reason in the log. No approval, no message to close.
 
 **CHAR-43. Purchases.** The player picks a trait, sees the price and what will be left, and confirms. The dot counts at once and needs no approval. Only the player buys.
 
@@ -306,8 +308,10 @@ If both set the same value, there is no conflict.
 | Storyteller archives the chronicle | Any change of a sheet | Refused, with the time of archiving |
 | Storyteller retires an entry | Player picks it | CHAR-58 |
 | Heal | Heal from another page | The second one rolls only if C-44 still allows it, after a new question with the new numbers |
+| Rouse check or Heal | A Rouse check from another page | The second one rolls only if Hunger is still below 5, after a new question with the new numbers |
+| A character leaves | An award to several that includes it | Refused for all. The page names who left, and the other ticks, amount and reason stay |
 
-**CHAR-74. No answer.** After 10 seconds the page says that it still waits. It asks the server whether the action arrived before it offers to try again. A purchase, award, undo, Heal, Remorse, Accept the loss, sending and approving never count twice.
+**CHAR-74. No answer.** After 10 seconds the page says that it still waits. It asks the server whether the action arrived before it offers to try again. A purchase, award, undo, Heal, Rouse check, Remorse, Accept the loss, sending and approving never count twice.
 
 **CHAR-75. Offline,** sheets, notes and logs that were loaded can be read. Nothing can be changed.
 
@@ -370,3 +374,5 @@ The recommended answer is what the text says now.
 | CH15 | Can players who join later read older notes for everyone? | Yes | CHAR-62 |
 | CH16 | Does a waiting character stay when its player deletes the account? | No, it goes with the drafts | CHAR-5 |
 | CH17 | What if the Storyteller lowers the start XP below what is spent? | XP left stops at 0 | CHAR-39 |
+| CH18 | Can a player press "Rouse check" at Hunger 5? | No, as for Heal. The Storyteller decides at the table what happens | CHAR-82 |
+| CH19 | Does the app roll the second die that Blood Potency gives for low Discipline powers? | Yes, when the player ticks it before the check. The table in C-38 names the levels | CHAR-82, R5 to R8 |

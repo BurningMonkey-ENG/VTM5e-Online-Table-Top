@@ -97,7 +97,7 @@ Serves DoD-10.
 ### Archive and delete
 
 - **PERM-80.** An archived chronicle can be read by the same people as before. Every change is refused, also by direct request.
-- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note, deleting an account, the data download, and "Got it" on a notice.
+- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, deleting an account, the data download, and "Got it" on a notice.
 - **PERM-82.** Archiving stops the invite link and turns waiting characters into drafts. [Open: PERM-Q3]
 - **PERM-83.** The Storyteller can open an archived chronicle again. Members, characters and rules are as they were. Invite links stay off until a new one is made. [Open: PERM-Q3]
 - **PERM-84.** Deleting asks to type the chronicle's name. Spaces at the ends and capital letters do not matter. The server checks the name too.
@@ -116,7 +116,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Answer | When |
 | --- | --- |
 | Log in first | A visitor asks for something that needs an account |
-| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S8. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
+| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S8. Or a member, also the Storyteller, asks for a sheet, note, copy, recap or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
@@ -186,7 +186,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-H11 | Send a character back with a reason | No | No | No | Yes | It is waiting |
 | PERM-H12 | Read an approved sheet | No | No | Own | Yes | |
 | PERM-H13 | Change Health, Willpower, Hunger, Humanity and stains, and undo that | No | No | Own | Yes | Approved |
-| PERM-H14 | Heal, roll Remorse, accept the loss of Humanity | No | No | Own | Yes | Approved |
+| PERM-H14 | Heal, roll a Rouse check, roll Remorse, accept the loss of Humanity | No | No | Own | Yes | Approved |
 | PERM-H23 | Reset Willpower after a day's sleep | No | No | Own | Yes | Approved |
 | PERM-H15 | Change concept, sire, ambition, desire, convictions, touchstones, appearance and history | No | No | Own | Yes | Approved |
 | PERM-H16 | Add, change or remove weapons and equipment | No | No | Own | Yes | Approved |
@@ -202,7 +202,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | --- | --- | --- | --- | --- | --- | --- |
 | PERM-X1 | Read the XP left and the XP log | No | No | Own | Yes | Waiting or approved. The player also in a draft that has one |
 | PERM-X2 | Buy something with XP | No | No | Own | No | Approved, enough XP, allowed next step |
-| PERM-X3 | Award XP with a reason | No | No | No | Yes | Approved |
+| PERM-X3 | Award XP with a reason, to one or more characters | No | No | No | Yes | Approved |
 | PERM-X4 | Undo a purchase or an award | No | No | No | Yes | Nothing was built on it |
 | PERM-X5 | Read a notice about spent XP and press "Got it" | No | No | No | Yes | |
 
@@ -213,12 +213,19 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-R1 | Practice roll from a sheet that is not approved | No | Own | Own | No | |
 | PERM-R2 | Roll from an approved sheet | No | No | Own | Yes | Approved. The Storyteller also for a character without a player |
 | PERM-R3 | Roll waiting bonus dice, reroll with Willpower | No | No | Own | Yes | The roll allows it |
-| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | Heal and Remorse only of one's own character. The Storyteller reads all |
+| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | Rouse checks and Remorse only of one's own character. The Storyteller reads all |
 | PERM-R5 | See a shown difficulty and if a roll passed | No | No | Yes | Yes | |
 | PERM-R6 | See a hidden difficulty and if a roll passed | No | No | No | Yes | |
 | PERM-R7 | Set or remove the difficulty for a character's next roll, hide or show it | No | No | No | Yes | Not decided at the table |
 | PERM-R8 | Set, change or remove the difficulty of a roll in the log, hide or show it | No | No | No | Yes | Not decided at the table |
 | PERM-R9 | Change or delete a roll in any other way | No | No | No | No | |
+| PERM-R10 | Read and use the saved rolls of a character | No | Own | Own | Yes | The Storyteller: approved |
+| PERM-R11 | Save, rename or delete a saved roll | No | Own | Own | No | |
+| PERM-R12 | See the sessions in the log | No | No | Yes | Yes | |
+| PERM-R13 | Start, end, rename or delete a session | No | No | No | Yes | |
+| PERM-R14 | Write a recap, share it or stop | No | No | No | Yes | |
+| PERM-R15 | Read a shared recap | No | No | Yes | Yes | |
+| PERM-R16 | Read a recap that is not shared | No | No | No | Yes | |
 
 ### Player notes
 
@@ -279,13 +286,14 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-104 | A note for the Storyteller, or that it exists | Other players |
 | PERM-105 | A sheet, its trackers, XP or status | Other players |
 | PERM-106 | A hidden box, a hidden link, or a link to a hidden box | Players |
+| PERM-114 | A recap that is not shared, or that it exists | Players |
 | PERM-107 | A hidden difficulty, or if the roll passed. [dice.md](dice.md) says what players do receive | Players |
 | PERM-108 | The invite link, "Waiting for you", and copies | Players |
 | PERM-109 | The username of someone who deleted the account | Everyone |
 
 - **PERM-110.** Live updates follow the same rules. If only a hidden thing changed, what a player's browser receives is the same as if nothing changed.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
-- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Heal and Remorse rolls (DICE-79). The join page says that rolls are seen.
+- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Rouse checks and Remorse rolls (DICE-79). The join page says that rolls are seen.
 
 ## 6. Storyteller notes, dashboard, map and story notes
 
@@ -334,6 +342,8 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | **PERM-148** Rolls in the log | Stay, with character name and username | Stay with the character name, username removed | Read-only | Deleted |
 | **PERM-149** Storyteller notes, and the links of a character's story note | Move to the copy | Stay | Read-only | Deleted |
 | **PERM-156** Other story notes and their links | Stay | Stay | Read-only | Deleted |
+| **PERM-157** Sessions and recaps | Stay | Stay | Read-only. A running session ends | Deleted |
+| **PERM-158** Saved rolls of a character | Go along with the draft | Stay with an approved character | Read-only | Go along with the draft |
 | **PERM-150** Character's box and links on the map | Go | Stay | Read-only | Deleted |
 | **PERM-151** Homebrew list, NPCs, factions, rules | Stay | Stay | Read-only | Deleted |
 | **PERM-152** Homebrew entry on a sheet | Stays on the draft with its text and dice | Stays | Read-only | Stays on the draft with its text and dice |

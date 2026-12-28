@@ -34,7 +34,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | Reroll with Willpower | A roll; which dice; their new faces | The roll with the new faces, or a refusal |
 | Score for the Storyteller | A roll; difficulty: none, a number with visible or hidden, or "at the table" | The full result (DICE-9) |
 | Score for a player | The same | Only what a player may receive (section 8) |
-| Rouse check | Hunger, one face | The new Hunger |
+| Rouse check | Hunger, whether a second die is allowed, one or two faces | The new Hunger, or that a second face is needed |
 | Remorse roll | Number of empty Humanity boxes without a stain, Humanity, faces | The number of dice needed, the new Humanity |
 
 - **DICE-8.** A roll in the engine holds the four scoring rules and every die. A die has its kind, whether it is a start die or a bonus die, which die offered it, every face it has shown in order, and whether its bonus die waits. The last face counts. The roll also holds how many rerolls were made.
@@ -97,6 +97,16 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 - **DICE-96.** *The Storyteller rolls for a player*, for example when the player is away. "Roll for this character" stands on the dashboard card and on the sheet of every approved character, also of one without a player. It opens the same panel. Everything counts as if the player had rolled: Hunger, the difficulty for the next roll, bonus dice, rerolls with their Willpower damage. The log names the character and "Rolled by the Storyteller".
 - **DICE-97.** The player and the Storyteller can both continue the open roll of a character. DICE-66 decides when they do it at the same moment.
 - **DICE-98.** What a full tracker takes off stands in the log as a part of the pool, with the same words as on the panel: "Health is full: −2 dice", or the same for Willpower. Everyone who reads the log sees that part, as they see the hunger dice.
+
+### Saved rolls, if time allows (DoD-27)
+
+- **DICE-100.** "Save this roll" in the roll panel, before or after rolling, keeps the picks under a name: traits, ticked specialties and entries, and the modifier. It keeps no dice, dots, Hunger, rules or difficulty.
+- **DICE-101.** Saved rolls belong to one character and stand on its sheet beside the bar for rolling, in the order they were saved. Picking one replaces the picks and opens the panel. It never rolls by itself, and DICE-29 decides the values.
+- **DICE-102.** The panel then shows everything as if picked by hand. It can be changed, and that does not change the saved roll.
+- **DICE-103.** If something in a saved roll is no longer on the sheet, the panel opens with the rest and names what is missing. If nothing that can be rolled is left, Roll is off and the panel says why.
+- **DICE-104.** The player saves, renames and deletes them, in every state of the character. The Storyteller can use them when rolling for the character, and not change them.
+- **DICE-105.** A character has at most 20. A name stands once for a character. Capitals and spaces around it make no difference.
+- **DICE-106.** They go along with the character as part of it (PERM section 7). A copy does not hold them.
 
 ## 7. Bonus dice and Willpower as steps
 
@@ -198,7 +208,18 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 - **DICE-76.** A new entry carries "New". An entry whose shown content changed carries "Changed". Entries that arrive do not move the focus or the scroll position. If the reader is further down, "1 new roll" offers to show it.
 - **DICE-77.** When the live connection stops, the log says "Not live" with the time of the last update. When it is back, everything that was missed appears, once and in the right place.
 - **DICE-78.** The log first loads at least the 20 newest rolls. "Show older rolls" loads more until the first roll. No roll is skipped or shown twice.
-- **DICE-79.** The Rouse check of Heal and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Only the character's player and the Storyteller get these entries. Other players receive nothing, not even that there was one.
+- **DICE-79.** Every Rouse check (Heal and CHAR-82) and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Only the character's player and the Storyteller get these entries. Other players receive nothing, not even that there was one.
+
+### Sessions, if time allows (DoD-28)
+
+- **DICE-110.** The Storyteller starts a session with "Start session" on the dashboard or in the log, and ends it with "End session". It can have a name. Without one it is "Session" with its number in the chronicle. A number is never used again.
+- **DICE-111.** At most one session runs in a chronicle. It also ends when the chronicle is archived. One with no roll for 12 hours counts as ended at its last roll, or at its start if it had none.
+- **DICE-112.** The log shows the rolls made during a session together, under its name and date. Rolls outside a session stand under their day. The server's time decides. The order of the log and the rolls themselves do not change (DICE-72).
+- **DICE-113.** Nothing depends on a session: rolls, XP and trackers work the same without one.
+- **DICE-114.** Everyone in the chronicle sees that a session started or ended within 5 seconds.
+- **DICE-115.** The Storyteller can rename a session, or delete it. Deleting asks first, removes its recap, and its rolls stay in the log under their day.
+- **DICE-116.** Each session can have one recap, written by the Storyteller and saved with a button. "Players can read it" starts unticked. While it is unticked, no player learns that a recap exists. A shared recap stands under the heading of its session, for everyone in the chronicle, also for those who join later.
+- **DICE-117.** Taking the tick away works as for a shared note (CHAR-67). An old version of a recap is refused as in ARCH-43.
 
 ### How a result reads
 

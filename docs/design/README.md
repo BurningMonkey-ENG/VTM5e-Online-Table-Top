@@ -16,4 +16,4 @@ These files say how V5 Table looks and works, before any code exists. The owner 
 3. Pick a screen. The bar at the top of a page shows its other states, also the ones where something goes wrong.
 4. Make the window narrow to see the phone version.
 
-The mockups show states, but save nothing. Every name in them is invented. Privacy policy, terms and accessibility are pages with text only, so they have no mockup. Story notes and tutorials get theirs before they are built.
+The mockups show states, but save nothing. Every name in them is invented. Privacy policy, terms and accessibility are pages with text only, so they have no mockup. Story notes, tutorials, saved rolls and sessions get theirs before they are built.

@@ -34,7 +34,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Id | For players | Says |
 | --- | --- | --- |
 | TUT-30 | Your sheet | Where trackers, traits and powers are, and what one can change oneself |
-| TUT-31 | Rolling | Pick traits, add dice, roll. Everyone in the chronicle sees it, but only the Storyteller sees Heal and Remorse rolls |
+| TUT-31 | Rolling | Pick traits, add dice, roll. Everyone in the chronicle sees it, but only the Storyteller sees Rouse checks and Remorse rolls |
 | TUT-32 | Reading a result | Net score, crits, hunger dice. A link to the rules of this chronicle or, outside one, to the dice rules |
 | TUT-33 | After the roll | Bonus dice, and a reroll with Willpower and what it costs |
 | TUT-34 | Spending XP | Where prices show, that a dot counts at once, and that the Storyteller is told and can undo it |

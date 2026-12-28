@@ -6,6 +6,7 @@ Every rule of the dice, with numbered cases. Each case needs a test with the sam
 - Cases H1 to H46 cover the homebrew rules for scoring dice when they are switched off, and cases where bonus dice and Willpower meet.
 - Cases A1 to A19 cover what a player and the Storyteller read.
 - Cases F1 to F11 cover a tracker that is full of damage.
+- Cases R5 to R8 cover the second die of a Rouse check.
 
 A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The text beside it is the recommended answer and counts for now. All of them are listed at the end of `spec/dice.md`.
 
@@ -233,6 +234,15 @@ A Rouse check is one die, rolled when a vampire uses the Blood. A 6 or higher ke
 | R2 | 5 | +1 | 5 is the highest face that raises Hunger |
 | R3 | 6 | Same | 6 is a success |
 | R4 | 10 | Same | A 10 does nothing more than any other high face |
+
+**A second die.** For a Discipline power up to the level in the column "Rouse re-roll up to level" (C-38), a check that shows 1 to 5 is rolled once more, and the second face counts. The player says before the check that it is for such a power. [Open: CH19]
+
+| Case | For such a power | Dice | Hunger | What it checks |
+| --- | --- | --- | --- | --- |
+| R5 | Yes | 3, then 7 | Same | The second face counts |
+| R6 | Yes | 3, then 4 | +1 | Two low faces still raise Hunger by only 1 |
+| R7 | Yes | 8 | Same | No second die after a success |
+| R8 | No | 3 | +1 | Without such a power there is no second die |
 
 ## 9. Remorse rolls
 

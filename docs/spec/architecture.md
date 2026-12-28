@@ -43,20 +43,20 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ### Two people, one thing
 
 - **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
-- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes and each rule by itself.
+- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session and each rule by itself.
 
 | Id | Conflict | How it ends |
 | --- | --- | --- |
 | ARCH-42 | Tracker or dot | The first change counts. The other person sees the new value and who set it |
-| ARCH-43 | Free text, draft field, note | Both versions stand side by side. The person chooses. A note can also keep both |
-| ARCH-44 | Rule of the chronicle, homebrew entry, link between story notes | The first change counts. The other sees the newest, and what they typed stays |
+| ARCH-43 | Free text, draft field, note, recap | Both versions stand side by side. The person chooses. A note can also keep both |
+| ARCH-44 | Rule of the chronicle, homebrew entry, link between story notes, saved roll, name of a session | The first change counts. The other sees the newest, and what they typed stays |
 | ARCH-45 | Approve and take back | The first one counts. The other is refused |
 | ARCH-46 | Two purchases at once | Both are checked one after the other. XP never goes below 0 |
 | ARCH-47 | A roll while trackers, rules or difficulty change | The server uses the newest Hunger, Willpower, rules and difficulty at the moment of the roll |
 
 ### The same request twice
 
-- **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
+- **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing, Rouse checks and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
 - **ARCH-51.** The same id from the same account counts once. The second request gets the answer of the first, also if both arrive at the same time. No new dice are thrown.
 - **ARCH-52.** The same id with other content is refused.
 - **ARCH-53.** An id is remembered for 24 hours. A page can ask with it whether a request arrived. The answer is the result or "never arrived". After "never arrived", a late request with that id is refused, so nothing appears afterwards.
@@ -90,6 +90,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Storyteller notes on one sheet | 20,000 |
 | Text of a story note | 20,000 |
 | Words on a link between story notes | 120 |
+| Name of a saved roll or a session | 80 |
+| Recap of a session | 10,000 |
 | Contact message | 5,000 |
 
 ## 5. Accessibility

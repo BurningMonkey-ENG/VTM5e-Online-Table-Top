@@ -16,7 +16,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-4 | Chronicle | One Storyteller account | Name, dice rules, difficulty rule, active or archived, dates |
 | DATA-5 | Membership | One account and one chronicle | Day of joining. Each pair exists once |
 | DATA-6 | Invite link | One chronicle | The link, when it was made, when it ends |
-| DATA-7 | Character | One account or none, and one chronicle or none | The sheet, state, chronicle it is marked for, reason it was sent back, version, who last changed each tracker and when, and what C-29 needs to recognise a sheet that was approved before |
+| DATA-7 | Character | One account or none, and one chronicle or none | The sheet, state, chronicle it is marked for, reason it was sent back, version, who last changed each tracker and when, saved rolls with their names, and what C-29 needs to recognise a sheet that was approved before |
 | DATA-8 | XP line | One character | Who, when, what, change, balance, undone or not |
 | DATA-9 | Roll | One chronicle and one character | What made the pool, dice, rerolls, rules used, difficulty and whether it is hidden, who rolled, when |
 | DATA-10 | Player note | One character and its writer | Title, text, readers, dates, version |
@@ -31,6 +31,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-19 | Mark of a request | One account | An id that stops a request from counting twice, and its answer. See [architecture.md](architecture.md) |
 | DATA-23 | Story note | One chronicle | Kind, title, text, dates, version. For an approved character or a copy nothing is stored twice: its text is DATA-12 |
 | DATA-24 | Link between story notes | One chronicle | Its two ends, the words on it, version |
+| DATA-25 | Session | One chronicle | Number, name, start, end, recap, whether it is shared, version |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -59,6 +60,7 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-42 | Notices | To tell people what changed | Only the person | Until 30 days after "Got it" or closing | Low | No, the same facts are in the logs | Yes |
 | DATA-43 | Contact message and optional email | To answer | The person who runs the site | 6 months [Open: DATA-Q2] | Shows a problem someone had | No, it is not tied to an account | No. The policy says so, and that people can ask |
 | DATA-44 | Network address | To slow down attacks | Nobody in readable form | As a keyed hash, at most 24 hours. The host keeps its own short logs | Rough place of a person | No | Ends by itself |
+| DATA-57 | Sessions and recaps | To find a session's rolls, and to remember the story | People in the chronicle. A recap that is not shared: only the Storyteller | Until the session or the chronicle is deleted | Shows on which evenings a group played | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
@@ -69,9 +71,9 @@ People may type personal things in any free text. So free texts count as persona
 ## 3. The data download
 
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
-- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, and their story notes with the links.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, and the sessions with their recaps.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
-- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, or invite links. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
+- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap by someone else, or invite links. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
 - **DATA-55.** Only the logged-in owner can fetch the file. If the app stores it to be fetched later, it is deleted after 24 hours.
 - **DATA-56.** Making the file changes nothing. It can be made again at any time, up to 5 times in an hour.

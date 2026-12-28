@@ -111,3 +111,12 @@ Serves DoD-1, DoD-3.
 - **Interaction:** the text below a tick changes with it. Saving asks first. The change counts from the next roll, a line in the roll log marks it, and every roll keeps the rules it was made with.
 - **Feedback:** players see "Off at this table" beside a rule that is off, with what counts in its place.
 - **When it goes wrong:** not saved keeps the ticks, says which rules still count and offers Try again. Offline, the rules can be read but not changed.
+
+## 5. Saved rolls and sessions: no mockup yet
+
+Only if time allows. The rules are DICE-100 to DICE-117.
+
+- **Saved rolls:** "Save this roll" stands in the roll panel and asks only for a name. On the sheet, "Saved rolls" stands in the bar at the bottom and opens a list of names, each with its traits in small text. A tap picks them and opens the panel. "Edit" in the list renames and deletes. An empty list says how to save one.
+- **Sessions:** each session is a heading in the log with its name and date. "Start session" stands above the log for the Storyteller, and turns into "End session". Starting asks for a name, which may stay empty.
+- **Recap:** below the heading of its session, folded after three lines. The Storyteller sees "Only you can read this" or "Players can read this". Players see nothing where a recap is not shared.
+- **When it goes wrong:** not saved keeps the text and says so. Slow and failed offer Try again. Starting a session while one runs in another window shows the one that runs.

@@ -48,6 +48,8 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-21 to DoD-24 Path and release | Section 4 | A person who was not part of the work |
 | DoD-25 Story notes | PERM-170 to PERM-181, PERM-S6 to PERM-S8, PERM-113 | A test reads what a player receives, then a tester |
 | DoD-26 Tutorials | spec/tutorials.md | Tests, then two people new to the app |
+| DoD-27 Saved rolls | DICE-100 to DICE-106, PERM-R10, PERM-R11 | Tests, then a tester |
+| DoD-28 Sessions | DICE-110 to DICE-117, PERM-R12 to PERM-R16, PERM-114 | A test reads what a player receives, then a tester |
 
 ## 3. Architecture in short
 
@@ -85,10 +87,10 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 | --- | --- | --- | --- |
 | 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: story notes, then the tutorials | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 and DoD-26 only for what was built |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: story notes, tutorials, saved rolls, then sessions | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-28 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
-**Story notes and tutorials** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
+**Story notes, tutorials, saved rolls and sessions** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
 
 The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
 
@@ -127,7 +129,8 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
-| Story notes and tutorials have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 and 9 |
+| Story notes, tutorials, saved rolls and sessions have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 and 9, `design/dice.md`, section 5 |
+| A button "Rouse check" beside Hunger, and an award to several characters. The mockups show neither yet | CHAR-82, CHAR-42 |
 
 ## 7. Decisions and changes
 
@@ -148,7 +151,9 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The Storyteller can link private notes about characters, places, events and other things as a knowledge graph (DoD-25) | The owner |
 | 28 December 2026 | A tutorial for players and one for Storytellers, not while creating a character. Each appears once, and a button with a menu of its sections brings it back (DoD-26) | The owner |
 | 28 December 2026 | Both are built only if time allows, after everything promised | The owner |
-| 28 December 2026 | How both work in detail: PERM-170 to PERM-181 and `spec/tutorials.md` | Agents, until the owner merges it |
+| 28 December 2026 | A Rouse check button on the sheet, and XP for several characters at once. Both belong to what must be ready | The owner, from proposals of the agents |
+| 28 December 2026 | Saved rolls, and sessions in the roll log with a recap, only if time allows (DoD-27, DoD-28) | The owner, from proposals of the agents |
+| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, CHAR-42, CHAR-82, DICE-100 to DICE-117 | Agents, until the owner merges it |
 
 ### Open questions
 

@@ -228,7 +228,7 @@ A Farmer stays below 3. No other generation can be chosen.
 | 9 | 5 | 4 | 4 | 5 | 5 | Nothing | 2 | 3 |
 | 10 | 5 | 5 | 5 | 5 | 5 | Nothing | 3 | 3 |
 
-The app uses two of these: the Discipline bonus in rolls (P9 in [dice-rules.md](dice-rules.md)) and Mending in Heal (C-44). The table applies the others. Blood Surge dice go into a roll as a modifier. The table on the publisher's website has 1 more for every Blood Surge, and for bane severity from Blood Potency 1. The numbers above count.
+The app uses three of these: the Discipline bonus in rolls (P9 in [dice-rules.md](dice-rules.md)), Mending in Heal (C-44) and the second die of a Rouse check (R5 to R8). The table applies the others. Blood Surge dice go into a roll as a modifier. The table on the publisher's website has 1 more for every Blood Surge, and for bane severity from Blood Potency 1. The numbers above count.
 
 ## 6. Trackers
 
