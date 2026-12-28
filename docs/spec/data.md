@@ -37,7 +37,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-28 | Line in the history of the coterie | One item or note, or none after it was deleted for good | Who, when, what was done, the version before and after |
 | DATA-29 | What counts for a scene | One character | Name, dice, which rolls, who added it. Or the entry of the sheet that is used |
 | DATA-100 | Image | One chronicle | The new file made by the server, its description, the notes and snippets that show it, day, held back or not |
-| DATA-101 | Report | One snippet or image, and the account that sent it | Reason, text, day, decision with its reason and day |
+| DATA-101 | Report | One snippet or image, and the account that sent it | Reason, free text, a copy of the reported title and text or the image, day, decision with its reason and day |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -69,8 +69,8 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-57 | Sessions and recaps | To find a session's rolls, and to remember the story | People in the chronicle. A recap that is not shared: only the Storyteller | Until the session or the chronicle is deleted | Shows on which evenings a group played | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles |
 | DATA-58 | Snippets | To show players a part of the story | The Storyteller and the readers they picked | Until the snippet or the chronicle is deleted | Could give away the story | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles. The name of a reader goes with that reader's account |
 | DATA-59 | Equipment and notes of the coterie, with who changed what | To keep things together, and to see what happened to them | Everyone in the chronicle | Until deleted for good or the chronicle is deleted. Things that were removed 90 days | Shows who wrote what and when | Yes: one's own changes, with the text one wrote. The Storyteller's file has the whole page, without the usernames of others | Name removed. The texts stay |
-| DATA-102 | Images | To show players a part of the story | The Storyteller, and the readers of a snippet with it. The person who runs the site, if it is reported | Until nothing uses it any more. A removed one 30 days | Could show a person or give away the story | Yes, in the Storyteller's file, as encoded text. Each can also be saved from its note | Yes, with the Storyteller's chronicles, except in an open report (PERM-166) |
-| DATA-103 | Reports | To remove what is not allowed, and to tell both sides | The person who runs the site. The Storyteller reads the reason and the decision, not who sent it | 6 months after the decision | Shows that someone complained | Yes, one's own reports | Name removed |
+| DATA-102 | Images | To show players a part of the story | The Storyteller, and the readers of a snippet with it. The person who runs the site, if it is reported | As in PERM-209 | Could show a person or give away the story | Yes, in the Storyteller's file, as encoded text. Each can also be saved from its note | Yes, with the Storyteller's chronicles, except in an open report (PERM-166) |
+| DATA-103 | Reports | To remove what is not allowed, and to tell both sides | The person who runs the site. The Storyteller reads the reason and the decision, not who sent it | 6 months after the decision. The copy of what was reported as in PERM-209 | Shows that someone complained | Yes, one's own reports | Name removed |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
@@ -81,7 +81,7 @@ People may type personal things in any free text. So free texts count as persona
 ## 3. The data download
 
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
-- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the images with their descriptions, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page. Reports the user sent, with the decision.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
 - **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. The one exception is the coterie page in a Storyteller's file, without usernames. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
@@ -109,7 +109,7 @@ People may type personal things in any free text. So free texts count as persona
 | Who runs the site | See DATA-73 |
 | Reason in law | Account and play: to give the service people asked for. Counters against abuse: a legitimate interest in keeping the app safe. Email in the contact form: consent |
 | Companies that process data | The host, the database and the mail service, each by name, with the place of the data, and that some are companies from outside the EU |
-| Who could look | The person who runs the site can reach the database for technical reasons, and does so only to fix a problem or answer a request |
+| Who could look | The person who runs the site can reach the database for technical reasons, and does so only to fix a problem, answer a request or decide on a report |
 | Rights | See, correct, download, delete, object, and complain to a data protection authority. Where each is found in the app. A request through the form is answered within one month |
 | Decisions by machines | None |
 | Age | 16 or older |
