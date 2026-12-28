@@ -1,0 +1,642 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, openSite, origin, sitePassword, stubRolls, test } from "./open-site";
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole("button", { name, exact: true });
+const field = (page: Page, name: string) => page.getByRole("textbox", { name, exact: true });
+const result = (page: Page) => page.getByRole("region", { name: "Result" });
+const diceList = (page: Page) =>
+  result(page).getByRole("list", { name: /^\d+ (die|dice) rolled$/ });
+
+async function set(page: Page, numbers: Record<string, string>) {
+  for (const [name, value] of Object.entries(numbers)) await field(page, name).fill(value);
+}
+
+/** Presses with the keyboard. That also works on a button that is off, which must do nothing. */
+async function press(locator: Locator) {
+  await locator.focus();
+  await expect(locator).toBeFocused();
+  await locator.press("Enter");
+}
+
+async function expectDice(page: Page, names: string[]) {
+  const dice = diceList(page).getByRole("img");
+  await expect(dice).toHaveCount(names.length);
+  for (const [place, name] of names.entries()) {
+    await expect(dice.nth(place)).toHaveAccessibleName(name);
+  }
+}
+
+async function expectResult(page: Page, ...texts: string[]) {
+  for (const text of texts) await expect(result(page)).toContainText(text);
+}
+
+test.beforeEach(async ({ context, page }) => {
+  await openSite(context);
+  await page.goto("/dice-tray", { waitUntil: "networkidle" });
+});
+
+test("DICE-15, DICE-19, DICE-1: the tray starts with homebrew and its numbers, and says that nothing is saved", async ({
+  page,
+}) => {
+  await expect(page.getByRole("radio", { name: "Homebrew dice" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Default V5 dice" })).not.toBeChecked();
+  for (const [name, value] of [
+    ["Dice", "5"],
+    ["Hunger", "2"],
+    ["Modifier", "0"],
+    ["Difficulty", "None"],
+  ] as const) {
+    await expect(field(page, name)).toHaveValue(value);
+  }
+  await expect(button(page, "Roll 5 dice")).toBeVisible();
+  await expect(page.getByText("Rolls are not saved.")).toBeVisible();
+  await expect(result(page)).toContainText("No roll yet");
+  await expect(page.getByRole("link", { name: "Read the homebrew rules" })).toBeVisible();
+});
+
+test("DICE-1: a roll leaves nothing in the browser", async ({ context, page }) => {
+  await stubRolls(page, [7, 1, 10, 7, 3]);
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "Success");
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect((await context.cookies()).map((cookie) => cookie.name)).toEqual(["v5-site"]);
+  await page.reload();
+  await expect(result(page)).toContainText("No roll yet");
+});
+
+test("DICE-15, DICE-16, DICE-18, ARCH-78: a stepper stops at its limit, and its button stays reachable", async ({
+  page,
+}) => {
+  for (const [name, low, second, nextToHigh, high] of [
+    ["Dice", "1", "2", "29", "30"],
+    ["Hunger", "0", "1", "4", "5"],
+    ["Modifier", "−10", "−9", "9", "10"],
+    ["Difficulty", "None", "1", "19", "20"],
+  ] as const) {
+    const lower = button(page, `Lower ${name}`);
+    const raise = button(page, `Raise ${name}`);
+    // The modifier 10 may stand as "10" or "+10".
+    const shows = (value: string) =>
+      expect(field(page, name)).toHaveValue(new RegExp(`^\\+?${value}$`));
+
+    await field(page, name).fill(second);
+    await press(lower);
+    await shows(low);
+    await expect(lower).toHaveAttribute("aria-disabled", "true");
+    await press(lower);
+    await shows(low);
+    await press(raise);
+    await shows(second);
+
+    await field(page, name).fill(nextToHigh);
+    await expect(lower).not.toHaveAttribute("aria-disabled", "true");
+    await press(raise);
+    await shows(high);
+    await expect(raise).toHaveAttribute("aria-disabled", "true");
+    await press(raise);
+    await shows(high);
+  }
+});
+
+test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a wrong number is explained, and Roll waits", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7, 7, 7, 7, 7]);
+  for (const [name, good, error, wrong] of [
+    ["Dice", "5", /1 to 30/, ["0", "31", "2.5", "abc", ""]],
+    ["Hunger", "2", /0 to 5/, ["−1", "6"]],
+    ["Modifier", "0", /−10 to \+?10/, ["-11", "11"]],
+    ["Difficulty", "None", /1 to 20/, ["0", "21"]],
+  ] as const) {
+    for (const value of wrong) {
+      await field(page, name).fill(value);
+      await expect(field(page, name)).toHaveAttribute("aria-invalid", "true");
+      await expect(field(page, name)).toHaveAccessibleDescription(error);
+      await expect(page.getByRole("alert").filter({ hasText: error })).toBeVisible();
+      const roll = button(page, /^Roll/);
+      await expect(roll).toHaveAttribute("aria-disabled", "true");
+      await expect(roll).toHaveAccessibleDescription(/^Correct the /);
+      await press(roll);
+    }
+    await field(page, name).fill(good);
+    await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+  }
+  expect(sent).toEqual([]);
+  await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
+});
+
+test("DICE-20, DICE-21: the pool is dice plus modifier, and at least 1", async ({ page }) => {
+  const sent = await stubRolls(page, [7]);
+  const raised = page.getByText("2 dice − 3 is below 1. You always roll at least 1 die.");
+  const allHunger = page.getByText("Hunger is higher than the pool, so every die is a hunger die.");
+
+  await set(page, { Dice: "30", Modifier: "10" });
+  await expect(button(page, "Roll 40 dice")).toBeVisible();
+
+  // Exactly 1, and as much Hunger as dice: nothing was raised, and Hunger is not higher.
+  await set(page, { Dice: "3", Modifier: "-2", Hunger: "1" });
+  await expect(button(page, "Roll 1 die")).toBeVisible();
+  await expect(page.getByText(/You always roll at least 1 die/)).toHaveCount(0);
+  await expect(allHunger).toHaveCount(0);
+
+  await set(page, { Dice: "2", Modifier: "-3", Hunger: "2" });
+  await expect(raised).toBeVisible();
+  await expect(allHunger).toBeVisible();
+  await button(page, "Roll 1 die").click();
+  await expectDice(page, ["Hunger die, ankh"]);
+  await expectResult(page, "1 success", "0 fails", "0 skulls", "0 crits");
+  expect(sent).toEqual([{ dice: 1 }]);
+});
+
+test("DICE-22, DICE-37, DICE-38, DICE-81, DICE-82, DICE-83, DICE-84: a bonus die is offered, and rolled when asked", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7, 1, 10, 7, 3], [10]);
+  await button(page, "Roll 5 dice").click();
+  const start = [
+    "Hunger die, ankh",
+    "Hunger die, skull",
+    "Normal die, ankh crit",
+    "Normal die, ankh",
+    "Normal die, blank",
+  ];
+  await expectDice(page, start);
+  await expectResult(page, "Success", "3 successes", "1 fail", "1 skull", "1 crit");
+  await expectResult(page, "3 successes − 1 skull = 2", "1 bonus die waiting");
+  expect(sent).toEqual([{ dice: 5 }]);
+
+  await button(page, "Roll 1 normal bonus die").click();
+  await expectDice(page, [...start, "Normal die, ankh crit, bonus die"]);
+  await expect(diceList(page).getByText("Bonus", { exact: true })).toHaveCount(1);
+  await expectResult(page, "Clean crit", "4 successes", "2 crits");
+  await expectResult(page, "4 successes + 2 for 1 pair of crits − 1 skull = 5");
+  // The new crit offers one more, which nobody has asked for yet.
+  await expectResult(page, "1 bonus die waiting");
+  expect(sent).toEqual([{ dice: 5 }, { dice: 1 }]);
+});
+
+test("DICE-37: one waiting die of a chosen kind", async ({ page }) => {
+  const sent = await stubRolls(page, [10, 3, 10, 10, 4], [2]);
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "3 bonus dice waiting", "2 normal", "1 hunger");
+  await button(page, "Roll 1 hunger bonus die").click();
+  await expectResult(page, "2 bonus dice waiting");
+  await expect(diceList(page).getByRole("img").last()).toHaveAccessibleName(
+    "Hunger die, blank, bonus die",
+  );
+  expect(sent).toEqual([{ dice: 5 }, { dice: 1 }]);
+});
+
+test("DICE-37: all waiting dice are one step, and a new crit among them only offers", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [10, 3, 10, 10, 4], [2, 10, 1]);
+  await button(page, "Roll 5 dice").click();
+  await button(page, "Roll all 3 bonus dice").click();
+  await expectDice(page, [
+    "Hunger die, ankh crit with fangs",
+    "Hunger die, blank",
+    "Normal die, ankh crit",
+    "Normal die, ankh crit",
+    "Normal die, blank",
+    "Hunger die, blank, bonus die",
+    "Normal die, ankh crit, bonus die",
+    "Normal die, skull, bonus die",
+  ]);
+  await expectResult(page, "4 successes + 4 for 2 pairs of crits − 1 skull = 7");
+  await expectResult(page, "1 bonus die waiting");
+  expect(sent).toEqual([{ dice: 5 }, { dice: 3 }]);
+});
+
+test("DICE-39, ARCH-78: 1 to 3 normal dice can be picked, and Cancel changes nothing", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7, 2, 10, 7, 3, 1]);
+  await set(page, { Dice: "6" });
+  await button(page, "Roll 6 dice").click();
+  await button(page, "Reroll with Willpower").click();
+  const die = (name: string) => button(page, name);
+  const pressed = (name: string, on: boolean) =>
+    expect(die(name)).toHaveAttribute("aria-pressed", String(on));
+  const warning = page.getByText(/bonus die goes/i);
+
+  await expect(die("Hunger die, ankh")).toHaveAttribute("aria-disabled", "true");
+  await expect(die("Hunger die, ankh")).toHaveAccessibleDescription(
+    "Hunger dice cannot be rerolled.",
+  );
+  await press(die("Hunger die, ankh"));
+  await expect(die("Hunger die, ankh")).not.toHaveAttribute("aria-pressed", "true");
+
+  // This one has a bonus die waiting.
+  await expect(warning).toHaveCount(0);
+  await press(die("Normal die, ankh crit"));
+  await pressed("Normal die, ankh crit", true);
+  await expect(warning).toBeVisible();
+  await expect(button(page, "Reroll 1 die for 1 Willpower")).toBeVisible();
+  await press(die("Normal die, ankh crit"));
+  await pressed("Normal die, ankh crit", false);
+  await expect(warning).toHaveCount(0);
+
+  for (const name of ["Normal die, ankh", "Normal die, blank", "Normal die, skull"]) {
+    await press(die(name));
+  }
+  await expect(button(page, "Reroll 3 dice for 1 Willpower")).toBeVisible();
+  const fourth = die("Normal die, ankh crit");
+  await expect(fourth).toHaveAttribute("aria-disabled", "true");
+  await expect(fourth).toHaveAccessibleDescription(
+    "3 of 3 picked. To pick another, take one off first.",
+  );
+  await press(fourth);
+  await pressed("Normal die, ankh crit", false);
+
+  await button(page, "Cancel").click();
+  await expectResult(page, "3 successes − 1 skull = 2", "1 bonus die waiting");
+  expect(sent).toEqual([{ dice: 6 }]);
+});
+
+test("DICE-22, DICE-39, DICE-82, DICE-83: a reroll puts the new faces in, and ends the offer of a picked die", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7, 1, 10, 7, 3, 1], [4, 8], [9]);
+  await set(page, { Dice: "6" });
+  await button(page, "Roll 6 dice").click();
+  await button(page, "Reroll with Willpower").click();
+  // Picked in the other order: the faces still follow the order of the dice.
+  await button(page, "Normal die, skull").click();
+  await button(page, "Normal die, ankh crit").click();
+  await button(page, "Reroll 2 dice for 1 Willpower").click();
+  await expectDice(page, [
+    "Hunger die, ankh",
+    "Hunger die, skull",
+    "Normal die, blank, rerolled",
+    "Normal die, ankh",
+    "Normal die, blank",
+    "Normal die, ankh, rerolled",
+  ]);
+  await expect(diceList(page).getByText("Reroll", { exact: true })).toHaveCount(2);
+  await expectResult(page, "3 successes", "2 fails", "1 [2] skulls", "0 crits");
+  await expectResult(page, "3 successes − 2 skulls = 1");
+  await expect(result(page).getByText(/waiting/)).toHaveCount(0);
+
+  // Homebrew has no limit for each roll.
+  await button(page, "Reroll with Willpower").click();
+  await button(page, "Normal die, blank").click();
+  await button(page, "Reroll 1 die for 1 Willpower").click();
+  await expectResult(page, "4 successes − 2 skulls = 2");
+  expect(sent).toEqual([{ dice: 6 }, { dice: 2 }, { dice: 1 }]);
+});
+
+test('DICE-83, DICE-84: a bonus die that was rerolled is marked "Reroll" only', async ({
+  page,
+}) => {
+  await stubRolls(page, [10], [3], [7]);
+  await set(page, { Dice: "1", Hunger: "0" });
+  await button(page, "Roll 1 die").click();
+  await button(page, "Roll 1 normal bonus die").click();
+  await button(page, "Reroll with Willpower").click();
+  await button(page, "Normal die, blank, bonus die").click();
+  await button(page, "Reroll 1 die for 1 Willpower").click();
+  await expectDice(page, ["Normal die, ankh crit", "Normal die, ankh, bonus die, rerolled"]);
+  await expect(diceList(page).getByText("Reroll", { exact: true })).toHaveCount(1);
+  await expect(diceList(page).getByText("Bonus", { exact: true })).toHaveCount(0);
+});
+
+test("DICE-19, DICE-22, DICE-84, ARCH-78: default V5 offers nothing, takes nothing off, and rerolls once", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7, 1, 10, 7, 1], [2]);
+  await page.getByRole("radio", { name: "Default V5 dice" }).check();
+  await set(page, { Difficulty: "4" });
+  await button(page, "Roll 5 dice").click();
+  await expectDice(page, [
+    "Hunger die, ankh",
+    "Hunger die, skull",
+    "Normal die, ankh crit",
+    "Normal die, ankh",
+    "Normal die, blank",
+  ]);
+  await expectResult(page, "Bestial failure", "Failed by 1");
+  await expectResult(page, "3 successes", "1 fail", "1 skull", "1 crit");
+  await expect(result(page).getByText(/waiting/)).toHaveCount(0);
+
+  const again = button(page, "Reroll with Willpower");
+  await again.click();
+  await button(page, "Normal die, blank").click();
+  await button(page, "Reroll 1 die for 1 Willpower").click();
+  await expectDice(page, [
+    "Hunger die, ankh",
+    "Hunger die, skull",
+    "Normal die, ankh crit",
+    "Normal die, ankh",
+    "Normal die, blank, rerolled",
+  ]);
+  await expect(again).toHaveAttribute("aria-disabled", "true");
+  await expect(again).toHaveAccessibleDescription(/once/i);
+  await press(again);
+  await expect(page.getByRole("button", { name: /for 1 Willpower/ })).toHaveCount(0);
+  expect(sent).toHaveLength(2);
+});
+
+test("DICE-80: a result reads word, net score, margin, counts, sum, dice", async ({ page }) => {
+  await stubRolls(page, [7, 1, 10, 10, 3]);
+  await set(page, { Difficulty: "3" });
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "Clean crit");
+  const snapshot = await result(page).evaluate((region) => {
+    // The text in the order of the page, with the first die in its place.
+    const walk = document.createTreeWalker(region, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let text = "";
+    while (walk.nextNode()) {
+      const node = walk.currentNode;
+      text +=
+        node instanceof Element ? ` ${node.getAttribute("aria-label") ?? ""}` : node.nodeValue;
+    }
+    return text.replaceAll(/\s+/g, " ");
+  });
+  const places = [
+    "Clean crit",
+    "Net score",
+    "Passed by 1",
+    "2 crits",
+    "3 successes + 2 for 1 pair of crits − 1 skull = 4",
+    "Hunger die, ankh",
+  ].map((part) => snapshot.indexOf(part));
+  expect(places).not.toContain(-1);
+  expect(places).toEqual(places.toSorted((a, b) => a - b));
+});
+
+test("DICE-23: changed fields leave the result alone, also in its later steps", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [10], [1]);
+  await set(page, { Dice: "1", Hunger: "0", Difficulty: "1" });
+  await button(page, "Roll 1 die").click();
+  await expectResult(page, "Passed by 0");
+  const before = await result(page).innerText();
+  await page.getByRole("radio", { name: "Default V5 dice" }).check();
+  await set(page, { Dice: "9", Hunger: "5", Modifier: "3", Difficulty: "7" });
+  await expect(button(page, "Roll 12 dice")).toBeVisible();
+  expect(await result(page).innerText()).toBe(before);
+
+  // Still a normal bonus die in homebrew against 1: the skull takes 1 off.
+  await button(page, "Roll 1 normal bonus die").click();
+  await expectDice(page, ["Normal die, ankh crit", "Normal die, skull, bonus die"]);
+  await expectResult(page, "1 success − 1 skull = 0", "Failed by 1");
+  expect(sent).toEqual([{ dice: 1 }, { dice: 1 }]);
+});
+
+test("DICE-24, ARCH-30: a lost roll or step does not count, and is never sent again by itself", async ({
+  page,
+}) => {
+  const lost = page.getByRole("alert").filter({ hasText: /No answer came\..*does not count/ });
+  const sent = await stubRolls(
+    page,
+    [7, 1, 10, 7, 3],
+    "no answer",
+    "no answer",
+    [9],
+    [6, 6, 6, 6, 6],
+  );
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "3 successes − 1 skull = 2");
+
+  await button(page, "Roll 5 dice").click();
+  await expect(lost).toBeVisible();
+  await expectResult(page, "3 successes − 1 skull = 2");
+  await expect(field(page, "Dice")).toHaveValue("5");
+  await expect(field(page, "Hunger")).toHaveValue("2");
+
+  const bonus = button(page, "Roll 1 normal bonus die");
+  await bonus.click();
+  await expect.poll(() => sent.length).toBe(3);
+  await expect(lost).toBeVisible();
+  await expectResult(page, "3 successes − 1 skull = 2");
+  await bonus.click();
+  await expectResult(page, "4 successes − 1 skull = 3");
+  await expect(lost).toHaveCount(0);
+
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "5 successes");
+  expect(sent).toEqual([{ dice: 5 }, { dice: 5 }, { dice: 1 }, { dice: 1 }, { dice: 5 }]);
+});
+
+test("ARCH-30, DICE-24: after 10 seconds the page says so, and after 30 it gives up", async ({
+  page,
+}) => {
+  let sent = 0;
+  await page.route("**/api/roll", () => {
+    sent++; // And no answer.
+  });
+  await page.clock.install();
+  await page.reload({ waitUntil: "networkidle" });
+  const slow = page.getByText("This takes longer than usual. We are still waiting for your dice.");
+  await button(page, "Roll 5 dice").click();
+  await expect(button(page, "Rolling")).toHaveAttribute("aria-disabled", "true");
+  await expect(field(page, "Dice")).toBeDisabled();
+  await page.clock.runFor(8_000);
+  await expect(slow).toHaveCount(0);
+  await page.clock.runFor(3_000);
+  await expect(slow).toBeVisible();
+  await page.clock.runFor(20_000);
+  await expect(
+    page.getByRole("alert").filter({
+      hasText: "No answer came. That roll is lost and does not count. Nothing was rolled again.",
+    }),
+  ).toBeVisible();
+  await expect(slow).toHaveCount(0);
+  await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
+  await page.clock.runFor(60_000);
+  expect(sent).toBe(1);
+});
+
+test("ARCH-32, ARCH-33: a refusal is said in a sentence, keeps the numbers, and can be tried again", async ({
+  page,
+}) => {
+  const answers = [
+    { status: 500, json: { code: "unexpected", message: "Something went wrong." } },
+    {
+      status: 429,
+      json: {
+        code: "too-many-rolls",
+        message: "Too many rolls. Wait 20 seconds.",
+        waitSeconds: 20,
+      },
+    },
+    { status: 200, json: { faces: [7, 7, 7] } },
+  ];
+  await page.route("**/api/roll", (route) => route.fulfill(answers.shift()));
+  await set(page, { Dice: "3" });
+  await button(page, "Roll 3 dice").click();
+  const alert = page.getByRole("alert");
+  await expect(
+    alert.filter({
+      hasText: "The server could not roll. Nothing was rolled. Your numbers are still here.",
+    }),
+  ).toBeVisible();
+  await button(page, "Try again").click();
+  await expect(alert.filter({ hasText: "20 seconds" })).toBeVisible();
+  await expect(field(page, "Dice")).toHaveValue("3");
+  await button(page, "Roll 3 dice").click();
+  await expectResult(page, "3 successes");
+});
+
+test("ARCH-33, ARCH-71: when the site password ended, the tray asks for it in place", async ({
+  context,
+  page,
+}) => {
+  await set(page, { Dice: "4", Hunger: "1", Modifier: "2", Difficulty: "3" });
+  await context.clearCookies();
+  const roll = button(page, "Roll 6 dice");
+  const dialog = page.getByRole("dialog");
+  await press(roll);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(roll).toBeFocused();
+
+  await press(roll);
+  await dialog.getByLabel("Site password", { exact: true }).fill(sitePassword);
+  await dialog.getByRole("button", { name: "Go on" }).click();
+  await expect(dialog).toBeHidden();
+  for (const [name, value] of [
+    ["Dice", "4"],
+    ["Hunger", "1"],
+    ["Modifier", /^\+?2$/],
+    ["Difficulty", "3"],
+  ] as const) {
+    await expect(field(page, name)).toHaveValue(value);
+  }
+  // Real dice.
+  await roll.click();
+  await expect(diceList(page).getByRole("img")).toHaveCount(6);
+});
+
+test("ARCH-78: offline, the last result stays and Roll says why it is off", async ({
+  context,
+  page,
+}) => {
+  await stubRolls(page, [7, 1, 10, 7, 3]);
+  const roll = button(page, "Roll 5 dice");
+  await roll.click();
+  await expectResult(page, "3 successes − 1 skull = 2");
+  await context.setOffline(true);
+  await expect(roll).toHaveAttribute("aria-disabled", "true");
+  await expect(roll).toHaveAccessibleDescription("You are offline. Rolling needs a connection.");
+  await expectResult(page, "3 successes − 1 skull = 2");
+  await expectResult(page, "1 bonus die waiting. You can roll it once you are back.");
+  await context.setOffline(false);
+  await expect(roll).not.toHaveAttribute("aria-disabled", "true");
+});
+
+test("ARCH-71, ARCH-72, ARCH-73: the keyboard alone rolls, the focus shows and stays, and the result is spoken", async ({
+  page,
+}) => {
+  await stubRolls(page, [7, 1, 10, 7, 3, 2]);
+  await field(page, "Dice").focus();
+  for (const name of [
+    "Raise Dice",
+    "Lower Hunger",
+    "Hunger",
+    "Raise Hunger",
+    "Lower Modifier",
+    "Modifier",
+    "Raise Modifier",
+    "Lower Difficulty",
+    "Difficulty",
+    "Raise Difficulty",
+  ]) {
+    await page.keyboard.press("Tab");
+    await expect(page.locator(":focus")).toHaveAccessibleName(name);
+    if (name === "Raise Modifier") await page.keyboard.press("Enter");
+  }
+  await page.keyboard.press("Tab");
+  const roll = button(page, "Roll 6 dice");
+  await expect(roll).toBeFocused();
+  const mark = await roll.evaluate((element) => {
+    const { outlineStyle, boxShadow } = getComputedStyle(element);
+    return outlineStyle !== "none" || boxShadow !== "none";
+  });
+  expect(mark).toBe(true);
+  await page.keyboard.press("Enter");
+  const spoken = page.getByRole("status").filter({ hasText: "Success" });
+  await expect(spoken).toContainText(/Net score\s*2/);
+  await expect(roll).toBeFocused();
+});
+
+test("ARCH-75: 40 dice fit on 320 pixels", async ({ page }) => {
+  await stubRolls(page, new Array(40).fill(10));
+  await page.setViewportSize({ width: 320, height: 640 });
+  await set(page, { Dice: "30", Modifier: "10" });
+  await button(page, "Roll 40 dice").click();
+  await expect(diceList(page).getByRole("img")).toHaveCount(40);
+  const tooWide = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(tooWide).toBeLessThanOrEqual(0);
+});
+
+// These send requests without a page, so one browser is enough.
+test.describe("requests", () => {
+  test.skip(({ browserName }) => browserName !== "chromium");
+
+  test("PERM-A3, ARCH-3, DICE-12: the server draws 1 to 40 dice", async ({ context }) => {
+    for (const dice of [1, 40]) {
+      const answer = await context.request.post("/api/roll", {
+        headers: { origin },
+        data: { dice },
+      });
+      expect(answer.status()).toBe(200);
+      const body = await answer.json();
+      expect(Object.keys(body)).toEqual(["faces"]);
+      expect(body.faces).toHaveLength(dice);
+      for (const face of body.faces) expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).toContain(face);
+    }
+  });
+
+  test("DICE-13, DICE-14, DICE-15, DICE-18, ARCH-3, ARCH-32: any other request is refused without a face", async ({
+    context,
+  }) => {
+    for (const data of [
+      { dice: 0 },
+      { dice: -1 },
+      { dice: 41 },
+      { dice: 2.5 },
+      { dice: "5" },
+      { dice: null },
+      { dice: [5] },
+      {},
+      [],
+      { dice: 1, faces: [10] },
+      { dice: 1, score: 4 },
+      { dice: 1, flags: ["Clean crit"] },
+    ]) {
+      const answer = await context.request.post("/api/roll", { headers: { origin }, data });
+      expect(answer.status(), JSON.stringify(data)).toBe(400);
+      expect(await answer.json()).toEqual({
+        code: "bad-request",
+        message: expect.stringMatching(/\w/),
+      });
+    }
+  });
+
+  test("ARCH-55: the 31st roll in a minute is refused, with the time to wait", async ({
+    context,
+  }) => {
+    const answers = await Promise.all(
+      Array.from({ length: 31 }, () =>
+        context.request.post("/api/roll", { headers: { origin }, data: { dice: 1 } }),
+      ),
+    );
+    const refused = answers.filter((answer) => answer.status() !== 200);
+    expect(refused.map((answer) => answer.status())).toEqual([429]);
+    const body = await refused[0]?.json();
+    expect(body).toEqual({
+      code: "too-many-rolls",
+      message: expect.stringMatching(/\d+ seconds?/),
+      waitSeconds: expect.any(Number),
+    });
+    expect(body.waitSeconds).toBeGreaterThan(0);
+    expect(body.waitSeconds).toBeLessThanOrEqual(60);
+  });
+});

@@ -1,37 +1,79 @@
 import { gzipSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, openSite, stubRolls, test } from "./open-site";
+
+type State = {
+  name: string;
+  path: string;
+  status: number;
+  /** Without the site password. */
+  closed?: true;
+  /** Brings the page into its state. */
+  prepare?: (page: Page) => Promise<void>;
+};
 
 // Every page and state that is built gets a line here.
-const pages = [
-  { path: "/", status: 200 },
-  { path: "/no-such-page", status: 404 },
+const pages: State[] = [
+  { name: "the site password", path: "/", status: 200, closed: true },
+  { name: "/", path: "/", status: 200 },
+  { name: "/dice-tray", path: "/dice-tray", status: 200 },
+  {
+    name: "/dice-tray with a result",
+    path: "/dice-tray",
+    status: 200,
+    prepare: async (page) => {
+      await stubRolls(page, [7, 1, 10, 7, 3]);
+      await page.getByRole("button", { name: "Roll 5 dice" }).click();
+      await expect(page.getByRole("img", { name: "Hunger die, skull" })).toBeVisible();
+    },
+  },
+  {
+    name: "/dice-tray with an error",
+    path: "/dice-tray",
+    status: 200,
+    prepare: async (page) => {
+      await page.getByRole("textbox", { name: "Dice", exact: true }).fill("99");
+      await expect(page.getByText("Enter a number from 1 to 30.")).toBeVisible();
+    },
+  },
+  { name: "/dice-rules", path: "/dice-rules", status: 200 },
+  { name: "/no-such-page", path: "/no-such-page", status: 404 },
 ];
 
-for (const { path, status } of pages) {
-  test(`ARCH-70: ${path} has no WCAG 2.2 AA errors`, async ({ page }) => {
-    await page.goto(path);
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
-      .analyze();
-    expect(violations).toEqual([]);
-  });
-
-  test(`ARCH-74: ${path} has a title and one main heading`, async ({ page }) => {
-    const response = await page.goto(path);
-    expect(response?.status()).toBe(status);
-    await expect(page).toHaveTitle(/V5 Table/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-  });
-
-  test(`ARCH-87: ${path} loads at most 250 KB of code`, async ({ page }) => {
-    const scripts: Promise<Buffer>[] = [];
-    page.on("response", (response) => {
-      if (response.request().resourceType() === "script") scripts.push(response.body());
+for (const { name, path, status, closed, prepare } of pages) {
+  test.describe(name, () => {
+    test.beforeEach(async ({ context }) => {
+      if (!closed) await openSite(context);
     });
-    await page.goto(path, { waitUntil: "networkidle" });
-    const bytes = (await Promise.all(scripts)).reduce((sum, js) => sum + gzipSync(js).length, 0);
-    expect(bytes).toBeGreaterThan(0);
-    expect(bytes).toBeLessThanOrEqual(250_000);
+
+    test(`ARCH-70: ${name} has no WCAG 2.2 AA errors`, async ({ page }) => {
+      await page.goto(path, { waitUntil: "networkidle" });
+      await prepare?.(page);
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
+        .analyze();
+      expect(violations).toEqual([]);
+    });
+
+    test(`ARCH-74: ${name} has a title and one main heading`, async ({ page }) => {
+      const response = await page.goto(path, { waitUntil: "networkidle" });
+      expect(response?.status()).toBe(status);
+      await prepare?.(page);
+      await expect(page).toHaveTitle(/V5 Table/);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    });
+
+    test(`ARCH-87: ${name} loads at most 250 KB of code`, async ({ page }) => {
+      const scripts: Promise<Buffer>[] = [];
+      page.on("response", (response) => {
+        if (response.request().resourceType() === "script") scripts.push(response.body());
+      });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await prepare?.(page);
+      const bytes = (await Promise.all(scripts)).reduce((sum, js) => sum + gzipSync(js).length, 0);
+      expect(bytes).toBeGreaterThan(0);
+      expect(bytes).toBeLessThanOrEqual(250_000);
+    });
   });
 }
