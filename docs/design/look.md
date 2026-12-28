@@ -90,7 +90,7 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 | Tracker box | Empty, slash for superficial, cross for aggravated, full, hunger (red square in a frame) |
 | Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |
 | Message | Error, success, info, offline. Icon, sentence, then the button that helps |
-| Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four. The parts of the sheet have up to five small tabs, in one row where they fit, see [character.md](character.md) |
+| Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four. The parts of a sheet and of the chronicle page have up to five small tabs, in one row where they fit, see [character.md](character.md) and [chronicle.md](chronicle.md) |
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |
 | List, table | Normal, hover, focus. Name first, status last |
 | Die | Eight faces. Normal, rolling, can be picked, picked, cannot be picked |
