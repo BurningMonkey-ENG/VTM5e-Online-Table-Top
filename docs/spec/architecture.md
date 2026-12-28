@@ -43,7 +43,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ### Two people, one thing
 
 - **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
-- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session and each rule by itself.
+- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session, each recap apart from its session and each rule by itself.
 
 | Id | Conflict | How it ends |
 | --- | --- | --- |

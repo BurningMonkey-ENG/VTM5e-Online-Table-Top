@@ -34,7 +34,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-4 Hidden difficulty | DICE-43 to DICE-58, PERM-100 to PERM-112 | A test reads what the browser receives |
 | DoD-5 Accounts | PERM-10 to PERM-33 | Tests, and a tester with a real mailbox |
 | DoD-6 Creation | C-1 to C-30, C-53, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
-| DoD-7 Approval | CHAR-5 to CHAR-40, CHAR-81 | Tests, then a tester |
+| DoD-7 Approval | CHAR-5 to CHAR-40, CHAR-81, CHAR-82, R1 to R9, DICE-79 | Tests, then a tester |
 | DoD-8 XP | C-31 to C-37, CHAR-41 to CHAR-52 | Tests, then a tester |
 | DoD-9 Permissions | The table in spec/permissions.md | One direct request for each row and column |
 | DoD-10 Leaving | PERM section 7 | A test for each row |

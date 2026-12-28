@@ -7,7 +7,7 @@ The newest entry comes first.
 - **Goal:** the owner asked which other features would help, and agreed to four proposals.
 - **What the agent did:** specified a Rouse check button and XP for several characters as part of what must be ready, and saved rolls and sessions with a recap for when time allows. Then it read pages about D&D Beyond, Demiplane and the V5 system for Foundry, and put three ideas from them under "later" in the framing.
 - **Instructions that mattered:** "take insperation from other ttrpg platforms like dnd beyond".
-- **What went wrong:** the specification had a Rouse check only inside Heal, so using a power would have meant the dice tray and a change of Hunger by hand. No review had noticed that. The pages about other platforms were read as summaries, not tried out.
+- **What went wrong:** the specification had a Rouse check only inside Heal, so using a power would have meant the dice tray and a change of Hunger by hand. No review had noticed that. The pages about other platforms were read as summaries, not tried out. A second agent found eight points in the new text. The worst: the end time of a session could have told other players about a hidden Rouse check. All are fixed, and the fixes were not reviewed again.
 - **Decisions:** the owner agreed to the four features and when each is built. The agents propose the details until the owner merges them, also that a Rouse check is off at Hunger 5 (CH18) and that Blood Potency can give it a second die (CH19).
 
 ## 2026-12-28: Added linked story notes and tutorials to the specification

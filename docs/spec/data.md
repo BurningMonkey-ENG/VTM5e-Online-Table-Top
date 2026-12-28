@@ -31,7 +31,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-19 | Mark of a request | One account | An id that stops a request from counting twice, and its answer. See [architecture.md](architecture.md) |
 | DATA-23 | Story note | One chronicle | Kind, title, text, dates, version. For an approved character or a copy nothing is stored twice: its text is DATA-12 |
 | DATA-24 | Link between story notes | One chronicle | Its two ends, the words on it, version |
-| DATA-25 | Session | One chronicle | Number, name, start, end, recap, whether it is shared, version |
+| DATA-25 | Session | One chronicle | Number, name, start, end, version. The recap, whether it is shared, and a version of its own that players never receive while it is not shared |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -50,7 +50,7 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-32 | Password, only as a hash | Login | Nobody | Until it is changed or the account is deleted | Someone could guess weak passwords | No, the file says that one exists | Yes |
 | DATA-33 | Day the age was confirmed. No birthday | To show that the app asked | Only the person | Until the account is deleted | Very low | Yes | Yes |
 | DATA-34 | Logins and email links | To stay logged in, and to prove who owns the email | Nobody | Until they end or are used, at most 1 day longer | Someone could use an open login | No | Yes |
-| DATA-35 | Characters, XP log | To play | The person. The Storyteller, once sent | Until deleted, see PERM section 7 | Low, unless someone wrote real things in it | Yes | Drafts and waiting ones. Approved ones stay without the name |
+| DATA-35 | Characters, saved rolls, XP log | To play | The person. The Storyteller, once sent | Until deleted, see PERM section 7 | Low, unless someone wrote real things in it | Yes | Drafts and waiting ones. Approved ones stay without the name |
 | DATA-36 | Copies of sheets | The Storyteller can go on with the story | The Storyteller | Until the Storyteller deletes the copy or the chronicle | As above | The file names them, with chronicle and day | Name removed |
 | DATA-37 | Rolls | Shared log | Everyone in the chronicle | Until the chronicle is deleted | Shows on which evenings someone played | Yes, own rolls | Name removed |
 | DATA-38 | Player notes | To remember the story | Those the writer chose | Until the writer or the account is deleted | Private thoughts could be read | Yes | Yes, private ones. Shared ones stay without the name |

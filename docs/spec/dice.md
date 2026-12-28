@@ -208,18 +208,18 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 - **DICE-76.** A new entry carries "New". An entry whose shown content changed carries "Changed". Entries that arrive do not move the focus or the scroll position. If the reader is further down, "1 new roll" offers to show it.
 - **DICE-77.** When the live connection stops, the log says "Not live" with the time of the last update. When it is back, everything that was missed appears, once and in the right place.
 - **DICE-78.** The log first loads at least the 20 newest rolls. "Show older rolls" loads more until the first roll. No roll is skipped or shown twice.
-- **DICE-79.** Every Rouse check (Heal and CHAR-82) and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or rerolls. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Only the character's player and the Storyteller get these entries. Other players receive nothing, not even that there was one.
+- **DICE-79.** Every Rouse check (Heal and CHAR-82) and the Remorse roll show their dice on the sheet and stand in the log (CHAR-33). They have no difficulty, bonus dice or Willpower rerolls. The second die of a Rouse check (R5 to R9) is part of the same check. They do not close an open roll, and do not use up a difficulty for the next roll. A stored one holds its kind, the faces, the time, who rolled, and what changed. Only the character's player and the Storyteller get these entries. Other players receive nothing, not even that there was one.
 
 ### Sessions, if time allows (DoD-28)
 
 - **DICE-110.** The Storyteller starts a session with "Start session" on the dashboard or in the log, and ends it with "End session". It can have a name. Without one it is "Session" with its number in the chronicle. A number is never used again.
-- **DICE-111.** At most one session runs in a chronicle. It also ends when the chronicle is archived. One with no roll for 12 hours counts as ended at its last roll, or at its start if it had none.
-- **DICE-112.** The log shows the rolls made during a session together, under its name and date. Rolls outside a session stand under their day. The server's time decides. The order of the log and the rolls themselves do not change (DICE-72).
+- **DICE-111.** At most one session runs in a chronicle. It also ends when the chronicle is archived. One with no table roll for 12 hours counts as ended at its last table roll, or at its start if it had none. Rouse checks and Remorse rolls do not count here, because an end time that fits no visible roll would give them away to other players.
+- **DICE-112.** The log shows the rolls made during a session together, under its name and date. Rolls outside a session stand under their day, in the reader's time zone (ARCH-12). The server's order decides which rolls belong to a session. The order of the log and the rolls themselves do not change (DICE-72).
 - **DICE-113.** Nothing depends on a session: rolls, XP and trackers work the same without one.
 - **DICE-114.** Everyone in the chronicle sees that a session started or ended within 5 seconds.
 - **DICE-115.** The Storyteller can rename a session, or delete it. Deleting asks first, removes its recap, and its rolls stay in the log under their day.
 - **DICE-116.** Each session can have one recap, written by the Storyteller and saved with a button. "Players can read it" starts unticked. While it is unticked, no player learns that a recap exists. A shared recap stands under the heading of its session, for everyone in the chronicle, also for those who join later.
-- **DICE-117.** Taking the tick away works as for a shared note (CHAR-67). An old version of a recap is refused as in ARCH-43.
+- **DICE-117.** When the tick is taken away, the recap disappears from the players' log within 5 seconds, without a message. A later request for it gets "Not found". An old version of a recap is refused as in ARCH-43.
 
 ### How a result reads
 

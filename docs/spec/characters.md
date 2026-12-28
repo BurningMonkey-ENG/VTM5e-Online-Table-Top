@@ -4,7 +4,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 
 **Words**
 
-- *Sheet:* everything a character holds, except notes.
+- *Sheet:* everything a character holds, except notes and saved rolls. Saved rolls (DICE-100) never stop sending or approving.
 - *Player:* the person who made the character. *Storyteller:* the Storyteller of the chronicle that the character is in.
 - *Refused:* nothing changes, the page says why, and what was typed stays. The server refuses it also when the request does not come from a page of the app.
 - "[Open: CH1]" and so on: not settled by the owner. The text beside it counts until then. The list is [at the end](#open-questions).
@@ -159,7 +159,7 @@ Serves DoD-3 and DoD-7.
 
 **CHAR-32. Heal, Rouse check, Remorse, sleep and Accept the loss** are for approved characters. The player presses them, or the Storyteller for them, for example when the player is away. Each one asks first and names what will happen. The server rolls the die, saves the result and the tracker together, and never one without the other. Drafts and waiting characters change trackers by hand only.
 
-**CHAR-82. Rouse check.** A button beside Hunger rolls one Rouse check (R1 to R8), for a power, a Blood Surge, waking up or anything else that uses the Blood. Its question names what can happen to Hunger. If the character's Blood Potency allows a second die (C-38), the question has a tick "For a Discipline power up to level 2", with the right number, which starts unticked. Hunger changes at once with the die. The check adds nothing to a pool: Blood Surge dice are still entered as a modifier. At Hunger 5 the button is off, and the sheet says that the Storyteller decides what happens. [Open: CH18]
+**CHAR-82. Rouse check.** A button beside Hunger rolls one Rouse check (R1 to R9), for a power, a Blood Surge, waking up or anything else that uses the Blood. Its question names what can happen to Hunger. If the character's Blood Potency allows a second die (C-38), the question has a tick "For a Discipline power up to level 2", with the right number, which starts unticked. The server reads Blood Potency and Hunger at that moment. If Blood Potency allows no second die, or another level than the question showed, it rolls nothing and the page asks again with the new numbers. Hunger changes at once with the die. The check adds nothing to a pool: Blood Surge dice are still entered as a modifier. At Hunger 5 the button is off, and the sheet says that the Storyteller decides what happens. [Open: CH18]
 
 **CHAR-33.** Every Rouse check, also that of Heal, and the Remorse roll appear in the chronicle's roll log for the character's player and the Storyteller, with the dice and what changed. Other players do not see them at all, because trackers are not for them (PERM-105).
 
@@ -375,4 +375,4 @@ The recommended answer is what the text says now.
 | CH16 | Does a waiting character stay when its player deletes the account? | No, it goes with the drafts | CHAR-5 |
 | CH17 | What if the Storyteller lowers the start XP below what is spent? | XP left stops at 0 | CHAR-39 |
 | CH18 | Can a player press "Rouse check" at Hunger 5? | No, as for Heal. The Storyteller decides at the table what happens | CHAR-82 |
-| CH19 | Does the app roll the second die that Blood Potency gives for low Discipline powers? | Yes, when the player ticks it before the check. The table in C-38 names the levels | CHAR-82, R5 to R8 |
+| CH19 | Does the app roll the second die that Blood Potency gives for low Discipline powers? | Yes, when the player ticks it before the check. The table in C-38 names the levels | CHAR-82, R5 to R9 |
