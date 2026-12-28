@@ -81,7 +81,7 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 
 | Command | Does |
 | --- | --- |
-| `npm ci` | Installs, and switches on the search for secrets before each commit |
+| `npm ci` | Installs, and switches on what runs before each commit: format, then the search for secrets |
 | `npm run dev` | Starts the app at http://localhost:3000 |
 | `npm run check` | Runs all gates below, one after the other |
 | `npm run types`, `npm run lint`, `npm run secrets` | Type check, linter and format, search for secrets |
@@ -91,7 +91,7 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 | `npm run db:migration` | Writes the next database file after a change of `src/database/schema.ts` |
 
 - Add each new page and state, with its status, to the list in `tests/browser/pages.spec.ts`.
-- In a cloud container, set `CHROMIUM_PATH=/opt/pw-browsers/chromium`. Only Chromium runs there. GitHub also runs Firefox and WebKit.
+- A cloud container starts with Node 22, and `npm ci` refuses that. Node 24 is there too. Begin each shell call with `export PATH=/opt/node24/bin:$PATH CHROMIUM_PATH=/opt/pw-browsers/chromium`. Only Chromium runs there. GitHub also runs Firefox and WebKit.
 - The documentation of the installed Next.js is in `node_modules/next/dist/docs/`.
 
 `docs/spec.md`, section 4, lists the gates. Run them all before each push. Never switch one off to merge.

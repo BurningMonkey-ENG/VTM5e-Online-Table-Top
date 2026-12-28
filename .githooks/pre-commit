@@ -1,8 +1,25 @@
 #!/bin/sh
-# Looks for secrets in what is about to be committed, not in what lies in the folder.
 root=$(cd "$(dirname "$0")/.." && pwd)
-staged=$(mktemp -d) || exit 1
-trap 'rm -rf "$staged"' EXIT
-git diff --cached --name-only --diff-filter=d -z | git checkout-index -z --stdin --prefix="$staged/" || exit 1
-[ -z "$(ls -A "$staged")" ] && exit 0
-cd "$staged" && "$root/node_modules/.bin/secretlint" --no-gitignore --secretlintrc "$root/.secretlintrc.json" "**/*"
+temp=$(mktemp -d) || exit 1
+trap 'rm -rf "$temp"' EXIT
+
+# Formats what is about to be committed. A file with changes that are not staged stays as it is.
+# `git commit <file>` uses a second index, and formatting there would be undone by the next commit.
+case "$GIT_INDEX_FILE" in *next-index-*) ;; *)
+  git diff --cached --name-only --diff-filter=d -z | GIT_LITERAL_PATHSPECS=1 xargs -0 sh -c '
+    for file; do
+      [ ! -L "$file" ] && git diff --quiet -- "$file" && printf "%s\0" "$file"
+    done
+  ' sh > "$temp/files"
+  if [ -s "$temp/files" ]; then
+    # A mistake in a file does not stop the commit here. That is the work of `npm run check`.
+    xargs -0 "$root/node_modules/.bin/biome" format --write --config-path="$root/biome.json" \
+      --files-ignore-unknown=true --no-errors-on-unmatched < "$temp/files" > /dev/null 2>&1
+    git update-index -z --stdin < "$temp/files" || exit 1
+  fi
+esac
+
+# Looks for secrets in what is about to be committed, not in what lies in the folder.
+git diff --cached --name-only --diff-filter=d -z | git checkout-index -z --stdin --prefix="$temp/staged/" || exit 1
+[ -d "$temp/staged" ] || exit 0
+cd "$temp/staged" && "$root/node_modules/.bin/secretlint" --no-gitignore --secretlintrc "$root/.secretlintrc.json" "**/*"
