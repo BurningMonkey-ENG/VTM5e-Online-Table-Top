@@ -40,7 +40,7 @@ The newest entry comes first.
 - **What the agent did:** gave weapons a damage number that shows in the result of a roll, with twelve cases. Specified modifiers for a scene, one page for the group's equipment and notes with a full history, and snippets that the Storyteller shows to chosen players. Then the owner wanted to share a marked part of a note, also with images, and a way to report images. So the specification now says which images are stored and how, and what happens to a report.
 - **Instructions that mattered:** "we need to take into account that weapon in use in the roll", "keeping info of who did what change", and "some of the homebrew rules affect modifiers for specific scenes of play".
 - **What went wrong:** the total damage of a weapon would have told players a hidden difficulty by a simple subtraction. So they see only the weapon's number then (K5, K6). The rule for damage comes from a free summary, not from the rulebook, and the owner still has to check it (DICE-Q11). The specification had promised never to store pictures, so that promise changed (DATA-60). A second agent found nine points, such as a history that a player could have wiped by saving 50 times. All are fixed. A review of the part about images found seven more: a report would have had nothing to decide on once the Storyteller deleted the text, and photos of 10 MB do not fit through the host. These are fixed too, and that last round of fixes was not reviewed again.
-- **Decisions:** the owner asked for all of it. The agents read "need" as a must for weapons, put the rest under "if time allows", let reports go to the person who runs the site and not to the Storyteller,, and propose the details until the owner merges them.
+- **Decisions:** the owner asked for all of it. The agents read "need" as a must for weapons, put the rest under "if time allows", let reports go to the person who runs the site and not to the Storyteller, and propose the details until the owner merges them.
 
 ## 2026-12-28: Added four more features to the specification
 
@@ -57,6 +57,14 @@ The newest entry comes first.
 - **Instructions that mattered:** "link his notes about characters and places and other occurrences as a knowledge graph", and tutorials "for story teller and player, but not at character creation". They "should appear only once, and can be called back if needed via a button opening a menu for the sub sections".
 - **What went wrong:** the first draft only offered a tutorial and put both features among the things that must be ready. The owner's next messages changed both. A second agent, which had written nothing, reviewed the text and found nine points. One rule would have stopped the Storyteller from writing a note about a character, and another let both features wait for the real session, after which nothing new may be built. All nine are fixed, and the fixes were not reviewed again. There are no mockups for the new screens yet.
 - **Decisions:** the owner asked for both features, chose how tutorials appear and come back, and decided that both are built only if time allows. The agents propose the rest until the owner merges it: story notes come before the tutorials, they can never be shared and stay apart from the map, and the player tutorial waits for the first approved character.
+
+## 2026-12-27: Tabs for the Storyteller on phones
+
+- **Goal:** Give the Storyteller the same short pages on phones as the players.
+- **What the agent did:** Measured every Storyteller page at 360 wide. Two were long: the sheet on the dashboard and the chronicle page. On phones, the sheet now has the five tabs of the character sheet and its story facts fold. The chronicle page has the tabs Waiting, Players, Rules and More. Links that speak of a rule now open the rules. Wider screens look the same.
+- **Instructions that mattered:** "It would be good to answer the same needs for the Storyteller as well."
+- **What went wrong:** On a phone, the trackers on the dashboard first started below the screen, because the name of the sheet stood there twice. A review found that moving a style made the areas under More show in every tab, that the offline message covered the tabs, and that a failed tracker was not told while another tab was open. All three are fixed. Real phones and screen readers are still not checked.
+- **Decisions:** The owner asked for the same on the Storyteller's side. The agent chose which pages get tabs, what stands in each, and that the chronicle page always opens at what waits.
 
 ## 2026-12-27: Fixed the findings of a design review
 

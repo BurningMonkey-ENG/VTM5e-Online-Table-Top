@@ -135,6 +135,7 @@ span > a.row-title, .table tbody th > a { display: inline-flex; align-items: cen
   .dash-tabs > * { flex: 1 1 0; }
   .dash-part:not(.is-picked) { display: none; }
   .pane + .pane:not(.is-shown), .pane:has(~ .is-shown), .pane-close { display: none; } /* One sheet at a time */
+  .pane-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* The list above already names the sheet. */
 }
 @media (width >= 48rem) {
   .only-phone { display: none; }
