@@ -96,6 +96,29 @@ Serves DoD-15, DoD-16, DoD-17.
 - **Feedback:** the download names characters with Storyteller notes, never the text. A contact message that was not sent stays in the field.
 - **When it goes wrong:** a slow download can be left alone and is ready later. A failed one changes nothing. An empty message or missing topic is named below its field.
 
+## 8. Story notes: no mockup yet
+
+Serves DoD-25. Storyteller only. The rules are PERM-170 to PERM-181.
+
+- **Flow:** write a note, link it to another, follow the links. "Story notes" stands after "Map" in the links of a chronicle, only for the Storyteller. The Storyteller notes on a sheet have a link "See links", which opens the note of that character.
+- **Order:** "New note", search and the filter by kind, then two tabs, List and Graph, then the picked note: title, kind, text, links as sentences. From 1280, the picked note stands beside the list or graph.
+- **Interaction:** "Link to a note" asks for the other note, then for a few words, which may stay empty. The sentence shows below while typing, with a button to turn its direction around. Tapping a box in the graph picks the note, and its neighbours stay. "Show all" leads back. Nothing has to be dragged.
+- **Look:** boxes and lines as on the map. The kind stands as a word in the box, not only as a colour or shape. A character that left says "left".
+- **On phones:** the list opens first. The graph fits the width and shows the picked note with its neighbours, below each other. With enlarged text it gives way to the list, as the map does.
+- **Feedback:** the page says "Only you can read these notes". "Saved" stands beside the note.
+- **When it goes wrong:** slow and failed offer Try again. Without own notes, a box says what they are for, and characters are there already. A note without a title is not saved, and the field says why. In an archived chronicle everything can be read and nothing changed.
+
+## 9. Tutorials: no mockup yet
+
+Serves DoD-26. The rules are in [spec/tutorials.md](../spec/tutorials.md).
+
+- **Flow:** the tutorial appears once, on the first page that fits. Go through it or close it. Later, "Tutorial" opens a menu of sections, and each opens from there.
+- **Order:** in the dialog: its place, such as "2 of 6", the heading, the picture, the text, then Back, Next and Close. In the menu: the group for one's role, then the other.
+- **Interaction:** the button stands in the top bar before the username, and in the side menu on phones. The menu is a list of links. Escape or a tap outside closes it.
+- **On phones:** the dialog fills the width, and its buttons stay in view.
+- **Feedback:** the first time, a line says where to find the tutorial again.
+- **When it goes wrong:** a picture that does not load leaves its text. A tutorial that cannot open leaves the page as it is.
+
 ## Open questions
 
 1. How long does an invite link work, and for how many people?

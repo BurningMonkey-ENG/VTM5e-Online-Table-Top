@@ -70,7 +70,7 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 
 ## Navigation
 
-- Top bar, in order: V5 Table, Characters, Chronicles, Dice tray, then Privacy policy, the username and Log out.
+- Top bar, in order: V5 Table, Characters, Chronicles, Dice tray, then Privacy policy, Tutorial, the username and Log out. Tutorial is a button with a menu. The creation pages do not have it.
 - Phones show the name and a Menu button. The menu slides in from the right with the same links. Close, Escape or a tap outside closes it.
 - Visitors see Dice tray and Log in, without a menu.
 - Characters and chronicles are separate pages.

@@ -38,12 +38,12 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
 - **ARCH-34.** If one part of a page fails, the others still work.
 - **ARCH-35.** Offline, a bar says so and everything that needs the server is disabled. Pages already open can be read.
-- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
+- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
 
 ### Two people, one thing
 
 - **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
-- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note and each rule by itself.
+- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes and each rule by itself.
 
 | Id | Conflict | How it ends |
 | --- | --- | --- |
@@ -88,6 +88,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | --- | --- |
 | Name of a chronicle or a map box | 80 |
 | Storyteller notes on one sheet | 20,000 |
+| Text of a story note | 20,000 |
+| Words on a link between story notes | 120 |
 | Contact message | 5,000 |
 
 ## 5. Accessibility
@@ -99,7 +101,7 @@ Serves DoD-18 and DoD-19. Colours, sizes and parts are in `docs/design/look.md` 
 - **ARCH-72.** Every control has a name, a role and a state for screen readers. Dots say their number, such as "Stealth, 3 of 5". Dice say kind and face.
 - **ARCH-73.** Errors are spoken at once and tied to their field. Results, "Saved" and new rolls are spoken when the reader is done. A new roll never moves the focus.
 - **ARCH-74.** After a page change, the title changes and the focus is at the main heading. Each page has one main heading and a link to skip to the content.
-- **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map has its list as an equal way.
+- **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map and the graph of story notes have their lists as an equal way.
 - **ARCH-76.** With reduced motion, nothing moves. Meaning never depends on colour, sound or motion alone.
 - **ARCH-77.** Login fields allow password managers and pasting. No puzzle or picture test is used.
 - **ARCH-78.** A button that is off can still be reached by keyboard and says why. The page language is set to English, and typed texts are not marked as English.
@@ -121,6 +123,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 | ARCH-87 | Program code for the first view of any page, compressed | At most 250 KB |
 | ARCH-88 | Roll log with 1,000 rolls | Opens as fast as ARCH-81. It loads 50 at a time |
 | ARCH-89 | One chronicle with 8 people for 4 hours | No error, no limit of a plan reached |
+| ARCH-93 | Story notes with 500 notes and 2,000 links | The list opens as fast as ARCH-81, on a phone too. The graph shows within 3 seconds on a computer |
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.

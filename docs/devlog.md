@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: Added linked story notes and tutorials to the specification
+
+- **Goal:** two new wishes of the owner, written down exactly enough to build and test them later.
+- **What the agent did:** changed the framing first, then the specification and the design texts. Story notes are the Storyteller's private notes about characters, places and events, linked as a graph. The notes on a character's sheet are part of it, so there is no second text to keep. The two tutorials have their own file, `docs/spec/tutorials.md`.
+- **Instructions that mattered:** "link his notes about characters and places and other occurrences as a knowledge graph", and tutorials "for story teller and player, but not at character creation". They "should appear only once, and can be called back if needed via a button opening a menu for the sub sections".
+- **What went wrong:** the first draft only offered a tutorial and put both features among the things that must be ready. The owner's next messages changed both. No other agent has reviewed the text yet, and there are no mockups for the new screens.
+- **Decisions:** the owner asked for both features, chose how tutorials appear and come back, and decided that both are built only if time allows. The agents propose the rest until the owner merges it: story notes come before the tutorials, they can never be shared and stay apart from the map, and the player tutorial waits for the first approved character.
+
 ## 2026-12-27: Fixed the findings of a design review
 
 - **Goal:** find weak spots in the approved mockups before anything is built from them.

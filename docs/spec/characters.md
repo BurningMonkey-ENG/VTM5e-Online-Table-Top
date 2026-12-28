@@ -244,7 +244,7 @@ Serves DoD-13. Dots, dice and prices are in C-48, C-49 and C-50.
 
 Serves DoD-11.
 
-**CHAR-61.** A note belongs to one character and is written by its player. It has a title, a text, the date it was written, and who can read it. A note with readers also has the date it was shared. The Storyteller's own notes on a sheet are something else.
+**CHAR-61.** A note belongs to one character and is written by its player. It has a title, a text, the date it was written, and who can read it. A note with readers also has the date it was shared. The Storyteller's own notes on a sheet and their story notes are something else (PERM-120, PERM-170).
 
 **CHAR-62. Who can read it**
 

@@ -16,8 +16,9 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 | The tray, rolling, the log, difficulty, rule switches | `docs/spec/dice.md` and `docs/design/dice.md` |
 | Limits, prices, trackers, lists of traits | `docs/character-rules.md` |
 | Sheets, creation, approval, XP, homebrew entries, notes | `docs/spec/characters.md` and `docs/design/character.md` |
-| Login, chronicles, dashboard, map | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
+| Login, chronicles, dashboard, map, story notes | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
 | Any read or change on the server | `docs/spec/permissions.md`, sections 4 and 5 |
+| Tutorials | `docs/spec/tutorials.md` |
 | Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, sections 2 and 7, CHAR-5 to CHAR-11 and CHAR-69 in `docs/spec/characters.md`, and `docs/spec/data.md`, section 2 |
 | Stored data, download, logs, mails, legal pages | `docs/spec/data.md` |
 | Folders, database, live updates, errors, hosting | `docs/spec/architecture.md` |

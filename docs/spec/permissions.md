@@ -116,7 +116,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Answer | When |
 | --- | --- |
 | Log in first | A visitor asks for something that needs an account |
-| Not found | An outsider asks for anything in a chronicle. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
+| Not found | An outsider asks for anything in a chronicle. Or a player asks for or tries to change a story note or a link between them. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
@@ -143,6 +143,8 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-A14 | Ask for the deletion link | No | Own | Own | Own | |
 | PERM-A15 | Delete the account | No | Own | Own | Own | PERM-40, PERM-41 |
 | PERM-A16 | Close the notice about a changed policy | No | Own | Own | Own | |
+| PERM-A17 | Open the tutorials and their menu | No | Yes | Yes | Yes | |
+| PERM-A18 | Mark a tutorial as shown | No | Own | Own | Own | |
 
 ### Chronicles
 
@@ -239,6 +241,9 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-S3 | Read the list "Waiting for you" | No | No | No | Yes | |
 | PERM-S4 | Press "Got it" on a notice that someone left | No | No | No | Yes | |
 | PERM-S5 | Read and close a notice that one's character became a draft | No | Own | Own | Own | |
+| PERM-S6 | Read, search and list story notes and their links, see the graph | No | No | No | Yes | |
+| PERM-S7 | Write, change or delete a story note | No | No | No | Yes | Not the one of a character. PERM-171 |
+| PERM-S8 | Add, change or remove a link between story notes | No | No | No | Yes | Also to a copy |
 
 ### Homebrew list
 
@@ -269,6 +274,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | --- | --- | --- |
 | PERM-101 | An email address | Anyone but its owner. The owner of the account sees it on the account page and in the download |
 | PERM-102 | The text of Storyteller notes | Anyone but the Storyteller who wrote them. Their existence shows only in the download, see [data.md](data.md) |
+| PERM-113 | A story note, a link between story notes, the words on it, or that any of these exist. The one exception is DATA-52 | Anyone but the Storyteller who wrote them |
 | PERM-103 | A private note, or that it exists | Anyone but the writer |
 | PERM-104 | A note for the Storyteller, or that it exists | Other players |
 | PERM-105 | A sheet, its trackers, XP or status | Other players |
@@ -281,7 +287,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
 - **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Heal and Remorse rolls (DICE-79). The join page says that rolls are seen.
 
-## 6. Storyteller notes, dashboard and map
+## 6. Storyteller notes, dashboard, map and story notes
 
 - **PERM-120.** Each approved sheet has one text for Storyteller notes. The Storyteller saves it with a button. It moves to the copy when the character leaves.
 - **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
@@ -295,6 +301,21 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-134.** A link is visible to players only if the link and both its boxes are shown. Hiding a box does not change the setting of its links: showing it again brings back only links that were shown themselves.
 - **PERM-135.** Deleting an NPC or faction deletes its links. When a character leaves the chronicle, its box and links go too.
 - **PERM-136.** Links to hidden boxes are never announced to players, for example as "2 links hidden".
+
+**Story notes.** Serves DoD-25. These are the Storyteller's private notes about characters, places, events and anything else, linked as a knowledge graph. They are not the map: the map shows players who belongs together, and story notes are never shown to players.
+
+- **PERM-170.** A story note has a title, one kind (character, place, event or other) and a text, which may be empty. Two notes may have the same title. Only the Storyteller of the chronicle can read it. It cannot be shared with anyone.
+- **PERM-171.** Every approved character and every copy is a story note by itself, of the kind character. Its title is the character's name, and its text is the Storyteller notes of that sheet (PERM-120). It is the same text in both places, never a second one. The title changes only on the sheet. The note cannot be deleted by itself. The text of a copy cannot be changed, but its links can. A waiting character is not a story note.
+- **PERM-172.** A link goes from one story note to another, and never to itself. It can carry a few words of the Storyteller's own, such as "was killed at". Both notes show it, read in its direction: "Tomas Reyl, was killed at, Old Harbour". Without words, the direction does not matter.
+- **PERM-173.** The same words from one note to the same other note exist once, and so does a link without words between two notes. Capitals and spaces around the words make no difference. Links with other words can stand beside them.
+- **PERM-174.** An open story note lists all its links, and each leads to the other note. "Link to a note" searches the titles. If nothing fits, it can make the new note and the link together. Both are saved, or neither.
+- **PERM-175.** The graph shows notes as boxes and links as lines with their words. The app places the boxes. It opens with all notes. Picking a note shows only that note and those linked to it directly, with a way back to all. Notes can be filtered by kind. Notes without any link are shown too.
+- **PERM-176.** The list is an equal way to all of this. It shows the notes with kind, title and number of links, and searches titles and texts. Links read as sentences. Everything the graph can do works there by keyboard and screen reader. Phones open the list first.
+- **PERM-177.** Deleting a story note asks first, says how many links go with it, and deletes those links. The notes at their other ends stay.
+- **PERM-178.** When a character leaves, the note of its copy takes over the text and all links, and says that the character left and when. If the same character comes back, it is a new note without links, because the app never joins the two (PERM-74). Deleting a copy, or a character without a player, deletes its note and links. The question says how many links go.
+- **PERM-179.** A chronicle holds at most 500 story notes, not counting those of characters and copies, and 2,000 links. One more is refused with the reason.
+- **PERM-180.** If a note was deleted while someone linked to it, no link is made and the page says why. What was typed stays. Two changes to the same note end as in ARCH-43.
+- **PERM-181.** Story notes, the map and the roll log do not change each other. An NPC on the map does not become a story note by itself. [Open: PERM-Q13]
 
 ## 7. What happens to everything
 
@@ -311,7 +332,8 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | **PERM-146** Private note | Goes along with the draft | Deleted | Read-only | Goes along with the draft |
 | **PERM-147** Shared note | A copy of the text stays for the same readers, and no longer changes. The writer keeps the note, now private [Open: CH14] | Stays for the same readers, name removed | Read-only | The writer keeps the note, now private. Copies are deleted |
 | **PERM-148** Rolls in the log | Stay, with character name and username | Stay with the character name, username removed | Read-only | Deleted |
-| **PERM-149** Storyteller notes | Move to the copy | Stay | Read-only | Deleted |
+| **PERM-149** Storyteller notes, and the links of a character's story note | Move to the copy | Stay | Read-only | Deleted |
+| **PERM-156** Other story notes and their links | Stay | Stay | Read-only | Deleted |
 | **PERM-150** Character's box and links on the map | Go | Stay | Read-only | Deleted |
 | **PERM-151** Homebrew list, NPCs, factions, rules | Stay | Stay | Read-only | Deleted |
 | **PERM-152** Homebrew entry on a sheet | Stays on the draft with its text and dice | Stays | Read-only | Stays on the draft with its text and dice |
@@ -337,3 +359,4 @@ Questions with ids that start with "CH" are in [characters.md](characters.md).
 | PERM-Q6 | Who sees usernames? | Only people in the same chronicle, and whoever holds a working invite sees the Storyteller's | PERM-111 |
 | PERM-Q11 | May the app get three small buttons the design lacks: delete a draft, delete a copy or a character without a player, delete a link on the map? | Yes. Without them these things can never be removed | PERM-H5, PERM-H21, PERM-M5 |
 | PERM-Q12 | Are the login details right: username form, 10 tries then 15 minutes, 12 hours and 30 days, no change of username or email, no "Keep me logged in" at sign-up? | As written | PERM-11, PERM-23 to PERM-25, PERM-33 |
+| PERM-Q13 | Should an NPC or faction from the map also be a story note by itself, as characters are? | No. The map is the first promised part to be cut, and what is on it can be shown to players. Keeping the two apart means that a private note never hangs on something players see | PERM-181 |
