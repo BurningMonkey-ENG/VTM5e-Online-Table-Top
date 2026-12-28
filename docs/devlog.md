@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: Weapons in rolls, scenes, a coterie page and snippets
+
+- **Goal:** more wishes of the owner, after a look at what other platforms offer.
+- **What the agent did:** gave weapons a damage number that shows in the result of a roll, with twelve cases. Specified modifiers for a scene, one page for the group's equipment and notes with a full history, and snippets that the Storyteller shows to chosen players.
+- **Instructions that mattered:** "we need to take into account that weapon in use in the roll", "keeping info of who did what change", and "some of the homebrew rules affect modifiers for specific scenes of play".
+- **What went wrong:** the total damage of a weapon would have told players a hidden difficulty by a simple subtraction. So they see only the weapon's number then (K5, K6). The rule for damage comes from a free summary, not from the rulebook, and the owner still has to check it (DICE-Q11).
+- **Decisions:** the owner asked for all four. The agents read "need" as a must for weapons, put the other three under "if time allows", and propose the details until the owner merges them.
+
 ## 2026-12-28: Added four more features to the specification
 
 - **Goal:** the owner asked which other features would help, and agreed to four proposals.

@@ -21,7 +21,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 | Dots | 9 attributes, 27 skills with specialties, Disciplines with powers and rituals, merits, backgrounds, flaws with their dice, Blood Potency | Yes, within the limits | Only by spending XP, and CHAR-46 | Yes, without XP |
 | Story | Concept, sire, ambition, desire | Yes | Yes | Yes |
 | Convictions and touchstones | Pairs. Either half can be empty, not both | Yes | Yes | Yes |
-| Weapons | Name, damage, note | Yes | Yes | Yes |
+| Weapons | Name, damage number, kind of damage, note | Yes | Yes | Yes |
 | Equipment | Name, how many, note | Yes | Yes | Yes |
 | Appearance and history | Two texts | Yes | Yes | Yes |
 | Trackers | Health, Willpower, Hunger, Humanity, stains | Yes | Yes | Yes |
@@ -31,7 +31,7 @@ What a character is, who can change it and when. The numbers are in [character-r
 
 **CHAR-3.** Nobody but the player and the Storyteller can read a sheet. A draft is read only by its player.
 
-**CHAR-4.** Weapon damage is a text. It changes no roll. Equipment and stories change no roll either.
+**CHAR-4.** The damage number of a weapon is empty or a whole number from 0 to 10. Its kind is "superficial", "aggravated" or not said. A roll with the weapon shows it and never changes its dice (DICE-120 to DICE-124). Equipment and stories change no roll.
 
 ## 2. States
 
@@ -246,7 +246,7 @@ Serves DoD-13. Dots, dice and prices are in C-48, C-49 and C-50.
 
 Serves DoD-11.
 
-**CHAR-61.** A note belongs to one character and is written by its player. It has a title, a text, the date it was written, and who can read it. A note with readers also has the date it was shared. The Storyteller's own notes on a sheet and their story notes are something else (PERM-120, PERM-170).
+**CHAR-61.** A note belongs to one character and is written by its player. It has a title, a text, the date it was written, and who can read it. A note with readers also has the date it was shared. The Storyteller's own notes on a sheet, their story notes and the notes of the coterie are something else (PERM-120, PERM-170, PERM-190).
 
 **CHAR-62. Who can read it**
 
@@ -341,7 +341,7 @@ If both set the same value, there is no conflict.
 
 | Text | At most |
 | --- | --- |
-| Names, titles, concept, sire, specialty, power, ritual, damage, detail, "When it applies" | 120 |
+| Names, titles, concept, sire, specialty, power, ritual, detail, "When it applies" | 120 |
 | Ambition, desire, conviction, touchstone, note of a weapon or item, text of a homebrew line | 600 |
 | Appearance, history | 5,000 |
 | Text of a note | 10,000 |

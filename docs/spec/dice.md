@@ -32,7 +32,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | Start a roll | The four scoring rules, each on or off; the faces of the hunger dice; the faces of the normal dice | A roll |
 | Roll bonus dice | A roll; how many normal and how many hunger bonus dice; their faces | The roll with the new dice, or a refusal |
 | Reroll with Willpower | A roll; which dice; their new faces | The roll with the new faces, or a refusal |
-| Score for the Storyteller | A roll; difficulty: none, a number with visible or hidden, or "at the table" | The full result (DICE-9) |
+| Score for the Storyteller | A roll; difficulty: none, a number with visible or hidden, or "at the table"; the number of a weapon, if any | The full result (DICE-9), with the damage if section 14 of `../dice-rules.md` gives one |
 | Score for a player | The same | Only what a player may receive (section 8) |
 | Rouse check | Hunger, whether a second die is allowed, one or two faces | The new Hunger, or that a second face is needed |
 | Remorse roll | Number of empty Humanity boxes without a stain, Humanity, faces | The number of dice needed, the new Humanity |
@@ -87,7 +87,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 - **DICE-26.** The panel lists as tickable: the specialties of the picked skill, and every merit, background and flaw with dice other than 0. An entry that is rolled for its dots is not tickable. Entries without dice are named as adding no dice. Several specialties of one skill can be ticked, but add 1 die together (P6).
 - **DICE-27.** The dice of a homebrew entry are those of the line for the dots on the sheet. How lines work is in the character part of the specification.
 - **DICE-28.** Before the roll, the panel shows each part with its name and dice, the pool, how many of its dice are hunger dice, "Health is full: −2 dice" or the same for Willpower if it counts, and the difficulty: the number and "Set by the Storyteller", "Difficulty hidden", "No difficulty", or "Decided in play, at the table".
-- **DICE-29.** The browser sends only which traits and entries are picked, and the modifier. The server reads dots, dice, damage, Blood Potency, Hunger, rules and difficulty as they are at that moment and builds the pool from them. If they differ from what the panel showed, the server's values count and the result shows them.
+- **DICE-29.** The browser sends only which traits, entries and weapon are picked, and the modifier. The server reads dots, dice, the weapon's name and number, damage, Blood Potency, Hunger, rules and difficulty as they are at that moment and builds the pool from them. If they differ from what the panel showed, the server's values count and the result shows them.
 - **DICE-30.** The server refuses a pick that is not on the sheet, and rolls nothing.
 - **DICE-31.** A character has at most one open roll: the latest table roll. The next table roll of that character closes it. Closed rolls take no more bonus dice or rerolls. Practice rolls close nothing.
 - **DICE-32.** The open roll also closes when the character stops being approved in that chronicle.
@@ -98,9 +98,27 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 - **DICE-97.** The player and the Storyteller can both continue the open roll of a character. DICE-66 decides when they do it at the same moment.
 - **DICE-98.** What a full tracker takes off stands in the log as a part of the pool, with the same words as on the panel: "Health is full: −2 dice", or the same for Willpower. Everyone who reads the log sees that part, as they see the hunger dice.
 
+### Weapons (DoD-3)
+
+- **DICE-120.** The panel has a choice "Weapon" with the weapons of the sheet and "No weapon", which is where it starts. One roll has at most one weapon. Without weapons on the sheet the choice is left out.
+- **DICE-121.** A weapon adds no dice. Section 14 of `../dice-rules.md` says when its damage shows. Dice that a table gives for a weapon go into the modifier.
+- **DICE-122.** The roll keeps the weapon's name, number and kind of damage as they were. A later change on the sheet does not change it (DICE-71). The weapon cannot be changed after the roll.
+- **DICE-123.** The entry in the log shows the weapon to everyone, because it stands among what made the roll. The damage total shows only to those who may read by how much the roll passed (DICE-44).
+- **DICE-124.** No tracker changes. The app does not know who was hit.
+
+### Modifiers for a scene, if time allows (DoD-30)
+
+- **DICE-125.** A modifier for a scene has a name, dice and the rolls it counts in (section 15 of `../dice-rules.md`). The Storyteller gives one to one or more approved characters. A player can add one to their own. A character has at most 10.
+- **DICE-126.** A merit, background, flaw or homebrew entry with dice has "Use for this scene" in the roll panel. Then it starts ticked in every roll until the scene ends, with the dice of the sheet. Unless it is picked as a trait to roll, it counts once.
+- **DICE-127.** These two are the only things that start ticked, as an exception to DICE-25. The panel shows each as a part with its name and "for this scene". The player can untick it for one roll.
+- **DICE-128.** The sheet shows what counts for the scene beside the bar for rolling, for the player and the Storyteller, so that nothing is forgotten there.
+- **DICE-129.** "End the scene" on the dashboard removes all of them from every character of the chronicle, after a question. The player can remove what they added. Only the Storyteller removes what the Storyteller gave. They also go when the character stops being approved. The end of a session does not end the scene.
+- **DICE-130.** In a roll, the name and dice stand in the log for everyone, as every part of a pool. The form says so. A modifier that is not in a roll is seen only by the character's player and the Storyteller.
+- **DICE-131.** The server adds what counts at the moment of the roll. The browser sends only which ones were unticked or ticked.
+
 ### Saved rolls, if time allows (DoD-27)
 
-- **DICE-100.** "Save this roll" in the roll panel, before or after rolling, keeps the picks under a name: traits, ticked specialties and entries, and the modifier. It keeps no dice, dots, Hunger, rules or difficulty.
+- **DICE-100.** "Save this roll" in the roll panel, before or after rolling, keeps the picks under a name: traits, ticked specialties and entries, the weapon, and the modifier. It keeps no dice, dots, Hunger, rules or difficulty.
 - **DICE-101.** Saved rolls belong to one character and stand on its sheet beside the bar for rolling, in the order they were saved. Picking one replaces the picks and opens the panel. It never rolls by itself, and DICE-29 decides the values.
 - **DICE-102.** The panel then shows everything as if picked by hand. It can be changed, and that does not change the saved roll.
 - **DICE-103.** If something in a saved roll is no longer on the sheet, the panel opens with the rest and names what is missing. If nothing that can be rolled is left, Roll is off and the panel says why.
@@ -133,6 +151,8 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 | That there is a difficulty | Yes | Yes | No difficulty exists |
 | The number | Yes | Never | No |
 | Passed or failed, by how much | Yes | Never | No |
+| The weapon: name, number, kind of damage | Yes | Yes | Yes |
+| The damage total | Yes | Never | No |
 | Bestial, "Skulls subtract" on | Yes | Yes | Yes |
 | Bestial, "Skulls subtract" off | Yes | Never | "Bestial if it fails" |
 
@@ -195,6 +215,7 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | Who | Chronicle, character with its name at the time, the user who rolled, and whether that was the Storyteller |
 | When | Time of the roll, time of the last change |
 | Pool | Each part in order: kind, name and dice at the time of the roll. The modifier. The final pool. Hunger at the time of the roll |
+| Weapon | None, or its name, number and kind of damage at the time of the roll |
 | Rules | Each of the five homebrew rules, on or off |
 | Dice | For each die: position, kind, start or bonus, which die offered it, every face it has shown in order, whether its bonus die waits |
 | Steps | Each step in order with its time and key: bonus dice, or a reroll with the dice picked |
@@ -255,3 +276,4 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all five | DICE-88 |
 | DICE-Q9 | Can a roll that was made without a difficulty in the app get one after the chronicle switches back? | No | DICE-58 |
 | DICE-Q10 | How does a player get back to the open roll after closing the panel? | "Continue this roll" on its entry in the log | DICE-33 |
+| DICE-Q11 | Is a weapon's number added to how far the roll is above the difficulty, also when that is 0? And does it never change the dice? | Yes to both. A free summary of the rules says so for the first part and gives numbers such as +1 for a knife and +2 for a pistol. The owner checks it with the rulebook | Dice rules 14, DICE-121 |

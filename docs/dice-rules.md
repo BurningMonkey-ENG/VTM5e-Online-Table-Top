@@ -7,6 +7,7 @@ Every rule of the dice, with numbered cases. Each case needs a test with the sam
 - Cases A1 to A19 cover what a player and the Storyteller read.
 - Cases F1 to F11 cover a tracker that is full of damage.
 - Cases R5 to R9 cover the second die of a Rouse check.
+- Cases K1 to K12 cover weapons, and G1 to G8 modifiers for a scene. The G cases count only if that feature is built.
 
 A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The text beside it is the recommended answer and counts for now. All of them are listed at the end of `spec/dice.md`.
 
@@ -426,3 +427,43 @@ One roll under every set: N10 N10 H10 N1 H1, difficulty 6, nothing rerolled, no 
 | H46 | Skulls, Bonus, Willpower, Clean | 5 | Bestial, messy crit, failed by 1 | 0 | No |
 
 H46 is default V5: the test runs V1 to V7 with the rules switched off one by one, and gets the same results as with "default V5" chosen.
+
+## 14. Weapons
+
+A weapon never changes the dice. Its damage number is added to how far a passed roll is above the difficulty: **damage = net score − difficulty + number of the weapon.** Without a passed roll there is no damage number. The app only shows it. It never marks damage on a sheet, never halves it and knows no armour. Superficial or aggravated is a word on the weapon, and the table applies it.
+
+All homebrew rules are on. "Names the weapon" means that the entry shows "Pistol +2" and no total.
+
+| Case | Dice | Difficulty | Weapon | Player sees | Storyteller sees | What it checks |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1 | N6 N7 N8 N9 | 2, visible | +2 | Damage 4 | The same | 2 above and 2 for the weapon |
+| K2 | N6 N7 | 2, visible | +1 | Damage 1 | The same | Exactly the difficulty also passes |
+| K3 | N6 N7 | 3, visible | +3 | Names the weapon | The same | A failed roll does no damage |
+| K4 | N10 N10 | 5, visible | +2 | Minor success, names the weapon | The same | The Storyteller decides what a minor success is worth |
+| K5 | N6 N7 N8 N9 | 2, hidden | +2 | Names the weapon | Damage 4 | The total would give the difficulty away |
+| K6 | N6 | 2, hidden | +2 | Names the weapon | Names the weapon | The player reads the same words as in K5 |
+| K7 | N6 N7 N8 | At the table | +2 | Names the weapon, "Add it to how far you beat the difficulty" | The same | The app does not know the difficulty |
+| K8 | N6 N7 N8 | None, then 1, visible | +2 | First names the weapon, then Damage 4 | The same | A difficulty that comes later adds the total |
+| K9 | N10 N6, then bonus N7 | 2, visible | +1 | First Damage 1, then Damage 2 | The same | The total follows bonus dice and rerolls |
+| K10 | N6 N7 N8 | 1, visible | Without a number | Names the weapon without a number | The same | No number is never read as 0 |
+| K11 | N6 N7 N8 | 1, visible | +0 | Damage 2 | The same | 0 is a number |
+| K12 | N10 N10 | 1, visible | +2 | Damage 5 | The same | The 2 for a pair counts in the net score, so also here |
+
+[Open: DICE-Q11]
+
+## 15. Modifiers for a scene, if time allows
+
+A modifier for a scene has dice from −10 to +10, not 0, and says which rolls it counts in: every roll, physical, social or mental ones, or only when ticked. Physical, social and mental follow the attribute, as in section 3. It is a part of the pool like any other, and the pool stays at least 1. Rouse checks and Remorse rolls ignore it.
+
+The character has Dexterity 3, Stealth 2, Manipulation 2 and Haven 3.
+
+| Case | For the scene | Picked | Dice | What it checks |
+| --- | --- | --- | --- | --- |
+| G1 | −1, every roll | Dexterity and Stealth | 4 | It counts by itself |
+| G2 | +2, physical | Dexterity and Stealth | 7 | Dexterity makes it physical |
+| G3 | +2, physical | Manipulation and Stealth | 4 | Not a physical roll |
+| G4 | +2, physical | Haven alone | 3 | Without an attribute, only "every roll" counts |
+| G5 | +2, only when ticked; not ticked | Dexterity and Stealth | 5 | It never counts by itself |
+| G6 | −1, every roll; unticked for this roll | Dexterity and Stealth | 5 | One roll can leave it out |
+| G7 | −10, every roll | Dexterity and Stealth | 1 | Smallest pool |
+| G8 | +1 and −2, both every roll | Dexterity and Stealth | 4 | Several add up |

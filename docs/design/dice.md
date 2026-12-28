@@ -41,7 +41,7 @@ Serves DoD-3, DoD-4, DoD-18, DoD-19. For approved sheets.
 **User flow**
 
 1. The player picks traits on the sheet and presses "Check and roll". The roll panel opens beside the sheet, or in its place on phones.
-2. They tick the specialty and every merit, background and flaw that applies, as many as fit. Their dice add up. Nothing starts ticked. "Change the pool" goes back to the sheet.
+2. They tick the specialty and every merit, background and flaw that applies, as many as fit. Their dice add up. Nothing starts ticked, except what counts for a scene (section 5). If a weapon is used, they pick it. The panel says "Adds 2 damage if the roll passes", and the result shows "Damage 4: 2 above the difficulty + 2 for the pistol". "Change the pool" goes back to the sheet.
 3. They check the pool and roll.
 4. They roll waiting bonus dice one at a time or all at once. New crits offer more.
 5. "Reroll with Willpower" lets them pick 1 to 3 normal dice. They see the cost, then confirm or cancel.
@@ -112,11 +112,12 @@ Serves DoD-1, DoD-3.
 - **Feedback:** players see "Off at this table" beside a rule that is off, with what counts in its place.
 - **When it goes wrong:** not saved keeps the ticks, says which rules still count and offers Try again. Offline, the rules can be read but not changed.
 
-## 5. Saved rolls and sessions: no mockup yet
+## 5. Saved rolls, sessions and scenes: no mockup yet
 
-Only if time allows. The rules are DICE-100 to DICE-117.
+Only if time allows. The rules are DICE-100 to DICE-117 and DICE-125 to DICE-131.
 
 - **Saved rolls:** "Save this roll" stands in the roll panel and asks only for a name. On the sheet, "Saved rolls" stands in the bar at the bottom and opens a list of names, each with its traits in small text. A tap picks them and opens the panel. "Edit" in the list renames and deletes. An empty list says how to save one.
 - **Sessions:** each session is a heading in the log with its name and date. "Start session" stands above the log for the Storyteller, and turns into "End session". Starting asks for a name, which may stay empty.
 - **Recap:** below the heading of its session, folded after three lines. The Storyteller sees "Only you can read this" or "Players can read this". Players see nothing where a recap is not shared.
+- **For this scene:** in the panel, these parts stand first among what applies, ticked, with "for this scene". On the sheet, one line above the bar at the bottom names them, such as "This scene: Heavy rain −1". On the dashboard, "Add for this scene" asks for characters, name, dice and rolls. "End the scene" stands beside it and asks first.
 - **When it goes wrong:** not saved keeps the text and says so. Slow and failed offer Try again. Starting a session while one runs in another window shows the one that runs.

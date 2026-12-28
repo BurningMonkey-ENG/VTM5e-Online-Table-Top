@@ -22,7 +22,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ## 2. Live updates
 
 - **ARCH-20.** A new or changed roll shows on every open roll log and dashboard of the chronicle within 5 seconds, without reloading (DoD-3).
-- **ARCH-21.** The same holds for trackers on the dashboard and on an open sheet, the chronicle's dice rules, a difficulty set for one's next roll, and purchase notices. Other pages may show changes on the next load.
+- **ARCH-21.** The same holds for trackers on the dashboard and on an open sheet, the chronicle's dice rules, a difficulty set for one's next roll, what counts for a scene, and purchase notices. Other pages may show changes on the next load.
 - **ARCH-22.** The live way is only a messenger. After a break the page asks for everything since the last update, so nothing is missed or shown twice. Order comes from the server.
 - **ARCH-23.** If no update came through for 15 seconds, the page says "Not live" with the time of the last one. It keeps trying, and "Update now" tries at once. Rolling still works.
 - **ARCH-24.** Losing the right to see a chronicle stops its updates at once, at the latest with the next one.
@@ -43,12 +43,12 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ### Two people, one thing
 
 - **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
-- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session, each recap apart from its session and each rule by itself.
+- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session, each recap apart from its session, each snippet, each item and note of the coterie, each modifier for a scene and each rule by itself.
 
 | Id | Conflict | How it ends |
 | --- | --- | --- |
 | ARCH-42 | Tracker or dot | The first change counts. The other person sees the new value and who set it |
-| ARCH-43 | Free text, draft field, note, recap | Both versions stand side by side. The person chooses. A note can also keep both |
+| ARCH-43 | Free text, draft field, note, recap, snippet | Both versions stand side by side. The person chooses. A note can also keep both |
 | ARCH-44 | Rule of the chronicle, homebrew entry, link between story notes, saved roll, name of a session | The first change counts. The other sees the newest, and what they typed stays |
 | ARCH-45 | Approve and take back | The first one counts. The other is refused |
 | ARCH-46 | Two purchases at once | Both are checked one after the other. XP never goes below 0 |
@@ -92,6 +92,10 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Words on a link between story notes | 120 |
 | Name of a saved roll or a session | 80 |
 | Recap of a session | 10,000 |
+| Text of a snippet | 5,000 |
+| Name of a modifier for a scene, who carries an item | 120 |
+| Text of a coterie note | 10,000 |
+| Note of a coterie item | 600 |
 | Contact message | 5,000 |
 
 ## 5. Accessibility

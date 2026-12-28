@@ -51,21 +51,15 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 **Also later:** roll log filters and a button to report content come later. The contact form covers reports until then.
 
-**Ideas from other platforms, for later.** Not specified, and each needs the owner's yes first:
-
-- a coterie sheet with a shared domain, merits and equipment, after Demiplane's coterie sheets and D&D Beyond's shared party inventory
-- temporary modifiers that stay on the sheet for a scene, after the V5 system for Foundry
-- showing players a single story note, such as a person or place they met, after wishes in D&D Beyond's forum
-
-**If time allows, in this order:** story notes linked as a graph (DoD-25), tutorials for players and Storytellers (DoD-26), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
+**If time allows, in this order:** story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
 ## 5. Definition of done
 
 A tester who did not write the code checks each item. Everything in it must be seen.
 
-- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all cases: the 72 from P1 to E8, and those for switched rules, difficulty at the table, trackers full of damage and the second die of a Rouse check. Each has a test with the same id, and all pass when the tester runs them.
+- **DoD-1. Dice rules.** `docs/dice-rules.md` holds all cases: the 72 from P1 to E8, and those for switched rules, difficulty at the table, trackers full of damage, the second die of a Rouse check and weapons. Each has a test with the same id, and all pass when the tester runs them.
 - **DoD-2. Tray.** A visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
-- **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. The Storyteller switches the chronicle to default V5, and the next roll in the log says so. Players can read the homebrew rules. The Storyteller switches a single one off, and the next roll follows that.
+- **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. A roll with a weapon shows its damage once it is known that the roll passed. The Storyteller switches the chronicle to default V5, and the next roll in the log says so. Players can read the homebrew rules. The Storyteller switches a single one off, and the next roll follows that.
 - **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed. The one exception is a net score below 0, which fails under every difficulty. In a chronicle that decides difficulties at the table, the app shows no difficulty at all, and rolls show the net score.
 - **DoD-5. Accounts.** A new user signs up, verifies the email, logs in by username and by email, and resets the password. Sign-up asks to confirm an age of 16 or older. Without "Keep me logged in", closing the browser ends the login.
 - **DoD-6. Creation.** A new player completes every step without help. Dots stop at the limits in `docs/character-rules.md`, and the server refuses a request beyond them. XP from earlier play can be entered, and the Storyteller sees the amount before approving.
@@ -88,12 +82,15 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-23. Gates.** A test pull request with a type, lint or test error cannot merge. A commit with a fake secret is blocked.
 - **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
 
-The next four count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
+The next seven count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
 
 - **DoD-25. Story notes.** The Storyteller writes a note about a place and one about an event, and links both to an approved character, one link with words of their own. The graph shows the three, and from each one the Storyteller reaches the others. The list shows the same links as sentences. A player's browser receives nothing of it, also not that it exists. The one exception is the sentence in the data download that names a character with Storyteller notes (DoD-15).
 - **DoD-26. Tutorials.** A person new to the app goes through the player tutorial, and another through the Storyteller tutorial, each in under 5 minutes, and then does what a step describes without help. Each tutorial appears by itself once, and never while creating a character. Afterwards a button opens a menu of its sections, and each one opens from there.
 - **DoD-27. Saved rolls.** A player saves the picks of a roll under a name. After a reload, one tap on the name picks the same traits again, with the dots of today. Nothing is rolled until the player presses Roll.
 - **DoD-28. Sessions.** The Storyteller starts a session and ends it. The log shows its rolls together under its name and date. The Storyteller writes a recap. Players read it only after it was shared.
+- **DoD-29. Snippets.** The Storyteller takes a part of a story note and shows it to one of two players. That player reads exactly this part, and nothing of the rest of the note. The other player's browser receives nothing. After the Storyteller takes it back, nobody but the Storyteller can read it.
+- **DoD-30. Modifiers for a scene.** The Storyteller gives two characters −1 die for a scene, and a player switches on a homebrew entry for the scene. Their next rolls contain these parts by name, until the Storyteller ends the scene.
+- **DoD-31. Coterie page.** Two players and the Storyteller change the same list of equipment and the same note. The history says who changed what and when, with the old and the new text, and an older version of the note can be brought back.
 
 ## 6. Out of scope
 

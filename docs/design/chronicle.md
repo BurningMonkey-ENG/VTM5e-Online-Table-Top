@@ -119,6 +119,25 @@ Serves DoD-26. The rules are in [spec/tutorials.md](../spec/tutorials.md).
 - **Feedback:** the first time, a line says where to find the tutorial again.
 - **When it goes wrong:** a picture that does not load leaves its text. A tutorial that cannot open leaves the page as it is.
 
+## 10. Snippets: no mockup yet
+
+Serves DoD-29. The rules are PERM-182 to PERM-189.
+
+- **Flow:** mark a part of a story note and press "Show players", or write a new snippet. Pick the readers, check the preview, then show it. Players find it on the chronicle page under "From the Storyteller", above the shared notes.
+- **Interaction:** the preview is the last step and stands in a frame with "Players will see exactly this". The button names the readers, such as "Show to marrow and nightowl".
+- **Feedback:** the story note lists its snippets with readers and date, each with "Take back". Players get a notice "The Storyteller shows you something", with a link.
+- **When it goes wrong:** if showing failed, the page says that no player sees it, and the text stays. If taking back failed, it says who can still read it.
+
+## 11. Coterie page: no mockup yet
+
+Serves DoD-31. The rules are PERM-190 to PERM-198.
+
+- **Flow:** "Coterie" stands after "Roll log" in the links of a chronicle, for everyone in it. Add or change equipment and notes, or read what changed.
+- **Order:** equipment, notes, then the history. On phones these are three tabs.
+- **Interaction:** each item and note says who changed it last and when. "History" on it shows only its own lines. A line opens the old and the new text, below each other on phones, and "Bring back this version" asks first.
+- **Look:** what was added and what was taken away carry the words "Added" and "Removed", not only a colour.
+- **When it goes wrong:** if someone else saved first, both texts stand side by side. An empty page says that everyone in the chronicle can fill it.
+
 ## Open questions
 
 1. How long does an invite link work, and for how many people?

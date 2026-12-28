@@ -18,7 +18,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-6 | Invite link | One chronicle | The link, when it was made, when it ends |
 | DATA-7 | Character | One account or none, and one chronicle or none | The sheet, state, chronicle it is marked for, reason it was sent back, version, who last changed each tracker and when, saved rolls with their names, and what C-29 needs to recognise a sheet that was approved before |
 | DATA-8 | XP line | One character | Who, when, what, change, balance, undone or not |
-| DATA-9 | Roll | One chronicle and one character | What made the pool, dice, rerolls, rules used, difficulty and whether it is hidden, who rolled, when |
+| DATA-9 | Roll | One chronicle and one character | What made the pool, the weapon, dice, rerolls, rules used, difficulty and whether it is hidden, who rolled, when |
 | DATA-10 | Player note | One character and its writer | Title, text, readers, dates, version |
 | DATA-11 | Shared note left behind | One chronicle | The text, readers and character name of a note whose writer left |
 | DATA-12 | Storyteller notes | One character or copy, and the Storyteller | One text |
@@ -32,6 +32,10 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-23 | Story note | One chronicle | Kind, title, text, dates, version. For an approved character or a copy nothing is stored twice: its text is DATA-12 |
 | DATA-24 | Link between story notes | One chronicle | Its two ends, the words on it, version |
 | DATA-25 | Session | One chronicle | Number, name, start, end, version. The recap, whether it is shared, and a version of its own that players never receive while it is not shared |
+| DATA-26 | Snippet | One chronicle | Title, text, for everyone or for which players, the story note it came from, dates, version |
+| DATA-27 | Item or note of the coterie | One chronicle | Its fields, version, removed or not |
+| DATA-28 | Line in the history of the coterie | One item or note, or none after it was deleted for good | Who, when, what was done, the version before and after |
+| DATA-29 | What counts for a scene | One character | Name, dice, which rolls, who added it. Or the entry of the sheet that is used |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -61,6 +65,8 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-43 | Contact message and optional email | To answer | The person who runs the site | 6 months [Open: DATA-Q2] | Shows a problem someone had | No, it is not tied to an account | No. The policy says so, and that people can ask |
 | DATA-44 | Network address | To slow down attacks | Nobody in readable form | As a keyed hash, at most 24 hours. The host keeps its own short logs | Rough place of a person | No | Ends by itself |
 | DATA-57 | Sessions and recaps | To find a session's rolls, and to remember the story | People in the chronicle. A recap that is not shared: only the Storyteller | Until the session or the chronicle is deleted | Shows on which evenings a group played | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles |
+| DATA-58 | Snippets | To show players a part of the story | The Storyteller and the readers they picked | Until the snippet or the chronicle is deleted | Could give away the story | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles. The name of a reader goes with that reader's account |
+| DATA-59 | Equipment and notes of the coterie, with who changed what | To keep things together, and to see what happened to them | Everyone in the chronicle | Until deleted for good or the chronicle is deleted. Things that were removed 90 days | Shows who wrote what and when | Yes: one's own changes, with the text one wrote. The Storyteller's file has the whole page, without the usernames of others | Name removed. The texts stay |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
@@ -71,9 +77,9 @@ People may type personal things in any free text. So free texts count as persona
 ## 3. The data download
 
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
-- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, and the sessions with their recaps.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
-- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap by someone else, or invite links. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
+- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
 - **DATA-55.** Only the logged-in owner can fetch the file. If the app stores it to be fetched later, it is deleted after 24 hours.
 - **DATA-56.** Making the file changes nothing. It can be made again at any time, up to 5 times in an hour.
@@ -103,7 +109,7 @@ People may type personal things in any free text. So free texts count as persona
 | Rights | See, correct, download, delete, object, and complain to a data protection authority. Where each is found in the app. A request through the form is answered within one month |
 | Decisions by machines | None |
 | Age | 16 or older |
-| What stays | Approved characters, shared notes, rolls and copies stay without the name |
+| What stays | Approved characters, shared notes, texts on a coterie page, rolls and copies stay without the name |
 
 - **DATA-73.** The policy names the site, not its owner, as the owner decided. It says that one private person runs it without a company, and that the contact form reaches that person. The [European Commission's list](https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/principles-gdpr/what-information-must-be-given-individuals-whose-data-collected_en) (read 27 December 2026) asks who is responsible and how to contact them, so this may not be enough. [Open: DATA-Q1]
 - **DATA-74.** The policy has a version and a date. When its meaning changes, every user sees a notice on the account page and on the first page after login, with what is new, until they close it. New users do not see notices about older versions. Fixing a spelling error makes no notice.

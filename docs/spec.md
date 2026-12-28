@@ -5,11 +5,11 @@ What the app must do, exact enough to build and test it without asking. The spec
 | File | Holds | Ids |
 | --- | --- | --- |
 | This file | The five parts in short, what is built when, decisions | |
-| [dice-rules.md](dice-rules.md) | Every dice rule, case by case | P, F, S, T, B, W, R, M, D, V, E, A, H |
+| [dice-rules.md](dice-rules.md) | Every dice rule, case by case | P, F, S, T, B, W, R, M, D, V, E, A, H, K, G |
 | [character-rules.md](character-rules.md) | Limits, prices and lists, with test cases | C |
 | [spec/dice.md](spec/dice.md) | Rolling, the roll log, difficulty, rule switches | DICE |
 | [spec/characters.md](spec/characters.md) | Sheets, approval, XP, homebrew, notes | CHAR |
-| [spec/permissions.md](spec/permissions.md) | Accounts, chronicles, who may do what, map, dashboard, story notes | PERM |
+| [spec/permissions.md](spec/permissions.md) | Accounts, chronicles, who may do what, map, dashboard, story notes, snippets, coterie page | PERM |
 | [spec/data.md](spec/data.md) | What is stored and why, privacy, legal duties | DATA |
 | [spec/architecture.md](spec/architecture.md) | Boundaries, conflicts, accessibility, speed, choice of tools | ARCH |
 | [spec/tutorials.md](spec/tutorials.md) | When the two tutorials appear, how to call them back, their sections | TUT |
@@ -30,7 +30,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | --- | --- | --- |
 | DoD-1 Dice rules | dice-rules.md, DICE-5 to DICE-11 | A test for each case |
 | DoD-2 Tray | DICE-19 to DICE-24 | Tests, and a tester counts by hand |
-| DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-98, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
+| DoD-3 Sheet roll | DICE-25 to DICE-42, DICE-59 to DICE-98, DICE-120 to DICE-124, K1 to K12, ARCH-20 to ARCH-25 | Tests with two browsers, then a tester |
 | DoD-4 Hidden difficulty | DICE-43 to DICE-58, PERM-100 to PERM-112 | A test reads what the browser receives |
 | DoD-5 Accounts | PERM-10 to PERM-33 | Tests, and a tester with a real mailbox |
 | DoD-6 Creation | C-1 to C-30, C-53, CHAR-12 to CHAR-21 | The C-T cases in browser and server, then a new player |
@@ -50,6 +50,9 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-26 Tutorials | spec/tutorials.md | Tests, then two people new to the app |
 | DoD-27 Saved rolls | DICE-100 to DICE-106, PERM-R10, PERM-R11 | Tests, then a tester |
 | DoD-28 Sessions | DICE-110 to DICE-117, PERM-R12 to PERM-R16, PERM-114 | A test reads what a player receives, then a tester |
+| DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
+| DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
+| DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
 
 ## 3. Architecture in short
 
@@ -87,10 +90,10 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 | --- | --- | --- | --- |
 | 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: story notes, tutorials, saved rolls, then sessions | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-28 only for what was built |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-31, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-31 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
-**Story notes, tutorials, saved rolls and sessions** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
+**The features of DoD-25 to DoD-31** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
 
 The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
 
@@ -100,8 +103,8 @@ The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real
 | --- | --- |
 | A rule is guessed. Likely ones: one Willpower for each roll, a rerolled skull that loses its −1, messy decided by any hunger 10 | The cases in dice-rules.md. Unclear means ask |
 | Limits differ between page and server | Written once, the same C-T cases on both sides |
-| A hidden difficulty leaks through a colour, a badge, a live update or the download | DICE-43 to DICE-48, tested on what the browser receives |
-| A private story note leaks through an answer, a search, a log or the map | PERM-113, PERM-181, DATA-61, tested on what the browser receives |
+| A hidden difficulty leaks through a colour, a badge, a live update, the damage of a weapon or the download | DICE-43 to DICE-48, K5, K6, tested on what the browser receives |
+| A private story note leaks through an answer, a search, a log, the map or a snippet | PERM-113, PERM-181, PERM-182 to PERM-185, DATA-61, tested on what the browser receives |
 | A roll or purchase counts twice after a lost answer | Keys for requests, DICE-59 to DICE-68 |
 | A player and the Storyteller overwrite each other, or block each other | Versions for each part, CHAR-71 to CHAR-73 |
 | A login link leads to another site | PERM-27 |
@@ -129,8 +132,8 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
-| Story notes, tutorials, saved rolls and sessions have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 and 9, `design/dice.md`, section 5 |
-| A button "Rouse check" beside Hunger, and an award to several characters. The mockups show neither yet | CHAR-82, CHAR-42 |
+| The features of DoD-25 to DoD-31 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
+| A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
 
@@ -153,7 +156,10 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | Both are built only if time allows, after everything promised | The owner |
 | 28 December 2026 | A Rouse check button on the sheet, and XP for several characters at once. Both belong to what must be ready | The owner, from proposals of the agents |
 | 28 December 2026 | Saved rolls, and sessions in the roll log with a recap, only if time allows (DoD-27, DoD-28) | The owner, from proposals of the agents |
-| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, CHAR-42, CHAR-82, DICE-100 to DICE-117 | Agents, until the owner merges it |
+| 28 December 2026 | The weapon in use counts in the roll. It belongs to what must be ready | The owner |
+| 28 December 2026 | Shared equipment and shared notes for the group, with who changed what. Modifiers for a scene, also from homebrew. Snippets that the Storyteller shows to players (DoD-29 to DoD-31) | The owner |
+| 28 December 2026 | These three are built only if time allows, in the order of framing.md | Agents, until the owner merges it |
+| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-182 to PERM-198, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
 ### Open questions
 
