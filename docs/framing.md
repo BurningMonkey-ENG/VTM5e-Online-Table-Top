@@ -50,7 +50,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | Requests to remove a left-behind character | Later. Until then, a contact form |
 | XP from earlier play | Keep (DoD-6) |
 
-**Also later:** roll log filters. Images in notes and snippets, which need an answer from an adviser about the law first (DATA-Q3). Until then the app holds text only. Links to other sites come together with reports.
+**Also later:** roll log filters. Images in notes and snippets, without a way to download them, which need an answer from an adviser about the law first (DATA-Q3). Until then the app holds text only. Links to other sites come together with reports.
 
 **If time allows, in this order:** a button to report shared texts (DoD-32) together with blocked accounts (DoD-33), story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
@@ -72,7 +72,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
 - **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. The Storyteller ticks which numbers of dots an entry has, such as 1, 2 and 3, or only 2 and 4. It costs all its dots and gives what the Storyteller wrote for the dots on the sheet. Once retired, it stays on that sheet but cannot be picked.
 - **DoD-14. Map.** The Storyteller links two characters and a faction, then hides one link and one node. A player on a phone sees the map without them.
-- **DoD-15. Data download.** The download holds the user's account, characters and notes. It names characters with Storyteller notes, but not the text.
+- **DoD-15. Data download.** The download holds the user's account, characters and notes. It names characters with Storyteller notes, but not the text. It holds no note, snippet, recap or coterie text that someone else wrote, and no page offers to save one.
 - **DoD-16. Account deletion.** A user confirms by emailed link and login. Login then fails and unshared notes are gone. A character in someone else's chronicle stays, without its player.
 - **DoD-17. Legal.** Every page links to the privacy policy. For each kind of data it says why it is needed, who sees it, how long it stays and what the risk is. Users get a notice when it changes. The contact form delivers a message without showing the owner's address. The Dark Pack logo is shown, and no page shows Paradox's notice twice.
 - **DoD-18. Phone.** A tester does DoD-3, DoD-7 and DoD-8 by touch at 360 pixels wide. No page scrolls sideways.

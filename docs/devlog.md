@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: No way to download what others wrote
+
+- **Goal:** shared texts should not leave the app through a button.
+- **What the agent did:** wrote down that no page offers to download, export, print or copy a text by someone else, and took the texts of others on the coterie page out of the Storyteller's data download.
+- **Instructions that mattered:** "lets block options to download text and images".
+- **What went wrong:** the wish cannot be met in full. Nobody can stop a screenshot or marking text in a browser, so the specification says that and the form for sharing tells people.
+- **Decisions:** the owner asked for the block. The agents kept the download of one's own data, because privacy law gives people a right to it, and propose not to switch off marking text (DATA-Q6).
+
 ## 2026-12-28: Text only, with reports and links
 
 - **Goal:** a smaller and safer first version of sharing.

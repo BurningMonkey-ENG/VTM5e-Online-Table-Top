@@ -147,6 +147,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-A11 | See the account page with username and email | No | Own | Own | Own | |
 | PERM-A12 | Change the password | No | Own | Own | Own | Current password is right |
 | PERM-A13 | Make and save the data download | No | Own | Own | Own | |
+| PERM-A19 | Save, export or print a text by someone else through the app | No | No | No | No | DATA-67 |
 | PERM-A14 | Ask for the deletion link | No | Own | Own | Own | |
 | PERM-A15 | Delete the account | No | Own | Own | Own | PERM-40, PERM-41 |
 | PERM-A16 | Close the notice about a changed policy | No | Own | Own | Own | |
