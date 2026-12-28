@@ -141,7 +141,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Login says that it does not work now.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Rolls in the tray are not counted either. Login says that it does not work now.
 
 ## 7. Choice of tools
 

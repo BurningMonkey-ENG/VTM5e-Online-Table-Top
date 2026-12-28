@@ -27,7 +27,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-15 | Map box and link | One chronicle | Name and kind, or type and two ends. Hidden or shown |
 | DATA-16 | Notice | One account | What happened, to whom, when, acknowledged or not |
 | DATA-17 | Contact message | Nobody | Topic, text, optional email, date |
-| DATA-18 | Counter against abuse | Nobody | A keyed hash of the network address or name, a number, its end |
+| DATA-18 | Counter against abuse | Nobody | One row for each try that counts: a keyed hash of the network address or name, and its end |
 | DATA-19 | Mark of a request | One account | An id that stops a request from counting twice, and its answer. See [architecture.md](architecture.md) |
 | DATA-23 | Story note | One chronicle | Kind, title, text, dates, version. For an approved character or a copy nothing is stored twice: its text is DATA-12 |
 | DATA-24 | Link between story notes | One chronicle | Its two ends, the words on it, version |

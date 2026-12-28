@@ -2,7 +2,7 @@
 
 V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-**Stage:** framing, design and specification are approved. Tools and skills are chosen. The app is set up: one empty page and the gates. Next comes building in three turns. Write no feature before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
+**Stage:** framing, design and specification are approved. Tools and skills are chosen. The app is set up with its gates. The owner said on 28 December 2026 that building starts: three turns, and turn 1 is under way. The newest entry in `docs/devlog.md` says where the work is now.
 
 ## Read first
 
