@@ -110,7 +110,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 
 - **DICE-125.** A modifier for a scene has a name, dice and the rolls it counts in (section 15 of `../dice-rules.md`). The Storyteller gives one to one or more approved characters. A player can add one to their own. A character has at most 10.
 - **DICE-126.** A merit, background, flaw or homebrew entry with dice has "Use for this scene" in the roll panel. Then it starts ticked in every roll until the scene ends, with the dice of the sheet. Unless it is picked as a trait to roll, it counts once.
-- **DICE-127.** These two are the only things that start ticked, as an exception to DICE-25. The panel shows each as a part with its name and "for this scene". The player can untick it for one roll.
+- **DICE-127.** These two are the only things that start ticked, as an exception to DICE-25. The panel shows each as a part with its name and "for this scene". The player can untick it for one roll. The entry in the log then says "Heavy rain −1 left out", only for the Storyteller and the character's player.
 - **DICE-128.** The sheet shows what counts for the scene beside the bar for rolling, for the player and the Storyteller, so that nothing is forgotten there.
 - **DICE-129.** "End the scene" on the dashboard removes all of them from every character of the chronicle, after a question. The player can remove what they added. Only the Storyteller removes what the Storyteller gave. They also go when the character stops being approved. The end of a session does not end the scene.
 - **DICE-130.** In a roll, the name and dice stand in the log for everyone, as every part of a pool. The form says so. A modifier that is not in a roll is seen only by the character's player and the Storyteller.
@@ -118,8 +118,8 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 
 ### Saved rolls, if time allows (DoD-27)
 
-- **DICE-100.** "Save this roll" in the roll panel, before or after rolling, keeps the picks under a name: traits, ticked specialties and entries, the weapon, and the modifier. It keeps no dice, dots, Hunger, rules or difficulty.
-- **DICE-101.** Saved rolls belong to one character and stand on its sheet beside the bar for rolling, in the order they were saved. Picking one replaces the picks and opens the panel. It never rolls by itself, and DICE-29 decides the values.
+- **DICE-100.** "Save this roll" in the roll panel, before or after rolling, keeps the picks under a name: traits, ticked specialties and entries, the weapon, and the modifier. It keeps no dice, dots, Hunger, rules or difficulty, and nothing that counted only for a scene.
+- **DICE-101.** Saved rolls belong to one character and stand on its sheet beside the bar for rolling, in the order they were saved. Picking one replaces the picks, except what counts for the scene now, and opens the panel. It never rolls by itself, and DICE-29 decides the values.
 - **DICE-102.** The panel then shows everything as if picked by hand. It can be changed, and that does not change the saved roll.
 - **DICE-103.** If something in a saved roll is no longer on the sheet, the panel opens with the rest and names what is missing. If nothing that can be rolled is left, Roll is off and the panel says why.
 - **DICE-104.** The player saves, renames and deletes them, in every state of the character. The Storyteller can use them when rolling for the character, and not change them.

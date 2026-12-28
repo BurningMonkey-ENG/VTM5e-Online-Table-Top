@@ -32,10 +32,12 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-23 | Story note | One chronicle | Kind, title, text, dates, version. For an approved character or a copy nothing is stored twice: its text is DATA-12 |
 | DATA-24 | Link between story notes | One chronicle | Its two ends, the words on it, version |
 | DATA-25 | Session | One chronicle | Number, name, start, end, version. The recap, whether it is shared, and a version of its own that players never receive while it is not shared |
-| DATA-26 | Snippet | One chronicle | Title, text, for everyone or for which players, the story note it came from, dates, version |
+| DATA-26 | Snippet | One chronicle | Title, text, the story note it came from, dates, version. Its readers, with a version and dates of their own that players never receive |
 | DATA-27 | Item or note of the coterie | One chronicle | Its fields, version, removed or not |
 | DATA-28 | Line in the history of the coterie | One item or note, or none after it was deleted for good | Who, when, what was done, the version before and after |
 | DATA-29 | What counts for a scene | One character | Name, dice, which rolls, who added it. Or the entry of the sheet that is used |
+| DATA-100 | Image | One chronicle | The new file made by the server, its description, the notes and snippets that show it, day, held back or not |
+| DATA-101 | Report | One snippet or image, and the account that sent it | Reason, text, day, decision with its reason and day |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -54,7 +56,7 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-32 | Password, only as a hash | Login | Nobody | Until it is changed or the account is deleted | Someone could guess weak passwords | No, the file says that one exists | Yes |
 | DATA-33 | Day the age was confirmed. No birthday | To show that the app asked | Only the person | Until the account is deleted | Very low | Yes | Yes |
 | DATA-34 | Logins and email links | To stay logged in, and to prove who owns the email | Nobody | Until they end or are used, at most 1 day longer | Someone could use an open login | No | Yes |
-| DATA-35 | Characters, saved rolls, XP log | To play | The person. The Storyteller, once sent | Until deleted, see PERM section 7 | Low, unless someone wrote real things in it | Yes | Drafts and waiting ones. Approved ones stay without the name |
+| DATA-35 | Characters, saved rolls, modifiers for a scene, XP log | To play | The person. The Storyteller, once sent | Until deleted, see PERM section 7 | Low, unless someone wrote real things in it | Yes | Drafts and waiting ones. Approved ones stay without the name |
 | DATA-36 | Copies of sheets | The Storyteller can go on with the story | The Storyteller | Until the Storyteller deletes the copy or the chronicle | As above | The file names them, with chronicle and day | Name removed |
 | DATA-37 | Rolls | Shared log | Everyone in the chronicle | Until the chronicle is deleted | Shows on which evenings someone played | Yes, own rolls | Name removed |
 | DATA-38 | Player notes | To remember the story | Those the writer chose | Until the writer or the account is deleted | Private thoughts could be read | Yes | Yes, private ones. Shared ones stay without the name |
@@ -67,6 +69,8 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-57 | Sessions and recaps | To find a session's rolls, and to remember the story | People in the chronicle. A recap that is not shared: only the Storyteller | Until the session or the chronicle is deleted | Shows on which evenings a group played | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles |
 | DATA-58 | Snippets | To show players a part of the story | The Storyteller and the readers they picked | Until the snippet or the chronicle is deleted | Could give away the story | Yes, in the Storyteller's file | Yes, with the Storyteller's chronicles. The name of a reader goes with that reader's account |
 | DATA-59 | Equipment and notes of the coterie, with who changed what | To keep things together, and to see what happened to them | Everyone in the chronicle | Until deleted for good or the chronicle is deleted. Things that were removed 90 days | Shows who wrote what and when | Yes: one's own changes, with the text one wrote. The Storyteller's file has the whole page, without the usernames of others | Name removed. The texts stay |
+| DATA-102 | Images | To show players a part of the story | The Storyteller, and the readers of a snippet with it. The person who runs the site, if it is reported | Until nothing uses it any more. A removed one 30 days | Could show a person or give away the story | Yes, in the Storyteller's file, as encoded text. Each can also be saved from its note | Yes, with the Storyteller's chronicles, except in an open report (PERM-166) |
+| DATA-103 | Reports | To remove what is not allowed, and to tell both sides | The person who runs the site. The Storyteller reads the reason and the decision, not who sent it | 6 months after the decision | Shows that someone complained | Yes, one's own reports | Name removed |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
@@ -77,22 +81,22 @@ People may type personal things in any free text. So free texts count as persona
 ## 3. The data download
 
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
-- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page.
+- **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
-- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
+- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. The one exception is the coterie page in a Storyteller's file, without usernames. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
 - **DATA-55.** Only the logged-in owner can fetch the file. If the app stores it to be fetched later, it is deleted after 24 hours.
 - **DATA-56.** Making the file changes nothing. It can be made again at any time, up to 5 times in an hour.
 
 ## 4. What is never stored, logged or sent
 
-- **DATA-60.** Never stored: a password in readable form, a birthday, a real name, a location, a full network address, payment data, files or pictures that people upload.
+- **DATA-60.** Never stored: a password in readable form, a birthday, a real name, a location, a full network address, payment data, files that people upload. The one exception is images of story notes and snippets, as new files without the hidden data of the original (PERM-201).
 - **DATA-61.** Never in a log or an error report: passwords, emails, login keys, email links, invite links, texts people wrote, words they searched for, sheets, hidden difficulties. Search words never stand in an address, because hosts log those. A log line may hold time, kind of request, answer code, duration, and a random id of the request.
 - **DATA-62.** No analytics, no advertising, no tracking, no fonts or scripts loaded from other companies in the visitor's browser.
 - **DATA-63.** The only cookies are those needed for login. So no cookie banner is needed, and the policy names them.
-- **DATA-64.** Texts and sheets are never sent to an AI service or sold or given to anyone.
+- **DATA-64.** Texts, images and sheets are never sent to an AI service or sold or given to anyone.
 - **DATA-65.** Test data is invented. Real data never goes to tests, previews or the repository.
-- **DATA-66.** Mails hold only the username, what the mail is for and the link. No mail holds a password, a sheet or a note. There are no newsletters and no tracking of opened mails or links.
+- **DATA-66.** Mails hold only the username, what the mail is for and the link. No mail holds a password, a sheet, a note or an image. There are no newsletters and no tracking of opened mails or links.
 
 ## 5. Privacy policy
 
@@ -117,7 +121,7 @@ People may type personal things in any free text. So free texts count as persona
 
 ## 6. Terms, accessibility page and contact form
 
-- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Accounts that break this can be closed. The Storyteller and the site can see what the policy says they see.
+- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Images follow the list in PERM-203. The terms name that list, how to report, who decides and how to object. Accounts that break this can be closed. The Storyteller and the site can see what the policy says they see.
 - **DATA-81.** The accessibility page names the goal (WCAG 2.2 AA), known gaps, the day of the last check, and the contact form.
 - **DATA-82.** The contact form has a topic from a list, a message of 1 to 5,000 characters and an optional email. The topics are: a question, something does not work, report a person or a text, remove a character I left behind, my personal data.
 - **DATA-83.** The page says "sent" only once the message is stored. A job forwards it to the owner's mailbox and tries again if that fails, so no message is lost when the mail service is down.
@@ -142,3 +146,4 @@ Source: the [Dark Pack agreement](https://www.paradoxinteractive.com/games/world
 | --- | --- | --- | --- |
 | DATA-Q1 | May the policy leave out who runs the site? | It names the site and says one private person runs it. EU guidance asks for more, so the owner should ask the course or a data protection office | DATA-73 |
 | DATA-Q2 | How long do contact messages and unused accounts stay? | Messages 6 months. Accounts until their owner deletes them | DATA-43, DATA-45 |
+| DATA-Q3 | What does the law ask of a site that stores other people's images? | Before images are switched on, the owner checks this with the course or an adviser. EU rules for sites that host content ask at least for an easy way to report, an answer to the one who reported, reasons for the one whose content is removed, and word to the authorities when a life is in danger ([summary](https://crc.bg/en/rubrics/824/obligations-for-providers-of-hosting-services), read 28 December 2026). PERM-205 to PERM-208 cover the first three. Until this is checked, snippets have text only | DATA-102, PERM-200 |

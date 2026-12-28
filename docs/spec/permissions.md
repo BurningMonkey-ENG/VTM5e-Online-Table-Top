@@ -97,7 +97,7 @@ Serves DoD-10.
 ### Archive and delete
 
 - **PERM-80.** An archived chronicle can be read by the same people as before. Every change is refused, also by direct request.
-- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, taking back a snippet, deleting something of the coterie for good, deleting an account, the data download, and "Got it" on a notice.
+- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, taking back a snippet, reporting one, deleting something of the coterie for good, deleting an account, the data download, and "Got it" on a notice.
 - **PERM-82.** Archiving stops the invite link and turns waiting characters into drafts. [Open: PERM-Q3]
 - **PERM-83.** The Storyteller can open an archived chronicle again. Members, characters and rules are as they were. Invite links stay off until a new one is made. [Open: PERM-Q3]
 - **PERM-84.** Deleting asks to type the chronicle's name. Spaces at the ends and capital letters do not matter. The server checks the name too.
@@ -116,7 +116,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Answer | When |
 | --- | --- |
 | Log in first | A visitor asks for something that needs an account |
-| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S8. Or a member, also the Storyteller, asks for a sheet, note, snippet, copy, recap or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
+| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S9 or PERM-S12. Or a member, also the Storyteller, asks for a sheet, note, snippet, copy, recap or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
@@ -256,6 +256,12 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-S8 | Add, change or remove a link between story notes | No | No | No | Yes | Also to a copy |
 | PERM-S9 | Write, change, show, take back or delete a snippet, see who reads it | No | No | No | Yes | |
 | PERM-S10 | Read a snippet that is for everyone or for oneself | No | No | Yes | Yes | The Storyteller reads all |
+| PERM-S11 | Read and close a notice about a snippet | No | No | Own | No | |
+| PERM-S12 | Add, change or remove an image of a story note | No | No | No | Yes | PERM-200 to PERM-203 |
+| PERM-S13 | See an image | No | No | Yes | Yes | Players: only in a snippet they may read. Nobody but the Storyteller while it is held back, and nobody once it was removed |
+| PERM-S14 | Report a snippet or an image in it | No | No | Yes | No | One may read it |
+| PERM-S15 | Read and close a notice about a report, or about a decision on it | No | Own | Own | Own | |
+| PERM-S16 | Decide on a report | No | No | No | No | Only the person who runs the site, outside the app. PERM-207 |
 
 ### Coterie page
 
@@ -264,7 +270,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-G1 | Read equipment, notes and history | No | No | Yes | Yes | |
 | PERM-G2 | Add, change or remove an item or note, bring back an older version | No | No | Yes | Yes | |
 | PERM-G3 | Delete an item or note for good | No | No | No | Yes | |
-| PERM-G4 | Change or delete a line of the history | No | No | No | No | |
+| PERM-G4 | Change or delete a line of the history in any other way | No | No | No | No | |
 
 ### Homebrew list
 
@@ -310,7 +316,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
 - **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Rouse checks and Remorse rolls (DICE-79). The join page says that rolls are seen.
 
-## 6. Storyteller notes, dashboard, map, story notes, snippets and coterie page
+## 6. Storyteller notes, dashboard, map, story notes, snippets, images and coterie page
 
 - **PERM-120.** Each approved sheet has one text for Storyteller notes. The Storyteller saves it with a button. It moves to the copy when the character leaves.
 - **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
@@ -342,14 +348,29 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 **Snippets,** if time allows. Serves DoD-29. The Storyteller shows players a small part of what they know, such as a person they met or a letter they found.
 
-- **PERM-182.** A snippet has a title and a text of its own. "Show players" on a story note starts one with the text that was marked, or an empty text if none was marked. It never takes the whole note, its title, kind or links by itself. A snippet can also be written without a note.
+- **PERM-182.** A snippet has a title and a text of its own. When a part of the text of a story note is marked, "Show players" appears beside it and starts a snippet with exactly that part. Images of the note can be ticked and go along. It also works by keyboard, and on a phone with the phone's own way to mark text. Without anything marked or ticked, the snippet starts empty. It never takes the rest of the note, its title, kind or links by itself. A snippet can also be written without a note.
 - **PERM-183.** The Storyteller picks who reads it: everyone in the chronicle, or single players. Nobody starts ticked. Everyone includes players who join later. The last step shows the text exactly as players will see it, with the readers by name.
 - **PERM-184.** Changing the story note later never changes the snippet. Changing the snippet, or giving it more readers, asks again with the same last step.
-- **PERM-185.** Players read their snippets on the page of the chronicle under "From the Storyteller", newest first. They get a notice of a new one. A player cannot change, share or answer one, and does not learn that a snippet for others exists, nor who else reads one that is not for everyone. Nothing tells players that it came from a story note.
+- **PERM-185.** Players read their snippets on the page of the chronicle under "From the Storyteller", newest first. They get a notice of a new one. A player cannot change, share or answer one, and does not learn that a snippet for others exists, nor who else reads one that is not for everyone. A change of its readers reaches no reader who stays, also not as a version or time. Nothing tells players that it came from a story note.
 - **PERM-186.** Only the Storyteller sees, on the story note, which snippets came from it, for whom and since when. Deleting the note leaves its snippets as they are, and the question says so.
 - **PERM-187.** The Storyteller can take a snippet back from one reader or from all, or delete it. It then disappears for them, with its notice, as for a recap (DICE-117). The question says that they may have read it already.
 - **PERM-188.** A player who leaves no longer reads any. Someone who joins again reads those for everyone, but not those that were for them alone.
 - **PERM-189.** A chronicle holds at most 500 snippets.
+
+**Images and reports,** if time allows, and never one without the other. Serves DoD-32.
+
+- **PERM-200.** Only the Storyteller adds images, and only to a story note or a snippet. Each has at most 5. Players, sheets, player notes and the coterie page have none.
+- **PERM-201.** An image is a JPEG, PNG or WebP file of at most 10 MB and 40 million pixels. The server reads it, makes a new file of it with at most 1,600 pixels on the longer side and 400 KB, and keeps only that. So the place and camera that a photo can hold are gone, and anything hidden in the file too. A file that is no such image is refused, whatever its name says.
+- **PERM-202.** Each image needs a short description for people who cannot see it. Players get it with the image, so the form says that they read it.
+- **PERM-203.** Before the first image, and beside the button each time, the page says what is allowed: one's own images, or ones that may be used. Not allowed are illegal or sexual images, violence against real people, photos of real people without their yes, hate, and official art or other works without permission. A chronicle holds at most 50 images. When all images of the app together reach 300 MB, new ones are refused with that reason.
+- **PERM-204.** An image has no address that works for others. Every time it is shown, the server checks who asks, also when the browser has kept it. Taking a snippet back takes its images back too. Someone may have saved one before, and the question says so.
+- **PERM-205. Report.** Each snippet that a player reads has a button "Report". It asks what it is about (the text or which image), a reason from the list of PERM-203 or "something else", and an optional text. It says who will read it. The player gets "Reported on" with the day, and later the decision.
+- **PERM-206.** A reported image or snippet is held back at once: players no longer see it, and the Storyteller reads that it was reported and for which reason, not by whom. With few players the Storyteller may guess it, and the form says so. The Storyteller can delete it, but not show the same image or text of that snippet again before the decision. Reporting again what was decided as allowed does not hold it back. [Open: PERM-Q14]
+- **PERM-207.** Only the person who runs the site decides, not the Storyteller, whose image it is. They get a mail that names only the number of the report (DATA-66). They look at it and decide with a tool on their own computer. The app has no page for this and no user with special rights. This is the one more use of the tool that skips the checks (ARCH-5).
+- **PERM-208.** Allowed: it is shown again to the same readers. Removed: the image goes from every note and snippet, or the snippet goes. Both sides get a notice with the decision, the reason and the way to object, which is the contact form. A removed image is kept for 30 days where only that person can reach it, in case of an objection, and is then deleted.
+- **PERM-209.** Deleting a note does not delete an image that a snippet still shows. An image that no note, snippet or open report uses is deleted the same day.
+- **PERM-210.** One account can add 20 images in an hour and send 10 reports in a day.
+- **PERM-211.** A visitor or outsider who knows of something forbidden uses the contact form (DATA-82).
 
 **The coterie page,** if time allows. Serves DoD-31. Equipment and notes that belong to the whole group. A chronicle has one.
 
@@ -358,10 +379,10 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-192.** A note of the coterie has a title and a text. It is not a player note: it has no single owner and can never be made private. A new note says "Everyone in the chronicle can read and change this".
 - **PERM-193.** Each saved change has a line in the history: who, when, which item or note, and what it was before and after. Adding and removing are lines too. For a note, the old and the new version can be read in full. Everyone who can read the page reads the history, newest first.
 - **PERM-194.** Nobody can change a line of the history. Anyone who can change the page can bring back an older version of a note or item, or one that was removed. That is a new change with its own line.
-- **PERM-195.** The Storyteller can delete an item or note for good, with every version of it. A line "deleted for good", with who and when, stays without the title or text. This is the way to remove something that should never have been written there.
-- **PERM-196.** The history keeps the newest 50 versions of each note and item. Older ones go by themselves.
+- **PERM-195.** The Storyteller can delete an item or note for good, with every version of it. Its lines in the history stay with who, when and what was done, but without title and text. The same happens to a line when its versions go by age. This is the way to remove something that should never have been written there.
+- **PERM-196.** The history keeps the newest 50 versions of each note and item. Older ones go by themselves, but never one younger than 90 days, so nobody can push a text out by saving many times. One account can save 60 changes in an hour here.
 - **PERM-197.** The page holds at most 100 items and 100 notes. Things that were removed do not count. One removed for 90 days goes for good.
-- **PERM-198.** Conflicts end as in ARCH-43 for the text of a note and as in ARCH-42 for everything else. The first saved change is never lost.
+- **PERM-198.** Conflicts end as in ARCH-43 for the text of a note and as in ARCH-42 for everything else. The change that was saved first counts.
 
 ## 7. What happens to everything
 
@@ -380,6 +401,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | **PERM-148** Rolls in the log | Stay, with character name and username | Stay with the character name, username removed | Read-only | Deleted |
 | **PERM-149** Storyteller notes, and the links of a character's story note | Move to the copy | Stay | Read-only | Deleted |
 | **PERM-156** Other story notes and their links | Stay | Stay | Read-only | Deleted |
+| **PERM-166** Images and reports | Stay. The one who reported still gets the decision | Images stay. Name removed from a report | Read-only. Reporting still works | Images are deleted. One in an open report is kept until 30 days after the decision |
 | **PERM-159** Snippets | Stay. This player no longer reads them. One that was for this player alone stays with the Storyteller | The same, name removed | Read-only | Deleted |
 | **PERM-164** Equipment, notes and history of the coterie | Stay, with the username in the history | Stay, name removed | Read-only | Deleted |
 | **PERM-165** What counts for a scene | Dropped | Stays | Dropped | Dropped |
@@ -411,3 +433,4 @@ Questions with ids that start with "CH" are in [characters.md](characters.md).
 | PERM-Q11 | May the app get three small buttons the design lacks: delete a draft, delete a copy or a character without a player, delete a link on the map? | Yes. Without them these things can never be removed | PERM-H5, PERM-H21, PERM-M5 |
 | PERM-Q12 | Are the login details right: username form, 10 tries then 15 minutes, 12 hours and 30 days, no change of username or email, no "Keep me logged in" at sign-up? | As written | PERM-11, PERM-23 to PERM-25, PERM-33 |
 | PERM-Q13 | Should an NPC or faction from the map also be a story note by itself, as characters are? | No. The map is the first promised part to be cut, and what is on it can be shown to players. Keeping the two apart means that a private note never hangs on something players see | PERM-181 |
+| PERM-Q14 | Is a reported image or snippet hidden from all players until the decision? | Yes. The person who runs the site can be away for days, and a wrong report costs less than a forbidden image that stays | PERM-206 |

@@ -10,7 +10,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-2. Character limits.** One part decides whether a sheet, a dot or a purchase is allowed and what it costs. It is as pure as the engine. The page uses it to stop dots, the server uses it to refuse requests. The limits are written once. If a limit must also exist in the database, the same test cases run through both.
 - **ARCH-3. Chance.** Every die is thrown on the server with a random source made for security. Each face from 1 to 10 is equally likely. No request can contain a face, and no answer says what a next die will be. This includes tray and practice rolls. The server keeps nothing of those two (DICE-1), so for them the browser asks only for a number of dice, from 1 up to the limits of DICE-15. The page holds the roll, puts the faces in and counts the rerolls.
 - **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. All requests pass one place that knows the permission table, and what is not listed there is refused.
-- **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job and account deletion, and is named so in the code.
+- **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job, account deletion and decisions on reports (PERM-207), and is named so in the code.
 - **ARCH-6. What players get.** One part turns a roll into what a player may see. Every way to the browser uses it: page, live update, answer after a roll, download.
 - **ARCH-7. Providers.** Code that knows the database, login, mail or host stays in one folder for each. Dice, limits and pages never name a provider. Changing the mail service changes one folder.
 - **ARCH-8.** The app runs on one computer with only `README.md`, without an account at any provider. Mails then appear in a local list. The database starts empty, or with invented examples.
@@ -38,7 +38,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
 - **ARCH-34.** If one part of a page fails, the others still work.
 - **ARCH-35.** Offline, a bar says so and everything that needs the server is disabled. Pages already open can be read.
-- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
+- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, snippets, images, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
 
 ### Two people, one thing
 
@@ -72,6 +72,9 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Other changes | 120 in a minute |
 | Sign-ups from one address | 10 in an hour |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
+| Changes on a coterie page | 60 in an hour |
+| Images added | 20 in an hour |
+| Reports | 10 in a day |
 
 - **ARCH-56.** The whole app sends at most 270 mails a day on a plan that allows 300. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
 
@@ -93,6 +96,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Name of a saved roll or a session | 80 |
 | Recap of a session | 10,000 |
 | Text of a snippet | 5,000 |
+| Description of an image | 300 |
+| Text of a report | 1,000 |
 | Name of a modifier for a scene, who carries an item | 120 |
 | Text of a coterie note | 10,000 |
 | Note of a coterie item | 600 |
@@ -223,6 +228,7 @@ What it costs us:
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
 - **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
+- **ARCH-106.** Images are kept in the database, so they need no new service, run on one computer (ARCH-8) and are part of the copies. The limits of PERM-201 and PERM-203 keep them far below the 1 GB and the traffic of the free plan. If that becomes too small, a service for files is a decision of the owner.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.
 - **ARCH-107. Copies inside the service.** Before a game evening or a risky change, the owner can save the one free snapshot at Neon. It is deleted within 30 days (DATA-48). A mistake can also be taken back within 6 hours. Both put back the whole database, so everything after that moment is lost for everyone.

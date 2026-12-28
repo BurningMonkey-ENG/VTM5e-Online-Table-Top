@@ -49,9 +49,9 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | Requests to remove a left-behind character | Later. Until then, a contact form |
 | XP from earlier play | Keep (DoD-6) |
 
-**Also later:** roll log filters and a button to report content come later. The contact form covers reports until then.
+**Also later:** roll log filters and a button to report other content, such as a player's note. The contact form covers those until then. Snippets and images get their own button (DoD-32).
 
-**If time allows, in this order:** story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
+**If time allows, in this order:** story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), images in story notes and snippets together with a way to report them (DoD-32), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
 ## 5. Definition of done
 
@@ -82,7 +82,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-23. Gates.** A test pull request with a type, lint or test error cannot merge. A commit with a fake secret is blocked.
 - **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
 
-The next seven count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
+The next eight count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
 
 - **DoD-25. Story notes.** The Storyteller writes a note about a place and one about an event, and links both to an approved character, one link with words of their own. The graph shows the three, and from each one the Storyteller reaches the others. The list shows the same links as sentences. A player's browser receives nothing of it, also not that it exists. The one exception is the sentence in the data download that names a character with Storyteller notes (DoD-15).
 - **DoD-26. Tutorials.** A person new to the app goes through the player tutorial, and another through the Storyteller tutorial, each in under 5 minutes, and then does what a step describes without help. Each tutorial appears by itself once, and never while creating a character. Afterwards a button opens a menu of its sections, and each one opens from there.
@@ -91,6 +91,7 @@ The next seven count only if the feature is built before 18 January. The owner d
 - **DoD-29. Snippets.** The Storyteller takes a part of a story note and shows it to one of two players. That player reads exactly this part, and nothing of the rest of the note. The other player's browser receives nothing. After the Storyteller takes it back, nobody but the Storyteller can read it.
 - **DoD-30. Modifiers for a scene.** The Storyteller gives two characters −1 die for a scene, and a player switches on a homebrew entry for the scene. Their next rolls contain these parts by name, until the Storyteller ends the scene.
 - **DoD-31. Coterie page.** Two players and the Storyteller change the same list of equipment and the same note. The history says who changed what and when, with the old and the new text, and an older version of the note can be brought back.
+- **DoD-32. Images and reports.** The Storyteller adds a photo to a story note, marks a sentence, ticks the photo and shows both to one player. The stored file no longer holds the place where it was taken. The other player cannot open it, also not by its address. The first player reports it. It is gone for players at once, and after the decision both sides read what was decided and why.
 
 ## 6. Out of scope
 
