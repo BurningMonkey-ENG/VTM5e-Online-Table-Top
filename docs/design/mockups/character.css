@@ -22,6 +22,7 @@ button.trait[aria-disabled="true"]:hover, .boxes button[aria-disabled="true"]:ho
 .trait[aria-disabled="true"] .dot, .boxes button[aria-disabled="true"] .box { border: var(--border) dashed var(--edge); }
 .boxes button[aria-disabled="true"] { cursor: not-allowed; }
 h1[tabindex="-1"]:focus { outline: 0; } /* Focus goes here when the page changes. It is not a control. */
+.cluster > .text-link { white-space: normal; } /* A long chronicle name wraps. */
 .group-name { color: var(--ash); font-weight: 700; }
 
 /* Creation: the steps, and what is left to place. */
@@ -57,14 +58,6 @@ details[open] > summary::after { content: "\2212" / ""; }
   .stay { position: sticky; top: var(--s4); }
 }
 
-/* The sheet: where the roll panel opens. The bar also shows the XP left. */
-.roll-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); margin-inline: calc(-1 * var(--s4)); padding: var(--s2) var(--s4); border-top: var(--border) solid var(--bone); background: var(--night); }
-.roll-bar > :first-child { min-width: 0; line-height: 1.25; }
-.roll-bar .button { flex: none; }
-@media (width < 48rem) { .roll-bar .button.roll { padding-inline: var(--s3); font-size: var(--text-large); } }
-html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
-
-/* Who the character is, under the name. Short, so the trackers still fit on the first phone screen. */
 .who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s4); line-height: 1.25; }
 .who dt { color: var(--ash); font-size: var(--text-small); }
 @media (width >= 48rem) { .who { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2) var(--s8); } }
@@ -86,7 +79,9 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 .spend > .button { position: relative; gap: 0; min-height: 1.875rem; white-space: pre; }
 .spend > .button::after { content: ""; position: absolute; inset: -0.5625rem -0.25rem; } /* A tap counts in the whole height of the row. */
 .spend > .button[aria-busy="true"]::before { width: 0.75em; height: 0.75em; margin-inline-end: var(--s1); }
+.spend > .button[aria-busy="true"] { width: auto; padding-inline: var(--s1); }
 .spend > .slot { font-weight: 700; }
+.trait > .text-link { flex: none; }
 .tracker-line { display: flex; flex-wrap: wrap; gap: 0 var(--s6); }
 .tracker-line > div { display: flex; gap: var(--s2); }
 .tracker-line dt { color: var(--ash); }
@@ -96,9 +91,17 @@ html:has(.roll-bar) { scroll-padding-bottom: 6rem; }
 .note-text { white-space: pre-line; }
 .note-nav, .note-flip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
 .note-nav { justify-content: space-between; max-width: 44rem; }
-.readers { display: grid; gap: var(--s2); border: 0; margin: 0; padding: 0; }
-.readers legend { margin-bottom: var(--s2); padding: 0; }
+.readers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; border: 0; margin: 0; padding: 0; }
+.readers legend { margin-bottom: var(--s2); }
 .readers .check { align-items: start; padding: var(--s2); border: var(--border) solid var(--edge); }
 .readers .check:has(:checked) { border-color: var(--bone); background: var(--panel); }
 .readers .check:has(:disabled) { border-style: dashed; }
 .readers .hint { display: block; color: var(--ash); font-size: var(--text-small); }
+
+/* Large text on a phone, see shared.css. The rules above ask for one line, so they are lifted here. */
+@container page (width < 17rem) {
+  main .trait:not(:has(.editable)), main .spend, main .sheet-areas .section-head { flex-wrap: wrap; }
+  main .spend > .trait-name { flex-basis: 100%; }
+  main .columns.with-aside > .budget { position: static; } /* It would fill half the screen. */
+  main .who, main .story > .who { grid-template-columns: minmax(0, 1fr); }
+}

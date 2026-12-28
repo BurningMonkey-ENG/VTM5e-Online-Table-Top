@@ -7,7 +7,7 @@ Mockups are in `mockups/`. Common states follow `look.md`.
 Serves DoD-2, DoD-5, DoD-17.
 
 - **Flow:** sign up, open the emailed link, log in. For a lost password: enter the email, open the link, choose a new one, log in. An expired or used link offers a new one. An unverified user is told so at login, with a button to send the link again.
-- **Order:** login or sign-up form, then what the app is, then the way to the dice tray. The header links to the tray too.
+- **Order:** login or sign-up form, then what the app is, then the way to the dice tray. The header links to the tray too. The tab key follows this order at every width. From 768, the text stands at the left, and the form at the right with the way to the tray below it.
 - **Interaction:** two tabs with their own address. Sign-up asks for username, email, password and age 16 or older. "Keep me logged in" starts unticked.
 - **Feedback:** a wrong login never says which part was wrong. Asking for a reset never says if the email is known. Sign-up errors stand below their field, with a count above.
 - **When it goes wrong:** a slow login offers another try after 10 seconds. If it failed, the name typed stays. Empty or wrong fields are named below them. After too many tries, the page says how long to wait.
@@ -35,6 +35,13 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
   - *Players see it:* the Storyteller sets difficulties in the app. "Hide it from players" starts off on each roll.
   - *Players see only that there is one:* the same, but the tick starts on. In both, the Storyteller can change it for one roll.
   - *Decided in play, at the table:* the app has no difficulty. The form and the buttons for it are gone from the dashboard and the roll log. Rolls show the net score, and people compare it themselves. It counts from the next roll. Older rolls keep their difficulty, and one that was set for a next roll is dropped.
+- **Tabs on phones:** below 768, the page shows one part at a time. From 768 it has no tabs.
+  - *Waiting (3):* "Waiting for you", with the number of things in it. Without any, the tab is left out.
+  - *Players:* characters and players, the invite link. A new chronicle opens here, with the link first.
+  - *Rules:* the rules at this table. Links from other pages that speak of a rule open it.
+  - *More:* shared notes, archive and delete.
+  - The page opens at the first tab each time, so nothing that waits is missed. An archived chronicle has only two parts and no tabs.
+- **Players on phones:** one short row each: character, clan and player, status, and "Manage". Manage opens the sheet or removes the player, which still asks first. From 768, "Remove player" stands in the table.
 - **XP and copies:** "Award XP" asks for the character first. Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
@@ -54,7 +61,7 @@ Serves DoD-3, DoD-9, DoD-12, DoD-18. Storyteller only.
 - **Order:** a notice about spent XP with "Got it", then cards (name, Health, Willpower, Hunger, Humanity, XP), then two sheets beside the log. In a sheet, top to bottom: the name, who the character is (clan, generation and age, predator type, concept, sire, ambition, desire), trackers, Storyteller notes, traits, Blood Potency. Then separate areas: Weapons, Equipment, Convictions and touchstones, Appearance and history, XP. They are read-only here, and "Edit sheet" changes them. An empty area says so, such as "No weapons yet". The difficulty for the next roll stands above the log.
 - **Interaction:** a card opens and closes its sheet. Opening a third replaces the one opened first. Each sheet scrolls by itself, so the log stays in view.
 - **The Storyteller's edit:** "Edit sheet" opens the whole sheet for changes after approval. They cost no XP.
-- **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. From 768 wide, two sheets with the log below. From 1280, the log beside them.
+- **On phones:** three tabs: Characters, Sheets, Rolls. The difficulty form is in Rolls. One sheet at a time, with a list to switch. The story facts fold under the name, and the sheet stands behind the same five tabs as in [character.md](character.md): Trackers with the Storyteller notes, Attributes, Skills, Powers, More. Switching to another sheet keeps the tab, so one trait is quick to compare. The buttons below the sheet show in every tab. A message about a tracker stands above the tabs while another tab is open. Each card says "Open sheet", which goes to that sheet. Closing is only for wider screens. From 768 wide, two sheets with the log below. From 1280, the log beside them.
 - **Feedback:** new rolls carry a badge and do not move the focus. If one card fails, the others still work.
 - **When it goes wrong:** slow shows grey cards. A tracker that was not saved says so beside it. Without approved characters, a box leads to the chronicle. A difficulty needs a character first.
 
@@ -64,6 +71,7 @@ Serves DoD-13.
 
 - **Flow:** add an entry, edit it, or retire it. If a player picks an entry just after it was retired, it is not added and their other choices stay.
 - **Order:** name, kind, dots, what it does, who has it, status. Retired entries last.
+- **On phones:** a short entry: name, kind and dots on one line, what it does, then who has it beside the buttons. Only a retired entry carries a badge.
 - **Dots:** the Storyteller ticks which numbers of dots exist, from 1 to 5. The form then shows one line for each ticked number: what it gives, and its dice. The two are separate, so 2 dots can give 1 die. For example, Harbour Paths has 1, 2 and 3 dots and gives +1, +2 or +3 dice at the docks. Silver tongue has only 2 and 4 dots, and gives +1 or +2 dice on Social rolls.
 - **What counts:** only the line for the dots on the sheet. Lines are not added up.
 - **Price:** all the dots, paid at once. Someone who takes the entry can start at any ticked number. Raising it goes to the next ticked number.
@@ -80,7 +88,7 @@ Serves DoD-14. This is the small version, and the first cut if time runs short.
 - **Order:** map, then the picked name with its links in words.
 - **Interaction:** the app places the boxes, so nothing has to be dragged. Tapping a box shows its links. Hiding a box hides its links too. Links are sire, ally, enemy, debt and member of.
 - **List:** a tab with the same links as sentences, such as "Aldous Fenn is the sire of ...", and the same buttons. It works by keyboard and screen reader.
-- **On phones:** the whole map fits the width and the page scrolls down.
+- **On phones:** the whole map fits the width and the page scrolls down. With text enlarged so far that the names no longer fit, a line and a button lead to the list.
 - **Feedback:** the Storyteller sees hidden parts dashed, with the word "hidden". The player's browser never receives them.
 - **When it goes wrong:** slow and failed offer Try again. An empty map says that approved characters appear by themselves. An NPC needs a name.
 
