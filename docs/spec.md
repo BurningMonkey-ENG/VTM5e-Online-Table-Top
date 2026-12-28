@@ -85,10 +85,10 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 | --- | --- | --- | --- |
 | 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left: story notes, then the tutorials | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 and DoD-26 only for what was built |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: story notes, then the tutorials | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 and DoD-26 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
-**Story notes and tutorials** wait until everything promised passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
+**Story notes and tutorials** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
 
 The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
 

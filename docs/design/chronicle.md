@@ -104,7 +104,7 @@ Serves DoD-25. Storyteller only. The rules are PERM-170 to PERM-181.
 - **Order:** "New note", search and the filter by kind, then two tabs, List and Graph, then the picked note: title, kind, text, links as sentences. From 1280, the picked note stands beside the list or graph.
 - **Interaction:** "Link to a note" asks for the other note, then for a few words, which may stay empty. The sentence shows below while typing, with a button to turn its direction around. Tapping a box in the graph picks the note, and its neighbours stay. "Show all" leads back. Nothing has to be dragged.
 - **Look:** boxes and lines as on the map. The kind stands as a word in the box, not only as a colour or shape. A character that left says "left".
-- **On phones:** the list opens first. The graph fits the width and shows the picked note with its neighbours, below each other. With enlarged text it gives way to the list, as the map does.
+- **On phones:** the list opens first. The graph fits the width and shows only the picked note with its neighbours, below each other. With enlarged text it gives way to the list, as the map does.
 - **Feedback:** the page says "Only you can read these notes". "Saved" stands beside the note.
 - **When it goes wrong:** slow and failed offer Try again. Without own notes, a box says what they are for, and characters are there already. A note without a title is not saved, and the field says why. In an archived chronicle everything can be read and nothing changed.
 

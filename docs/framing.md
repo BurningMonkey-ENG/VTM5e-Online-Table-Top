@@ -84,7 +84,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 
 The next two count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
 
-- **DoD-25. Story notes.** The Storyteller writes a note about a place and one about an event, and links both to an approved character, one link with words of their own. The graph shows the three, and from each one the Storyteller reaches the others. The list shows the same links as sentences. A player's browser receives nothing of it, also not that it exists.
+- **DoD-25. Story notes.** The Storyteller writes a note about a place and one about an event, and links both to an approved character, one link with words of their own. The graph shows the three, and from each one the Storyteller reaches the others. The list shows the same links as sentences. A player's browser receives nothing of it, also not that it exists. The one exception is the sentence in the data download that names a character with Storyteller notes (DoD-15).
 - **DoD-26. Tutorials.** A person new to the app goes through the player tutorial, and another through the Storyteller tutorial, each in under 5 minutes, and then does what a step describes without help. Each tutorial appears by itself once, and never while creating a character. Afterwards a button opens a menu of its sections, and each one opens from there.
 
 ## 6. Out of scope

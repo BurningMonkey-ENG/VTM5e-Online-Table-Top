@@ -49,7 +49,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | --- | --- | --- |
 | ARCH-42 | Tracker or dot | The first change counts. The other person sees the new value and who set it |
 | ARCH-43 | Free text, draft field, note | Both versions stand side by side. The person chooses. A note can also keep both |
-| ARCH-44 | Rule of the chronicle, homebrew entry | The first change counts. The other sees the newest, and what they typed stays |
+| ARCH-44 | Rule of the chronicle, homebrew entry, link between story notes | The first change counts. The other sees the newest, and what they typed stays |
 | ARCH-45 | Approve and take back | The first one counts. The other is refused |
 | ARCH-46 | Two purchases at once | Both are checked one after the other. XP never goes below 0 |
 | ARCH-47 | A roll while trackers, rules or difficulty change | The server uses the newest Hunger, Willpower, rules and difficulty at the moment of the roll |

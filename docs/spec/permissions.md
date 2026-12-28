@@ -116,7 +116,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Answer | When |
 | --- | --- |
 | Log in first | A visitor asks for something that needs an account |
-| Not found | An outsider asks for anything in a chronicle. Or a player asks for or tries to change a story note or a link between them. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
+| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S8. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
@@ -242,7 +242,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-S4 | Press "Got it" on a notice that someone left | No | No | No | Yes | |
 | PERM-S5 | Read and close a notice that one's character became a draft | No | Own | Own | Own | |
 | PERM-S6 | Read, search and list story notes and their links, see the graph | No | No | No | Yes | |
-| PERM-S7 | Write, change or delete a story note | No | No | No | Yes | Not the one of a character. PERM-171 |
+| PERM-S7 | Write, change or delete a story note | No | No | No | Yes | Not the note that stands for an approved sheet or a copy (PERM-171). Its text follows PERM-S1 |
 | PERM-S8 | Add, change or remove a link between story notes | No | No | No | Yes | Also to a copy |
 
 ### Homebrew list
@@ -307,14 +307,14 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-170.** A story note has a title, one kind (character, place, event or other) and a text, which may be empty. Two notes may have the same title. Only the Storyteller of the chronicle can read it. It cannot be shared with anyone.
 - **PERM-171.** Every approved character and every copy is a story note by itself, of the kind character. Its title is the character's name, and its text is the Storyteller notes of that sheet (PERM-120). It is the same text in both places, never a second one. The title changes only on the sheet. The note cannot be deleted by itself. The text of a copy cannot be changed, but its links can. A waiting character is not a story note.
 - **PERM-172.** A link goes from one story note to another, and never to itself. It can carry a few words of the Storyteller's own, such as "was killed at". Both notes show it, read in its direction: "Tomas Reyl, was killed at, Old Harbour". Without words, the direction does not matter.
-- **PERM-173.** The same words from one note to the same other note exist once, and so does a link without words between two notes. Capitals and spaces around the words make no difference. Links with other words can stand beside them.
+- **PERM-173.** The same words from one note to the same other note exist once, and so does a link without words between two notes. Capitals and spaces around the words make no difference. A change that would make a second one is refused, and the page says that the link exists. Links with other words can stand beside them.
 - **PERM-174.** An open story note lists all its links, and each leads to the other note. "Link to a note" searches the titles. If nothing fits, it can make the new note and the link together. Both are saved, or neither.
-- **PERM-175.** The graph shows notes as boxes and links as lines with their words. The app places the boxes. It opens with all notes. Picking a note shows only that note and those linked to it directly, with a way back to all. Notes can be filtered by kind. Notes without any link are shown too.
+- **PERM-175.** The graph shows notes as boxes and links as lines with their words. The app places the boxes. It opens with all notes. Picking a note shows only that note and those linked to it directly, with a way back to all. On phones it shows only a picked note with those linked to it, and without one it asks to pick from the list. Notes can be filtered by kind. Notes without any link are shown too.
 - **PERM-176.** The list is an equal way to all of this. It shows the notes with kind, title and number of links, and searches titles and texts. Links read as sentences. Everything the graph can do works there by keyboard and screen reader. Phones open the list first.
 - **PERM-177.** Deleting a story note asks first, says how many links go with it, and deletes those links. The notes at their other ends stay.
 - **PERM-178.** When a character leaves, the note of its copy takes over the text and all links, and says that the character left and when. If the same character comes back, it is a new note without links, because the app never joins the two (PERM-74). Deleting a copy, or a character without a player, deletes its note and links. The question says how many links go.
 - **PERM-179.** A chronicle holds at most 500 story notes, not counting those of characters and copies, and 2,000 links. One more is refused with the reason.
-- **PERM-180.** If a note was deleted while someone linked to it, no link is made and the page says why. What was typed stays. Two changes to the same note end as in ARCH-43.
+- **PERM-180.** If a note was deleted while someone linked to it, no link is made and the page says why. What was typed stays. Two changes to the same note end as in ARCH-43, but for the note of a sheet the Storyteller picks one version and cannot keep both. For a link, the first change counts, and the words typed second stay in the page. If a character leaves meanwhile, a new link goes to the note of its copy. A change of its text is refused, the page says that the character left, and what was typed stays.
 - **PERM-181.** Story notes, the map and the roll log do not change each other. An NPC on the map does not become a story note by itself. [Open: PERM-Q13]
 
 ## 7. What happens to everything
