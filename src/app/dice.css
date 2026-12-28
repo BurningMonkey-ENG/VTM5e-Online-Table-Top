@@ -1,0 +1,109 @@
+/* What the pages of the dice need beside shared.css. The first part comes from the design's dice.css. */
+.plain {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[aria-label="Result"] {
+  scroll-margin-block: var(--s4);
+}
+
+/* A word under a die: Bonus or Reroll */
+.die-tag {
+  display: block;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* The page grows with the dice. No scroll box, but long rolls keep their row numbers. */
+.dice-row:has(> :nth-child(11)) {
+  max-height: none;
+  overflow: visible;
+}
+
+/* A die that cannot be picked keeps its focus, so the reason can be read. */
+.die-pick[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.die-pick[aria-disabled="true"]:not([aria-pressed="true"]) {
+  border-color: transparent;
+  background: none;
+}
+
+/* Minor success: a crit below the difficulty (look.md). */
+.result.minor {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3.2 8.8L24 12l-8.8 3.2L12 24l-3.2-8.8L0 12l8.8-3.2Z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  border: 2px solid var(--gold);
+}
+.result.minor::before {
+  content: "";
+  width: 2.5rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* DICE-80: word, net score, then the rest. The rest still stands below the word. */
+.dice-result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--s4);
+  row-gap: 0;
+}
+.dice-result::before {
+  grid-row: 1 / span 2;
+}
+.dice-result > .result-score {
+  grid-row: 1 / span 2;
+  grid-column: 3;
+}
+.dice-result > .result-word {
+  grid-column: 2;
+  align-self: end;
+}
+.dice-result.alone > .result-word {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.dice-result > .result-more {
+  grid-row: 2;
+  grid-column: 2;
+  align-self: start;
+}
+@container page (width < 17rem) {
+  .dice-result {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dice-result > .result-score {
+    grid-row: 3;
+    grid-column: 2;
+  }
+}
+
+/* On phones, the page feels like an app and not like a document. */
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+}
+.button,
+.die-pick,
+.check {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.die-pick:active {
+  background: var(--line);
+}
+@media (hover: none) {
+  .button:not(.primary, :active):hover {
+    background: transparent;
+  }
+  .die-pick:not(:active, [aria-pressed="true"]):hover {
+    background: none;
+  }
+}

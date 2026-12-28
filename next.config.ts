@@ -5,6 +5,11 @@ process.env.NEXT_TELEMETRY_DISABLED = "1";
 
 export default {
   poweredByHeader: false,
+  images: { unoptimized: true },
+  // PERM-9: search engines are asked not to list anything.
+  headers: async () => [
+    { source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+  ],
   // CLAUDE.md holds our rules, and an update is a pull request that somebody asked for.
   agentRules: false,
   experimental: { agentUpgrade: false },

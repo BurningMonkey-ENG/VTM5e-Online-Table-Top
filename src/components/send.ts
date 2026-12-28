@@ -1,0 +1,26 @@
+export type Answer =
+  | { kind: "done"; body: unknown }
+  /** No answer came, or none that can be read. It is not known what the server did. */
+  | { kind: "lost" }
+  | { kind: "refused"; code: string; message: string };
+
+/** Sends once and never again by itself (DICE-24). After 30 seconds it gives up. */
+export async function send(path: string, body: unknown): Promise<Answer> {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 30_000);
+  try {
+    const response = await fetch(path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: stop.signal,
+    });
+    const answer = await response.json();
+    if (response.ok) return { kind: "done", body: answer };
+    return { kind: "refused", code: String(answer.code), message: String(answer.message) };
+  } catch {
+    return { kind: "lost" };
+  } finally {
+    clearTimeout(timer);
+  }
+}

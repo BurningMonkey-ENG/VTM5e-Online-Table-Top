@@ -1,0 +1,64 @@
+"use client";
+
+import { type FormEvent, useRef, useState } from "react";
+import { send } from "./send";
+
+/** PERM-A20. On its own page, and in a dialog when the password ended meanwhile (ARCH-33). */
+export function SitePasswordForm({ onOpen }: { onOpen: () => void }) {
+  const field = useRef<HTMLInputElement>(null);
+  const [isShown, setIsShown] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (isBusy) return;
+    setIsBusy(true);
+    setError("");
+    const answer = await send("/api/site-password", { password: field.current?.value ?? "" });
+    setIsBusy(false);
+    if (answer.kind === "done") return onOpen();
+    setError(answer.kind === "lost" ? "No answer came. Try again." : answer.message);
+    field.current?.focus();
+  }
+
+  return (
+    // Before the code of the page is loaded, "dialog" keeps the browser from sending anything.
+    <form className="stack" method="dialog" onSubmit={submit}>
+      <div className="field">
+        <label htmlFor="site-password">Site password</label>
+        <div className="input-row">
+          <input
+            ref={field}
+            className="input"
+            id="site-password"
+            type={isShown ? "text" : "password"}
+            autoComplete="current-password"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="go"
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "site-password-error" : undefined}
+          />
+          <button className="button" type="button" onClick={() => setIsShown(!isShown)}>
+            {isShown ? "Hide" : "Show"}
+          </button>
+        </div>
+        {error && (
+          <p className="field-error" id="site-password-error" role="alert">
+            {error}
+          </p>
+        )}
+      </div>
+      <button
+        className="button primary"
+        type="submit"
+        aria-disabled={isBusy || undefined}
+        aria-busy={isBusy || undefined}
+      >
+        Go on
+      </button>
+    </form>
+  );
+}

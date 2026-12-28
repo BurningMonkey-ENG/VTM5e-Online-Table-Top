@@ -82,7 +82,7 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 | Command | Does |
 | --- | --- |
 | `npm ci` | Installs, and switches on the search for secrets before each commit |
-| `npm run dev` | Starts the app at http://localhost:3000 |
+| `npm run dev` | Starts the app at http://localhost:3000. It needs `.env.local`, a copy of `.env.example` |
 | `npm run check` | Runs all gates below, one after the other |
 | `npm run types`, `npm run lint`, `npm run secrets` | Type check, linter and format, search for secrets |
 | `npm test` | All tests outside `tests/browser`, on a local Postgres that starts by itself. One file: `npx vitest run <file>` |

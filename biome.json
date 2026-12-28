@@ -15,5 +15,16 @@
   "linter": {
     "domains": { "next": "recommended", "react": "recommended", "test": "recommended" },
     "rules": { "preset": "recommended" }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/app/shared.css"],
+      "linter": {
+        "rules": {
+          "style": { "noDescendingSpecificity": "off" },
+          "complexity": { "noImportantStyles": "off" }
+        }
+      }
+    }
+  ]
 }
