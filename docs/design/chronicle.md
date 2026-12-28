@@ -100,7 +100,7 @@ Serves DoD-15, DoD-16, DoD-17.
 
 - **Flow:** download the data as one file. To delete: ask for the link, open it, log in, confirm. If that fails, the page says the account was not deleted. The contact form also works without an account.
 - **Order:** login details, data, deletion, contact. A notice about a changed policy comes first, until it is closed.
-- **Interaction:** deletion starts only here. The last page lists what goes and what stays, by name. In the contact form, an email is optional.
+- **Interaction:** deletion starts only here. The last page lists what goes and what stays, by name. In the contact form, an email is optional, except for "my personal data" (DATA-77).
 - **Feedback:** the download names characters with Storyteller notes, never the text. A contact message that was not sent stays in the field.
 - **When it goes wrong:** a slow download can be left alone and is ready later. A failed one changes nothing. An empty message or missing topic is named below its field.
 
