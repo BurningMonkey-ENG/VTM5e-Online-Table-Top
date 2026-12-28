@@ -53,6 +53,44 @@ test.describe("requests", () => {
     }
   });
 
+  test("PERM-3, PERM-91: the addresses of page data answer like every other address", async ({
+    page,
+    request,
+  }) => {
+    const seen: unknown[] = [];
+    for (const path of [
+      "/no-such-page",
+      "/_next/data/x/dice-rules.json",
+      "/_next/data/x/no-such-page.json",
+      "/_next/data/x/index.json",
+    ]) {
+      const response = await page.goto(path);
+      const get = await request.get(path);
+      const data = await request.get(path, { headers: { "x-nextjs-data": "1" } });
+      const post = await send(request, path, {});
+      seen.push({
+        text: await page.locator("body").innerText(),
+        title: await page.title(),
+        gets: [response, get].map((answer) => [
+          answer?.status(),
+          answer?.headers()["content-type"],
+        ]),
+        data: [data.status(), data.headers()["content-type"]],
+        post: [post.status(), await post.json()],
+      });
+    }
+    for (const answer of seen) expect(answer).toEqual(seen[0]);
+  });
+
+  test("PERM-3: the page of the password is never stored", async ({ request }) => {
+    for (const path of ["/", "/dice-tray", "/dice-rules", "/no-such-page", "/site-password"]) {
+      for (const headers of [{}, { rsc: "1" }] as Record<string, string>[]) {
+        const answer = await request.get(path, { headers });
+        expect(answer.headers()["cache-control"], path).toContain("no-store");
+      }
+    }
+  });
+
   test("PERM-5: a pass that is made up or changed opens nothing", async ({ context, request }) => {
     await openSite(context);
     const pass = (await context.cookies()).find((cookie) => cookie.name === "v5-site")?.value ?? "";
@@ -256,4 +294,58 @@ test('ARCH-72: "Show" shows what was typed', async ({ page }) => {
   await page.getByRole("button", { name: "Show" }).click();
   await expect(typed).toHaveAttribute("type", "text");
   await expect(typed).toHaveValue("something");
+});
+
+test("PERM-3, PERM-5: Back to a page that asked for the password shows that page", async ({
+  page,
+}) => {
+  await page.goto("/dice-rules");
+  await expect(field(page)).toBeVisible();
+  await page.goto("/", { waitUntil: "networkidle" });
+  await field(page).fill(sitePassword);
+  await goOn(page).click();
+  await expect(page.getByRole("link", { name: "Dice tray" }).first()).toBeVisible();
+  await page.goBack();
+  await expect(heading(page, "Dice rules")).toBeVisible();
+  await expect(field(page)).toHaveCount(0);
+});
+
+test("ARCH-35, ARCH-78: offline, the page of the password says so, and Go on is off", async ({
+  context,
+  page,
+}) => {
+  let sent = 0;
+  await page.route("**/api/site-password", async (route) => {
+    sent++;
+    await route.abort();
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await field(page).fill(sitePassword);
+  await expect(page.getByText("You are offline")).toHaveCount(0);
+  await context.setOffline(true);
+  await expect(page.getByText("You are offline").first()).toBeVisible();
+  await expect(goOn(page)).toHaveAttribute("aria-disabled", "true");
+  await expect(goOn(page)).toHaveAccessibleDescription(/offline|connection/i);
+  await goOn(page).press("Enter");
+  await field(page).press("Enter");
+  await expect(field(page)).toHaveValue(sitePassword);
+  expect(sent).toBe(0);
+  await context.setOffline(false);
+  await expect(goOn(page)).not.toHaveAttribute("aria-disabled", "true");
+  await expect(page.getByText("You are offline")).toHaveCount(0);
+});
+
+test("ARCH-30, ARCH-33: after 10 seconds the page of the password says that it still waits", async ({
+  page,
+}) => {
+  await page.route("**/api/site-password", () => {}); // No answer.
+  await page.clock.install();
+  await page.goto("/", { waitUntil: "networkidle" });
+  await field(page).fill(sitePassword);
+  await goOn(page).click();
+  await page.clock.runFor(8_000);
+  await expect(page.getByText(/still wait/i)).toHaveCount(0);
+  await page.clock.runFor(3_000);
+  await expect(page.getByText(/still wait/i).first()).toBeVisible();
+  await expect(field(page)).toHaveValue(sitePassword);
 });

@@ -2,6 +2,25 @@
 
 The newest entry comes first.
 
+## 2026-12-28: Turn 1, part one: dice engine, dice tray and site password
+
+- **Goal:** start building with the part that everything else needs: the dice, and a site that is closed to strangers before it goes online.
+- **What the agent did:** built the dice engine, the dice tray, the page with the dice rules, the footer and the shared password (DoD-1, DoD-2, DoD-35 as far as the pages exist). The lead agent built. A second and a third agent wrote the tests before that, from the specification and the names of the functions alone. A fourth reviewed the result, and a fifth tested the fixes.
+- **Instructions that mattered:** "start building but we are likely to do it tomorrow". So nothing went online, and no step waited for the owner. From `CLAUDE.md`: three roles, three agents.
+- **What went wrong:** the first version let someone around the limit for wrong passwords. 8,000 tries at once filled the connections to the database. The app took that for a database that cannot be reached, and answered 7,595 of them without counting. The test had tried only 20 at once. Now 4,000 tries give 10 answers. The review found eight smaller points, such as "Try again" that rolled with the old numbers. The first fix had mistakes of its own: a database that hangs would have locked everyone out, and two addresses could have blocked each other. These are fixed and tested by the lead agent, but no other agent read that last round. One test for it is by the lead agent too.
+- **Rules broken on purpose** (skill `break-rules`), one at a time, each put back. A test failed every time:
+
+| Id | What was broken | Tests that failed |
+| --- | --- | --- |
+| W2 | A rerolled skull lost its −1 | 7, among them W2, W8, E8 |
+| T5 | Any hunger 10 made a crit messy | 13, among them B8, H31 |
+| DICE-45 | A player received by how much a hidden difficulty was missed | 7, among them A16, A17 |
+| PERM-6 | 11 wrong tries instead of 10 | 4, all PERM-6 |
+| PERM-A12 | A visitor could change a password | PERM-92 |
+| PERM-A3 | A visitor could not roll in the tray | PERM-A3 |
+
+- **Decisions:** the owner said that building starts. The agents propose: turn 1 comes in two parts, a stepper at its limit gives no reason (ARCH-78), and case A20. The files with the code of the pages open without the password, because the same code is public in this repository. Not built yet: the legal pages, the contact form, the daily job that deletes ended counters, and going online. No real phone and no screen reader has been tried.
+
 ## 2026-12-28: One shared password in front of the site
 
 - **Goal:** keep strangers out of a course project.

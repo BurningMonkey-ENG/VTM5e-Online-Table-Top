@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import type { Pool } from "pg";
-import { DatabaseBusy, withTries } from "@/database/tries";
+import { DatabaseBusy, DatabaseUnreachable, withTries } from "@/database/tries";
 
 export type Counters = { pool: Pool; secret: string };
 
@@ -34,7 +34,8 @@ export async function countRoll(
     });
   } catch (error) {
     if (error instanceof DatabaseBusy) return BUSY_SECONDS;
-    console.error("The database cannot be used. Rolls are not counted.");
+    if (!(error instanceof DatabaseUnreachable)) throw error;
+    console.error("The database cannot be reached. Rolls are not counted.");
     return null;
   }
 }

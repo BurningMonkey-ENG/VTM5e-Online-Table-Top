@@ -109,3 +109,18 @@ test("spec.md section 4: no page links to what is not built yet", async ({ conte
     for (const link of inside) expect((await page.request.get(link)).status(), link).toBe(200);
   }
 });
+
+test("ARCH-35: offline, every page says so and can still be read", async ({ context, page }) => {
+  await openSite(context);
+  for (const path of ["/", "/dice-rules", "/no-such-page"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const title = await page.getByRole("heading", { level: 1 }).innerText();
+    const bar = page.getByText("You are offline");
+    await expect(bar).toHaveCount(0);
+    await context.setOffline(true);
+    await expect(bar.first(), path).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await context.setOffline(false);
+    await expect(bar).toHaveCount(0);
+  }
+});

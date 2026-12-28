@@ -1,3 +1,4 @@
+import { type AddressInfo, createServer } from "node:net";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
@@ -123,6 +124,46 @@ test("PERM-6, ARCH-55: wrong tries at the same moment all count", async () => {
   expect(await attempt("192.0.2.5", site.password, minutes(0))).toEqual(mustWait);
 });
 
+test("PERM-6, ARCH-55: 1,000 tries at the same moment are never more than 10 guesses", async () => {
+  const pool = new Pool({ ...postgres.connection, max: 5 });
+  const at = (typed: string) =>
+    trySitePassword({
+      site,
+      counters: { ...counters, pool },
+      address: "192.0.2.10",
+      typed,
+      now: minutes(0),
+    });
+  const answers = await Promise.all(
+    Array.from({ length: 1000 }, (_, n) => at(n % 100 === 99 ? site.password : "wrong-password")),
+  );
+  expect(answers.filter((answer) => answer.open)).toEqual([]);
+  const guesses = answers.filter((answer) => !answer.open && answer.waitSeconds === null);
+  expect(guesses.length).toBeLessThanOrEqual(10);
+  for (const answer of answers) {
+    if (!guesses.includes(answer)) expect(answer).toEqual(mustWait);
+  }
+  expect(await at(site.password)).toEqual(mustWait);
+  await pool.end();
+}, 60_000);
+
+test("PERM-6: a class of 30 behind one address comes in at the same moment", async () => {
+  const pool = new Pool({ ...postgres.connection, max: 5 });
+  const answers = await Promise.all(
+    Array.from({ length: 30 }, () =>
+      trySitePassword({
+        site,
+        counters: { ...counters, pool },
+        address: "192.0.2.11",
+        typed: site.password,
+        now: minutes(0),
+      }),
+    ),
+  );
+  for (const answer of answers) expect(answer).toMatchObject({ open: true });
+  await pool.end();
+}, 60_000);
+
 test("PERM-6: another address does not wait, and rolls are counted apart", async () => {
   await wrong("192.0.2.6", 10, minutes(0));
   expect(await attempt("192.0.2.7", site.password, minutes(0))).toMatchObject({ open: true });
@@ -148,3 +189,23 @@ test("ARCH-92: without a database the password works, and each answer waits 1 se
   expect(await timed(site.password)).toMatchObject({ open: true });
   await pool.end();
 }, 20_000);
+
+test("ARCH-92: a database that never answers holds up a whole class only once", async () => {
+  const silent = createServer(() => {});
+  await new Promise<void>((resolve) => silent.listen(0, "127.0.0.1", resolve));
+  const { port } = silent.address() as AddressInfo;
+  const pool = new Pool({ host: "127.0.0.1", port, connectionTimeoutMillis: 1_000 });
+  const answers = await Promise.all(
+    Array.from({ length: 30 }, () =>
+      trySitePassword({
+        site,
+        counters: { ...counters, pool },
+        address: "192.0.2.90",
+        typed: site.password,
+        now: after(0),
+      }),
+    ),
+  );
+  expect(answers.filter((answer) => answer.open)).toHaveLength(30);
+  silent.close();
+}, 10_000);

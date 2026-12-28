@@ -16,10 +16,18 @@ export type Tries = {
   endAllAt: (endsAt: Date) => Promise<unknown>;
 };
 
-/** More than a class behind one address needs, and few enough to be done long before a timeout. */
+/** More than a class behind one address needs. */
 const MOST_AT_ONCE = 50;
-const waitingFor = new Map<string, number>();
-const inUse = new WeakMap<Pool, number>();
+/** The tries of one key that wait here. They run one after the other, so one key holds one connection. */
+const queues = new Map<string, { length: number; last: Promise<unknown> }>();
+
+/** What is known of each database. The times are those of this server. */
+const health = new WeakMap<Pool, { workedAt: number; brokenUntil: number }>();
+const healthOf = (pool: Pool) => {
+  const known = health.get(pool) ?? { workedAt: 0, brokenUntil: 0 };
+  health.set(pool, known);
+  return known;
+};
 
 /** Hands the tries of one key to `decide`, while no other request can change them. */
 export async function withTries<T>(
@@ -28,37 +36,43 @@ export async function withTries<T>(
   now: Date,
   decide: (tries: Tries) => Promise<T>,
 ): Promise<T> {
-  const atOnce = waitingFor.get(keyHash) ?? 0;
-  if (atOnce >= MOST_AT_ONCE) throw new DatabaseBusy();
-  waitingFor.set(keyHash, atOnce + 1);
+  const queue = queues.get(keyHash) ?? { length: 0, last: Promise.resolve() };
+  if (queue.length >= MOST_AT_ONCE) throw new DatabaseBusy();
+  queues.set(keyHash, queue);
+  queue.length++;
+  const turn = queue.last.then(() => run(pool, keyHash, now, decide));
+  queue.last = turn.catch(() => {});
   try {
-    const client = await connect(pool);
-    let failure: Error | undefined;
-    try {
-      return await count(drizzle(client), keyHash, now, decide);
-    } catch (error) {
-      failure = kindOf(error);
-      throw failure;
-    } finally {
-      inUse.set(pool, (inUse.get(pool) ?? 1) - 1);
-      client.release(failure);
-    }
+    return await turn;
   } finally {
-    const left = (waitingFor.get(keyHash) ?? 1) - 1;
-    if (left > 0) waitingFor.set(keyHash, left);
-    else waitingFor.delete(keyHash);
+    queue.length--;
+    if (queue.length === 0) queues.delete(keyHash);
   }
 }
 
-async function connect(pool: Pool): Promise<PoolClient> {
+async function run<T>(
+  pool: Pool,
+  keyHash: string,
+  now: Date,
+  decide: (tries: Tries) => Promise<T>,
+): Promise<T> {
+  const state = healthOf(pool);
+  // It just failed to answer, so nobody else waits for the same.
+  if (Date.now() < state.brokenUntil) throw new DatabaseUnreachable();
+
+  let client: PoolClient | undefined;
+  let failure: Error | undefined;
   try {
-    const client = await pool.connect();
-    inUse.set(pool, (inUse.get(pool) ?? 0) + 1);
-    return client;
+    client = await pool.connect();
+    const result = await count(drizzle(client), keyHash, now, decide);
+    state.workedAt = Date.now();
+    return result;
   } catch (error) {
-    // While others are served, it is only full. Class 53 is Postgres itself saying so.
-    const isFull = (inUse.get(pool) ?? 0) > 0 || codeOf(error)?.startsWith("53");
-    throw isFull ? new DatabaseBusy() : new DatabaseUnreachable();
+    failure = sort(error, client !== undefined, Date.now() - state.workedAt < 10_000);
+    if (failure instanceof DatabaseUnreachable) state.brokenUntil = Date.now() + 5_000;
+    throw failure;
+  } finally {
+    client?.release(failure);
   }
 }
 
@@ -69,15 +83,15 @@ function codeOf(error: unknown): string | undefined {
   return codeOf(error.cause);
 }
 
-/** Sorts what went wrong after the connection stood. */
-function kindOf(error: unknown): Error {
+function sort(error: unknown, wasConnected: boolean, workedJustNow: boolean): Error {
   const code = codeOf(error);
-  // 08 and 57: the connection broke, or the database stops or starts.
-  if (code && !/^(08|57)/.test(code)) {
+  if (code?.startsWith("53")) return new DatabaseBusy(); // Postgres says that it is full.
+  // 08 and 57: the connection broke, or the database stops or starts. Others are our own mistakes.
+  if (wasConnected && code && !/^(08|57)/.test(code)) {
     return error instanceof Error ? error : new Error("The database refused.");
   }
   const text = error instanceof Error ? `${error.message} ${error.cause}` : "";
-  return /timeout/i.test(text) ? new DatabaseBusy() : new DatabaseUnreachable();
+  return /timeout/i.test(text) && workedJustNow ? new DatabaseBusy() : new DatabaseUnreachable();
 }
 
 function count<T>(
@@ -96,16 +110,16 @@ function count<T>(
       .for("update", { skipLocked: true });
     await db.delete(counter).where(inArray(counter.id, ended));
 
-    const mine = eq(counter.keyHash, keyHash);
+    const counting = and(eq(counter.keyHash, keyHash), gt(counter.endsAt, now));
     const rows = await db
       .select({ endsAt: counter.endsAt })
       .from(counter)
-      .where(and(mine, gt(counter.endsAt, now)))
+      .where(counting)
       .orderBy(counter.endsAt);
     return decide({
       ends: rows.map((row) => row.endsAt),
       add: (endsAt) => db.insert(counter).values({ keyHash, endsAt }),
-      endAllAt: (endsAt) => db.update(counter).set({ endsAt }).where(mine),
+      endAllAt: (endsAt) => db.update(counter).set({ endsAt }).where(counting),
     });
   });
 }

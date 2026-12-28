@@ -481,6 +481,38 @@ test("ARCH-32, ARCH-33: a refusal is said in a sentence, keeps the numbers, and 
   await expectResult(page, "3 successes");
 });
 
+test("DICE-18, ARCH-33: after a server error, Try again rolls the numbers that stand there now", async ({
+  page,
+}) => {
+  const sent: unknown[] = [];
+  await page.route("**/api/roll", async (route) => {
+    sent.push(route.request().postDataJSON());
+    if (sent.length > 1) return route.fulfill({ json: { faces: [7, 7, 7, 7, 7, 7, 7] } });
+    await route.fulfill({
+      status: 500,
+      json: { code: "unexpected", message: "Something went wrong." },
+    });
+  });
+  await set(page, { Dice: "3" });
+  await button(page, "Roll 3 dice").click();
+  const again = button(page, "Try again");
+  await expect(again).toBeVisible();
+
+  for (const wrong of ["31", "0", ""]) {
+    await set(page, { Dice: wrong });
+    await expect(again).toHaveAttribute("aria-disabled", "true");
+    await expect(again).toHaveAccessibleDescription(/\w/);
+    await press(again);
+  }
+  expect(sent).toEqual([{ dice: 3 }]);
+
+  await set(page, { Dice: "6", Modifier: "1" });
+  await expect(again).not.toHaveAttribute("aria-disabled", "true");
+  await again.click();
+  await expectResult(page, "7 successes");
+  expect(sent).toEqual([{ dice: 3 }, { dice: 7 }]);
+});
+
 test("ARCH-33, ARCH-71: when the site password ended, the tray asks for it in place", async ({
   context,
   page,
@@ -527,6 +559,37 @@ test("ARCH-78: offline, the last result stays and Roll says why it is off", asyn
   await expectResult(page, "1 bonus die waiting. You can roll it once you are back.");
   await context.setOffline(false);
   await expect(roll).not.toHaveAttribute("aria-disabled", "true");
+});
+
+test("ARCH-35, ARCH-78: offline, no link leads away from the result", async ({ context, page }) => {
+  await stubRolls(page, [7, 1, 10, 7, 3]);
+  await button(page, "Roll 5 dice").click();
+  await expectResult(page, "3 successes − 1 skull = 2");
+  const names = await page.getByRole("link").evaluateAll((all) =>
+    (all as HTMLAnchorElement[])
+      .filter((link) => {
+        const { origin, pathname } = new URL(link.href);
+        return origin === location.origin && pathname !== location.pathname;
+      })
+      .map((link) => link.ariaLabel ?? link.textContent.trim()),
+  );
+  expect(names).toContain("Read the homebrew rules");
+  await context.setOffline(true);
+  await expect(page.getByText("You are offline").first()).toBeVisible();
+  for (const name of names) {
+    for (const link of await page.getByRole("link", { name, exact: true }).all()) {
+      await expect(link).toHaveAttribute("aria-disabled", "true");
+      await press(link);
+      await link.click({ force: true });
+    }
+  }
+  await page.waitForTimeout(500); // A page that leaves needs a moment.
+  expect(page.url()).toBe(`${origin}/dice-tray`);
+  await expectResult(page, "3 successes − 1 skull = 2");
+
+  await context.setOffline(false);
+  await page.getByRole("link", { name: "Read the homebrew rules" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Dice rules" })).toBeVisible();
 });
 
 test("ARCH-71, ARCH-72, ARCH-73: the keyboard alone rolls, the focus shows and stays, and the result is spoken", async ({

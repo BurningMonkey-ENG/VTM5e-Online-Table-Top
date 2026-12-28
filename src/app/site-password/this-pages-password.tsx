@@ -7,7 +7,8 @@ import { SitePasswordForm } from "@/components/site-password-form";
 export function ThisPagesPassword() {
   useEffect(() => {
     // The Back button can bring this page back from the memory of the browser.
-    const onShow = (event: PageTransitionEvent) => event.persisted && location.reload();
+    const onShow = (event: PageTransitionEvent) =>
+      event.persisted && navigator.onLine && location.reload();
     addEventListener("pageshow", onShow);
     return () => removeEventListener("pageshow", onShow);
   }, []);

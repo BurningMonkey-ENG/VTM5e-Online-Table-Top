@@ -236,7 +236,9 @@ export function Tray() {
                     className="button"
                     type="button"
                     aria-disabled={isRetryOff || undefined}
-                    aria-describedby={isRetryOff ? "roll-note" : undefined}
+                    aria-describedby={
+                      isOnline ? (isRetryOff ? "roll-note" : undefined) : "offline-bar"
+                    }
                     onClick={tryAgain}
                   >
                     Try again

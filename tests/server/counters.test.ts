@@ -57,6 +57,18 @@ test("ARCH-55: rolls at the same moment all count", async () => {
   expect(waits.filter((wait) => wait === null)).toHaveLength(30);
 });
 
+test("ARCH-55: of 1,000 rolls at the same moment at most 30 are allowed", async () => {
+  const pool = new Pool({ ...postgres.connection, max: 5 });
+  const count = () => countRoll({ ...counters, pool }, "192.0.2.6", after(0));
+  const waits = await Promise.all(Array.from({ length: 1000 }, count));
+  const allowed = waits.filter((wait) => wait === null);
+  expect(allowed.length).toBeLessThanOrEqual(30);
+  expect(allowed.length).toBeGreaterThan(0);
+  for (const wait of waits) if (wait !== null) expect(wait).toBeGreaterThan(0);
+  expect(await count()).toBeGreaterThan(0);
+  await pool.end();
+}, 60_000);
+
 test("ARCH-55, DATA-44: the database holds the address only as a keyed hash", async () => {
   const address = "192.0.2.66";
   await roll(address, 30, 0);
