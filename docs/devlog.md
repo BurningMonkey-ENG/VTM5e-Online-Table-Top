@@ -74,6 +74,15 @@ The newest entry comes first.
 - **What went wrong:** the first draft only offered a tutorial and put both features among the things that must be ready. The owner's next messages changed both. A second agent, which had written nothing, reviewed the text and found nine points. One rule would have stopped the Storyteller from writing a note about a character, and another let both features wait for the real session, after which nothing new may be built. All nine are fixed, and the fixes were not reviewed again. There are no mockups for the new screens yet.
 - **Decisions:** the owner asked for both features, chose how tutorials appear and come back, and decided that both are built only if time allows. The agents propose the rest until the owner merges it: story notes come before the tutorials, they can never be shared and stay apart from the map, and the player tutorial waits for the first approved character.
 
+## 2026-12-27: Set up the empty app and its gates
+
+- **Goal:** an app that starts, and checks that stop a bad change, before the first feature.
+- **What the agent did:** set up Next.js with one page, a local Postgres for tests, browser tests and two jobs on GitHub. Then it broke each gate on purpose: a wrong type, a careless comparison, an invented key in a file and in a commit, a table without its database file, a database file older than the one before, too little contrast, two main headings, and 338 KB of code. Each one was stopped, and each was taken back.
+- **Instructions that mattered:** no feature before the owner says that building starts. A gate counts only after it was seen to fail.
+- **What went wrong:** a second agent, which had not written it, reviewed the work and found gates that only seemed to work. The comparison of schema and database files caught the first table and then nothing more, because drizzle-kit reports success after an error. A late database file could slip in before one that was merged. Tests outside one folder were skipped in silence, and a mistyped page address passed as the "not found" page. All of these are fixed and were tried again. Earlier, the formatter rewrote the tables in `CLAUDE.md`, so it now leaves texts alone, and `next dev` wrote its own rules for agents into the repository, which is switched off.
+- **Still open:** GitHub does not yet stop a merge when a check fails (DoD-23). The owner has to make the two jobs required for `main`.
+- **Decisions:** the agents left out what has no use yet: Better Auth, Zod, `@vercel/functions`, the look and the fonts, a command for a local database beside the tests, and the first table. They come with the turn that needs them. Everything here is the agents' proposal until the owner merges it.
+
 ## 2026-12-27: Tabs for the Storyteller on phones
 
 - **Goal:** Give the Storyteller the same short pages on phones as the players.
