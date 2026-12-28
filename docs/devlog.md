@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: The instructor's answers about the law
+
+- **Goal:** put the answers of the course instructor into the specification.
+- **What the agent did:** closed the question whether the policy may leave out the owner's name (DATA-Q1). Added a page that says how long data stays and how to have it removed, also for people without an account (DATA-76, DATA-77).
+- **Instructions that mattered:** the site needs "a procedure for removing one's data from site upon request", explained in a "Data retention policy" document.
+- **What went wrong:** two questions are only partly answered: the block list without an end (DATA-Q4), and what to do with sexual content about minors (DATA-Q3). No second agent reviewed this change.
+- **Decisions:** the instructor answered, and the owner passed it on. The agents chose the contact form instead of a mail address, because the owner's address stays hidden (DATA-84). Whether the site goes behind a password, as the instructor suggests for a course project, is for the owner to decide.
+
 ## 2026-12-28: A disclaimer in the terms
 
 - **Goal:** say clearly who is responsible for what people write.

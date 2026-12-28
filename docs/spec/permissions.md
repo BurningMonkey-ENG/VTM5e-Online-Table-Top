@@ -134,7 +134,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 
 | Id | Action | Visitor | Outsider | Player | Storyteller | When |
 | --- | --- | --- | --- | --- | --- | --- |
-| PERM-A1 | Read front page, privacy policy, terms, accessibility page | Yes | Yes | Yes | Yes | |
+| PERM-A1 | Read front page, privacy policy, data retention and removal, terms, accessibility page | Yes | Yes | Yes | Yes | |
 | PERM-A2 | Send a contact message | Yes | Yes | Yes | Yes | Topic and message are filled in |
 | PERM-A3 | Roll in the dice tray, with bonus dice and rerolls | Yes | Yes | Yes | Yes | |
 | PERM-A4 | Read the dice rules in general | Yes | Yes | Yes | Yes | |
