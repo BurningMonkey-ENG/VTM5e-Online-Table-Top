@@ -71,9 +71,16 @@ Serves DoD-16.
 - **PERM-52.** A chronicle has at most one working invite link. "Make a new link" stops the old one at once. "Turn off" leaves none. People who joined stay.
 - **PERM-53.** A link works for 14 days after it was made, for any number of people. [Open: PERM-Q1]
 - **PERM-54.** A link cannot be guessed. Only the Storyteller can read it in the app.
-- **PERM-55.** A working link shows visitors and outsiders the chronicle's name, the Storyteller's username and what joining means. A link that expired, was replaced or turned off, or belongs to an archived chronicle shows no name.
+- **PERM-55.** A working link shows visitors and outsiders the chronicle's name, the Storyteller's username, the mark for mature content and what joining means. A link that expired, was replaced or turned off, or belongs to an archived chronicle shows no name.
 - **PERM-56.** Opening a link changes nothing. Only "Join chronicle" does. Someone who is already in, or runs the chronicle, is told so and nothing changes.
 - **PERM-57.** Joining makes the user a player. From then on they see the whole roll log, the map and the notes shared with everyone, also older ones.
+
+### Mature content
+
+Serves DoD-34.
+
+- **PERM-58.** The Storyteller can mark a chronicle with "This chronicle has mature content", when creating it or later. It starts unticked. It can be changed at any time while the chronicle is not archived.
+- **PERM-59.** The mark stands on the invite page, in the list of chronicles and on the chronicle's page, as the words "Mature content". Joining then has one more tick, "I know that this chronicle has mature content", without which nobody joins. When the mark is set later, every player gets a notice with a link to leaving. The mark only informs. It allows nothing that PERM-203 or the terms forbid. [Open: PERM-Q15]
 
 ### Characters in a chronicle
 
@@ -97,7 +104,7 @@ Serves DoD-10.
 ### Archive and delete
 
 - **PERM-80.** An archived chronicle can be read by the same people as before. Every change is refused, also by direct request.
-- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, taking back a snippet, reporting one, deleting something of the coterie for good, deleting an account, the data download, and "Got it" on a notice.
+- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, closing a notice, taking back a snippet, reporting one, deleting something of the coterie for good, deleting an account, the data download, and "Got it" on a notice.
 - **PERM-82.** Archiving stops the invite link and turns waiting characters into drafts. [Open: PERM-Q3]
 - **PERM-83.** The Storyteller can open an archived chronicle again. Members, characters and rules are as they were. Invite links stay off until a new one is made. [Open: PERM-Q3]
 - **PERM-84.** Deleting asks to type the chronicle's name. Spaces at the ends and capital letters do not matter. The server checks the name too.
@@ -153,7 +160,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-C1 | List chronicles one runs or plays in | No | Own | Own | Own | |
 | PERM-C2 | Create a chronicle | No | Yes | Yes | Yes | Name is filled in |
 | PERM-C3 | Open an invite link and see what it leads to | Yes | Yes | Yes | Yes | PERM-55 |
-| PERM-C4 | Join through an invite link | No | Yes | No | No | The link works |
+| PERM-C4 | Join through an invite link | No | Yes | No | No | The link works. With mature content: the tick of PERM-59 |
 | PERM-C5 | Open the chronicle page | No | No | Yes | Yes | |
 | PERM-C6 | See who is in it, by username | No | No | Yes | Yes | |
 | PERM-C7 | See the list of players with their characters, clan and status | No | No | No | Yes | |
@@ -162,6 +169,9 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-C10 | Switch between homebrew and default V5 dice | No | No | No | Yes | |
 | PERM-C11 | Switch single homebrew rules on or off | No | No | No | Yes | |
 | PERM-C12 | Choose the difficulty rule | No | No | No | Yes | |
+| PERM-C18 | Mark a chronicle as having mature content, or take the mark away | No | No | No | Yes | |
+| PERM-C19 | See that mark | Yes | Yes | Yes | Yes | Visitor and outsider: with a working invite link |
+| PERM-C20 | Read and close the notice about that mark | No | No | Own | No | |
 | PERM-C13 | Leave | No | No | Yes | No | |
 | PERM-C14 | Remove a player | No | No | No | Yes | |
 | PERM-C15 | Archive | No | No | No | Yes | |
@@ -262,6 +272,8 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-S14 | Report a snippet or an image in it | No | No | Yes | No | One may read it |
 | PERM-S15 | Read and close a notice about a report, or about a decision on it | No | Own | Own | Own | |
 | PERM-S16 | Decide on a report | No | No | No | No | Only the person who runs the site, outside the app. PERM-207 |
+| PERM-S17 | Close an account or open it again | No | No | No | No | Only the person who runs the site, outside the app. PERM-212 |
+| PERM-S18 | Read why one's account was closed, download, object | No | Own | Own | Own | It is closed. Every other row is refused then |
 
 ### Coterie page
 
@@ -363,14 +375,22 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-200.** Only the Storyteller adds images, and only to a story note. A snippet takes them from there. Each note and snippet has at most 5. Players, sheets, player notes and the coterie page have none.
 - **PERM-201.** An image is a JPEG, PNG or WebP file of at most 40 million pixels. At most 4 MB are sent, because the host takes little more in one request, so the browser makes a larger photo smaller first. The server trusts none of that. It reads the file, makes a new file of it with at most 1,600 pixels on the longer side and 400 KB, and keeps only that. So the place and camera that a photo can hold are gone, and anything hidden in the file too. A file that is no such image is refused, whatever its name says.
 - **PERM-202.** Each image needs a short description for people who cannot see it. Players get it with the image, so the form says that they read it.
-- **PERM-203.** Before the first image, and beside the button each time, the page says what is allowed: one's own images, or ones that may be used. Not allowed are illegal or sexual images, violence against real people, photos of real people without their yes, hate, and official art or other works without permission. A chronicle holds at most 50 images. When all images of the app together reach 300 MB, new ones are refused with that reason.
+- **PERM-203.** Before the first image, and beside the button each time, the page says what is allowed: one's own images, or ones that may be used. Not allowed are illegal images, sexual images, above all any of minors, gore that is real or looks real, photos of real people without their yes, hate, and official art or other works without permission. A chronicle holds at most 50 images. When all images of the app together reach 300 MB, new ones are refused with that reason.
 - **PERM-204.** An image has no address that works for others. Every time it is shown, the server checks who asks, also when the browser has kept it. Taking a snippet back takes its images back too. Someone may have saved one before, and the question says so.
 - **PERM-205. Report.** Each snippet that a player reads has a button "Report". It asks what it is about (the text or which image), a reason from the list of PERM-203 or "something else", and an optional text. It says who will read it. The player gets "Reported on" with the day, and later the decision.
 - **PERM-206.** A reported image or snippet is held back at once: players no longer see it, and the Storyteller reads that it was reported and for which reason, not by whom. The form always says "The Storyteller may be able to tell that it was you", in the same words for every snippet, so it does not show how many read it. Other readers see it gone, without a message. A reported image is held back in every snippet of the chronicle, also when the same file is added again. A reported snippet cannot be changed until the decision. The Storyteller can delete either. What was decided as allowed is remembered for that image, or for that version of the snippet, and reporting it again does not hold it back. [Open: PERM-Q14]
 - **PERM-207.** Only the person who runs the site decides, not the Storyteller, whose image it is. They get a mail that names only the number of the report (DATA-66). The report has its own copy of the title and text, or keeps the image, so nothing is lost if the snippet, note or chronicle is deleted meanwhile. They look at it and decide with a tool on their own computer. The app has no page for this and no user with special rights. This is the one more use of the tool that skips the checks (ARCH-5).
 - **PERM-208.** Allowed: it is shown again to the same readers. Removed: the image goes from every note and snippet, or the snippet goes. Both sides get a notice with the decision, the reason and the way to object, which is the contact form. A removed image or text is kept for 30 days where only that person can reach it, in case of an objection, and is then deleted.
-- **PERM-209.** Deleting a note does not delete an image that a snippet still shows. An image that no note or snippet uses is deleted by the next daily job, with two exceptions: it stays during an open report, and for 30 days after the decision if it was removed. The copy of a reported text goes in the same way.
+- **PERM-209.** Deleting a note does not delete an image that a snippet still shows. An image that no note or snippet uses is deleted by the next daily job, with two exceptions: it stays during an open report, and for 30 days after the decision if it was removed. PERM-218 has a rule of its own. The copy of a reported text goes in the same way.
 - **PERM-210.** One account can add 20 images in an hour and send 10 reports in a day.
+- **PERM-212. Closing an account.** For a serious or repeated break of the terms, the person who runs the site closes the account, with the same tool as in PERM-207. It works for every account, also after a message through the contact form. No page of the app can do it, and nobody in a chronicle can.
+- **PERM-213.** At once: every login ends, the account can do nothing but what PERM-215 says, and its images, snippets and shared recaps are held back for everyone. Chronicles it runs become archived, so players can read them and leave with their characters. In chronicles where it plays, it is removed as in section 7.
+- **PERM-214.** The tool asks for a reason from the list of PERM-203 or the terms and for one sentence that the person will read. A mail says only that the account was closed and where to read why.
+- **PERM-215.** Logging in with the right password then leads to one page: the reason, the day of deletion, the data download without what was held back, and the way to object. A wrong password gets the same answer as always (PERM-21).
+- **PERM-216.** 30 days later the account is deleted as in PERM-43, PERM-44 and PERM-160, unless an objection was accepted. An open objection stops the days. If one is accepted, the login works again and what was held back returns, except what broke the terms. Characters that left stay with the account as drafts, and its chronicles can be opened again (PERM-83).
+- **PERM-217. The block list.** Closing puts the email on a list, as a keyed hash, so nobody can read the address from it. Capitals and a part after "+" make no difference. Signing up with it looks as always (PERM-13), but the mail says that this address cannot be used. An accepted objection takes it off. The list stops the same address, not the same person with a new one, and the app does not claim more.
+- **PERM-218. Sexual images of minors.** A report with this reason holds back the image and closes the account of the one who added it for the time being, before anyone has looked. The tool names the report and does not show the image by itself. The person who runs the site reports it to the police or the national hotline. The app never deletes such an image by itself, and shows, copies, sends and exports it nowhere: it stays locked until the authority or an adviser says what to do. If the report was wrong, the account opens again with an apology, and the one who sent it may be closed for false reports made on purpose. [Open: DATA-Q3]
+- **PERM-219.** The tool writes each decision, closing and opening into a list with day, number and reason. It holds no text, name or image.
 - **PERM-211.** A visitor or outsider who knows of something forbidden uses the contact form (DATA-82).
 
 **The coterie page,** if time allows. Serves DoD-31. Equipment and notes that belong to the whole group. A chronicle has one.
@@ -435,3 +455,4 @@ Questions with ids that start with "CH" are in [characters.md](characters.md).
 | PERM-Q12 | Are the login details right: username form, 10 tries then 15 minutes, 12 hours and 30 days, no change of username or email, no "Keep me logged in" at sign-up? | As written | PERM-11, PERM-23 to PERM-25, PERM-33 |
 | PERM-Q13 | Should an NPC or faction from the map also be a story note by itself, as characters are? | No. The map is the first promised part to be cut, and what is on it can be shown to players. Keeping the two apart means that a private note never hangs on something players see | PERM-181 |
 | PERM-Q14 | Is a reported image or snippet hidden from all players until the decision? | Yes. The person who runs the site can be away for days, and a wrong report costs less than a forbidden image that stays | PERM-206 |
+| PERM-Q15 | Must people confirm that they are 18 to join a chronicle with mature content? | No, they confirm that they know of it. Everyone confirmed 16 at sign-up, and sexual and lifelike gore images are forbidden everywhere. If the owner wants 18, the tick says so and its day is stored | PERM-59 |

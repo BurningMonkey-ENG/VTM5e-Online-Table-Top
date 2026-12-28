@@ -88,7 +88,7 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 | Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |
 | Tracker box | Empty, slash for superficial, cross for aggravated, full, hunger (red square in a frame) |
-| Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |
+| Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New, Mature content |
 | Message | Error, success, info, offline. Icon, sentence, then the button that helps |
 | Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four. The parts of the sheet have up to five small tabs, in one row where they fit, see [character.md](character.md) |
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |

@@ -10,10 +10,10 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 | Id | Thing | Belongs to | Holds |
 | --- | --- | --- | --- |
-| DATA-1 | Account | | Username, email, whether it is verified, password as a hash, day of sign-up, day the age was confirmed, version of the policy notice that was closed, which of the two tutorials were shown |
+| DATA-1 | Account | | Username, email, whether it is verified, password as a hash, day of sign-up, day the age was confirmed, open or closed with reason and day of deletion, version of the policy notice that was closed, which of the two tutorials were shown |
 | DATA-2 | Login | One account | A secret key as a hash, start, last use, end |
 | DATA-3 | Email link | One account | Its purpose, a hash, its end, whether it was used |
-| DATA-4 | Chronicle | One Storyteller account | Name, dice rules, difficulty rule, active or archived, dates |
+| DATA-4 | Chronicle | One Storyteller account | Name, dice rules, difficulty rule, mature content or not, active or archived, dates |
 | DATA-5 | Membership | One account and one chronicle | Day of joining. Each pair exists once |
 | DATA-6 | Invite link | One chronicle | The link, when it was made, when it ends |
 | DATA-7 | Character | One account or none, and one chronicle or none | The sheet, state, chronicle it is marked for, reason it was sent back, version, who last changed each tracker and when, saved rolls with their names, and what C-29 needs to recognise a sheet that was approved before |
@@ -38,6 +38,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | DATA-29 | What counts for a scene | One character | Name, dice, which rolls, who added it. Or the entry of the sheet that is used |
 | DATA-100 | Image | One chronicle | The new file made by the server, its description, the notes and snippets that show it, day, held back or not |
 | DATA-101 | Report | One snippet or image, and the account that sent it | Reason, free text, a copy of the reported title and text or the image, day, decision with its reason and day |
+| DATA-104 | Entry on the block list | Nobody | A keyed hash of the email, the day it ends |
+| DATA-106 | Line in the list of decisions | Nobody | Number, day, what was decided, reason from the list |
 
 - **DATA-20.** Practice rolls and rolls in the tray are never stored.
 - **DATA-21.** A character has no chronicle, or exactly one. Only a waiting or approved character counts as being in it.
@@ -71,12 +73,14 @@ People may type personal things in any free text. So free texts count as persona
 | DATA-59 | Equipment and notes of the coterie, with who changed what | To keep things together, and to see what happened to them | Everyone in the chronicle | Until deleted for good or the chronicle is deleted. Things that were removed 90 days | Shows who wrote what and when | Yes: one's own changes, with the text one wrote. The Storyteller's file has the whole page, without the usernames of others | Name removed. The texts stay |
 | DATA-102 | Images | To show players a part of the story | The Storyteller, and the readers of a snippet with it. The person who runs the site, if it is reported | As in PERM-209 | Could show a person or give away the story | Yes, in the Storyteller's file, as encoded text. Each can also be saved from its note | Yes, with the Storyteller's chronicles, except in an open report (PERM-166) |
 | DATA-103 | Reports | To remove what is not allowed, and to tell both sides | The person who runs the site. The Storyteller reads the reason and the decision, not who sent it | 6 months after the decision. The copy of what was reported as in PERM-209 | Shows that someone complained | Yes, one's own reports | Name removed |
+| DATA-105 | Block list | So that a closed account does not come back with the same address | Nobody in readable form | 5 years [Open: DATA-Q4] | Low. It cannot be read, but someone who has the key can test an address | No. The page of a closed account says that the address is on it | No. It outlives the account, and the policy says so |
+| DATA-107 | Why an account was closed | To tell the person, and to answer an objection | The person, and who runs the site | Until the account is deleted. The list of decisions, without a name, 5 years | Could harm the person's name | Yes | Yes |
 | DATA-49 | Which of the two tutorials were shown. Not the sections, and not when | So that each appears only once, on every device | Only the person | Until the account is deleted | Very low | Yes | Yes |
 
 - **DATA-45.** An account that is not used is not deleted by the app in this version. The policy says so. [Open: DATA-Q2]
 - **DATA-46.** Unverified accounts go after 7 days (PERM-17).
 - **DATA-47.** Things whose time is over are deleted by a job that runs once a day. "At most" times in this file allow for one extra day.
-- **DATA-48.** Backups can still hold deleted data for at most 30 days. The policy says so. After a backup is put back, accounts deleted since then are deleted again before the app opens. To make that possible, the app keeps the random id of a deleted account for 30 days, and nothing else about it.
+- **DATA-48.** Backups can still hold deleted data for at most 30 days. The policy says so. After a backup is put back, accounts deleted since then are deleted again before the app opens, and accounts closed since then are closed again. To make that possible, the app keeps the random id of a deleted account for 30 days, and nothing else about it.
 
 ## 3. The data download
 
@@ -121,7 +125,7 @@ People may type personal things in any free text. So free texts count as persona
 
 ## 6. Terms, accessibility page and contact form
 
-- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Images follow the list in PERM-203. The terms name that list, how to report, who decides and how to object. Accounts that break this can be closed. The Storyteller and the site can see what the policy says they see.
+- **DATA-80.** The terms say: the app is free, a fan project and a student project, without a promise that it is always there. People are 16 or older. They write their own words and no book text, nothing illegal, nothing hateful, no private facts about others. Images follow the list in PERM-203. The terms name that list, how to report, who decides and how to object. Accounts that break this can be closed and deleted, and their address blocked (PERM-212 to PERM-217). The terms say for what, how long an objection is possible, and that sexual images of minors are reported to the police. The Storyteller and the site can see what the policy says they see.
 - **DATA-81.** The accessibility page names the goal (WCAG 2.2 AA), known gaps, the day of the last check, and the contact form.
 - **DATA-82.** The contact form has a topic from a list, a message of 1 to 5,000 characters and an optional email. The topics are: a question, something does not work, report a person or a text, remove a character I left behind, my personal data.
 - **DATA-83.** The page says "sent" only once the message is stored. A job forwards it to the owner's mailbox and tries again if that fails, so no message is lost when the mail service is down.
@@ -146,4 +150,5 @@ Source: the [Dark Pack agreement](https://www.paradoxinteractive.com/games/world
 | --- | --- | --- | --- |
 | DATA-Q1 | May the policy leave out who runs the site? | It names the site and says one private person runs it. EU guidance asks for more, so the owner should ask the course or a data protection office | DATA-73 |
 | DATA-Q2 | How long do contact messages and unused accounts stay? | Messages 6 months. Accounts until their owner deletes them | DATA-43, DATA-45 |
-| DATA-Q3 | What does the law ask of a site that stores other people's images? | Before images are switched on, the owner checks this with the course or an adviser. EU rules for sites that host content ask at least for an easy way to report, an answer to the one who reported, reasons for the one whose content is removed, and word to the authorities when a life is in danger ([summary](https://crc.bg/en/rubrics/824/obligations-for-providers-of-hosting-services), read 28 December 2026). PERM-205 to PERM-208 cover the first three. Until this is checked, snippets have text only | DATA-102, PERM-200 |
+| DATA-Q3 | What does the law ask of a site that stores other people's images? | Before images are switched on, the owner checks this with the course or an adviser. EU rules for sites that host content ask at least for an easy way to report, an answer to the one who reported, reasons for the one whose content is removed, and word to the authorities when a life is in danger ([summary](https://crc.bg/en/rubrics/824/obligations-for-providers-of-hosting-services), read 28 December 2026). PERM-205 to PERM-208 and PERM-212 to PERM-216 cover the first three. The owner also asks what to do and what never to do with sexual images of minors: whom to tell, how long to keep the image, and if a check of each new image against lists of known ones is needed. That check would be an outside service. Until this is checked, snippets have text only | DATA-102, PERM-200 |
+| DATA-Q4 | How long does an address stay on the block list? | 5 years. Without an end it would need a stronger reason in law | DATA-105, PERM-217 |

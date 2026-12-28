@@ -18,7 +18,7 @@ Serves DoD-7, DoD-10.
 
 - **Flow:** create one, or open an invite link. A visitor logs in or signs up first, then returns to the invite. An expired, replaced or archived invite says that nothing happened, and to ask the Storyteller.
 - **Order:** chronicles you run, with what waits for you. Then those you play in, with your character and its status. Archived ones last.
-- **Interaction:** each row opens the chronicle. Creating asks only for a name and the dice rules.
+- **Interaction:** each row opens the chronicle. Creating asks only for a name and the dice rules, and has the tick "This chronicle has mature content". The words "Mature content" stand as a badge in the row, on the invite and on the chronicle's page. An invite to such a chronicle has a tick that must be set before "Join chronicle" works, with the reason beside the button.
 - **Feedback:** creating leads to the new chronicle with its invite link ready. Joining leads to "Send a character next".
 - **When it goes wrong:** slow shows grey shapes, then Try again. If the list failed, nothing is lost. An empty list explains joining and creating. A text that is not an invite link is named below the field.
 
@@ -135,6 +135,8 @@ Serves DoD-29. The rules are PERM-182 to PERM-189.
 - **Report:** a small button below each snippet. It opens a form with what, reason and an optional text. Afterwards the place says "You reported this today. It is hidden until it was checked".
 - **The Storyteller** sees "Reported: official art. Players cannot see this until it was checked" on the snippet, and the decision as a notice.
 - **When it goes wrong:** a file that is too large or no image is named with the reason before anything is sent, and the note stays. If an upload fails, the description stays. If a report was not sent, the page says so and keeps it.
+
+**Closed account.** Serves DoD-33. After the login, one page: "Your account is closed", the reason, the day it will be deleted, "Download my data" and "Object", which opens the contact form. Calm words, no blame.
 
 ## 11. Coterie page: no mockup yet
 

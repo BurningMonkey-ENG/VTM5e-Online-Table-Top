@@ -53,6 +53,8 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
 | DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
+| DoD-33 Closed accounts | PERM-212 to PERM-219, PERM-S17, PERM-S18 | Tests with invented accounts and harmless pictures only |
+| DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
 | DoD-32 Images and reports | PERM-200 to PERM-211, PERM-S12 to PERM-S16, ARCH-106 | Tests with files that hold a place or are no image, one request for each account, then a tester |
 
 ## 3. Architecture in short
@@ -90,11 +92,11 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 | Turn | Dates | Builds | Ends with |
 | --- | --- | --- | --- |
 | 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
-| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty | `v0.2.0`, DoD-3 to DoD-7, DoD-9 for the rows built so far, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-32, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-32 only for what was built |
+| 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, DoD-9 for the rows built so far, DoD-24 without its deadline part |
+| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-33 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
-**The features of DoD-25 to DoD-32** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
+**The features of DoD-25 to DoD-33** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there.
 
 The set-up of the repository, `CLAUDE.md` and the gates come before turn 1. Real people sign up only after DoD-15 to DoD-17 pass. On 9 January the owner decides about cuts, in the order of framing.md. Before those, four small things can go without breaking the rest: reading sheets offline (ARCH-36), seeing two versions side by side after a conflict (CHAR-72, the older save is then refused and the typed text kept), linking homebrew entries again on a return (CHAR-60), and cleaning imitated fonts and piled accents (CHAR-77, 1 and 3).
 
@@ -133,7 +135,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
-| The features of DoD-25 to DoD-32 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
+| The features of DoD-25 to DoD-34 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
@@ -160,8 +162,10 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The weapon in use counts in the roll. It belongs to what must be ready | The owner |
 | 28 December 2026 | Shared equipment and shared notes for the group, with who changed what. Modifiers for a scene, also from homebrew. Snippets that the Storyteller shows to players (DoD-29 to DoD-31) | The owner |
 | 28 December 2026 | The Storyteller marks a part of a note to share it, also with images. Images that are not allowed can be reported (DoD-32) | The owner |
-| 28 December 2026 | These four are built only if time allows, in the order of framing.md | Agents, until the owner merges it |
-| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-182 to PERM-211, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
+| 28 December 2026 | Accounts that break the terms can be closed and deleted, with a block list for their address (DoD-33). A chronicle can be marked as having mature content (DoD-34) | The owner |
+| 28 December 2026 | Images are switched on only together with reports and closed accounts. The mark for mature content belongs to what must be ready | Agents, until the owner merges it |
+| 28 December 2026 | Those of DoD-29 to DoD-32 are built only if time allows, in the order of framing.md | Agents, until the owner merges it |
+| 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-219, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
 ### Open questions
 
