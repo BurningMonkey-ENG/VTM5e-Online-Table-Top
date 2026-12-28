@@ -72,7 +72,7 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 
 - Top bar, in order: V5 Table, Characters, Chronicles, Dice tray, then Privacy policy, Tutorial, the username and Log out. Tutorial is a button with a menu. The creation pages do not have it.
 - Phones show the name and a Menu button. The menu slides in from the right with the same links. Close, Escape or a tap outside closes it.
-- Visitors see Dice tray and Log in, without a menu.
+- Visitors see Dice tray and Log in, without a menu. Before the site password is entered, the top bar shows only V5 Table.
 - Characters and chronicles are separate pages.
 - Every page ends with the logo, Paradox's notice once, and the legal links.
 

@@ -96,7 +96,7 @@ People may type personal things in any free text. So free texts count as persona
 - **DATA-60.** Never stored: a password in readable form, a birthday, a real name, a location, a full network address, payment data, files or pictures that people upload.
 - **DATA-61.** Never in a log or an error report: passwords, emails, login keys, email links, invite links, texts people wrote, words they searched for, sheets, hidden difficulties. Search words never stand in an address, because hosts log those. A log line may hold time, kind of request, answer code, duration, and a random id of the request.
 - **DATA-62.** No analytics, no advertising, no tracking, no fonts or scripts loaded from other companies in the visitor's browser. What people link to is never loaded either, before someone opens it on purpose (ARCH-66).
-- **DATA-63.** The only cookies are those needed for login. So no cookie banner is needed, and the policy names them.
+- **DATA-63.** The only cookies are those needed for login, and one that says that the site password was entered. That one holds no name and nothing that tells one person from another, and ends after 30 days. So no cookie banner is needed, and the policy names them.
 - **DATA-64.** Texts and sheets are never sent to an AI service or sold or given to anyone. The one exception is what the law asks for, such as PERM-218, and the policy names it.
 - **DATA-65.** Test data is invented. Real data never goes to tests, previews or the repository.
 - **DATA-66.** Mails hold only the username, what the mail is for and the link. No mail holds a password, a sheet or a note. There are no newsletters and no tracking of opened mails or links.

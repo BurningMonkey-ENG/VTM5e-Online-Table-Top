@@ -19,6 +19,18 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **PERM-1.** Each chronicle has exactly one Storyteller, and that never changes. The Storyteller cannot leave it or join it as a player.
 - **PERM-2.** One account can be the Storyteller of some chronicles and a player in others.
 
+### The site password
+
+Serves DoD-35. The site is a course project, so it is not open to everyone. "Visitor" in this file means someone who has entered the site password and is not logged in. It is no account and gives no other right.
+
+- **PERM-3.** One password is shared by everyone who may use the site. The person who runs the site gives it out. Without it, every page, request and live connection is refused, also for someone who is logged in, and the answer tells nothing about what stands behind it. An invite link gets the same page whether it works or not.
+- **PERM-4.** Open without it: the page that asks for it, the privacy policy, data retention and removal, terms, the accessibility page, the contact form, the files these pages need, and the address of ARCH-90. Nothing else. A new page or request is closed until it is added to this list.
+- **PERM-5.** The right password opens the site in this browser for 30 days, or until the password is changed. Then the person goes on to the address they opened, only inside the app (PERM-27). An emailed link is not used up before the password is entered. Logging out does not ask for it again.
+- **PERM-6.** After 10 wrong tries from one network address within 15 minutes, that address waits 15 minutes. Browsers that are open already are not affected. Right tries do not count, so a class behind one address can all come in.
+- **PERM-7.** The password has at least 12 characters. It stands only in the settings of the host (ARCH-10), never in the repository, a page, an address, a log or a mail of the app. Changing it there closes the site in every browser at once until the new one is entered. Accounts and logins stay.
+- **PERM-8.** The person who runs the site can switch the password off with a setting of its own. If the password is missing and that setting is not there, the app does not start. On one's own computer the example settings switch it off (ARCH-8).
+- **PERM-9.** Every page asks search engines not to list it.
+
 ## 2. Accounts and login
 
 Serves DoD-5.
@@ -128,6 +140,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
 - **PERM-92.** An action that is in no row is refused.
+- **PERM-94.** Before any row counts, the site password was entered. Rows PERM-A1, PERM-A2 and PERM-A20 are the exceptions. In PERM-A1, the front page is not one.
 - **PERM-93.** Every row that changes something in a chronicle also needs a chronicle that is not archived. PERM-81 lists the only exceptions.
 
 ### Public pages and accounts
@@ -148,6 +161,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-A12 | Change the password | No | Own | Own | Own | Current password is right |
 | PERM-A13 | Make and save the data download | No | Own | Own | Own | |
 | PERM-A19 | Save, export or print a text by someone else through the app | No | No | No | No | DATA-67 |
+| PERM-A20 | Enter the site password | Yes | Yes | Yes | Yes | Also someone who has not entered it yet, PERM-6 |
 | PERM-A14 | Ask for the deletion link | No | Own | Own | Own | |
 | PERM-A15 | Delete the account | No | Own | Own | Own | PERM-40, PERM-41 |
 | PERM-A16 | Close the notice about a changed policy | No | Own | Own | Own | |

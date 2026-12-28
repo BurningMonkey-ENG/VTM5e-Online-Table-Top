@@ -9,7 +9,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-1. Dice engine.** One part scores rolls. It knows nothing about pages, database, network, clock or chance. It gets the faces from outside, so the same faces always give the same result. All cases of `docs/dice-rules.md` run against it (DoD-1).
 - **ARCH-2. Character limits.** One part decides whether a sheet, a dot or a purchase is allowed and what it costs. It is as pure as the engine. The page uses it to stop dots, the server uses it to refuse requests. The limits are written once. If a limit must also exist in the database, the same test cases run through both.
 - **ARCH-3. Chance.** Every die is thrown on the server with a random source made for security. Each face from 1 to 10 is equally likely. No request can contain a face, and no answer says what a next die will be. This includes tray and practice rolls. The server keeps nothing of those two (DICE-1), so for them the browser asks only for a number of dice, from 1 up to the limits of DICE-15. The page holds the roll, puts the faces in and counts the rerolls.
-- **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. All requests pass one place that knows the permission table, and what is not listed there is refused.
+- **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. The site password (PERM-3) is checked first, on the server, for pages, requests and live connections. All requests pass one place that knows the permission table, and what is not listed there is refused.
 - **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job, account deletion, and decisions on reports and accounts (PERM-207, PERM-212), and is named so in the code.
 - **ARCH-6. What players get.** One part turns a roll into what a player may see. Every way to the browser uses it: page, live update, answer after a roll, download.
 - **ARCH-7. Providers.** Code that knows the database, login, mail or host stays in one folder for each. Dice, limits and pages never name a provider. Changing the mail service changes one folder.
@@ -71,6 +71,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Rolls | 30 in a minute |
 | Other changes | 120 in a minute |
 | Sign-ups from one address | 10 in an hour |
+| Wrong tries of the site password | 10 in 15 minutes for one network address (PERM-6) |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
 | Changes on a coterie page | 60 in an hour |
 | Reports | 10 in a day |
@@ -140,7 +141,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. Login says that it does not work now.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. Login says that it does not work now.
 
 ## 7. Choice of tools
 

@@ -12,6 +12,8 @@ Serves DoD-2, DoD-5, DoD-17.
 - **Feedback:** a wrong login never says which part was wrong. Asking for a reset never says if the email is known. Sign-up errors stand below their field, with a count above.
 - **When it goes wrong:** a slow login offers another try after 10 seconds. If it failed, the name typed stays. Empty or wrong fields are named below them. After too many tries, the page says how long to wait.
 
+**Site password,** no mockup yet. Serves DoD-35. Before the front page, a page of its own asks for it: the name of the app, one sentence that this is a course project and that the password comes from the person who shared the address, one field with "Show", and "Go on". Below stand the legal links and "Contact". A wrong password says so below the field and keeps the focus there. After too many tries it says how long to wait. It never looks like the login, and says that this is not the password of an account.
+
 ## 2. Chronicles: `chronicles.html`
 
 Serves DoD-7, DoD-10.

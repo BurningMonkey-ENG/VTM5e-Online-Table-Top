@@ -55,6 +55,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
 | DoD-33 Blocked accounts | PERM-212 to PERM-220, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
 | DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
+| DoD-35 Site password | PERM-3 to PERM-9, PERM-94, PERM-A20 | A direct request without the password to every address, then a tester with a new device |
 | DoD-32 Reports and links | PERM-203 to PERM-211, PERM-S14 to PERM-S16, PERM-116, ARCH-66 to ARCH-68 | A test reads what the writer and other readers receive, then a tester |
 
 ## 3. Architecture in short
@@ -91,7 +92,7 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 
 | Turn | Dates | Builds | Ends with |
 | --- | --- | --- | --- |
-| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2 |
+| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, DoD-9 for the rows built so far, DoD-24 without its deadline part |
 | 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-33 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
@@ -171,6 +172,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The app offers no way to download texts or images by others. The download of one's own data stays | The owner. That one's own data stays, and that marking text is not switched off: agents, until the owner merges it |
 | 28 December 2026 | The terms get a disclaimer (DATA-88). It comes beside the reports, not in place of them | The owner asked for the disclaimer. That the reports stay: agents, until the owner merges it |
 | 28 December 2026 | The policy names the site and a contact form, not the owner (DATA-Q1). A page says how long data stays and how to have it removed (DATA-76, DATA-77) | The course instructor. How the page works: agents, until the owner merges it |
+| 28 December 2026 | One shared password stands in front of the site (DoD-35, PERM-3 to PERM-9) | The owner, after advice of the course instructor. That the legal pages and the contact form stay open was on the card the owner answered. The details: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 
 ### Open questions

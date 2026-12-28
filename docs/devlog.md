@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: One shared password in front of the site
+
+- **Goal:** keep strangers out of a course project.
+- **What the agent did:** specified a shared password that stands before everything except the legal pages and the contact form (DoD-35, PERM-3 to PERM-9). It is built in the first turn, before the app goes online.
+- **Instructions that mattered:** the instructor's advice to "hide the site behind some simple auth", and the owner's yes to one shared password.
+- **What went wrong:** REVIEW
+- **Decisions:** the owner chose the shared password. The agents propose the details: 30 days for each browser, 10 wrong tries, and that a missing password stops the app from starting instead of opening it.
+
 ## 2026-12-28: The instructor's answers about the law
 
 - **Goal:** put the answers of the course instructor into the specification.

@@ -23,6 +23,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | --- | --- |
 | Homebrew and default V5 dice, tray without an account | DoD-1 to DoD-4 |
 | Accounts | DoD-5 |
+| One shared password in front of the site | DoD-35 |
 | Sheets: creation steps, limits, approval, trackers, weapons and equipment | DoD-6, DoD-7 |
 | XP: awards, spending, undo, log | DoD-8 |
 | Chronicles: invites, permissions, live log | DoD-3, DoD-7, DoD-9, DoD-10 |
@@ -59,7 +60,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 A tester who did not write the code checks each item. Everything in it must be seen.
 
 - **DoD-1. Dice rules.** `docs/dice-rules.md` holds all cases: the 72 from P1 to E8, and those for switched rules, difficulty at the table, trackers full of damage, the second die of a Rouse check and weapons. Each has a test with the same id, and all pass when the tester runs them.
-- **DoD-2. Tray.** A visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
+- **DoD-2. Tray.** After the site password, a visitor without an account rolls 5 dice, 2 of them hunger. The result matches a count by hand.
 - **DoD-3. Sheet roll.** A player rolls from an approved sheet. The log shows what made the pool. The Storyteller sees it within 5 seconds, without reloading. The player adds a bonus die when a 10 offers one, and rerolls with Willpower, which marks 1 superficial damage. A roll with a weapon shows its damage once it is known that the roll passed. The Storyteller switches the chronicle to default V5, and the next roll in the log says so. Players can read the homebrew rules. The Storyteller switches a single one off, and the next roll follows that.
 - **DoD-4. Hidden difficulty.** The Storyteller hides a difficulty. The player's browser receives only that one exists, not its number or whether the roll passed. The one exception is a net score below 0, which fails under every difficulty. In a chronicle that decides difficulties at the table, the app shows no difficulty at all, and rolls show the net score.
 - **DoD-5. Accounts.** A new user signs up, verifies the email, logs in by username and by email, and resets the password. Sign-up asks to confirm an age of 16 or older. Without "Keep me logged in", closing the browser ends the login.
@@ -84,6 +85,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
 
 - **DoD-34. Mature content.** The Storyteller marks a chronicle as having mature content. A visitor with the invite link reads that before joining, and joining asks to confirm it. Players who are in it already get a notice.
+- **DoD-35. Site password.** Someone who opens the address, an invite link or an emailed link on a new device sees only a page that asks for the shared password. With a wrong one nothing else opens, also not by a direct request. With the right one they land where they were going. The legal pages and the contact form open without it. The password is not in the repository.
 
 The next nine count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
 
