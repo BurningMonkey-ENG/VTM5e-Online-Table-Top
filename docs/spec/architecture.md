@@ -9,8 +9,8 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-1. Dice engine.** One part scores rolls. It knows nothing about pages, database, network, clock or chance. It gets the faces from outside, so the same faces always give the same result. All cases of `docs/dice-rules.md` run against it (DoD-1).
 - **ARCH-2. Character limits.** One part decides whether a sheet, a dot or a purchase is allowed and what it costs. It is as pure as the engine. The page uses it to stop dots, the server uses it to refuse requests. The limits are written once. If a limit must also exist in the database, the same test cases run through both.
 - **ARCH-3. Chance.** Every die is thrown on the server with a random source made for security. Each face from 1 to 10 is equally likely. No request can contain a face, and no answer says what a next die will be. This includes tray and practice rolls. The server keeps nothing of those two (DICE-1), so for them the browser asks only for a number of dice, from 1 up to the limits of DICE-15. The page holds the roll, puts the faces in and counts the rerolls.
-- **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. All requests pass one place that knows the permission table, and what is not listed there is refused.
-- **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job and account deletion, and is named so in the code.
+- **ARCH-4. Permissions.** The server or the database checks every read and every change. Hiding a button is never the check. The site password (PERM-3) is checked first, on the server, for pages, requests and live connections. All requests pass one place that knows the permission table, and what is not listed there is refused.
+- **ARCH-5.** The browser never talks to the database with rights beyond its user. A tool that skips the checks is used only for the daily job, account deletion, and decisions on reports and accounts (PERM-207, PERM-212), and is named so in the code.
 - **ARCH-6. What players get.** One part turns a roll into what a player may see. Every way to the browser uses it: page, live update, answer after a roll, download.
 - **ARCH-7. Providers.** Code that knows the database, login, mail or host stays in one folder for each. Dice, limits and pages never name a provider. Changing the mail service changes one folder.
 - **ARCH-8.** The app runs on one computer with only `README.md`, without an account at any provider. Mails then appear in a local list. The database starts empty, or with invented examples.
@@ -22,7 +22,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 ## 2. Live updates
 
 - **ARCH-20.** A new or changed roll shows on every open roll log and dashboard of the chronicle within 5 seconds, without reloading (DoD-3).
-- **ARCH-21.** The same holds for trackers on the dashboard and on an open sheet, the chronicle's dice rules, a difficulty set for one's next roll, and purchase notices. Other pages may show changes on the next load.
+- **ARCH-21.** The same holds for trackers on the dashboard and on an open sheet, the chronicle's dice rules, a difficulty set for one's next roll, what counts for a scene, and purchase notices. Other pages may show changes on the next load.
 - **ARCH-22.** The live way is only a messenger. After a break the page asks for everything since the last update, so nothing is missed or shown twice. Order comes from the server.
 - **ARCH-23.** If no update came through for 15 seconds, the page says "Not live" with the time of the last one. It keeps trying, and "Update now" tries at once. Rolling still works.
 - **ARCH-24.** Losing the right to see a chronicle stops its updates at once, at the latest with the next one.
@@ -35,28 +35,28 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-30.** After 10 seconds without an answer, the page says so. Where sending twice does no harm, it offers Try again. A table roll, purchase, award or undo has no Try again and is never sent again by itself: the page goes on waiting as in DICE-62, and then offers "Check for the result" as in DICE-63. A lost tray or practice roll does not count, and the visitor can press again (DICE-24).
 - **ARCH-31.** Every change happens completely or not at all.
 - **ARCH-32.** A refusal has a fixed code and a sentence. The sentence says what the server kept and why. An unexpected error shows a plain sentence and a short number to quote in the contact form, never technical details.
-- **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
+- **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it. The same holds for the site password: when it ended or was changed, the open page asks for it in place, and a live log says why it stopped.
 - **ARCH-34.** If one part of a page fails, the others still work.
 - **ARCH-35.** Offline, a bar says so and everything that needs the server is disabled. Pages already open can be read.
-- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
+- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, snippets, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
 
 ### Two people, one thing
 
 - **ARCH-40.** Everything that can be changed has a version. A change says on which version it was made. If the version is older than the stored one, the change is refused and nothing is overwritten. The answer holds the newest value and who set it. A version, or a time of change, that a player receives moves only when something changed that this player can see.
-- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note and each rule by itself.
+- **ARCH-41.** Versions are fine enough that two people do not block each other by chance: each tracker, each trait, each free text, each weapon or item, each note, each link between story notes, each saved roll, each session, each recap apart from its session, each snippet, each item and note of the coterie, each modifier for a scene and each rule by itself.
 
 | Id | Conflict | How it ends |
 | --- | --- | --- |
 | ARCH-42 | Tracker or dot | The first change counts. The other person sees the new value and who set it |
-| ARCH-43 | Free text, draft field, note | Both versions stand side by side. The person chooses. A note can also keep both |
-| ARCH-44 | Rule of the chronicle, homebrew entry | The first change counts. The other sees the newest, and what they typed stays |
+| ARCH-43 | Free text, draft field, note, recap, snippet | Both versions stand side by side. The person chooses. A note can also keep both |
+| ARCH-44 | Rule of the chronicle, homebrew entry, link between story notes, saved roll, name of a session | The first change counts. The other sees the newest, and what they typed stays |
 | ARCH-45 | Approve and take back | The first one counts. The other is refused |
 | ARCH-46 | Two purchases at once | Both are checked one after the other. XP never goes below 0 |
 | ARCH-47 | A roll while trackers, rules or difficulty change | The server uses the newest Hunger, Willpower, rules and difficulty at the moment of the roll |
 
 ### The same request twice
 
-- **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
+- **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing, Rouse checks and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
 - **ARCH-51.** The same id from the same account counts once. The second request gets the answer of the first, also if both arrive at the same time. No new dice are thrown.
 - **ARCH-52.** The same id with other content is refused.
 - **ARCH-53.** An id is remembered for 24 hours. A page can ask with it whether a request arrived. The answer is the result or "never arrived". After "never arrived", a late request with that id is refused, so nothing appears afterwards.
@@ -71,7 +71,10 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Rolls | 30 in a minute |
 | Other changes | 120 in a minute |
 | Sign-ups from one address | 10 in an hour |
+| Wrong tries of the site password | 10 in 15 minutes for one network address (PERM-6) |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
+| Changes on a coterie page | 60 in an hour |
+| Reports | 10 in a day |
 
 - **ARCH-56.** The whole app sends at most 270 mails a day on a plan that allows 300. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
 
@@ -82,12 +85,25 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-62.** Text is stored in the Unicode form NFC. Control characters are removed, except line breaks and tabs in long texts. So are characters that force a writing direction.
 - **ARCH-63.** A required field without anything visible counts as empty.
 - **ARCH-64.** Fields and shown texts choose their direction by their content. A name inside a sentence of the app does not turn the sentence around.
+- **ARCH-66. Links to other sites.** An address that starts with `https://` can be opened from notes of every kind, snippets, recaps and coterie notes. Everywhere else, and for every other kind of address, it stays plain text. It always shows as it was typed, never behind other words. The app loads nothing from it: no preview, no picture, no title, no check on the server. So the other site learns nothing until someone opens it. [Open: ARCH-Q5]
+- **ARCH-67.** In a text, the address is a button and not a link of the browser, so a middle click, a long press or "Open in new tab" cannot go around the dialog. Pressing it shows: "You are leaving V5 Table", the name of the site in large text and the whole address, "Stay" and "Open". The app has not checked what is there, and the dialog says so. Only "Open" is a real link. It opens in a new tab, which learns nothing of the page it came from. An address with a name or password before the site, such as `https://bank.example@other.example`, does not become a link. A site's name in other letters also shows in its plain form (`xn--`), so that one that only looks alike is noticed.
+- **ARCH-68.** One text holds at most 10 links. More is refused with the number. A text with a link can be reported like any other (PERM-205).
 - **ARCH-65.** Longest texts are in CHAR-78. These are added, and work the same way:
 
 | Text | At most |
 | --- | --- |
 | Name of a chronicle or a map box | 80 |
 | Storyteller notes on one sheet | 20,000 |
+| Text of a story note | 20,000 |
+| Words on a link between story notes | 120 |
+| Name of a saved roll or a session | 80 |
+| Recap of a session | 10,000 |
+| Text of a snippet | 5,000 |
+| Text of a report | 1,000 |
+| Text of an appeal | 1,000 |
+| Name of a modifier for a scene, who carries an item | 120 |
+| Text of a coterie note | 10,000 |
+| Note of a coterie item | 600 |
 | Contact message | 5,000 |
 
 ## 5. Accessibility
@@ -99,7 +115,7 @@ Serves DoD-18 and DoD-19. Colours, sizes and parts are in `docs/design/look.md` 
 - **ARCH-72.** Every control has a name, a role and a state for screen readers. Dots say their number, such as "Stealth, 3 of 5". Dice say kind and face.
 - **ARCH-73.** Errors are spoken at once and tied to their field. Results, "Saved" and new rolls are spoken when the reader is done. A new roll never moves the focus.
 - **ARCH-74.** After a page change, the title changes and the focus is at the main heading. Each page has one main heading and a link to skip to the content.
-- **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map has its list as an equal way.
+- **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map and the graph of story notes have their lists as an equal way.
 - **ARCH-76.** With reduced motion, nothing moves. Meaning never depends on colour, sound or motion alone.
 - **ARCH-77.** Login fields allow password managers and pasting. No puzzle or picture test is used.
 - **ARCH-78.** A button that is off can still be reached by keyboard and says why. The page language is set to English, and typed texts are not marked as English.
@@ -121,10 +137,11 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 | ARCH-87 | Program code for the first view of any page, compressed | At most 250 KB |
 | ARCH-88 | Roll log with 1,000 rolls | Opens as fast as ARCH-81. It loads 50 at a time |
 | ARCH-89 | One chronicle with 8 people for 4 hours | No error, no limit of a plan reached |
+| ARCH-93 | Story notes with 500 notes and 2,000 links | The list opens as fast as ARCH-81, on a phone too. The graph shows within 3 seconds on a computer |
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy and the tray still open. Login says that it does not work now.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Login says that it does not work now.
 
 ## 7. Choice of tools
 
@@ -212,7 +229,7 @@ What it costs us:
 
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt. The app gets a new, empty project at each. No data from another project is copied into it.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.
@@ -228,3 +245,4 @@ What it costs us:
 | --- | --- | --- | --- |
 | ARCH-Q2 | Which licence? | MIT. The other common choice is AGPL, where anyone who runs a changed version must publish it | ARCH-110 |
 | ARCH-Q4 | May opened sheets be kept on the device to read offline? | Yes, until log out. The design promises it on the characters page | ARCH-36 |
+| ARCH-Q5 | May people link to images and other sites? | Yes, as links that are opened on purpose, never shown inside the app. The other choice is plain text that has to be copied. It is no safer, because people copy it | ARCH-66 to ARCH-68 |

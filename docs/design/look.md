@@ -70,9 +70,9 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 
 ## Navigation
 
-- Top bar, in order: V5 Table, Characters, Chronicles, Dice tray, then Privacy policy, the username and Log out.
+- Top bar, in order: V5 Table, Characters, Chronicles, Dice tray, then Privacy policy, Tutorial, the username and Log out. Tutorial is a button with a menu. The creation pages do not have it.
 - Phones show the name and a Menu button. The menu slides in from the right with the same links. Close, Escape or a tap outside closes it.
-- Visitors see Dice tray and Log in, without a menu.
+- Visitors see Dice tray and Log in, without a menu. Before the site password is entered, the top bar shows only V5 Table.
 - Characters and chronicles are separate pages.
 - Every page ends with the logo, Paradox's notice once, and the legal links.
 
@@ -88,7 +88,7 @@ No page scrolls sideways, also when text is enlarged to 200%. Lines break or par
 | Dots | Filled, empty, above the limit (dashed). Tap the last filled dot to lower it |
 | Trait row | Normal, hover, picked (red with a tick), unavailable |
 | Tracker box | Empty, slash for superficial, cross for aggravated, full, hunger (red square in a frame) |
-| Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New |
+| Status badge | Draft is dashed, Waiting is outlined, Approved is filled. Also Archived, Homebrew, New, Mature content |
 | Message | Error, success, info, offline. Icon, sentence, then the button that helps |
 | Tabs | Normal, hover, focus, selected, disabled. Two to four. Two in a row on phones when there are four. The parts of a sheet and of the chronicle page have up to five small tabs, in one row where they fit, see [character.md](character.md) and [chronicle.md](chronicle.md) |
 | Dialog | Question as heading, what happens, then the safe choice before the other. Focus starts on the safe choice. The page behind keeps its width |

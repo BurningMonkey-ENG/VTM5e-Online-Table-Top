@@ -8,7 +8,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 | Word | Meaning |
 | --- | --- |
-| Visitor | Someone who is not logged in |
+| Visitor | Someone who entered the site password and is not logged in |
 | Outsider | A logged-in user who is not in this chronicle and does not own the thing asked for. People who left or were removed are outsiders. So is the Storyteller of another chronicle |
 | Player | A user who joined this chronicle. For things that belong to a person, "Own" means only that person, also outside any chronicle |
 | Storyteller | The one user who created this chronicle |
@@ -18,6 +18,18 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 
 - **PERM-1.** Each chronicle has exactly one Storyteller, and that never changes. The Storyteller cannot leave it or join it as a player.
 - **PERM-2.** One account can be the Storyteller of some chronicles and a player in others.
+
+### The site password
+
+Serves DoD-35. The site is a course project, so it is not open to everyone. It is no account and gives no other right.
+
+- **PERM-3.** One password is shared by everyone who may use the site. The person who runs the site gives it out. Without it, every page, request and live connection is refused, also for someone who is logged in, and the answer tells nothing about what stands behind it. An invite link gets the same page whether it works or not.
+- **PERM-4.** Open without it: the page that asks for it, the privacy policy, data retention and removal, terms, the accessibility page, the contact form, the files these pages need, the address of ARCH-90, and the address of the daily job (ARCH-91), which only its own secret opens. Nothing else. A new page or request is closed until it is added to this list.
+- **PERM-5.** The right password opens the site in this browser for 30 days, or until the password is changed. The cookie for it is signed by the server with a secret of its own and tied to the current password. The server checks both and the end each time, so one that is made up, changed or too old counts as none. Then the person goes on to the address they opened. An address outside the app leads to the front page instead. An emailed link is not used up before the password is entered. Logging out does not ask for it again.
+- **PERM-6.** After 10 wrong tries from one network address within 15 minutes, that address waits 15 minutes. The right password does not help during the wait. Browsers that are open already are not affected. Right tries do not count, so a class behind one address can all come in, as long as fewer than 10 tries were wrong.
+- **PERM-7.** The password has at least 16 characters and is made by chance. A shorter one counts as missing (PERM-8). It stands only in the settings of the host (ARCH-10), never in the repository, a page, an address, a log or a mail of the app. Once it is changed there and the app has started again with it, the site is closed in every browser until the new one is entered. Accounts and logins stay. Only the main address of the app is open to the public. The host closes the addresses of older and test versions, so none of them still takes an old password.
+- **PERM-8.** The person who runs the site can switch the password off with a setting of its own. If the password is missing and that setting is not there, the app does not start. On one's own computer the example settings switch it off (ARCH-8).
+- **PERM-9.** Every page asks search engines not to list it.
 
 ## 2. Accounts and login
 
@@ -71,9 +83,16 @@ Serves DoD-16.
 - **PERM-52.** A chronicle has at most one working invite link. "Make a new link" stops the old one at once. "Turn off" leaves none. People who joined stay.
 - **PERM-53.** A link works for 14 days after it was made, for any number of people. [Open: PERM-Q1]
 - **PERM-54.** A link cannot be guessed. Only the Storyteller can read it in the app.
-- **PERM-55.** A working link shows visitors and outsiders the chronicle's name, the Storyteller's username and what joining means. A link that expired, was replaced or turned off, or belongs to an archived chronicle shows no name.
+- **PERM-55.** A working link shows visitors and outsiders the chronicle's name, the Storyteller's username, the mark for mature content and what joining means. A link that expired, was replaced or turned off, or belongs to an archived chronicle shows no name.
 - **PERM-56.** Opening a link changes nothing. Only "Join chronicle" does. Someone who is already in, or runs the chronicle, is told so and nothing changes.
 - **PERM-57.** Joining makes the user a player. From then on they see the whole roll log, the map and the notes shared with everyone, also older ones.
+
+### Mature content
+
+Serves DoD-34.
+
+- **PERM-58.** The Storyteller can mark a chronicle with "This chronicle has mature content", when creating it or later. It starts unticked. It can be changed at any time while the chronicle is not archived.
+- **PERM-59.** The mark stands on the invite page, in the list of chronicles and on the chronicle's page, as the words "Mature content". Joining then has one more tick, "I know that this chronicle has mature content", without which nobody joins. When the mark is set later, every player gets a notice with a link to leaving. The mark only informs. It allows nothing that PERM-203 forbids. [Open: PERM-Q15]
 
 ### Characters in a chronicle
 
@@ -97,7 +116,7 @@ Serves DoD-10.
 ### Archive and delete
 
 - **PERM-80.** An archived chronicle can be read by the same people as before. Every change is refused, also by direct request.
-- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note, deleting an account, the data download, and "Got it" on a notice.
+- **PERM-81.** These still work in an archived chronicle: leaving, deleting the chronicle, opening it again, no longer sharing one's own note or recap, closing a notice, taking back a snippet, reporting a text, deleting something of the coterie for good, deleting an account, the data download, and "Got it" on a notice.
 - **PERM-82.** Archiving stops the invite link and turns waiting characters into drafts. [Open: PERM-Q3]
 - **PERM-83.** The Storyteller can open an archived chronicle again. Members, characters and rules are as they were. Invite links stay off until a new one is made. [Open: PERM-Q3]
 - **PERM-84.** Deleting asks to type the chronicle's name. Spaces at the ends and capital letters do not matter. The server checks the name too.
@@ -111,23 +130,25 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **Yes:** allowed. **No:** refused. **Own:** allowed for the person's own things, refused for those of others.
 - "When" names what must also be true. If it is not, the request is refused for everyone.
 - **PERM-90.** A refused request changes nothing and sends no notice.
-- **PERM-91.** A refusal is one of four, and never tells more:
+- **PERM-91.** A refusal is one of five, and never tells more:
 
 | Answer | When |
 | --- | --- |
+| Site password first | It was not entered in this browser. The answer is the same for every address, also for one that does not exist |
 | Log in first | A visitor asks for something that needs an account |
-| Not found | An outsider asks for anything in a chronicle. Or a member, also the Storyteller, asks for a sheet, note, copy or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
+| Not found | An outsider asks for anything in a chronicle. Or a player makes any request of PERM-S6 to PERM-S9. Or a member, also the Storyteller, asks for a sheet, note, snippet, copy, recap or map part that the table does not let them read. A thing that does not exist gets exactly the same answer |
 | Not allowed | A member asks for any other action that only someone else in the chronicle may do |
 | Not possible now | The person has the right, but "When" is not met. The answer says why |
 
 - **PERM-92.** An action that is in no row is refused.
+- **PERM-94.** Before any row counts, the site password was entered. The exceptions are PERM-A20 and what PERM-4 lists.
 - **PERM-93.** Every row that changes something in a chronicle also needs a chronicle that is not archived. PERM-81 lists the only exceptions.
 
 ### Public pages and accounts
 
 | Id | Action | Visitor | Outsider | Player | Storyteller | When |
 | --- | --- | --- | --- | --- | --- | --- |
-| PERM-A1 | Read front page, privacy policy, terms, accessibility page | Yes | Yes | Yes | Yes | |
+| PERM-A1 | Read front page, privacy policy, data retention and removal, terms, accessibility page | Yes | Yes | Yes | Yes | |
 | PERM-A2 | Send a contact message | Yes | Yes | Yes | Yes | Topic and message are filled in |
 | PERM-A3 | Roll in the dice tray, with bonus dice and rerolls | Yes | Yes | Yes | Yes | |
 | PERM-A4 | Read the dice rules in general | Yes | Yes | Yes | Yes | |
@@ -140,9 +161,13 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-A11 | See the account page with username and email | No | Own | Own | Own | |
 | PERM-A12 | Change the password | No | Own | Own | Own | Current password is right |
 | PERM-A13 | Make and save the data download | No | Own | Own | Own | |
+| PERM-A19 | Save, export or print a text by someone else through the app | No | No | No | No | DATA-67 |
+| PERM-A20 | Enter the site password | Yes | Yes | Yes | Yes | Also someone who has not entered it yet, PERM-6 |
 | PERM-A14 | Ask for the deletion link | No | Own | Own | Own | |
 | PERM-A15 | Delete the account | No | Own | Own | Own | PERM-40, PERM-41 |
 | PERM-A16 | Close the notice about a changed policy | No | Own | Own | Own | |
+| PERM-A17 | Open the tutorials and their menu | No | Yes | Yes | Yes | |
+| PERM-A18 | Mark a tutorial as shown | No | Own | Own | Own | |
 
 ### Chronicles
 
@@ -151,7 +176,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-C1 | List chronicles one runs or plays in | No | Own | Own | Own | |
 | PERM-C2 | Create a chronicle | No | Yes | Yes | Yes | Name is filled in |
 | PERM-C3 | Open an invite link and see what it leads to | Yes | Yes | Yes | Yes | PERM-55 |
-| PERM-C4 | Join through an invite link | No | Yes | No | No | The link works |
+| PERM-C4 | Join through an invite link | No | Yes | No | No | The link works. With mature content: the tick of PERM-59 |
 | PERM-C5 | Open the chronicle page | No | No | Yes | Yes | |
 | PERM-C6 | See who is in it, by username | No | No | Yes | Yes | |
 | PERM-C7 | See the list of players with their characters, clan and status | No | No | No | Yes | |
@@ -160,6 +185,9 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-C10 | Switch between homebrew and default V5 dice | No | No | No | Yes | |
 | PERM-C11 | Switch single homebrew rules on or off | No | No | No | Yes | |
 | PERM-C12 | Choose the difficulty rule | No | No | No | Yes | |
+| PERM-C18 | Mark a chronicle as having mature content, or take the mark away | No | No | No | Yes | |
+| PERM-C19 | See that mark | Yes | Yes | Yes | Yes | Visitor and outsider: with a working invite link |
+| PERM-C20 | Read and close the notice about that mark | No | No | Own | No | |
 | PERM-C13 | Leave | No | No | Yes | No | |
 | PERM-C14 | Remove a player | No | No | No | Yes | |
 | PERM-C15 | Archive | No | No | No | Yes | |
@@ -184,7 +212,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-H11 | Send a character back with a reason | No | No | No | Yes | It is waiting |
 | PERM-H12 | Read an approved sheet | No | No | Own | Yes | |
 | PERM-H13 | Change Health, Willpower, Hunger, Humanity and stains, and undo that | No | No | Own | Yes | Approved |
-| PERM-H14 | Heal, roll Remorse, accept the loss of Humanity | No | No | Own | Yes | Approved |
+| PERM-H14 | Heal, roll a Rouse check, roll Remorse, accept the loss of Humanity | No | No | Own | Yes | Approved |
 | PERM-H23 | Reset Willpower after a day's sleep | No | No | Own | Yes | Approved |
 | PERM-H15 | Change concept, sire, ambition, desire, convictions, touchstones, appearance and history | No | No | Own | Yes | Approved |
 | PERM-H16 | Add, change or remove weapons and equipment | No | No | Own | Yes | Approved |
@@ -200,7 +228,7 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | --- | --- | --- | --- | --- | --- | --- |
 | PERM-X1 | Read the XP left and the XP log | No | No | Own | Yes | Waiting or approved. The player also in a draft that has one |
 | PERM-X2 | Buy something with XP | No | No | Own | No | Approved, enough XP, allowed next step |
-| PERM-X3 | Award XP with a reason | No | No | No | Yes | Approved |
+| PERM-X3 | Award XP with a reason, to one or more characters | No | No | No | Yes | Approved |
 | PERM-X4 | Undo a purchase or an award | No | No | No | Yes | Nothing was built on it |
 | PERM-X5 | Read a notice about spent XP and press "Got it" | No | No | No | Yes | |
 
@@ -211,12 +239,22 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-R1 | Practice roll from a sheet that is not approved | No | Own | Own | No | |
 | PERM-R2 | Roll from an approved sheet | No | No | Own | Yes | Approved. The Storyteller also for a character without a player |
 | PERM-R3 | Roll waiting bonus dice, reroll with Willpower | No | No | Own | Yes | The roll allows it |
-| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | Heal and Remorse only of one's own character. The Storyteller reads all |
+| PERM-R4 | Read the roll log, also live | No | No | Yes | Yes | Rouse checks and Remorse only of one's own character. The Storyteller reads all |
 | PERM-R5 | See a shown difficulty and if a roll passed | No | No | Yes | Yes | |
 | PERM-R6 | See a hidden difficulty and if a roll passed | No | No | No | Yes | |
 | PERM-R7 | Set or remove the difficulty for a character's next roll, hide or show it | No | No | No | Yes | Not decided at the table |
 | PERM-R8 | Set, change or remove the difficulty of a roll in the log, hide or show it | No | No | No | Yes | Not decided at the table |
 | PERM-R9 | Change or delete a roll in any other way | No | No | No | No | |
+| PERM-R10 | Read and use the saved rolls of a character | No | Own | Own | Yes | The Storyteller: approved |
+| PERM-R11 | Save, rename or delete a saved roll | No | Own | Own | No | |
+| PERM-R12 | See the sessions in the log | No | No | Yes | Yes | |
+| PERM-R13 | Start, end, rename or delete a session | No | No | No | Yes | |
+| PERM-R14 | Write a recap, share it or stop | No | No | No | Yes | |
+| PERM-R15 | Read a shared recap | No | No | Yes | Yes | |
+| PERM-R16 | Read a recap that is not shared | No | No | No | Yes | |
+| PERM-R17 | See what counts for a scene on a character | No | No | Own | Yes | Approved |
+| PERM-R18 | Add a modifier for a scene, use an entry for the scene, remove what one added | No | No | Own | Yes | Approved |
+| PERM-R19 | Remove what the Storyteller gave for a scene, end the scene | No | No | No | Yes | |
 
 ### Player notes
 
@@ -239,6 +277,27 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | PERM-S3 | Read the list "Waiting for you" | No | No | No | Yes | |
 | PERM-S4 | Press "Got it" on a notice that someone left | No | No | No | Yes | |
 | PERM-S5 | Read and close a notice that one's character became a draft | No | Own | Own | Own | |
+| PERM-S6 | Read, search and list story notes and their links, see the graph | No | No | No | Yes | |
+| PERM-S7 | Write, change or delete a story note | No | No | No | Yes | Not the note that stands for an approved sheet or a copy (PERM-171). Its text follows PERM-S1 |
+| PERM-S8 | Add, change or remove a link between story notes | No | No | No | Yes | Also to a copy |
+| PERM-S9 | Write, change, show, take back or delete a snippet, see who reads it | No | No | No | Yes | |
+| PERM-S10 | Read a snippet that is for everyone or for oneself | No | No | Yes | Yes | The Storyteller reads all |
+| PERM-S11 | Read and close a notice about a snippet | No | No | Own | No | |
+| PERM-S14 | Report a text that someone else wrote | No | No | Yes | Yes | One may read it, and it is one of PERM-205 |
+| PERM-S15 | Read and close a notice about a report, or about a decision on it | No | Own | Own | Own | |
+| PERM-S16 | Decide on a report | No | No | No | No | Only the person who runs the site, outside the app. PERM-207 |
+| PERM-S17 | Give or take back a strike, block an account or lift that | No | No | No | No | Only the person who runs the site, outside the app. PERM-212 |
+| PERM-S18 | Read why one's account is blocked, appeal | No | Own | Own | Own | It is blocked. Then only this row, PERM-A1 to PERM-A4, PERM-A6, PERM-A8 to PERM-A10 and PERM-A13 to PERM-A15 are allowed |
+| PERM-S19 | Appeal a strike | No | Own | Own | Own | Once for each |
+
+### Coterie page
+
+| Id | Action | Visitor | Outsider | Player | Storyteller | When |
+| --- | --- | --- | --- | --- | --- | --- |
+| PERM-G1 | Read equipment, notes and history | No | No | Yes | Yes | |
+| PERM-G2 | Add, change or remove an item or note, bring back an older version | No | No | Yes | Yes | |
+| PERM-G3 | Delete an item or note for good | No | No | No | Yes | |
+| PERM-G4 | Change or delete a line of the history in any other way | No | No | No | No | |
 
 ### Homebrew list
 
@@ -269,19 +328,23 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | --- | --- | --- |
 | PERM-101 | An email address | Anyone but its owner. The owner of the account sees it on the account page and in the download |
 | PERM-102 | The text of Storyteller notes | Anyone but the Storyteller who wrote them. Their existence shows only in the download, see [data.md](data.md) |
+| PERM-113 | A story note, a link between story notes, the words on it, or that any of these exist. The one exception is DATA-52 | Anyone but the Storyteller who wrote them |
 | PERM-103 | A private note, or that it exists | Anyone but the writer |
 | PERM-104 | A note for the Storyteller, or that it exists | Other players |
 | PERM-105 | A sheet, its trackers, XP or status | Other players |
 | PERM-106 | A hidden box, a hidden link, or a link to a hidden box | Players |
+| PERM-116 | Who sent a report, its free text and its exact time. That a report exists | The first three: the writer of what was reported, also not as "who set it" (ARCH-40). The last: everyone but the writer and the one who sent it |
+| PERM-115 | A snippet, or that it exists | Players it is not for |
+| PERM-114 | A recap that is not shared, or that it exists | Players |
 | PERM-107 | A hidden difficulty, or if the roll passed. [dice.md](dice.md) says what players do receive | Players |
 | PERM-108 | The invite link, "Waiting for you", and copies | Players |
 | PERM-109 | The username of someone who deleted the account | Everyone |
 
 - **PERM-110.** Live updates follow the same rules. If only a hidden thing changed, what a player's browser receives is the same as if nothing changed.
 - **PERM-111.** Usernames are seen by people in the same chronicle. People outside see only the username of the Storyteller whose working invite link they have. There is no list, search or profile of users. That a username is taken shows at sign-up. [Open: PERM-Q6]
-- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Heal and Remorse rolls (DICE-79). The join page says that rolls are seen.
+- **PERM-112.** What other players do learn about a character: its name and that it is on the map, and what its rolls show in the log, such as traits, dots, dice, result and the player's username. They learn nothing of its Rouse checks and Remorse rolls (DICE-79). The join page says that rolls are seen.
 
-## 6. Storyteller notes, dashboard and map
+## 6. Storyteller notes, dashboard, map, story notes, snippets, reports and coterie page
 
 - **PERM-120.** Each approved sheet has one text for Storyteller notes. The Storyteller saves it with a button. It moves to the copy when the character leaves.
 - **PERM-121.** The dashboard has one card for each approved character, also for one without a player. It names the player. A card holds name, Health, Willpower, Hunger, Humanity with stains, and XP left. It opens at most two sheets. Serves DoD-12.
@@ -295,6 +358,64 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 - **PERM-134.** A link is visible to players only if the link and both its boxes are shown. Hiding a box does not change the setting of its links: showing it again brings back only links that were shown themselves.
 - **PERM-135.** Deleting an NPC or faction deletes its links. When a character leaves the chronicle, its box and links go too.
 - **PERM-136.** Links to hidden boxes are never announced to players, for example as "2 links hidden".
+
+**Story notes.** Serves DoD-25. These are the Storyteller's private notes about characters, places, events and anything else, linked as a knowledge graph. They are not the map: the map shows players who belongs together, and story notes are never shown to players.
+
+- **PERM-170.** A story note has a title, one kind (character, place, event or other) and a text, which may be empty. Two notes may have the same title. Only the Storyteller of the chronicle can read it. The note itself cannot be shared. The Storyteller can show players a snippet, which is a text of its own (PERM-182).
+- **PERM-171.** Every approved character and every copy is a story note by itself, of the kind character. Its title is the character's name, and its text is the Storyteller notes of that sheet (PERM-120). It is the same text in both places, never a second one. The title changes only on the sheet. The note cannot be deleted by itself. The text of a copy cannot be changed, but its links can. A waiting character is not a story note.
+- **PERM-172.** A link goes from one story note to another, and never to itself. It can carry a few words of the Storyteller's own, such as "was killed at". Both notes show it, read in its direction: "Tomas Reyl, was killed at, Old Harbour". Without words, the direction does not matter.
+- **PERM-173.** The same words from one note to the same other note exist once, and so does a link without words between two notes. Capitals and spaces around the words make no difference. A change that would make a second one is refused, and the page says that the link exists. Links with other words can stand beside them.
+- **PERM-174.** An open story note lists all its links, and each leads to the other note. "Link to a note" searches the titles. If nothing fits, it can make the new note and the link together. Both are saved, or neither.
+- **PERM-175.** The graph shows notes as boxes and links as lines with their words. The app places the boxes. It opens with all notes. Picking a note shows only that note and those linked to it directly, with a way back to all. On phones it shows only a picked note with those linked to it, and without one it asks to pick from the list. Notes can be filtered by kind. Notes without any link are shown too.
+- **PERM-176.** The list is an equal way to all of this. It shows the notes with kind, title and number of links, and searches titles and texts. Links read as sentences. Everything the graph can do works there by keyboard and screen reader. Phones open the list first.
+- **PERM-177.** Deleting a story note asks first, says how many links go with it, and deletes those links. The notes at their other ends stay.
+- **PERM-178.** When a character leaves, the note of its copy takes over the text and all links, and says that the character left and when. If the same character comes back, it is a new note without links, because the app never joins the two (PERM-74). Deleting a copy, or a character without a player, deletes its note and links. The question says how many links go.
+- **PERM-179.** A chronicle holds at most 500 story notes, not counting those of characters and copies, and 2,000 links. One more is refused with the reason.
+- **PERM-180.** If a note was deleted while someone linked to it, no link is made and the page says why. What was typed stays. Two changes to the same note end as in ARCH-43, but for the note of a sheet the Storyteller picks one version and cannot keep both. For a link, the first change counts, and the words typed second stay in the page. If a character leaves meanwhile, a new link goes to the note of its copy. A change of its text is refused, the page says that the character left, and what was typed stays.
+- **PERM-181.** Story notes, the map and the roll log do not change each other. An NPC on the map does not become a story note by itself. [Open: PERM-Q13]
+
+**Snippets,** if time allows. Serves DoD-29. The Storyteller shows players a small part of what they know, such as a person they met or a letter they found.
+
+- **PERM-182.** A snippet has a title and a text of its own. When a part of the text of a story note is marked, "Show players" appears beside it and starts a snippet with exactly that part. It also works by keyboard, and on a phone with the phone's own way to mark text. Without anything marked, the snippet starts empty. It never takes the rest of the note, its title, kind or links by itself. A snippet can also be written without a note.
+- **PERM-183.** The Storyteller picks who reads it: everyone in the chronicle, or single players. Nobody starts ticked. Everyone includes players who join later. The last step shows the text exactly as players will see it, with the readers by name.
+- **PERM-184.** Changing the story note later never changes the snippet. Changing the snippet, or giving it more readers, asks again with the same last step.
+- **PERM-185.** Players read their snippets on the page of the chronicle under "From the Storyteller", newest first. They get a notice of a new one. A player cannot change, share or answer one, and does not learn that a snippet for others exists, nor who else reads one that is not for everyone. A change of its readers reaches no reader who stays, also not as a version or time. Nothing tells players that it came from a story note.
+- **PERM-186.** Only the Storyteller sees, on the story note, which snippets came from it, for whom and since when. Deleting the note leaves its snippets as they are, and the question says so.
+- **PERM-187.** The Storyteller can take a snippet back from one reader or from all, or delete it. It then disappears for them, with its notice, as for a recap (DICE-117). The question says that they may have read it already.
+- **PERM-188.** A player who leaves no longer reads any. Someone who joins again reads those for everyone, but not those that were for them alone.
+- **PERM-189.** A chronicle holds at most 500 snippets.
+
+**Reports and blocked accounts,** if time allows, and always together. Serves DoD-32 and DoD-33. The app holds text only. It takes no images or other files (DATA-60). Until reports are built, the contact form is the way to report (DATA-82).
+
+- **PERM-203. What is not allowed,** as text or behind a link: anything illegal, sexual content about minors, sexual images, gore that is real or looks real, hate, threats, private facts or photos of real people without their yes, book text, and works of others without permission. The report form, the terms and the forms for sharing name this list.
+- **PERM-205. Report.** Each of these texts by someone else has a button "Report": a snippet, a shared recap, a shared note, and an item or note of the coterie. The form asks for a reason from the list of PERM-203 or "something else", and an optional text. It says who will read it. The one who sent it gets "Reported on" with the day, and later the decision. For a name, or anything else, the page points to the contact form.
+- **PERM-206.** A reported text is held back at once. Only its writer still sees it, and reads that it was reported and for which reason, not by whom. The form always says "The writer may be able to tell that it was you", in the same words every time, so it does not show how many can read it. Other readers see it gone, without a message. On the coterie page everyone can change a text, so there the tool shows the history, and the strike goes to the account that first added the forbidden part, not to someone who only corrected it. Until the decision, the item or note and its lines in the history are left out for everyone but those who saved a version of it. No older version comes back by itself. A reported text cannot be changed until then. The writer can delete it or stop sharing it. A report covers the text and every copy of it in the chronicle, also a copy that stayed after its writer left (CHAR-69). The same text by the same account is held back too if it is shared again, while the report is open and after it was removed. What was decided as allowed is remembered for that version of the text, and reporting it again does not hold it back. [Open: PERM-Q14]
+- **PERM-207.** Only the person who runs the site decides, nobody in the chronicle. They get a mail that names only the number of the report (DATA-66). The report has its own copy of the title and text, so nothing is lost if the text or the chronicle is deleted meanwhile. They look at it and decide with a tool on their own computer. The app has no page for this and no user with special rights. This is one more use of the tool that skips the checks (ARCH-5).
+- **PERM-208.** Allowed: it is shown again to the same readers. Removed: the text goes for all other readers, with every copy, and on the coterie page with the versions that hold it. A player keeps their own private note. Both sides get a notice with the decision and the reason. The writer can appeal the strike (PERM-216), and the one who reported uses the contact form to object.
+- **PERM-209.** The report's copy of a removed text is kept for 30 days where only the person who runs the site can reach it, in case of an appeal, and longer while one is open. That of an allowed text is deleted by the next daily job. PERM-218 has a rule of its own.
+- **PERM-210.** One account can send 10 reports in a day.
+- **PERM-212. Three strikes.** Each time the person who runs the site decides that something broke the terms, the account that wrote it gets a strike. The notice of the decision says which one it is, such as "Strike 1 of 3", what the third does, and how to appeal. Several things that were made before the person was told of the last strike count as one. Strikes do not run out. The third strike blocks the account. The one exception is PERM-218, where the first time is enough. All this uses the same tool as in PERM-207 and works for every account, also after a message through the contact form. No page of the app can do it, and nobody in a chronicle can. A report made on purpose with a false reason can be a strike like any other. A report that was only mistaken never is.
+- **PERM-213. A blocked account** cannot create, join or open any chronicle, also not one it ran or played in, and every login of it ends at once. Its snippets, shared recaps and shared notes are held back for everyone. Chronicles it runs become archived, so their players can read them and leave with their characters. In chronicles where it plays, the character and the membership stay as they are, and the Storyteller can roll for the character or remove the player. The Storyteller is not told of the block.
+- **PERM-214.** The tool asks for a reason from the list of PERM-203 and for one sentence that the person will read. A mail says only that the account was blocked and where to read why.
+- **PERM-215.** Logging in with the right password leads a blocked account to one page: the reason, "Appeal", "Download my data" without what was held back, and "Delete my account". The public pages, the dice tray and the contact form work as for everyone. A wrong password gets the same answer as always (PERM-21).
+- **PERM-216. Appeal.** There is one appeal for each strike and one for the block, with a text of at most 1,000 characters. It is stored with the account, and the page shows that it waits or how it was decided. The person who runs the site decides it with the tool. If a strike is taken back, the account has one less, and with fewer than three it is no longer blocked: the login works in full, what was held back returns except what broke the terms, its chronicles can be opened again (PERM-83), and its address leaves the block list.
+- **PERM-217. The block list.** The third strike puts the email on a list for good, as a keyed hash, so nobody can read the address from it. Capitals and a part after "+" make no difference. A blocked person can delete the account as in PERM-40 to PERM-44, and the address stays on the list. Signing up with it looks as always (PERM-13), but the mail says that this address cannot be used, and that an appeal is possible through the contact form. Only an accepted appeal takes it off. The list stops the same address, not the same person with a new one, and the app does not claim more.
+- **PERM-218. Sexual content about minors.** This holds for a text and for a link to such an image. A report with this reason holds the text back at once, as every report does. Nothing else happens to the account before a person has looked, so a false report can neither silence someone nor take a chronicle away. The mail to the person who runs the site says that this report is urgent. A text that was already decided as allowed is not held back again. The tool shows links as text that cannot be opened, and says not to open them. If the report is confirmed, or if only the police can tell, the text and link go to the police or the national hotline. Once confirmed, the account is blocked and its address goes on the list the first time. The report's copy stays locked and is not deleted by itself until the authority or an adviser says what to do. [Open: DATA-Q3]
+- **PERM-219.** The tool keeps a list of its decisions outside the database: day, number, reason, random id of the account, its strikes, blocked or not, and the hashes of the block list. It holds no text, name or address. After a backup is put back, the tool applies this list again before the app opens.
+- **PERM-220.** If someone deletes an account with one or two strikes, a keyed hash of the address keeps their number for 1 year, so that a new account with it starts there. An open report is still decided, and its strike counts in the same way. [Open: DATA-Q5]
+- **PERM-211.** A visitor or outsider who knows of something forbidden uses the contact form (DATA-82).
+
+**The coterie page,** if time allows. Serves DoD-31. Equipment and notes that belong to the whole group. A chronicle has one.
+
+- **PERM-190.** Every player in the chronicle and the Storyteller can read all of it, and add, change and remove equipment and notes. The page says so above each form.
+- **PERM-191.** An item has a name, how many (CHAR-36), who carries it as a short text, and a note. It stays apart from the equipment on sheets and changes no roll.
+- **PERM-192.** A note of the coterie has a title and a text. It is not a player note: it has no single owner and can never be made private. A new note says "Everyone in the chronicle can read and change this".
+- **PERM-193.** Each saved change has a line in the history: who, when, which item or note, and what it was before and after. Adding and removing are lines too. For a note, the old and the new version can be read in full. Everyone who can read the page reads the history, newest first.
+- **PERM-194.** Nobody can change a line of the history. Anyone who can change the page can bring back an older version of a note or item, or one that was removed. That is a new change with its own line.
+- **PERM-195.** The Storyteller can delete an item or note for good, with every version of it. Its lines in the history stay with who, when and what was done, but without title and text. The same happens to a line when its versions go by age. This is the way to remove something that should never have been written there.
+- **PERM-196.** The history keeps the newest 50 versions of each note and item. Older ones go by themselves, but never one younger than 90 days, so nobody can push a text out by saving many times. One account can save 60 changes in an hour here.
+- **PERM-197.** The page holds at most 100 items and 100 notes. Things that were removed do not count. One removed for 90 days goes for good.
+- **PERM-198.** Conflicts end as in ARCH-43 for the text of a note and as in ARCH-42 for everything else. The change that was saved first counts.
 
 ## 7. What happens to everything
 
@@ -311,7 +432,14 @@ Serves DoD-9. A tester tries each row by direct request, in each column.
 | **PERM-146** Private note | Goes along with the draft | Deleted | Read-only | Goes along with the draft |
 | **PERM-147** Shared note | A copy of the text stays for the same readers, and no longer changes. The writer keeps the note, now private [Open: CH14] | Stays for the same readers, name removed | Read-only | The writer keeps the note, now private. Copies are deleted |
 | **PERM-148** Rolls in the log | Stay, with character name and username | Stay with the character name, username removed | Read-only | Deleted |
-| **PERM-149** Storyteller notes | Move to the copy | Stay | Read-only | Deleted |
+| **PERM-149** Storyteller notes, and the links of a character's story note | Move to the copy | Stay | Read-only | Deleted |
+| **PERM-156** Other story notes and their links | Stay | Stay | Read-only | Deleted |
+| **PERM-166** Reports | Stay. The one who reported still gets the decision | Stay, name removed | Reporting still works | Go on with their copy of the text, and notices about them stay |
+| **PERM-159** Snippets | Stay. This player no longer reads them. One that was for this player alone stays with the Storyteller | The same, name removed | Read-only | Deleted |
+| **PERM-164** Equipment, notes and history of the coterie | Stay, with the username in the history | Stay, name removed | Read-only | Deleted |
+| **PERM-165** What counts for a scene | Dropped | Stays | Dropped | Dropped |
+| **PERM-157** Sessions and recaps | Stay | Stay | Read-only. A running session ends | Deleted |
+| **PERM-158** Saved rolls of a character | Go along with the draft | Stay with an approved character | Read-only | Go along with the draft |
 | **PERM-150** Character's box and links on the map | Go | Stay | Read-only | Deleted |
 | **PERM-151** Homebrew list, NPCs, factions, rules | Stay | Stay | Read-only | Deleted |
 | **PERM-152** Homebrew entry on a sheet | Stays on the draft with its text and dice | Stays | Read-only | Stays on the draft with its text and dice |
@@ -337,3 +465,6 @@ Questions with ids that start with "CH" are in [characters.md](characters.md).
 | PERM-Q6 | Who sees usernames? | Only people in the same chronicle, and whoever holds a working invite sees the Storyteller's | PERM-111 |
 | PERM-Q11 | May the app get three small buttons the design lacks: delete a draft, delete a copy or a character without a player, delete a link on the map? | Yes. Without them these things can never be removed | PERM-H5, PERM-H21, PERM-M5 |
 | PERM-Q12 | Are the login details right: username form, 10 tries then 15 minutes, 12 hours and 30 days, no change of username or email, no "Keep me logged in" at sign-up? | As written | PERM-11, PERM-23 to PERM-25, PERM-33 |
+| PERM-Q13 | Should an NPC or faction from the map also be a story note by itself, as characters are? | No. The map is the first promised part to be cut, and what is on it can be shown to players. Keeping the two apart means that a private note never hangs on something players see | PERM-181 |
+| PERM-Q14 | Is a reported text hidden from its readers until the decision? | Yes. The person who runs the site can be away for days, and a wrong report costs less than a forbidden text or link that stays | PERM-206 |
+| PERM-Q15 | Must people confirm that they are 18 to join a chronicle with mature content? | No, they confirm that they know of it. Everyone confirmed 16 at sign-up, and PERM-203 holds everywhere. If the owner wants 18, the tick says so and its day is stored | PERM-59 |

@@ -13,7 +13,7 @@ Run the app on this machine with its local database and invented data (ARCH-101)
 ## Set up
 
 1. Make a chronicle with a Storyteller and two players with approved characters, and an outsider.
-2. Give everything hidden its own marker, a made-up word used nowhere else: Storyteller notes, a private note, a note for the Storyteller, a hidden box, the other player's sheet, and the name part of each email. Note the invite link too. Keep a list with the ids of these things, and a link to a hidden box.
+2. Give everything hidden its own marker, a made-up word used nowhere else: Storyteller notes, the title and text of a story note, the words on a link between story notes, a recap that is not shared, a snippet for the other player, the part of a story note that its snippet leaves out, a private note, a note for the Storyteller, a hidden box, the other player's sheet, and the name part of each email. Note the invite link too. Keep a list with the ids of these things, and a link to a hidden box.
 3. Save a separate browser login for each person, outside the repository.
 
 ## Capture

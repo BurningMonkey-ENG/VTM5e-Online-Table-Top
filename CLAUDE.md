@@ -16,8 +16,9 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 | The tray, rolling, the log, difficulty, rule switches | `docs/spec/dice.md` and `docs/design/dice.md` |
 | Limits, prices, trackers, lists of traits | `docs/character-rules.md` |
 | Sheets, creation, approval, XP, homebrew entries, notes | `docs/spec/characters.md` and `docs/design/character.md` |
-| Login, chronicles, dashboard, map | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
+| Site password, login, chronicles, dashboard, map, story notes, snippets, coterie page | `docs/spec/permissions.md` and `docs/design/chronicle.md` |
 | Any read or change on the server | `docs/spec/permissions.md`, sections 4 and 5 |
+| Tutorials | `docs/spec/tutorials.md` |
 | Leaving, removing, archiving, deleting | `docs/spec/permissions.md`, sections 2 and 7, CHAR-5 to CHAR-11 and CHAR-69 in `docs/spec/characters.md`, and `docs/spec/data.md`, section 2 |
 | Stored data, download, logs, mails, legal pages | `docs/spec/data.md` |
 | Folders, database, live updates, errors, hosting | `docs/spec/architecture.md` |
@@ -34,7 +35,7 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 - **ARCH-1, ARCH-2:** Keep the dice engine and the character limits pure: no page, database, network, clock or chance inside. Write each limit once, for page and server.
 - **ARCH-3:** Throw every die on the server, also for the tray and practice rolls. Never accept a face from a browser.
 - **ARCH-4, PERM-92:** Send every request through the one place that knows the permission table. Refuse what has no row there. Hiding a button is not a check.
-- **ARCH-5:** Use the tool that skips the checks only for the daily job and account deletion.
+- **ARCH-5:** Use the tool that skips the checks only for the daily job, account deletion, and decisions on reports and accounts (PERM-207, PERM-212).
 - **ARCH-6:** Use the one function that turns a roll into what a player may see, for every way to the browser.
 - **ARCH-7:** Keep code that knows a provider in that provider's folder. Never name one in dice, limits or pages.
 - **ARCH-8:** Keep the app able to run on one computer without an account at any provider.

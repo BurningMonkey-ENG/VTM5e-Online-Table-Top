@@ -41,10 +41,10 @@ Serves DoD-3, DoD-7.
   1. Name, status and chronicle. Directly below, who the character is: clan, generation and age, predator type, concept, sire, ambition, desire. It is a short block, 3 columns wide or 2 on phones, with a small edit link. On phones it is folded: clan, generation, age and concept stay in view, and a tap on "Story" opens all of it. It starts open when a field is empty, and in the Storyteller's edit. From 768 it is always open. Then the tabs.
   2. Trackers (Hunger, Health, Willpower, Humanity), attributes, skills, Disciplines, merits and backgrounds, flaws, Blood Potency. The roll stays in view.
   3. Separate areas at the bottom, described below.
-- **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. Healing, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
+- **Interaction:** tap boxes for Health, Willpower and Hunger. Each box says what a tap does, such as "Set Hunger to 3". Humanity and stains change in a dialog. "Rouse check" stands beside Hunger. Healing, a Rouse check, resetting Willpower after a day's sleep, Remorse and accepting the loss of Humanity ask first, and name the result. Dots do not react after approval. A line above them says they change with XP or by the Storyteller. Play, Spend XP and Notes are tabs. Play and Spend XP show the same sheet.
 - **Specialties:** beside the name of their skill, in smaller text, in every list of skills. Where the row has no room, the whole specialty moves below the name.
 - **Place of the roll panel:** a bar at the bottom, always in view, shows the pool and "Check and roll" at every width, so the sheet keeps its full width. A trait and its number never part at the end of a line. The panel opens from it: beside the sheet from 1280, over the page below that. What the panel holds is in `mockups/roll-from-sheet.html`.
-- **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A disabled button has its reason beside it.
+- **Feedback:** "Saved" and Undo beside the tracker. The bar counts dice and hunger dice at once. Healing shows the Rouse die, the new Hunger and what healed. A Rouse check shows its die, or both, and the new Hunger. A disabled button has its reason beside it.
 
 ### Tabs on phones
 
@@ -71,13 +71,13 @@ They stand in two columns from 768, and in one on phones. Each has its own headi
 
 | Area | Holds | When empty |
 | --- | --- | --- |
-| Weapons | Name, damage, note | "No weapons yet." |
+| Weapons | Name, damage from 0 to 10 or empty, superficial, aggravated or not said, note | "No weapons yet." |
 | Equipment | Name, how many, note | "No equipment yet." |
 | Convictions and touchstones | Pairs. The touchstone can come later | "No convictions yet." |
 | Appearance and history | Two free texts | "Nothing written yet." |
 
 - **Who changes them:** the player and the Storyteller, also after approval, because they are not dots. They cost no XP. Concept, sire, ambition and desire work the same way.
-- **Damage is a note.** The player writes it. It changes no roll, and nothing is automatic.
+- **Damage:** the player enters the number. A roll with this weapon shows it in the result. It adds no dice and marks nothing on any sheet.
 - **Interaction:** Add and Edit open the same short form. Remove stands in that form and asks first, with the name.
 - **Not saved:** the message stands in the area, and the text is kept in its fields, with Try again (`#failed`).
 - **Read only:** in Spend XP, in the copy, offline and in an archived chronicle, the areas show without buttons.

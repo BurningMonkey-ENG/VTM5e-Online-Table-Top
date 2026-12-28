@@ -2,6 +2,78 @@
 
 The newest entry comes first.
 
+## 2026-12-28: One shared password in front of the site
+
+- **Goal:** keep strangers out of a course project.
+- **What the agent did:** specified a shared password that stands before everything except the legal pages and the contact form (DoD-35, PERM-3 to PERM-9). It is built in the first turn, before the app goes online.
+- **Instructions that mattered:** the instructor's advice to "hide the site behind some simple auth", and the owner's yes to one shared password.
+- **What went wrong:** in the first draft, the password would also have stopped the daily job that deletes old data, and anyone could have made the cookie by hand. A second agent found these and seven more points, also in the page on data removal. All are fixed, and the fixes were not reviewed again. There is no mockup of the password page yet.
+- **Decisions:** the owner chose the shared password. The agents propose the details: 30 days for each browser, 10 wrong tries, and that a missing password stops the app from starting instead of opening it.
+
+## 2026-12-28: The instructor's answers about the law
+
+- **Goal:** put the answers of the course instructor into the specification.
+- **What the agent did:** closed the question whether the policy may leave out the owner's name (DATA-Q1). Added a page that says how long data stays and how to have it removed, also for people without an account (DATA-76, DATA-77).
+- **Instructions that mattered:** the site needs "a procedure for removing one's data from site upon request", explained in a "Data retention policy" document.
+- **What went wrong:** two questions are only partly answered: the block list without an end (DATA-Q4), and what to do with sexual content about minors (DATA-Q3). A second agent reviewed it together with the next entry.
+- **Decisions:** the instructor answered, and the owner passed it on. The agents chose the contact form instead of a mail address, because the owner's address stays hidden (DATA-84). Whether the site goes behind a password, as the instructor suggests for a course project, was for the owner to decide. The next entry has the answer.
+
+## 2026-12-28: A disclaimer in the terms
+
+- **Goal:** say clearly who is responsible for what people write.
+- **What the agent did:** added a disclaimer to the content of the terms (DATA-88).
+- **Instructions that mattered:** "could we just place a non liability disclaimer?"
+- **What went wrong:** nothing in the text, but no adviser has read it. A second agent read it later and found nothing.
+- **Decisions:** the owner asked for it. The agents kept the reports and blocked accounts beside it, because a disclaimer does not free a site from acting on what it knows.
+
+## 2026-12-28: No way to download what others wrote
+
+- **Goal:** shared texts should not leave the app through a button.
+- **What the agent did:** wrote down that no page offers to download, export, print or copy a text by someone else, and took the texts of others on the coterie page out of the Storyteller's data download.
+- **Instructions that mattered:** "lets block options to download text and images".
+- **What went wrong:** the wish cannot be met in full. Nobody can stop a screenshot or marking text in a browser, so the specification says that and the pages for sharing tell people. A second agent found three places where the new rule was unclear, and they are fixed.
+- **Decisions:** the owner asked for the block. The agents kept the download of one's own data, because privacy law gives people a right to it, and propose not to switch off marking text (DATA-Q6).
+
+## 2026-12-28: Text only, with reports and links
+
+- **Goal:** a smaller and safer first version of sharing.
+- **What the agent did:** took images out of the specification and put them under "later". Reports now cover every text that people share, not only snippets. Added rules for links to other sites, and marked the damage of weapons as confirmed.
+- **Instructions that mattered:** "we can stick to text only, but we still need an option to report", and the question whether links to images and other sources are allowed.
+- **What went wrong:** the rules for images were written and reviewed on the same day they were dropped. The question about the law should have come first. A second agent then found six points in the new text. On the coterie page, a strike could have hit someone who only corrected a typo, and one false report could have silenced a person for days. All are fixed, and the fixes were not reviewed again.
+- **Decisions:** the owner decided on text only, on reports, and that damage is how far a roll beats the difficulty plus the weapon. The agents propose that links are allowed but never loaded or shown inside the app (ARCH-Q5), and that reports come first among what is built if time allows.
+
+## 2026-12-28: Blocked accounts and a mark for mature content
+
+- **Goal:** if images can be shared and reported, someone has to be able to act on it.
+- **What the agent did:** specified three strikes, blocked accounts, appeals, a block list for addresses, what happens with sexual images of minors, and a mark for chronicles with mature content.
+- **Instructions that mattered:** emails are added "after breaking the rules over 2 times, from 3rd strike", "cannot start another table, and cannot access their old tables, but allow for appeal", and deleting the account "won't remove them from blacklist". Also "a toggle on the table to be noted as has mature content".
+- **What went wrong:** in the first draft, one false report of the worst kind would have closed a Storyteller's account and archived every chronicle before anyone had looked. A second agent found this and six more points, among them that strikes could be wiped by deleting the account. All are fixed, and the fixes were not reviewed again. The first draft also deleted closed accounts after 30 days. The owner's later messages replaced that. What the law asks was not settled from summaries, and the owner checks it before images are switched on (DATA-Q3). A block list stops an address, not a person.
+- **Decisions:** the owner decided on three strikes, what a blocked account cannot do, the appeal, and that an address stays on the list for good. The agents propose one exception to the three strikes for confirmed sexual images of minors, that strikes of a deleted account count for 1 year (DATA-Q5), and that the mark for mature content only informs (PERM-Q15).
+
+## 2026-12-28: Weapons in rolls, scenes, a coterie page, snippets and images
+
+- **Goal:** more wishes of the owner, after a look at what other platforms offer.
+- **What the agent did:** gave weapons a damage number that shows in the result of a roll, with twelve cases. Specified modifiers for a scene, one page for the group's equipment and notes with a full history, and snippets that the Storyteller shows to chosen players. Then the owner wanted to share a marked part of a note, also with images, and a way to report images. So the specification now says which images are stored and how, and what happens to a report.
+- **Instructions that mattered:** "we need to take into account that weapon in use in the roll", "keeping info of who did what change", and "some of the homebrew rules affect modifiers for specific scenes of play".
+- **What went wrong:** the total damage of a weapon would have told players a hidden difficulty by a simple subtraction. So they see only the weapon's number then (K5, K6). The rule for damage comes from a free summary, not from the rulebook, and the owner still has to check it (DICE-Q11). The specification had promised never to store pictures, so that promise changed (DATA-60). A second agent found nine points, such as a history that a player could have wiped by saving 50 times. All are fixed. A review of the part about images found seven more: a report would have had nothing to decide on once the Storyteller deleted the text, and photos of 10 MB do not fit through the host. These are fixed too, and that last round of fixes was not reviewed again.
+- **Decisions:** the owner asked for all of it. The agents read "need" as a must for weapons, put the rest under "if time allows", let reports go to the person who runs the site and not to the Storyteller, and propose the details until the owner merges them.
+
+## 2026-12-28: Added four more features to the specification
+
+- **Goal:** the owner asked which other features would help, and agreed to four proposals.
+- **What the agent did:** specified a Rouse check button and XP for several characters as part of what must be ready, and saved rolls and sessions with a recap for when time allows. Then it read pages about D&D Beyond, Demiplane and the V5 system for Foundry, and put three ideas from them under "later" in the framing.
+- **Instructions that mattered:** "take insperation from other ttrpg platforms like dnd beyond".
+- **What went wrong:** the specification had a Rouse check only inside Heal, so using a power would have meant the dice tray and a change of Hunger by hand. No review had noticed that. The pages about other platforms were read as summaries, not tried out. A second agent found eight points in the new text. The worst: the end time of a session could have told other players about a hidden Rouse check. All are fixed, and the fixes were not reviewed again.
+- **Decisions:** the owner agreed to the four features and when each is built. The agents propose the details until the owner merges them, also that a Rouse check is off at Hunger 5 (CH18) and that Blood Potency can give it a second die (CH19).
+
+## 2026-12-28: Added linked story notes and tutorials to the specification
+
+- **Goal:** two new wishes of the owner, written down exactly enough to build and test them later.
+- **What the agent did:** changed the framing first, then the specification and the design texts. Story notes are the Storyteller's private notes about characters, places and events, linked as a graph. The notes on a character's sheet are part of it, so there is no second text to keep. The two tutorials have their own file, `docs/spec/tutorials.md`.
+- **Instructions that mattered:** "link his notes about characters and places and other occurrences as a knowledge graph", and tutorials "for story teller and player, but not at character creation". They "should appear only once, and can be called back if needed via a button opening a menu for the sub sections".
+- **What went wrong:** the first draft only offered a tutorial and put both features among the things that must be ready. The owner's next messages changed both. A second agent, which had written nothing, reviewed the text and found nine points. One rule would have stopped the Storyteller from writing a note about a character, and another let both features wait for the real session, after which nothing new may be built. All nine are fixed, and the fixes were not reviewed again. There are no mockups for the new screens yet.
+- **Decisions:** the owner asked for both features, chose how tutorials appear and come back, and decided that both are built only if time allows. The agents propose the rest until the owner merges it: story notes come before the tutorials, they can never be shared and stay apart from the map, and the player tutorial waits for the first approved character.
+
 ## 2026-12-27: Set up the empty app and its gates
 
 - **Goal:** an app that starts, and checks that stop a bad change, before the first feature.
@@ -10,6 +82,7 @@ The newest entry comes first.
 - **What went wrong:** a second agent, which had not written it, reviewed the work and found gates that only seemed to work. The comparison of schema and database files caught the first table and then nothing more, because drizzle-kit reports success after an error. A late database file could slip in before one that was merged. Tests outside one folder were skipped in silence, and a mistyped page address passed as the "not found" page. All of these are fixed and were tried again. Earlier, the formatter rewrote the tables in `CLAUDE.md`, so it now leaves texts alone, and `next dev` wrote its own rules for agents into the repository, which is switched off.
 - **Still open:** GitHub does not yet stop a merge when a check fails (DoD-23). The owner has to make the two jobs required for `main`.
 - **Decisions:** the agents left out what has no use yet: Better Auth, Zod, `@vercel/functions`, the look and the fonts, a command for a local database beside the tests, and the first table. They come with the turn that needs them. Everything here is the agents' proposal until the owner merges it.
+
 ## 2026-12-27: Tabs for the Storyteller on phones
 
 - **Goal:** Give the Storyteller the same short pages on phones as the players.

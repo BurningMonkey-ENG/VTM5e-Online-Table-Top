@@ -12,13 +12,15 @@ Serves DoD-2, DoD-5, DoD-17.
 - **Feedback:** a wrong login never says which part was wrong. Asking for a reset never says if the email is known. Sign-up errors stand below their field, with a count above.
 - **When it goes wrong:** a slow login offers another try after 10 seconds. If it failed, the name typed stays. Empty or wrong fields are named below them. After too many tries, the page says how long to wait.
 
+**Site password,** no mockup yet. Serves DoD-35. Before the front page, a page of its own asks for it: the name of the app, one sentence that this is a course project and that the password comes from the person who shared the address, one field with "Show", and "Go on". Below stand the legal links and "Contact". A wrong password says so below the field and keeps the focus there. After too many tries it says how long to wait. It never looks like the login, and says that this is not the password of an account.
+
 ## 2. Chronicles: `chronicles.html`
 
 Serves DoD-7, DoD-10.
 
 - **Flow:** create one, or open an invite link. A visitor logs in or signs up first, then returns to the invite. An expired, replaced or archived invite says that nothing happened, and to ask the Storyteller.
 - **Order:** chronicles you run, with what waits for you. Then those you play in, with your character and its status. Archived ones last.
-- **Interaction:** each row opens the chronicle. Creating asks only for a name and the dice rules.
+- **Interaction:** each row opens the chronicle. Creating asks only for a name and the dice rules, and has the tick "This chronicle has mature content". The words "Mature content" stand as a badge in the row, on the invite and on the chronicle's page. An invite to such a chronicle has a tick that must be set before "Join chronicle" works, with the reason beside the button.
 - **Feedback:** creating leads to the new chronicle with its invite link ready. Joining leads to "Send a character next".
 - **When it goes wrong:** slow shows grey shapes, then Try again. If the list failed, nothing is lost. An empty list explains joining and creating. A text that is not an invite link is named below the field.
 
@@ -42,7 +44,7 @@ Serves DoD-3, DoD-4, DoD-7, DoD-8, DoD-9, DoD-10, DoD-11.
   - *More:* shared notes, archive and delete.
   - The page opens at the first tab each time, so nothing that waits is missed. An archived chronicle has only two parts and no tabs.
 - **Players on phones:** one short row each: character, clan and player, status, and "Manage". Manage opens the sheet or removes the player, which still asks first. From 768, "Remove player" stands in the table.
-- **XP and copies:** "Award XP" asks for the character first. Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
+- **XP and copies:** "Award XP" asks for the characters first, with a tick for each and "All". Nothing starts ticked. Then one amount and one reason. The button says for how many, such as "Award 3 XP to 4 characters". Players spend their XP as they please, and the Storyteller is told: "marrow bought Brawl 3 for 9 XP today at 21:40. 3 XP left." "Got it" acknowledges the notice and removes it. It does not decide anything: the dot counts at once. Several purchases for one character stand in one notice. A notice stays until someone acknowledges it, also if the purchase is undone. The Storyteller can undo a purchase or an award in `xp.html`. "Open copy" shows the sheet of someone who left, to read only.
 - **Feedback:** "Saved" stands beside the rule. A rule that was not saved jumps back, and the message names the rule that still counts.
 
 **Player**
@@ -98,9 +100,60 @@ Serves DoD-15, DoD-16, DoD-17.
 
 - **Flow:** download the data as one file. To delete: ask for the link, open it, log in, confirm. If that fails, the page says the account was not deleted. The contact form also works without an account.
 - **Order:** login details, data, deletion, contact. A notice about a changed policy comes first, until it is closed.
-- **Interaction:** deletion starts only here. The last page lists what goes and what stays, by name. In the contact form, an email is optional.
+- **Interaction:** deletion starts only here. The last page lists what goes and what stays, by name. In the contact form, an email is optional, except for "my personal data" (DATA-77).
 - **Feedback:** the download names characters with Storyteller notes, never the text. A contact message that was not sent stays in the field.
 - **When it goes wrong:** a slow download can be left alone and is ready later. A failed one changes nothing. An empty message or missing topic is named below its field.
+
+## 8. Story notes: no mockup yet
+
+Serves DoD-25. Storyteller only. The rules are PERM-170 to PERM-181.
+
+- **Flow:** write a note, link it to another, follow the links. "Story notes" stands after "Map" in the links of a chronicle, only for the Storyteller. The Storyteller notes on a sheet have a link "See links", which opens the note of that character.
+- **Order:** "New note", search and the filter by kind, then two tabs, List and Graph, then the picked note: title, kind, text, links as sentences. From 1280, the picked note stands beside the list or graph.
+- **Interaction:** "Link to a note" asks for the other note, then for a few words, which may stay empty. The sentence shows below while typing, with a button to turn its direction around. Tapping a box in the graph picks the note, and its neighbours stay. "Show all" leads back. Nothing has to be dragged.
+- **Look:** boxes and lines as on the map. The kind stands as a word in the box, not only as a colour or shape. A character that left says "left".
+- **On phones:** the list opens first. The graph fits the width and shows only the picked note with its neighbours, below each other. With enlarged text it gives way to the list, as the map does.
+- **Feedback:** the page says "Only you can read these notes". "Saved" stands beside the note.
+- **When it goes wrong:** slow and failed offer Try again. Without own notes, a box says what they are for, and characters are there already. A note without a title is not saved, and the field says why. In an archived chronicle everything can be read and nothing changed.
+
+## 9. Tutorials: no mockup yet
+
+Serves DoD-26. The rules are in [spec/tutorials.md](../spec/tutorials.md).
+
+- **Flow:** the tutorial appears once, on the first page that fits. Go through it or close it. Later, "Tutorial" opens a menu of sections, and each opens from there.
+- **Order:** in the dialog: its place, such as "2 of 6", the heading, the picture, the text, then Back, Next and Close. In the menu: the group for one's role, then the other.
+- **Interaction:** the button stands in the top bar before the username, and in the side menu on phones. The menu is a list of links. Escape or a tap outside closes it.
+- **On phones:** the dialog fills the width, and its buttons stay in view.
+- **Feedback:** the first time, a line says where to find the tutorial again.
+- **When it goes wrong:** a picture that does not load leaves its text. A tutorial that cannot open leaves the page as it is.
+
+## 10. Snippets: no mockup yet
+
+Serves DoD-29. The rules are PERM-182 to PERM-189.
+
+- **Flow:** mark a part of a story note and press "Show players", which appears as soon as something is marked. Or write a new snippet. Pick the readers, check the preview, then show it. Players find it on the chronicle page under "From the Storyteller", above the shared notes.
+- **Interaction:** the preview is the last step and stands in a frame with "Players will see exactly this". The button names the readers, such as "Show to marrow and nightowl".
+- **Feedback:** the story note lists its snippets with readers and date, each with "Take back". Players get a notice "The Storyteller shows you something", with a link.
+- **When it goes wrong:** if showing failed, the page says that no player sees it, and the text stays. If taking back failed, it says who can still read it.
+
+**Reports and links.** Serves DoD-32. The rules are PERM-203 to PERM-211 and ARCH-66 to ARCH-68.
+
+- **Report:** a small button below each text that someone else shared. It opens a form with a reason and an optional text. Afterwards the one who sent it reads "You reported this today. It is hidden until it was checked".
+- **The writer** sees "Reported: hate. Nobody else can see this until it was checked" on the text, and the decision as a notice.
+- **Links** are underlined and end with a small arrow, and a screen reader says "leads to another site". The dialog has "Stay" as the safe choice. A form for text says "Links to other sites work. Pictures cannot be added".
+- **When it goes wrong:** if a report was not sent, the page says so and keeps it.
+
+**Blocked account.** Serves DoD-33. After the login, one page: "Your account is blocked", the reason, "Appeal", "Download my data" and "Delete my account". Deleting says that the address stays blocked. An appeal that waits shows its day. Calm words, no blame. A notice about a strike says what was removed, why, "Strike 1 of 3", what the third does, and has the button "Appeal".
+
+## 11. Coterie page: no mockup yet
+
+Serves DoD-31. The rules are PERM-190 to PERM-198.
+
+- **Flow:** "Coterie" stands after "Roll log" in the links of a chronicle, for everyone in it. Add or change equipment and notes, or read what changed.
+- **Order:** equipment, notes, then the history. On phones these are three tabs.
+- **Interaction:** each item and note says who changed it last and when. "History" on it shows only its own lines. A line opens the old and the new text, below each other on phones, and "Bring back this version" asks first.
+- **Look:** what was added and what was taken away carry the words "Added" and "Removed", not only a colour.
+- **When it goes wrong:** if someone else saved first, both texts stand side by side. An empty page says that everyone in the chronicle can fill it.
 
 ## Open questions
 
