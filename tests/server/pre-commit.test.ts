@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
@@ -37,6 +37,23 @@ test("DoD-23: a commit with a secret is blocked, and every kind of key is named"
 
 test("DoD-23: a commit without a secret goes through", () => {
   writeFileSync(join(folder, "example.txt"), "BETTER_AUTH_SECRET=\n");
+  git("add", ".");
+  expect(commit().status).toBe(0);
+}, 30_000);
+
+test("a commit formats its files, except one with changes that are not staged", () => {
+  writeFileSync(join(folder, "whole file.ts"), "export const   a = 'x'");
+  writeFileSync(join(folder, "part.ts"), "export const   b = 'x'");
+  git("add", ".");
+  writeFileSync(join(folder, "part.ts"), "export const   b = 'later'");
+  expect(commit().status).toBe(0);
+  expect(git("show", "HEAD:whole file.ts").stdout).toBe('export const a = "x";\n');
+  expect(git("show", "HEAD:part.ts").stdout).toBe("export const   b = 'x'");
+  expect(readFileSync(join(folder, "part.ts"), "utf8")).toBe("export const   b = 'later'");
+}, 30_000);
+
+test("a commit with a half finished file still goes through", () => {
+  writeFileSync(join(folder, "half.ts"), "export const = (");
   git("add", ".");
   expect(commit().status).toBe(0);
 }, 30_000);
