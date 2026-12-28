@@ -9,7 +9,7 @@ Our table plays Vampire: The Masquerade 5th Edition (V5) with homebrew dice rule
 ## 2. Users
 
 - **Players** keep a sheet, roll, take notes and spend experience points (XP).
-- **Storytellers** (game masters) run a chronicle (campaign), compare sheets, see all rolls and map relationships.
+- **Storytellers** (game masters) run a chronicle (campaign), compare sheets, see all rolls and map relationships. If time allows, they also link their own notes about the story.
 
 ## 3. What the app does
 
@@ -37,7 +37,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 **If time runs short,** cut in this order: the map (DoD-14), the homebrew list (DoD-13), then opening two sheets side by side (part of DoD-12). Decide on 9 January. A cut feature moves to "Later" here with the date and reason, and its check no longer counts. Dice, permissions, privacy, the gates and the steps of the path are never cut.
 
-**Small versions:** the map has characters, NPCs and factions, links with a type, and hiding a node or link. Locations, havens and link notes come later. The dashboard opens two sheets, not four.
+**Small versions:** the map has characters, NPCs and factions, links with a type, and hiding a node or link. Locations, havens and link notes come later on the map. Story notes, if they are built, are private and not part of the map. The dashboard opens two sheets, not four.
 
 **Extras**
 
@@ -51,7 +51,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 
 **Also later:** roll log filters and a button to report content come later. The contact form covers reports until then.
 
-**If time allows, in this order:** Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
+**If time allows, in this order:** story notes linked as a graph (DoD-25), tutorials for players and Storytellers (DoD-26), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 
 ## 5. Definition of done
 
@@ -81,6 +81,11 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-22. Documents.** A new person runs the app using only `README.md`. `CLAUDE.md` is in the root, under 200 lines. `docs/report.md` exists.
 - **DoD-23. Gates.** A test pull request with a type, lint or test error cannot merge. A commit with a fake secret is blocked.
 - **DoD-24. Online.** The app opens at the address in `README.md`, from a device that never used it. The repository opens without a login, and the graded version is on `main` with a tag before 18 January 2027.
+
+The next two count only if the feature is built before 18 January. The owner decided this on 28 December 2026.
+
+- **DoD-25. Story notes.** The Storyteller writes a note about a place and one about an event, and links both to an approved character, one link with words of their own. The graph shows the three, and from each one the Storyteller reaches the others. The list shows the same links as sentences. A player's browser receives nothing of it, also not that it exists.
+- **DoD-26. Tutorials.** A person new to the app goes through the player tutorial, and another through the Storyteller tutorial, each in under 5 minutes, and then does what a step describes without help. Each tutorial appears by itself once, and never while creating a character. Afterwards a button opens a menu of its sections, and each one opens from there.
 
 ## 6. Out of scope
 
