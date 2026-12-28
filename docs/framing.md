@@ -50,7 +50,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | Requests to remove a left-behind character | Later. Until then, a contact form |
 | XP from earlier play | Keep (DoD-6) |
 
-**Also later:** roll log filters. Images in notes and snippets, which need an answer from an adviser about the law first (DATA-Q3). Until then the app holds text only, and links lead to what is elsewhere.
+**Also later:** roll log filters. Images in notes and snippets, which need an answer from an adviser about the law first (DATA-Q3). Until then the app holds text only. Links to other sites come together with reports.
 
 **If time allows, in this order:** a button to report shared texts (DoD-32) together with blocked accounts (DoD-33), story notes linked as a graph (DoD-25), snippets that the Storyteller shows to players (DoD-29), tutorials for players and Storytellers (DoD-26), modifiers for a scene (DoD-30), saved rolls (DoD-27), sessions in the roll log with a recap (DoD-28), a coterie page with shared equipment and notes (DoD-31), Storyteller rolls for NPCs and hidden rolls, house prices for XP, then the "Later" extras.
 

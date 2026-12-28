@@ -86,7 +86,7 @@ People may type personal things in any free text. So free texts count as persona
 - **DATA-50.** One JSON file in UTF-8, with a line at the top that says what it is, for which username, and when it was made. Field names are plain English words.
 - **DATA-51.** It holds: account (username, email, day of sign-up, day the age was confirmed, which tutorials were shown, strikes, blocks and appeals), every character of the user with full sheet, saved rolls, modifiers for a scene and XP log, every note the user wrote with its readers, the user's rolls, the chronicles they play in, and for chronicles they run the homebrew list, map, rules, their own Storyteller notes, their story notes with the links, the snippets, the coterie page, and the sessions with their recaps. For chronicles they play in, their own changes on the coterie page. Reports the user sent, with the decision.
 - **DATA-52.** For each character or copy about which a Storyteller wrote notes, or whose story note has a link, it says "A Storyteller has notes on this character". It gives no text, no length, no number, no date and no title of another note. The app cannot know if any other story note is about a person. The policy says so, and that people can ask through the contact form.
-- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, or invite links. The one exception is the coterie page in a Storyteller's file, without usernames. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
+- **DATA-53.** It never holds: other people's emails, sheets or notes, a hidden difficulty or if such a roll passed, hidden map parts, a recap or snippet by someone else, invite links, or a text that is held back after a report from its reader (PERM-206). The one exception is the coterie page in a Storyteller's file, without usernames. A Storyteller's file does not hold sheets of players. It names a character where a story note links to it.
 - **DATA-54.** The page shows how many accounts, characters and notes the file holds, and names the characters with Storyteller notes. These numbers match the file.
 - **DATA-55.** Only the logged-in owner can fetch the file. If the app stores it to be fetched later, it is deleted after 24 hours.
 - **DATA-56.** Making the file changes nothing. It can be made again at any time, up to 5 times in an hour.
@@ -114,7 +114,7 @@ People may type personal things in any free text. So free texts count as persona
 | Companies that process data | The host, the database and the mail service, each by name, with the place of the data, and that some are companies from outside the EU |
 | Who could look | The person who runs the site can reach the database for technical reasons, and does so only to fix a problem, answer a request or decide on a report |
 | Rights | See, correct, download, delete, object, and complain to a data protection authority. Where each is found in the app. A request through the form is answered within one month |
-| Decisions by machines | None about a person. A reported text is hidden at once by the app, and after a report of PERM-218 its writer can share nothing new. A person decides |
+| Decisions by machines | None about a person. A reported text is hidden at once by the app. A person decides |
 | Age | 16 or older |
 | What stays | Approved characters, shared notes, texts on a coterie page, rolls and copies stay without the name |
 
