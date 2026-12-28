@@ -123,18 +123,17 @@ Serves DoD-26. The rules are in [spec/tutorials.md](../spec/tutorials.md).
 
 Serves DoD-29. The rules are PERM-182 to PERM-189.
 
-- **Flow:** mark a part of a story note, tick its images if any, and press "Show players", which appears as soon as something is marked. Or write a new snippet. Pick the readers, check the preview, then show it. Players find it on the chronicle page under "From the Storyteller", above the shared notes.
+- **Flow:** mark a part of a story note and press "Show players", which appears as soon as something is marked. Or write a new snippet. Pick the readers, check the preview, then show it. Players find it on the chronicle page under "From the Storyteller", above the shared notes.
 - **Interaction:** the preview is the last step and stands in a frame with "Players will see exactly this". The button names the readers, such as "Show to marrow and nightowl".
 - **Feedback:** the story note lists its snippets with readers and date, each with "Take back". Players get a notice "The Storyteller shows you something", with a link.
 - **When it goes wrong:** if showing failed, the page says that no player sees it, and the text stays. If taking back failed, it says who can still read it.
 
-**Images and reports.** Serves DoD-32. The rules are PERM-200 to PERM-211.
+**Reports and links.** Serves DoD-32. The rules are PERM-203 to PERM-211 and ARCH-66 to ARCH-68.
 
-- **Adding:** "Add image" below the text of a story note. The form shows the image, asks for the description, and names what is allowed. Images stand below the text, never inside it.
-- **Reading:** an image fits the width and opens larger with a tap. Its description stands below it.
-- **Report:** a small button below each snippet. It opens a form with what, reason and an optional text. Afterwards the place says "You reported this today. It is hidden until it was checked".
-- **The Storyteller** sees "Reported: official art. Players cannot see this until it was checked" on the snippet, and the decision as a notice.
-- **When it goes wrong:** a file that is too large or no image is named with the reason before anything is sent, and the note stays. If an upload fails, the description stays. If a report was not sent, the page says so and keeps it.
+- **Report:** a small button below each text that someone else shared. It opens a form with a reason and an optional text. Afterwards the one who sent it reads "You reported this today. It is hidden until it was checked".
+- **The writer** sees "Reported: hate. Nobody else can see this until it was checked" on the text, and the decision as a notice.
+- **Links** are underlined and end with a small arrow, and a screen reader says "leads to another site". The dialog has "Stay" as the safe choice. A form for text says "Links to other sites work. Pictures cannot be added".
+- **When it goes wrong:** if a report was not sent, the page says so and keeps it.
 
 **Blocked account.** Serves DoD-33. After the login, one page: "Your account is blocked", the reason, "Appeal", "Download my data" and "Delete my account". Deleting says that the address stays blocked. An appeal that waits shows its day. Calm words, no blame. A notice about a strike says what was removed, why, "Strike 1 of 3", what the third does, and has the button "Appeal".
 

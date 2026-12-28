@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-28: Text only, with reports and links
+
+- **Goal:** a smaller and safer first version of sharing.
+- **What the agent did:** took images out of the specification and put them under "later". Reports now cover every text that people share, not only snippets. Added rules for links to other sites, and marked the damage of weapons as confirmed.
+- **Instructions that mattered:** "we can stick to text only, but we still need an option to report", and the question whether links to images and other sources are allowed.
+- **What went wrong:** the rules for images were written and reviewed on the same day they were dropped. The question about the law should have come first.
+- **Decisions:** the owner decided on text only, on reports, and that damage is how far a roll beats the difficulty plus the weapon. The agents propose that links are allowed but never loaded or shown inside the app (ARCH-Q5), and that reports come first among what is built if time allows.
+
 ## 2026-12-28: Blocked accounts and a mark for mature content
 
 - **Goal:** if images can be shared and reported, someone has to be able to act on it.

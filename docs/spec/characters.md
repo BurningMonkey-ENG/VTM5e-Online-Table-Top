@@ -350,7 +350,7 @@ If both set the same value, there is no conflict.
 
 **CHAR-79.** A list on a sheet holds at most 40 entries: weapons, equipment, convictions, specialties of one skill, rituals of one Discipline, and merits, backgrounds and flaws together. Adding one more is refused.
 
-**CHAR-80.** Text is shown as text. Links, code and markup in it do nothing.
+**CHAR-80.** Text is shown as text. Code and markup in it do nothing. Links work only as ARCH-66 says.
 
 ## Open questions
 

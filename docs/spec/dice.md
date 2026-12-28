@@ -276,4 +276,3 @@ This section is about table rolls, their steps, and also Rouse checks and Remors
 | DICE-Q8 | Does choosing "Homebrew dice" turn single rules on again? | Yes, all five | DICE-88 |
 | DICE-Q9 | Can a roll that was made without a difficulty in the app get one after the chronicle switches back? | No | DICE-58 |
 | DICE-Q10 | How does a player get back to the open roll after closing the panel? | "Continue this roll" on its entry in the log | DICE-33 |
-| DICE-Q11 | Is a weapon's number added to how far the roll is above the difficulty, also when that is 0? And does it never change the dice? | Yes to both. A free summary of the rules says so for the first part and gives numbers such as +1 for a knife and +2 for a pistol. The owner checks it with the rulebook | Dice rules 14, DICE-121 |

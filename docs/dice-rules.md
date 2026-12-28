@@ -449,7 +449,7 @@ All homebrew rules are on. "Names the weapon" means that the entry shows "Pistol
 | K11 | N6 N7 N8 | 1, visible | +0 | Damage 2 | The same | 0 is a number |
 | K12 | N10 N10 | 1, visible | +2 | Damage 5 | The same | The 2 for a pair counts in the net score, so also here |
 
-[Open: DICE-Q11]
+The owner confirmed this sum on 28 December 2026.
 
 ## 15. Modifiers for a scene, if time allows
 

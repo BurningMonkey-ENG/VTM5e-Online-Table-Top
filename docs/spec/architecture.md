@@ -38,7 +38,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-33.** What someone typed stays in the page after a failure. If a login ended meanwhile, a new login on that page does not lose it.
 - **ARCH-34.** If one part of a page fails, the others still work.
 - **ARCH-35.** Offline, a bar says so and everything that needs the server is disabled. Pages already open can be read.
-- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, snippets, images, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
+- **ARCH-36.** The app may keep the characters list and opened sheets on the device, to read them offline. Never Storyteller notes, story notes, snippets, copies or other people's sheets. Log out and account deletion remove them. [Open: ARCH-Q4]
 
 ### Two people, one thing
 
@@ -73,7 +73,6 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Sign-ups from one address | 10 in an hour |
 | Mails to one email address | 5 in an hour, 60 seconds apart |
 | Changes on a coterie page | 60 in an hour |
-| Images added | 20 in an hour |
 | Reports | 10 in a day |
 
 - **ARCH-56.** The whole app sends at most 270 mails a day on a plan that allows 300. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
@@ -85,6 +84,9 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-62.** Text is stored in the Unicode form NFC. Control characters are removed, except line breaks and tabs in long texts. So are characters that force a writing direction.
 - **ARCH-63.** A required field without anything visible counts as empty.
 - **ARCH-64.** Fields and shown texts choose their direction by their content. A name inside a sentence of the app does not turn the sentence around.
+- **ARCH-66. Links to other sites.** An address that starts with `https://` becomes a link in notes of every kind, snippets, recaps and coterie notes. Everywhere else, and for every other kind of address, it stays plain text. It always shows as it was typed, never behind other words. The app loads nothing from it: no preview, no picture, no title, no check on the server. So the other site learns nothing until someone opens it. [Open: ARCH-Q5]
+- **ARCH-67.** Opening one first shows a dialog: "You are leaving V5 Table", the name of the site in large text and the whole address, "Stay" and "Open". The app has not checked what is there, and the dialog says so. It opens in a new tab, which learns nothing of the page it came from. An address with a name or password before the site, such as `https://bank.example@other.example`, does not become a link. A site's name in other letters also shows in its plain form (`xn--`), so that one that only looks alike is noticed.
+- **ARCH-68.** One text holds at most 10 links. More is refused with the number. A text with a link can be reported like any other (PERM-205).
 - **ARCH-65.** Longest texts are in CHAR-78. These are added, and work the same way:
 
 | Text | At most |
@@ -96,7 +98,6 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Name of a saved roll or a session | 80 |
 | Recap of a session | 10,000 |
 | Text of a snippet | 5,000 |
-| Description of an image | 300 |
 | Text of a report | 1,000 |
 | Text of an appeal | 1,000 |
 | Name of a modifier for a scene, who carries an item | 120 |
@@ -229,7 +230,6 @@ What it costs us:
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
 - **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
-- **ARCH-106.** Images are kept in the database, so they need no new service, run on one computer (ARCH-8) and are part of the copies. The limits of PERM-201 and PERM-203 keep them far below the 1 GB and the traffic of the free plan. If that becomes too small, a service for files is a decision of the owner. `docs/decisions/` names no tool yet that reads and makes images, so that comes before building.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.
 - **ARCH-107. Copies inside the service.** Before a game evening or a risky change, the owner can save the one free snapshot at Neon. It is deleted within 30 days (DATA-48). A mistake can also be taken back within 6 hours. Both put back the whole database, so everything after that moment is lost for everyone.
@@ -244,3 +244,4 @@ What it costs us:
 | --- | --- | --- | --- |
 | ARCH-Q2 | Which licence? | MIT. The other common choice is AGPL, where anyone who runs a changed version must publish it | ARCH-110 |
 | ARCH-Q4 | May opened sheets be kept on the device to read offline? | Yes, until log out. The design promises it on the characters page | ARCH-36 |
+| ARCH-Q5 | May people link to images and other sites? | Yes, as links that are opened on purpose, never shown inside the app. The other choice is plain text that has to be copied. It is no safer, because people copy it | ARCH-66 to ARCH-68 |
