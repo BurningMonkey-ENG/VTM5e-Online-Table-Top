@@ -175,6 +175,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | One shared password stands in front of the site (DoD-35, PERM-3 to PERM-9) | The owner, after advice of the course instructor. That the legal pages and the contact form stay open was on the card the owner answered. The details: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
 | 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Once the account is deleted, its entry on the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
+| 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second and the wording: agents, until the owner merges it |
 
 ### Open questions
 

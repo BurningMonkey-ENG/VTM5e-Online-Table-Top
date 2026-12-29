@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-29: What both sides of a report are told
+
+- **Goal:** a report should not warn the writer too early, nor tell the one who reported how someone was punished.
+- **What the agent did:** the writer first reads only that the text is being checked, in the same words for every reason. The one who reported reads whether something was done, not what (DoD-32, PERM-206, PERM-208).
+- **Instructions that mattered:** "we can tell the reporter that an action is being taken but i'm not sure we can tell them what action".
+- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision.
+- **Decisions:** the owner decided what the one who reported learns. That the writer learns the reason only with the decision is the agents' proposal until the owner merges it.
+
 ## 2026-12-29: Whom to call, and a yearly check of the block list
 
 - **Goal:** close two gaps that the instructor's answers left open.

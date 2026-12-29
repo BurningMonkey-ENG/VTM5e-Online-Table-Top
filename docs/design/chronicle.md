@@ -138,8 +138,8 @@ Serves DoD-29. The rules are PERM-182 to PERM-189.
 
 **Reports and links.** Serves DoD-32. The rules are PERM-203 to PERM-211 and ARCH-66 to ARCH-68.
 
-- **Report:** a small button below each text that someone else shared. It opens a form with a reason and an optional text. Afterwards the one who sent it reads "You reported this today. It is hidden until it was checked".
-- **The writer** sees "Reported: hate. Nobody else can see this until it was checked" on the text, and the decision as a notice.
+- **Report:** a small button below each text that someone else shared. It opens a form with a reason and an optional text. Afterwards the one who sent it reads "You reported this today. It is hidden until it was checked", and later "We checked your report and took action" or "We checked your report and found nothing that breaks the terms".
+- **The writer** sees "This text was reported and is being checked. Nobody else can see it until then" on the text, in the same words for every reason. The decision with its reason comes as a notice.
 - **Links** are underlined and end with a small arrow, and a screen reader says "leads to another site". The dialog has "Stay" as the safe choice. A form for text says "Links to other sites work. Pictures cannot be added".
 - **When it goes wrong:** if a report was not sent, the page says so and keeps it.
 
