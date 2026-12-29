@@ -53,7 +53,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
 | DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
-| DoD-33 Blocked accounts | PERM-212 to PERM-220, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
+| DoD-33 Blocked accounts | PERM-212 to PERM-221, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
 | DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
 | DoD-35 Site password | PERM-3 to PERM-9, PERM-94, PERM-A20 | A direct request without the password to every address, then a tester with a new device |
 | DoD-32 Reports and links | PERM-203 to PERM-211, PERM-S14 to PERM-S16, PERM-116, ARCH-66 to ARCH-68 | A test reads what the writer and other readers receive, then a tester |
@@ -174,6 +174,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The policy names the site and a contact form, not the owner (DATA-Q1). A page says how long data stays and how to have it removed (DATA-76, DATA-77) | The course instructor. How the page works: agents, until the owner merges it |
 | 28 December 2026 | One shared password stands in front of the site (DoD-35, PERM-3 to PERM-9) | The owner, after advice of the course instructor. That the legal pages and the contact form stay open was on the card the owner answered. The details: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
+| 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Each entry of the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
 
 ### Open questions
 

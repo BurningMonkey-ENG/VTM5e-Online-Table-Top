@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-29: Whom to call, and a yearly check of the block list
+
+- **Goal:** close two gaps that the instructor's answers left open.
+- **What the agent did:** wrote down that a credible report of sexual content about minors goes to the Israeli line 105 without proving it first, what to tell and ask there, and that nobody opens a link (PERM-218). Added a yearly check of each entry on the block list (PERM-221).
+- **Instructions that mattered:** the owner's "sounds like a good idea" to both points.
+- **What went wrong:** the older text sent a case to the police only once it was confirmed, which could lead the owner to open such content. One gap is left: until reports are built, the owner has no tool to hide a shared text after a message through the contact form.
+- **Decisions:** the owner agreed to both points. The details are the agents' proposal until the owner merges it. No adviser has read them, so DATA-Q3 and DATA-Q4 stay open.
+
 ## 2026-12-28: Protected main, and made commits format themselves
 
 - **Goal:** no merge while a check fails, and fewer checks that fail only because of format or the wrong Node version.
