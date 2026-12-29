@@ -118,7 +118,7 @@ Serves DoD-18 and DoD-19. Colours, sizes and parts are in `docs/design/look.md` 
 - **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map and the graph of story notes have their lists as an equal way.
 - **ARCH-76.** With reduced motion, nothing moves. Meaning never depends on colour, sound or motion alone.
 - **ARCH-77.** Login fields allow password managers and pasting. No puzzle or picture test is used.
-- **ARCH-78.** A button that is off can still be reached by keyboard and says why. The two buttons of a stepper are the exception: the number beside them shows the limit. The page language is set to English, and typed texts are not marked as English.
+- **ARCH-78.** A button that is off can still be reached by keyboard and says why. A button of a stepper at its limit says why once it is pressed (DICE-18). The page language is set to English, and typed texts are not marked as English.
 - **ARCH-79.** The latest two versions of Chrome, Edge, Firefox and Safari work, on computer and phone.
 
 ## 6. Performance and availability
