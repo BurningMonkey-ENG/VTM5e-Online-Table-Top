@@ -192,7 +192,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 29 December 2026 | Part two of turn 1 starts: the legal pages, the contact form, the health address, the daily job and what going online needs. The legal pages name only what the app does today (DATA-78) | Order: the owner, by merging part one. DATA-78: agents, until the owner merges it |
 | 29 December 2026 | How the contact form, its limit of links, forwarding, the health address, the daily job and the build of the host work in detail (DATA-83, DATA-86, ARCH-90, ARCH-91, ARCH-108, PERM-4). The quiet copy runs no daily job (ARCH-102) | Agents, until the owner merges it |
 | 29 December 2026 | A locked count makes people wait 5 seconds and lets no wrong password go uncounted (PERM-6) | Agents, until the owner merges it |
-| 29 December 2026 | A request of more than 256 KB is refused, and a server that was too busy does not take the database for unreachable (ARCH-92). A contact message sent again with the same id is the question whether it arrived (ARCH-53). Mails that always fail do not hold up the others (DATA-83) | Agents, until the owner merges it |
+| 29 December 2026 | A request of more than 256 KB is refused, and a server that stood still does not take the database for unreachable (ARCH-92). A contact message sent again with the same id is the question whether it arrived (ARCH-53). Mails that always fail do not hold up the others (DATA-83) | Agents, until the owner merges it |
 
 ### Open questions
 

@@ -62,8 +62,8 @@ setInterval(() => {
   if (milliseconds() - beat > 300) lateAt = milliseconds();
   beat = milliseconds();
 }, 100).unref();
-/** This server was too busy to look at the clock, now or in the time that a connection gets. */
-const stoodStill = () => milliseconds() - beat > 300 || milliseconds() - lateAt < 6_000;
+/** This server was too busy to look at the clock, or the host had stopped it for a while. */
+const stoodStillSince = (time: number) => milliseconds() - beat > 300 || lateAt > time;
 
 /** A connection broke. The database itself may well work. */
 class ConnectionBroke extends Error {}
@@ -77,18 +77,25 @@ async function run<T>(
   decide: (tries: Tries) => Promise<T>,
 ): Promise<T> {
   const state = healthOf(pool);
-  const start = Date.now();
+  const began = Date.now();
+  let start = began;
+  let stops = 0;
   // Every waiting connection of the pool can be a broken one. The one after them is new.
   for (let left = pool.options.max; left >= 0 && Date.now() - start < 3_000; left--) {
+    const asked = milliseconds();
     try {
       return await runOnce(pool, keyHash, now, decide);
     } catch (error) {
-      if (error instanceof NoAnswer) break;
-      if (!(error instanceof ConnectionBroke)) throw error;
+      if (!(error instanceof NoAnswer || error instanceof ConnectionBroke)) throw error;
+      if (stoodStillSince(asked)) {
+        // The time ran out here, so this says nothing about the database. Ask once more.
+        if (++stops > 1) throw new DatabaseBusy();
+        start = Date.now();
+      } else if (error instanceof NoAnswer) break;
     }
   }
   // It worked a moment ago, so this may pass. Until then nobody gets in without being counted.
-  if (start - state.workedAt < 10_000) throw new DatabaseBusy();
+  if (began - state.workedAt < 10_000) throw new DatabaseBusy();
   state.brokenUntil = Date.now() + 5_000;
   throw new DatabaseUnreachable();
 }
@@ -130,8 +137,7 @@ function sort(error: unknown, wasConnected: boolean): Error {
   // 53: Postgres is full. 55P03: the lock below is still taken.
   if (codes.some((code) => code.startsWith("53") || code === "55P03")) return new DatabaseBusy();
   if (says(/^Query read timeout|^timeout exceeded|due to connection timeout/)) {
-    // While this server stands still, the time runs out although the database works.
-    return stoodStill() ? new DatabaseBusy() : new NoAnswer();
+    return new NoAnswer();
   }
   // 08 and 57P: Postgres closed the connection. The others come from the network and from pg.
   if (
