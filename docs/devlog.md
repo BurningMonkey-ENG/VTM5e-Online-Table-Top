@@ -7,7 +7,7 @@ The newest entry comes first.
 - **Goal:** a report should not warn the writer too early, nor tell the one who reported how someone was punished.
 - **What the agent did:** the writer first reads only that the text is being checked, in the same words for every reason. The one who reported reads whether something was done, not what (DoD-32, PERM-206, PERM-208). A small tool hides a shared note after a message through the contact form, from turn 3 on (DoD-36, PERM-222).
 - **Instructions that mattered:** "we can tell the reporter that an action is being taken but i'm not sure we can tell them what action", and "please do add the missing point to the spec and pr".
-- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision. A second agent reviewed that part and found three points, among them that the list of what is never sent did not name the reason. They are fixed.
+- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision. A second agent reviewed that part and found three points, among them that the list of what is never sent did not name the reason. A third agent reviewed the tool and found five, among them that a restored backup would have brought a hidden note back. All are fixed, and the last fixes were not reviewed again.
 - **Decisions:** the owner decided what the one who reported learns. The owner agreed that the writer learns the reason only with the decision, and to the tool. How the tool works is the agents' proposal until the owner merges it.
 
 ## 2026-12-29: Whom to call, and a yearly check of the block list

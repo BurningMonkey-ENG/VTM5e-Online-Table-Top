@@ -136,7 +136,7 @@ Serves DoD-29. The rules are PERM-182 to PERM-189.
 - **Feedback:** the story note lists its snippets with readers and date, each with "Take back". Players get a notice "The Storyteller shows you something", with a link.
 - **When it goes wrong:** if showing failed, the page says that no player sees it, and the text stays. If taking back failed, it says who can still read it.
 
-**Reports and links.** Serves DoD-32. The rules are PERM-203 to PERM-211 and ARCH-66 to ARCH-68.
+**Reports and links.** Serves DoD-32. What the writer sees also serves DoD-36 (PERM-222). The rules are PERM-203 to PERM-211 and ARCH-66 to ARCH-68.
 
 - **Report:** a small button below each text that someone else shared. It opens a form with a reason and an optional text. Afterwards the one who sent it reads "You reported this today. It is hidden until it was checked", and later "We checked your report and took action" or "We checked your report and found nothing that breaks the terms".
 - **The writer** sees "This text was reported and is being checked. Nobody else can see it until then" on the text, in the same words for every reason. The decision with its reason comes as a notice.

@@ -53,7 +53,7 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
 | DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
-| DoD-36 Hide a note | PERM-222, PERM-S15, PERM-S20, PERM-117 | A test reads what the writer and other readers receive, then a tester |
+| DoD-36 Hide a note | PERM-222, PERM-S15, PERM-S20, PERM-116, PERM-117, PERM-166 | A test reads what the writer and other readers receive, then a tester |
 | DoD-33 Blocked accounts | PERM-212 to PERM-221, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
 | DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
 | DoD-35 Site password | PERM-3 to PERM-9, PERM-94, PERM-A20 | A direct request without the password to every address, then a tester with a new device |
@@ -137,7 +137,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
-| The features of DoD-25 to DoD-34 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
+| The features of DoD-25 to DoD-34 and DoD-36 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
