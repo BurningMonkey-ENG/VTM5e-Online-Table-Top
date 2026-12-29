@@ -315,43 +315,130 @@ test("PERM-6, ARCH-55: a flood from one address does not hold up another", async
   await pool.end();
 }, 20_000);
 
-test("ARCH-92: a database that worked and then hangs still lets a whole class in", async () => {
+/** A proxy between the server and the database. A test sets `connecting` to break new connections. */
+async function openProxy(name: string) {
   const sockets = new Set<Socket>();
-  let hangs = false;
+  const proxy = {
+    hangs: false,
+    /** Returns true if it dealt with the new connection itself. */
+    connecting: (_near: Socket) => false,
+    /** Ends every open connection. The server hears of it before this returns. */
+    async cut() {
+      for (const socket of sockets) socket.destroy();
+      await sleep(100);
+    },
+    /** From now on, every new connection is refused. */
+    refuse: () => between.close(),
+    pool: undefined as unknown as Pool,
+    async stop() {
+      vi.restoreAllMocks();
+      for (const socket of sockets) socket.destroy();
+      between.close();
+      await proxy.pool.end();
+    },
+  };
   const between = createServer((near) => {
+    sockets.add(near);
+    near.on("error", () => {});
+    if (proxy.connecting(near)) return;
     const far = connect(postgres.connection.port, "127.0.0.1");
+    sockets.add(far);
+    far.on("error", () => {});
     for (const [from, to] of [
       [near, far],
       [far, near],
     ] as const) {
-      sockets.add(from);
-      from.on("data", (data) => !hangs && to.write(data));
-      from.on("error", () => {});
+      from.on("data", (data) => !proxy.hangs && to.write(data));
       from.on("close", () => to.destroy());
     }
   });
   await new Promise<void>((resolve) => between.listen(0, "127.0.0.1", resolve));
-  const pool = serverPool("hangs", (between.address() as AddressInfo).port);
-  const enter = async () => {
-    const began = process.hrtime.bigint();
-    const { open } = await tryOn(pool, "192.0.2.24", site.password);
-    return { open, seconds: Number(process.hrtime.bigint() - began) / 1e9 };
-  };
+  proxy.pool = serverPool(name, (between.address() as AddressInfo).port);
+  return proxy;
+}
+
+/** From now on, whatever the server remembers is 11 seconds older. */
+function elevenSecondsLater() {
+  for (const clock of [Date, performance]) {
+    const real = clock.now.bind(clock);
+    vi.spyOn(clock, "now").mockImplementation(() => real() + 11_000);
+  }
+}
+
+/** 30 people with the right password at the same moment: all get in, the last within 8 seconds. */
+async function classComesIn(pool: Pool, address: string) {
+  const people = await Promise.all(
+    Array.from({ length: 30 }, async () => {
+      const began = process.hrtime.bigint(); // A clock that no test changes.
+      const { open } = await tryOn(pool, address, site.password);
+      return { open, seconds: Number(process.hrtime.bigint() - began) / 1e9 };
+    }),
+  );
+  expect(people.filter((person) => person.open)).toHaveLength(30);
+  expect(Math.max(...people.map((person) => person.seconds))).toBeLessThan(8);
+}
+
+test("ARCH-92: a database that worked and then hangs still lets a whole class in", async () => {
+  const proxy = await openProxy("hangs");
   try {
-    expect((await enter()).open).toBe(true);
-    hangs = true;
-    // It worked 11 seconds ago.
-    for (const clock of [Date, performance]) {
-      const real = clock.now.bind(clock);
-      vi.spyOn(clock, "now").mockImplementation(() => real() + 11_000);
-    }
-    const people = await Promise.all(Array.from({ length: 30 }, enter));
-    expect(people.filter((person) => person.open)).toHaveLength(30);
-    expect(Math.max(...people.map((person) => person.seconds))).toBeLessThan(8);
+    expect(await tryOn(proxy.pool, "192.0.2.24", site.password)).toMatchObject({ open: true });
+    proxy.hangs = true;
+    elevenSecondsLater();
+    await classComesIn(proxy.pool, "192.0.2.24");
   } finally {
-    vi.restoreAllMocks();
-    for (const socket of sockets) socket.destroy();
-    between.close();
-    await pool.end();
+    await proxy.stop();
   }
 }, 15_000);
+
+test("PERM-6, ARCH-92: a connection that breaks while it opens ends no wait", async () => {
+  const proxy = await openProxy("opening");
+  try {
+    for (let n = 0; n < 10; n++) await tryOn(proxy.pool, "192.0.2.25", "wrong-password-here");
+    await proxy.cut(); // So that the next try needs a new connection.
+    let resets = 0;
+    proxy.connecting = (near) => {
+      if (resets > 0) return false;
+      resets++;
+      near.resetAndDestroy();
+      return true;
+    };
+    const right = await tryOn(proxy.pool, "192.0.2.25", site.password);
+    // The wait of PERM-6, not the 5 seconds for a database out of reach.
+    expect({ right, resets }).toEqual({ right: { open: false, waitSeconds: 15 * 60 }, resets: 1 });
+  } finally {
+    await proxy.stop();
+  }
+}, 10_000);
+
+test("ARCH-92: a database whose connections all break slowly still lets a whole class in", async () => {
+  const proxy = await openProxy("slow-break");
+  try {
+    proxy.connecting = (near) => {
+      near.resume();
+      setTimeout(() => near.destroy(), 500);
+      return true;
+    };
+    await classComesIn(proxy.pool, "192.0.2.26");
+  } finally {
+    await proxy.stop();
+  }
+}, 20_000);
+
+test("ARCH-92: for 10 seconds after the database answered, a failure asks to wait 5 seconds", async () => {
+  const proxy = await openProxy("refuses");
+  try {
+    expect(await tryOn(proxy.pool, "192.0.2.27", site.password)).toMatchObject({ open: true });
+    proxy.refuse();
+    await proxy.cut();
+    const answers = await Promise.all(
+      [site.password, ...new Array(11).fill("wrong-password-here")].map((typed) =>
+        tryOn(proxy.pool, "192.0.2.27", typed),
+      ),
+    );
+    expect(answers).toEqual(new Array(12).fill({ open: false, waitSeconds: 5 }));
+    elevenSecondsLater();
+    expect(await tryOn(proxy.pool, "192.0.2.27", site.password)).toMatchObject({ open: true });
+  } finally {
+    await proxy.stop();
+  }
+}, 10_000);
