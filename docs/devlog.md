@@ -2,12 +2,12 @@
 
 The newest entry comes first.
 
-## 2026-12-28: Turn 1, part one: dice engine, dice tray and site password
+## 2026-12-29: Turn 1, part one: dice engine, dice tray and site password
 
 - **Goal:** start building with the part that everything else needs: the dice, and a site that is closed to strangers before it goes online.
 - **What the agent did:** built the dice engine, the dice tray, the page with the dice rules, the footer and the shared password (DoD-1, DoD-2, DoD-35 as far as the pages exist). The lead agent built. A second and a third agent wrote the tests before that, from the specification and the names of the functions alone. A fourth reviewed the result, and a fifth tested the fixes.
-- **Instructions that mattered:** "start building but we are likely to do it tomorrow". So nothing went online, and no step waited for the owner. From `CLAUDE.md`: three roles, three agents.
-- **What went wrong:** the first version let someone around the limit for wrong passwords. 8,000 tries at once filled the connections to the database. The app took that for a database that cannot be reached, and answered 7,595 of them without counting. The test had tried only 20 at once. Now 4,000 tries give 10 answers. The review found eight smaller points, such as "Try again" that rolled with the old numbers. The first fix had mistakes of its own: a database that hangs would have locked everyone out, and two addresses could have blocked each other. These are fixed and tested by the lead agent, but no other agent read that last round. One test for it is by the lead agent too.
+- **Instructions that mattered:** "start building but we are likely to do it tomorrow". So nothing went online, and no step waited for the owner. Later "why not test it via second agent?". From `CLAUDE.md`: three roles, three agents.
+- **What went wrong:** the first version let someone around the limit for wrong passwords. 8,000 tries at once filled the connections to the database. The app took that for a database that cannot be reached, and answered 7,595 of them without counting. The test had tried only 20 at once. Now 4,000 tries give 10 answers. The review found eight smaller points, such as "Try again" that rolled with the old numbers. The first fix had mistakes of its own: a database that hangs would have locked everyone out, and two addresses could have blocked each other. The lead agent fixed these and asked for the merge although no other agent had read that round. The owner asked why not. The second reading found that the fix had opened a new gap: one broken connection stopped the counting for everyone for 5 seconds, and in a test 27,547 wrong passwords passed uncounted. The next fix closed it for open connections, and a third reading found that it was still open for one that breaks while it opens. A separate agent wrote the tests for these.
 - **Rules broken on purpose** (skill `break-rules`), one at a time, each put back. A test failed every time:
 
 | Id | What was broken | Tests that failed |
@@ -20,6 +20,38 @@ The newest entry comes first.
 | PERM-A3 | A visitor could not roll in the tray | PERM-A3 |
 
 - **Decisions:** the owner said that building starts. The agents propose: turn 1 comes in two parts, a stepper at its limit gives no reason (ARCH-78), and case A20. The files with the code of the pages open without the password, because the same code is public in this repository. Not built yet: the legal pages, the contact form, the daily job that deletes ended counters, and going online. No real phone and no screen reader has been tried.
+
+## 2026-12-29: Which model does what
+
+- **Goal:** split work between stronger and cheaper models, without making tests or reviews weaker.
+- **What the agent did:** added a table to `CLAUDE.md`, set Opus in `spec-tests` and `spec-review`, and wrote the reasons in `docs/decisions/0002-skills-and-mcp.md`.
+- **Instructions that mattered:** the owner wanted a skill that splits work and chooses the model, and asked to decide on testing and checking before the table was added.
+- **What went wrong:** the agent first guessed the wrong skill. The one the owner then linked is about testing and chooses no models. So nothing was installed. A second agent found that the first table gave risky parts such as deletion and XP to the cheaper model by default. That is fixed, and the fix was not reviewed again. The split has not been tried in real work yet.
+- **Decisions:** the owner asked for the split. Who gets which model is the agents' proposal until the owner merges it.
+
+## 2026-12-29: No legal adviser while the site is only for one group
+
+- **Goal:** settle the two open questions about the law (DATA-Q3, DATA-Q4).
+- **What the agent did:** marked both as answered for now, and wrote down when they come back: before the site opens to people outside the group, or before images.
+- **Instructions that mattered:** the owner's remark that the shared password keeps the site to their own group, so these questions need no work.
+- **What went wrong:** nothing. The rules for a report of sexual content about minors stay, because a password does not change what to do in such a case.
+- **Decisions:** the owner decided that no adviser is needed now. The agents wrote when to ask again, until the owner merges it.
+
+## 2026-12-29: What both sides of a report are told, and a tool to hide a note
+
+- **Goal:** a report should not warn the writer too early, nor tell the one who reported how someone was punished.
+- **What the agent did:** the writer first reads only that the text is being checked, in the same words for every reason. The one who reported reads whether something was done, not what (DoD-32, PERM-206, PERM-208). A small tool hides a shared note after a message through the contact form, from turn 3 on (DoD-36, PERM-222).
+- **Instructions that mattered:** "we can tell the reporter that an action is being taken but i'm not sure we can tell them what action", and "please do add the missing point to the spec and pr".
+- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision. A second agent reviewed that part and found three points, among them that the list of what is never sent did not name the reason. A third agent reviewed the tool and found five, among them that a restored backup would have brought a hidden note back. All are fixed, and the last fixes were not reviewed again.
+- **Decisions:** the owner decided what the one who reported learns. The owner agreed that the writer learns the reason only with the decision, and to the tool. How the tool works is the agents' proposal until the owner merges it.
+
+## 2026-12-29: Whom to call, and a yearly check of the block list
+
+- **Goal:** close two gaps that the instructor's answers left open.
+- **What the agent did:** wrote down that a credible report of sexual content about minors goes to the Israeli line 105 without proving it first, what to tell and ask there, and that nobody opens a link (PERM-218). Added a yearly check of the entries on the block list whose account was deleted (PERM-221).
+- **Instructions that mattered:** the owner's "sounds like a good idea" to both points.
+- **What went wrong:** the older text sent a case to the police only once it was confirmed, which could lead the owner to open such content. A second agent reviewed the text and found six points, among them that a block would have told the writer the reason before 105 had answered. All are fixed, and the fixes were not reviewed again. The owner also had no tool to hide a shared note before reports are built. The entry above closes that.
+- **Decisions:** the owner agreed to both points. The details are the agents' proposal until the owner merges it. No adviser has read them, so DATA-Q3 and DATA-Q4 stayed open at that time.
 
 ## 2026-12-28: Protected main, and made commits format themselves
 

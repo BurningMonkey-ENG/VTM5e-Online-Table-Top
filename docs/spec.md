@@ -53,10 +53,11 @@ The definition of done in [framing.md](framing.md) decides when the project is f
 | DoD-29 Snippets | PERM-182 to PERM-189, PERM-S9, PERM-S10, PERM-115 | A test reads what each player receives, then a tester |
 | DoD-30 Modifiers for a scene | DICE-125 to DICE-131, G1 to G8, PERM-R17 to PERM-R19 | Tests, then a tester |
 | DoD-31 Coterie page | PERM-190 to PERM-198, PERM-G1 to PERM-G4 | Tests with three accounts, then a tester |
-| DoD-33 Blocked accounts | PERM-212 to PERM-220, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
+| DoD-36 Hide a note | PERM-222, PERM-S15, PERM-S20, PERM-116, PERM-117, PERM-166 | A test reads what the writer and other readers receive, then a tester |
+| DoD-33 Blocked accounts | PERM-212 to PERM-221, PERM-S17 to PERM-S19 | Tests with invented accounts and harmless texts only |
 | DoD-34 Mature content | PERM-58, PERM-59, PERM-C18 to PERM-C20 | Tests, then a tester |
 | DoD-35 Site password | PERM-3 to PERM-9, PERM-94, PERM-A20 | A direct request without the password to every address, then a tester with a new device |
-| DoD-32 Reports and links | PERM-203 to PERM-211, PERM-S14 to PERM-S16, PERM-116, ARCH-66 to ARCH-68 | A test reads what the writer and other readers receive, then a tester |
+| DoD-32 Reports and links | PERM-203 to PERM-211, PERM-S14 to PERM-S16, PERM-116 to PERM-118, ARCH-66 to ARCH-68 | A test reads what the writer and other readers receive, then a tester |
 
 ## 3. Architecture in short
 
@@ -94,7 +95,7 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 | --- | --- | --- | --- |
 | 1 | 28 December to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, accessibility page, contact form, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 without invite and emailed links |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, the rest of DoD-35, DoD-9 for the rows built so far, DoD-24 without its deadline part |
-| 3 | 10 to 14 January | XP, leaving, notes, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19. DoD-25 to DoD-33 only for what was built |
+| 3 | 10 to 14 January | XP, leaving, notes with the tool to hide one, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19, DoD-36. DoD-25 to DoD-33 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
 
 **Turn 1 comes in two parts.** First the dice engine, the tray, the dice rules page, the footer without its legal links, and the site password. Then the legal pages, the contact form and going online, with the tag. Until the second part is built, only the page and the request for the site password are open without it, and no page links to what is not there.
@@ -138,7 +139,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | "Keep me logged in" stands only at the login, not at sign-up | PERM-25 |
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
-| The features of DoD-25 to DoD-34 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
+| The features of DoD-25 to DoD-34 and DoD-36 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
@@ -181,6 +182,10 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | A stepper at its limit gives no reason, because the number shows it (ARCH-78) | Agents, until the owner merges it |
 | 28 December 2026 | Turn 1 comes in two parts. A counter against abuse holds one row for each try, so that "within 15 minutes" is exact (DATA-18). Rolls in the tray go on without counting when the database cannot be reached (ARCH-92) | Agents, until the owner merges it |
 | 29 December 2026 | One broken connection does not mean that the database cannot be reached: every try still counts (ARCH-92) | Agents, until the owner merges it |
+| 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Once the account is deleted, its entry on the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
+| 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second: the owner agreed. The wording: agents, until the owner merges it |
+| 29 December 2026 | A small tool hides a shared note after a message through the contact form. It is built in turn 3 together with notes (DoD-36, PERM-222) | The owner agreed. How it works: agents, until the owner merges it |
+| 29 December 2026 | No legal adviser is needed for DATA-Q3 and DATA-Q4 while only the owner's own group gets in with the shared password. Both come back before the site opens to others | The owner |
 
 ### Open questions
 

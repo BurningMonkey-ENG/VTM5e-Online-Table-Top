@@ -35,7 +35,7 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 - **ARCH-1, ARCH-2:** Keep the dice engine and the character limits pure: no page, database, network, clock or chance inside. Write each limit once, for page and server.
 - **ARCH-3:** Throw every die on the server, also for the tray and practice rolls. Never accept a face from a browser.
 - **ARCH-4, PERM-92:** Send every request through the one place that knows the permission table. Refuse what has no row there. Hiding a button is not a check.
-- **ARCH-5:** Use the tool that skips the checks only for the daily job, account deletion, and decisions on reports and accounts (PERM-207, PERM-212).
+- **ARCH-5:** Use the tool that skips the checks only for the daily job, account deletion, and decisions on reports, notes and accounts (PERM-207, PERM-212, PERM-222).
 - **ARCH-6:** Use the one function that turns a roll into what a player may see, for every way to the browser.
 - **ARCH-7:** Keep code that knows a provider in that provider's folder. Never name one in dice, limits or pages.
 - **ARCH-8:** Keep the app able to run on one computer without an account at any provider.
@@ -60,6 +60,19 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 5. a point to stop.
 
 As a sub-agent, stay inside your files. Report what you need elsewhere.
+
+**Which model does what.** Name the model each time you start a sub-agent. Without a name it normally gets the lead's model. To run a skill on another model, start a sub-agent on that model and let it use the skill. `spec-tests` and `spec-review` set theirs.
+
+| Model | Work |
+| --- | --- |
+| Opus | Leading. `spec-tests`, `spec-review`, `player-view`, code and security review. Choosing what `break-rules` breaks. Building dice, limits, XP, permissions, login, anything hidden, stored data and deletion, database files, version conflicts and protection against sending twice |
+| Sonnet | Building other parts that are fully specified. Carrying out `break-rules`, `break-ui`, phone checks and the other DoD items |
+| Haiku | Finding files and simple lookups. Never building, testing or checking |
+
+- If unsure, use Opus. Test DoD items about the areas in its row on Opus too.
+- Never run a review on a weaker model than the one that built. Checks with fixed steps are not reviews.
+- Commands such as `npm test` need no agent of their own.
+- When the same tests fail after two tries, give the task to the next stronger model. On Opus, stop and report.
 
 **Three roles, three agents:**
 
