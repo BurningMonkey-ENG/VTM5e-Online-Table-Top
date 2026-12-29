@@ -61,6 +61,19 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 
 As a sub-agent, stay inside your files. Report what you need elsewhere.
 
+**Which model does what.** Name the model each time you start a sub-agent. Without a name it gets the lead's model.
+
+| Model | Work |
+| --- | --- |
+| Opus | Leading. `spec-tests`, `spec-review`, `player-view`, code and security review. Building dice, limits, permissions, login and anything hidden |
+| Sonnet | Building other parts that are fully specified. `break-rules`, `break-ui`, phone checks, and DoD items that follow a list |
+| Haiku | Finding files and simple lookups. Never building, testing or checking |
+
+- Test DoD items about dice, limits, permissions, login or hidden difficulty on Opus.
+- Never review with a weaker model than the one that built.
+- Commands such as `npm test` need no agent of their own.
+- When the same tests fail after two tries, give the task to the next stronger model. On Opus, stop and report.
+
 **Three roles, three agents:**
 
 1. The first writes tests from the specification with the skill `spec-tests`, before the code and without seeing any. A test carries the id of its case or rule.

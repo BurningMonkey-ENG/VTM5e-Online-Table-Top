@@ -3,6 +3,7 @@ name: spec-review
 description: Review a finished change against the specification, by an agent that wrote neither its code nor its tests. Use before a pull request goes to the owner. It finds missing, wrong or extra behaviour by id. For ordinary bugs use /code-review, and for login and permissions also /security-review.
 argument-hint: "<base>..<head> <ids>"
 context: fork
+model: opus
 background: false
 ---
 

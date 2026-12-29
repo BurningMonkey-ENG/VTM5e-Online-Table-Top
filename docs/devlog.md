@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-29: Which model does what
+
+- **Goal:** split work between stronger and cheaper models, without making tests or reviews weaker.
+- **What the agent did:** added a table to `CLAUDE.md`, set Opus in `spec-tests` and `spec-review`, and wrote the reasons in `docs/decisions/0002-skills-and-mcp.md`.
+- **Instructions that mattered:** the owner wanted a skill that splits work and chooses the model, and asked to decide on testing and checking before the table was added.
+- **What went wrong:** the agent first guessed the wrong skill. The one the owner then linked is about testing and chooses no models. So nothing was installed. The split has not been tried in real work yet.
+- **Decisions:** the owner asked for the split. Who gets which model is the agents' proposal until the owner merges it.
+
 ## 2026-12-28: Protected main, and made commits format themselves
 
 - **Goal:** no merge while a check fails, and fewer checks that fail only because of format or the wrong Node version.
