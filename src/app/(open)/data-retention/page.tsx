@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppLink } from "@/components/app-link";
-import { POLICY, ROLLS, STORED } from "@/privacy";
+import { LONGER, POLICY, ROLLS, STORED } from "@/privacy";
 import { openPublicPage } from "@/server/entry";
 import { Part, TextPage } from "../text-page";
 
@@ -19,18 +19,21 @@ export default function DataRetention() {
             <p>To remove it earlier: {removal}.</p>
           </div>
         ))}
-        <p>A job deletes what is over once a day, so things can stay up to one day longer.</p>
+        <p>{LONGER}</p>
         <p>{ROLLS}</p>
       </Part>
       <Part title="How to have data removed">
         <p>
           Use the <AppLink href="/contact">contact form</AppLink> with the topic “My personal data”.
           You need no account and no reason. Say what we should remove. This also works for a text
-          by someone else that names you.
+          by someone else that names you. We then look at that text ourselves, and do not send it to
+          you.
         </p>
         <p>
-          We need your email for the answer. If we cannot tell whether a message is yours, we ask
-          you to write from the email that you gave in it.
+          We need your email for the answer. Before we send, correct or delete a message, we check
+          that it is yours: we write to the email that was given in it, and wait for a yes from
+          there. If it has no email, we cannot check that. Then we do not send it to anyone, and it
+          goes when its time is over.
         </p>
         <p>
           You get an answer within one month. It says what we removed, and what we did not remove
@@ -39,7 +42,6 @@ export default function DataRetention() {
       </Part>
       <Part title="What can stay">
         <ul>
-          <li>Backups can hold deleted data for at most 30 days.</li>
           <li>
             A message about sexual content about minors stays as long as the authorities ask for.
           </li>

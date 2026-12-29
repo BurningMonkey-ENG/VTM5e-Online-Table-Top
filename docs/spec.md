@@ -194,6 +194,8 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 29 December 2026 | A locked count makes people wait 5 seconds and lets no wrong password go uncounted (PERM-6) | Agents, until the owner merges it |
 | 29 December 2026 | A request of more than 256 KB is refused, and a server that stood still does not take the database for unreachable (ARCH-92). A contact message sent again with the same id is the question whether it arrived (ARCH-53). Mails that always fail do not hold up the others (DATA-83) | Agents, until the owner merges it |
 | 29 December 2026 | The privacy policy and the page on data retention say that rolls from a sheet will be stored later, beside the sentence that rolls in the tray are never stored (DATA-78) | The owner found the gap. The wording: agents, until the owner merges it |
+| 29 December 2026 | Before data is sent, corrected or removed, the one who asks must be the one it is about, shown through the email that is stored with the data (DATA-77) | The owner. How it is shown, and what happens without an email: agents, until the owner merges it |
+| 29 December 2026 | A review of the privacy policy: the wait after too many tries counts as a decision by a machine (DATA-72), the cookie holds its end and a signature (DATA-63), counters can stay a day longer (DATA-44) | The owner asked for the review. The texts: agents, until the owner merges it |
 
 ### Open questions
 

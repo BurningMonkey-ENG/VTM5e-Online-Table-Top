@@ -141,9 +141,12 @@ test("DATA-72, DATA-73, DATA-78: the policy says what the law asks for", async (
     "right to complain": /data protection authority/i,
     "time for an answer": /(one|1|a) month/i,
     "decisions by machines": /machine|automat/i,
+    "the wait after too many tries": /too many[^.]*wait/i,
+    "backups (DATA-48)": /backup[^.]*30 days/i,
+    "a check before an answer (DATA-77)": /check that the data is yours/i,
     age: /\b16\b/,
     "rolls in the tray": /roll[^.]*never stored|never store[^.]*roll/i,
-    "rolls from a sheet, later (DATA-78)": /sheet[^.]*will store/i,
+    "rolls from a sheet, later (DATA-78)": /rolls from a sheet will be (saved|stored)/i,
   });
   await expect(contactLink(page).first()).toBeVisible();
 });
@@ -156,7 +159,10 @@ test("DATA-76, DATA-77: the page on removal says how to ask, and what stays", as
     "an email for the answer": /email/i,
     "time for the answer": /(one|1|a) month/i,
     "backups (DATA-48)": /backup[^.]*30 days|30 days[^.]*backup/i,
-    "rolls from a sheet, later (DATA-78)": /sheet[^.]*will store/i,
+    "who asks is checked first": /before we send, correct or delete[^.]*check that it is yours/i,
+    "through the stored email": /write to the email that was given in it/i,
+    "without an email, nothing is sent": /no email[^.]*\.[^.]*not send it to anyone/i,
+    "rolls from a sheet, later (DATA-78)": /rolls from a sheet will be (saved|stored)/i,
   });
   await expect(contactLink(page).first()).toBeVisible();
 });

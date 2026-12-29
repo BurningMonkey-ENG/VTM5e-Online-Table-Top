@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppLink } from "@/components/app-link";
-import { POLICY, ROLLS, STORED } from "@/privacy";
+import { LONGER, POLICY, ROLLS, STORED } from "@/privacy";
 import { openPublicPage } from "@/server/entry";
 import styles from "../text.module.css";
 import { Part, TextPage } from "../text-page";
@@ -21,13 +21,14 @@ export default function PrivacyPolicy() {
     <TextPage title="Privacy policy" about={POLICY}>
       <Part title="In short">
         <p>
-          We store as little as we can. There is no advertising, no tracking and no analytics, and
-          your browser loads nothing from other companies. We never sell what you write, and we
-          never send it to an AI service.
+          We store three things: what you write in the contact form, a scrambled code of your
+          network address, and one cookie in your browser. There is no advertising, no tracking and
+          no analytics, and your browser loads nothing from other companies. We never sell what you
+          write, and we never send it to an AI service.
         </p>
         <p>
-          {ROLLS} Accounts and character sheets are not built yet. When they come, this policy
-          changes first.
+          {ROLLS} There are no accounts or character sheets yet. We update this policy when they
+          come.
         </p>
       </Part>
       <Part title="What we store">
@@ -61,15 +62,17 @@ export default function PrivacyPolicy() {
           </tbody>
         </table>
         {/* biome-ignore-end lint/a11y/noRedundantRoles: see above. */}
+        <p>{LONGER}</p>
         <p>
-          That cookie is the only one. The app needs it to work, so there is no question about
-          cookies.
+          That cookie is the only one. The site does not work without it, so we do not ask for your
+          permission.
         </p>
       </Part>
       <Part title="Who runs the site">
         <p>
           One private person runs V5 Table, without a company. The{" "}
-          <AppLink href="/contact">contact form</AppLink> reaches that person.
+          <AppLink href="/contact">contact form</AppLink> reaches that person. “We” on this page
+          means that person.
         </p>
         <p>
           For technical reasons this person can reach the database. They look into it only to fix a
@@ -92,8 +95,9 @@ export default function PrivacyPolicy() {
       <Part title="Companies that process data for us">
         <ul>
           <li>
-            Vercel runs the app, in Frankfurt, Germany. It keeps its own short logs of requests,
-            which can hold network addresses.
+            Vercel runs the app. Our code runs in Frankfurt, Germany, but your request can pass
+            through a Vercel location closer to you. Vercel keeps logs of requests for a short time.
+            They can hold your network address.
           </li>
           <li>Neon keeps the database, in Frankfurt, Germany.</li>
           <li>
@@ -103,16 +107,17 @@ export default function PrivacyPolicy() {
           <li>Google (Gmail) keeps that mailbox.</li>
         </ul>
         <p>
-          Vercel, Neon and Google are companies from outside the EU, so data can also be processed
-          there. We give data to nobody else, except where the law asks for it, and in reports to
-          the authorities about sexual content about minors.
+          Vercel, Neon and Google are companies from outside the EU, in the United States, so your
+          data can also be processed there. We give data to nobody else, except where the law asks
+          for it, and in reports to the authorities about sexual content about minors.
         </p>
       </Part>
       <Part title="Your rights">
         <p>
           You can ask to see, correct or delete what we have about you, or to get a copy. You can
           object to our use of it. Use the <AppLink href="/contact">contact form</AppLink> with the
-          topic “My personal data”. You get an answer within one month.
+          topic “My personal data”. We first check that the data is yours. You get an answer within
+          one month.
         </p>
         <p>You can also complain to a data protection authority.</p>
         <p>
@@ -122,7 +127,10 @@ export default function PrivacyPolicy() {
       </Part>
       <Part title="Age and decisions">
         <p>The site is for people who are 16 or older.</p>
-        <p>No machine makes decisions about you.</p>
+        <p>
+          No machine makes decisions about you, with one exception: after too many wrong passwords,
+          rolls or messages, the app makes your network address wait for a while.
+        </p>
       </Part>
     </TextPage>
   );
