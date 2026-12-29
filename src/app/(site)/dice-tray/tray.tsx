@@ -23,10 +23,10 @@ import { type Limits, NumberField, read } from "./number-field";
 import { accepted, RestOfResult, ResultBox, type Step } from "./result";
 
 // DICE-15
-const DICE: Limits = { name: "Dice", from: 1, to: 30 };
-const HUNGER: Limits = { name: "Hunger", from: 0, to: 5 };
-const MODIFIER: Limits = { name: "Modifier", from: -10, to: 10 };
-const DIFFICULTY: Limits = { name: "Difficulty", from: 1, to: 20, none: true };
+const DICE: Limits = { name: "Dice", from: 1, to: 30, empty: 1 };
+const HUNGER: Limits = { name: "Hunger", from: 0, to: 5, empty: 0 };
+const MODIFIER: Limits = { name: "Modifier", from: -10, to: 10, empty: 0 };
+const DIFFICULTY: Limits = { name: "Difficulty", from: 1, to: 20, empty: null, none: true };
 
 /** What shows. It keeps its rules and difficulty, whatever the fields say now (DICE-23). */
 type Shown = { id: number; roll: Roll; difficulty: Difficulty };

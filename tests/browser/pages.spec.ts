@@ -42,7 +42,7 @@ const pages: State[] = [
     path: "/dice-tray",
     status: 200,
     prepare: async (page) => {
-      await page.getByRole("textbox", { name: "Dice", exact: true }).fill("");
+      await page.getByRole("textbox", { name: "Dice", exact: true }).fill("2.5");
       await expect(page.getByText("Enter a number from 1 to 30.")).toBeVisible();
     },
   },

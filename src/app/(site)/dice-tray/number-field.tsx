@@ -3,20 +3,32 @@
 import { useId } from "react";
 import { signed } from "@/dice/text";
 
-/** The limits of DICE-15. `none` is a step of its own below the lowest number (DICE-16). */
-export type Limits = { name: string; from: number; to: number; none?: true };
+/**
+ * The limits of DICE-15. `empty` is what an empty field counts as (DICE-18). `none` is a step of
+ * its own below the lowest number (DICE-16).
+ */
+export type Limits = {
+  name: string;
+  from: number;
+  to: number;
+  empty: number | null;
+  none?: true;
+};
 
 /** What was typed as a whole number, null for "None", or undefined when it is neither. */
-function parse(none: boolean, typed: string): number | null | undefined {
+function parse({ none, empty }: Limits, typed: string): number | null | undefined {
   const text = typed.trim().replace("−", "-");
-  if (none && /^(none)?$/i.test(text)) return null;
+  if (text === "") return empty;
+  if (none && /^(none|[+-]?0+)$/i.test(text)) return null;
   return /^[+-]?\d+$/.test(text) ? Number(text) + 0 : undefined; // + 0 turns -0 into 0.
 }
 
 /** The same, with a number past a limit counted as that limit (DICE-18). */
-export function read({ from, to, none }: Limits, typed: string): number | null | undefined {
-  const number = parse(!!none, typed);
-  return number == null ? number : Math.min(to, Math.max(from, number));
+export function read(limits: Limits, typed: string): number | null | undefined {
+  const { from, to, none } = limits;
+  const number = parse(limits, typed);
+  if (number == null) return number;
+  return none && number < from ? null : Math.min(to, Math.max(from, number));
 }
 
 export function NumberField({
@@ -42,22 +54,24 @@ export function NumberField({
   const lowest = none ? from - 1 : from;
   const at = value === undefined ? Number.parseInt(typed.replace("−", "-"), 10) : (value ?? lowest);
   const most = `The most is ${to}`;
+  const least = none ? "None" : signed(from);
   const step = (by: number) => {
-    if (by > 0 && at >= to) return onType(typed, `${most}.`);
-    if (by < 0 && at <= lowest)
-      return onType(typed, `The least is ${none ? "None" : signed(from)}.`);
+    if (value !== undefined && by > 0 && at >= to) return onType(typed, `${most}.`);
+    if (value !== undefined && by < 0 && at <= lowest)
+      return onType(typed, `The least is ${least}.`);
     const next = Math.min(to, Math.max(lowest, (Number.isNaN(at) ? from : at) + by));
     onType(next < from ? "None" : signed(next));
   };
   /** DICE-18: a low number may still grow into a right one, so it waits until the field is left. */
   const correct = (text: string, hasLeft: boolean) => {
-    const number = parse(!!none, text);
+    const number = parse(limits, text);
     if (number != null && number > to) {
       onType(signed(to), `${most}, so we changed it to ${signed(to)}.`);
     } else if (number != null && number < from && (hasLeft || number < 0)) {
-      onType(signed(from), `The least is ${signed(from)}, so we changed it to ${signed(from)}.`);
+      onType(least, `The least is ${least}, so we changed it to ${least}.`);
     } else if (!hasLeft) onType(text);
-    else if (number === null) onType("None", note);
+    else if (number === null && text !== "None") onType("None");
+    else if (number != null && text.trim() === "") onType(signed(number));
   };
   const stepButton = (label: string, sign: string, by: number, isAtLimit: boolean) => {
     return (

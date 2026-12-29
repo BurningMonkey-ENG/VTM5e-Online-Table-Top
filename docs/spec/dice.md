@@ -71,7 +71,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
 - **DICE-16.** "None" is a difficulty of its own, one step below 1. The number 0 is not a difficulty.
 - **DICE-17.** The pool has no upper limit of its own. The limits of its parts are enough. Bonus dice have no limit.
 - **DICE-18.** A number past a limit is changed to that limit, and never blocks Roll.
-  - A typed number that is too high, or a negative one that is too low, changes at once. Any other number that is too low, such as 0 dice, may still become a right one. It changes when the person leaves the field, and until then counts as the lowest number. A number that is too low for a difficulty becomes 1, not "None".
+  - A typed number that is too high, or a negative one that is too low, changes at once. Any other number that is too low, such as 0 dice, may still become a right one. It changes when the person leaves the field, and until then counts as the lowest number. For the difficulty the lowest is "None", and a typed 0 means the same, so it changes without a note.
   - A short note below the field says so: "The most is 30, so we changed it to 30." or "The least is 1, so we changed it to 1."
   - "+" at the highest number and "−" at the lowest change nothing. The same place then says "The most is 30." or "The least is 1.", for the difficulty "The least is None."
   - The note shows only then. It is spoken when the reader is done. It goes when that number changes or with the next roll.

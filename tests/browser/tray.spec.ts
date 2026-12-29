@@ -130,9 +130,9 @@ test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a text that is not a whole nu
 }) => {
   const sent = await stubRolls(page, [7, 7, 7, 7, 7]);
   for (const [name, good, error, wrong] of [
-    ["Dice", "5", /1 to 30/, ["2.5", "31.5", "abc", ""]],
-    ["Hunger", "2", /0 to 5/, ["2.5", "abc", ""]],
-    ["Modifier", "0", /−10 to \+?10/, ["-2.5", "abc", ""]],
+    ["Dice", "5", /1 to 30/, ["2.5", "31.5", "abc"]],
+    ["Hunger", "2", /0 to 5/, ["2.5", "abc"]],
+    ["Modifier", "0", /−10 to \+?10/, ["-2.5", "abc"]],
     ["Difficulty", "None", /1 to 20/, ["2.5", "abc"]],
   ] as const) {
     for (const value of wrong) {
@@ -164,7 +164,7 @@ test("DICE-18, ARCH-73: a number that is too high, or negative and too low, chan
     ["Modifier", "0", "11", "10", most("10")],
     ["Modifier", "0", "-11", "−10", least("−10")],
     ["Difficulty", "None", "21", "20", most("20")],
-    ["Difficulty", "None", "-1", "1", least("1")],
+    ["Difficulty", "4", "-1", "None", least("None")],
   ] as const) {
     await field(page, name).fill(typed);
     await expect(field(page, name)).toHaveValue(new RegExp(`^\\+?${limit}$`));
@@ -181,11 +181,14 @@ test("DICE-18, ARCH-73: a number that is too high, or negative and too low, chan
   await expectNote(page, "Dice", most("30"));
 });
 
-test("DICE-18: a typed 0 changes only when the person leaves the field, and counts as 1 until then", async ({
+test("DICE-18: a typed 0 changes only when the person leaves the field, and counts as the lowest until then", async ({
   page,
 }) => {
-  // For the difficulty it becomes 1, not "None".
-  for (const name of ["Dice", "Difficulty"]) {
+  // For the difficulty, 0 means the same as "None", so nothing has to be said.
+  for (const [name, lowest] of [
+    ["Dice", "1"],
+    ["Difficulty", "None"],
+  ] as const) {
     await field(page, name).fill("0");
     if (name === "Dice") await expect(button(page, "Roll 1 die")).toBeVisible();
     await page.waitForTimeout(300); // A change that comes late would be wrong too.
@@ -202,8 +205,9 @@ test("DICE-18: a typed 0 changes only when the person leaves the field, and coun
 
     await field(page, name).fill("0");
     await page.keyboard.press("Tab");
-    await expect(field(page, name)).toHaveValue("1");
-    await expectNote(page, name, least("1"));
+    await expect(field(page, name)).toHaveValue(lowest);
+    if (name === "Dice") await expectNote(page, name, least("1"));
+    else await noNote(page);
     await field(page, name).fill("4");
     await noNote(page);
   }
@@ -221,11 +225,13 @@ for (const width of [1280, 320]) {
     await expect(field(page, "Dice")).toHaveValue("1");
     expect(sent).toEqual([{ dice: 1 }]);
 
-    // A difficulty of 0 counts as 1, and is not "None".
+    // A difficulty of 0 is "None".
     await set(page, { Difficulty: "0" });
     await hold(page, button(page, /^Roll/));
-    await expectResult(page, "Passed by 0");
-    expect(sent).toEqual([{ dice: 1 }, { dice: 1 }]);
+    await expect.poll(() => sent).toEqual([{ dice: 1 }, { dice: 1 }]);
+    await expect(field(page, "Difficulty")).toHaveValue("None");
+    await expectResult(page, "Success");
+    await expect(result(page)).not.toContainText(/(Passed|Failed) by/);
 
     for (const [name, from, to] of [
       ["Hunger", "2", "3"],
@@ -313,7 +319,7 @@ test("DICE-18: a note goes when its number changes or with the next roll, and le
   await expect(page.getByText(anyNote)).toHaveCount(1);
 
   // The error takes it too.
-  await field(page, "Dice").fill("");
+  await field(page, "Dice").fill("abc");
   await expect(page.getByRole("alert").filter({ hasText: /1 to 30/ })).toBeVisible();
   await noNote(page);
 
@@ -344,6 +350,7 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was 
   for (const [typed, count] of [
     ["31", 30],
     ["0", 1],
+    ["", 1],
   ] as const) {
     await set(page, { Dice: "3" });
     await button(page, "Roll 3 dice").click();
@@ -355,15 +362,77 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was 
     await expect(diceList(page).getByRole("img")).toHaveCount(count);
     await expect(field(page, "Dice")).toHaveValue(String(count));
   }
-  expect(sent).toEqual([{ dice: 3 }, { dice: 30 }, { dice: 3 }, { dice: 1 }]);
+  expect(sent).toEqual([
+    { dice: 3 },
+    { dice: 30 },
+    { dice: 3 },
+    { dice: 1 },
+    { dice: 3 },
+    { dice: 1 },
+  ]);
 });
 
-test("DICE-16, DICE-18: an empty difficulty means None", async ({ page }) => {
-  await set(page, { Difficulty: "" });
-  await expect(field(page, "Difficulty")).not.toHaveAttribute("aria-invalid", "true");
-  await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
-  await field(page, "Difficulty").press("Tab");
-  await expect(field(page, "Difficulty")).toHaveValue("None");
+for (const [name, shown, count, hungerDice] of [
+  ["Dice", "1", 1, 1],
+  ["Hunger", "0", 5, 0],
+  ["Modifier", "0", 5, 2],
+  ["Difficulty", "None", 5, 2],
+] as const) {
+  test(`DICE-16, DICE-18, DICE-21: an empty field for ${name} counts as ${shown} and never blocks Roll`, async ({
+    page,
+  }) => {
+    const faces = new Array(count).fill(7);
+    const sent = await stubRolls(page, faces, faces);
+    const roll = button(page, count === 1 ? "Roll 1 die" : `Roll ${count} dice`);
+    for (const empty of ["", "  "]) {
+      await set(page, { Dice: "5", Hunger: "2", Modifier: "0", Difficulty: "4" });
+      // Another number first, so that an old one that still counts is noticed.
+      await field(page, name).fill("3");
+      const leave = [() => page.keyboard.press("Tab"), () => hold(page, roll)];
+      for (const next of leave) {
+        await field(page, name).fill(empty);
+        await expect(roll).toBeVisible();
+        await expect(roll).not.toHaveAttribute("aria-disabled", "true");
+        await expect(field(page, name)).toHaveValue(empty);
+        await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+        await noNote(page);
+        await next();
+        await expect(field(page, name)).toHaveValue(shown);
+        await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+        await noNote(page);
+      }
+      const dice = diceList(page);
+      await expect(dice.getByRole("img")).toHaveCount(count);
+      await expect(dice.getByRole("img", { name: /^Hunger die/ })).toHaveCount(hungerDice);
+      if (name === "Difficulty") await expect(result(page)).not.toContainText(/(Passed|Failed) by/);
+      else await expect(result(page)).toContainText(/(Passed|Failed) by/);
+    }
+    expect(sent).toEqual([{ dice: count }, { dice: count }]);
+  });
+}
+
+test("DICE-16, DICE-18: + right after emptying a field is not lost", async ({ page }) => {
+  for (const [name, next] of [
+    ["Dice", "2"],
+    ["Hunger", "1"],
+    ["Modifier", /^\+?1$/],
+    ["Difficulty", "1"],
+  ] as const) {
+    await field(page, name).fill("");
+    await hold(page, button(page, `Raise ${name}`));
+    await expect(field(page, name)).toHaveValue(next);
+    await noNote(page);
+  }
+});
+
+test("DICE-18: + after a text that is not a whole number shows no note about the limit", async ({
+  page,
+}) => {
+  await field(page, "Dice").fill("31.5");
+  await expect(field(page, "Dice")).toHaveAttribute("aria-invalid", "true");
+  await hold(page, button(page, "Raise Dice"));
+  await page.waitForTimeout(300); // A note that comes late would be wrong too.
+  await noNote(page);
 });
 
 test("DICE-20, DICE-21: the pool is dice plus modifier, and at least 1", async ({ page }) => {
@@ -738,7 +807,7 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls the numbers that s
   const again = button(page, "Try again");
   await expect(again).toBeVisible();
 
-  for (const wrong of ["2.5", "abc", ""]) {
+  for (const wrong of ["2.5", "abc"]) {
     await set(page, { Dice: wrong });
     await expect(again).toHaveAttribute("aria-disabled", "true");
     await expect(again).toHaveAccessibleDescription(/\w/);
