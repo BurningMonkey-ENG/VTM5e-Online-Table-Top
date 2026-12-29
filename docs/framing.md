@@ -28,7 +28,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | XP: awards, spending, undo, log | DoD-8 |
 | Chronicles: invites, permissions, live log | DoD-3, DoD-7, DoD-9, DoD-10 |
 | A mark for chronicles with mature content | DoD-34 |
-| Player notes * | DoD-11 |
+| Player notes *, and a way to hide a reported one | DoD-11, DoD-36 |
 | Storyteller dashboard * | DoD-12 |
 | Homebrew list for each chronicle * | DoD-13 |
 | Relationship map, small version * | DoD-14 |
@@ -70,6 +70,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec/permissions.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
 - **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
 - **DoD-11. Notes.** A player writes one private note, one for the Storyteller and one for the chronicle. The Storyteller sees the second and third, another player only the third, and an outsider none.
+- **DoD-36. Hide a note.** Someone reports a shared note through the contact form. The person who runs the site hides it with a tool on their own computer. Everyone but its writer stops receiving it. The writer reads that it is being checked, but not why. The tool can show the note again or remove it.
 - **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
 - **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. The Storyteller ticks which numbers of dots an entry has, such as 1, 2 and 3, or only 2 and 4. It costs all its dots and gives what the Storyteller wrote for the dots on the sheet. Once retired, it stays on that sheet but cannot be picked.
 - **DoD-14. Map.** The Storyteller links two characters and a faction, then hides one link and one node. A player on a phone sees the map without them.
@@ -96,8 +97,8 @@ The next nine count only if the feature is built before 18 January. The owner de
 - **DoD-29. Snippets.** The Storyteller takes a part of a story note and shows it to one of two players. That player reads exactly this part, and nothing of the rest of the note. The other player's browser receives nothing. After the Storyteller takes it back, nobody but the Storyteller can read it.
 - **DoD-30. Modifiers for a scene.** The Storyteller gives two characters −1 die for a scene, and a player switches on a homebrew entry for the scene. Their next rolls contain these parts by name, until the Storyteller ends the scene.
 - **DoD-31. Coterie page.** Two players and the Storyteller change the same list of equipment and the same note. The history says who changed what and when, with the old and the new text, and an older version of the note can be brought back.
-- **DoD-32. Reports.** A player shares a note with a link to another site. Another player opens the link and first sees where it leads. They report the note. It is gone at once for everyone but its writer, who reads that it was reported and not by whom. After the decision both sides read what was decided and why.
-- **DoD-33. Blocked accounts.** The first and second time that something of an account is removed for breaking the terms, its owner reads "Strike 1 of 3" and "Strike 2 of 3". The third blocks the account: it can start no chronicle and open none of its old ones. The person can appeal, download their data and delete the account. The same email can never sign up again, also after the deletion, unless an appeal was accepted.
+- **DoD-32. Reports.** A player shares a note with a link to another site. Another player opens the link and first sees where it leads. They report the note. It is gone at once for everyone but its writer, who reads that it was reported, but not why or by whom. After the decision the writer reads what was decided and why. The one who reported reads only whether something was done, not what.
+- **DoD-33. Blocked accounts.** The first and second time that something of an account is removed for breaking the terms, its owner reads "Strike 1 of 3" and "Strike 2 of 3". The third blocks the account: it can start no chronicle and open none of its old ones. The person can appeal, download their data and delete the account. The same email can never sign up again, also after the deletion, unless an appeal was accepted or the yearly check took the address off the list.
 
 ## 6. Out of scope
 

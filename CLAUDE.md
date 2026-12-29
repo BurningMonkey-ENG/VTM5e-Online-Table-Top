@@ -35,7 +35,7 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 - **ARCH-1, ARCH-2:** Keep the dice engine and the character limits pure: no page, database, network, clock or chance inside. Write each limit once, for page and server.
 - **ARCH-3:** Throw every die on the server, also for the tray and practice rolls. Never accept a face from a browser.
 - **ARCH-4, PERM-92:** Send every request through the one place that knows the permission table. Refuse what has no row there. Hiding a button is not a check.
-- **ARCH-5:** Use the tool that skips the checks only for the daily job, account deletion, and decisions on reports and accounts (PERM-207, PERM-212).
+- **ARCH-5:** Use the tool that skips the checks only for the daily job, account deletion, and decisions on reports, notes and accounts (PERM-207, PERM-212, PERM-222).
 - **ARCH-6:** Use the one function that turns a roll into what a player may see, for every way to the browser.
 - **ARCH-7:** Keep code that knows a provider in that provider's folder. Never name one in dice, limits or pages.
 - **ARCH-8:** Keep the app able to run on one computer without an account at any provider.
