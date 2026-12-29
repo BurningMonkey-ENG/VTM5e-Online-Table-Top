@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { AppLink } from "@/components/app-link";
 import { OfflineBar } from "@/components/offline-bar";
 import logo from "@/images/dark-pack-logo.png";
 import "./shared.css";
@@ -19,6 +20,15 @@ const alegreyaSans = localFont({
   ],
   variable: "--alegreya-sans",
 });
+
+/** DATA-70, DATA-76. They open without the site password, see src/server/gate.ts. */
+const legal = [
+  ["/privacy", "Privacy policy"],
+  ["/data-retention", "Data retention and removal"],
+  ["/terms", "Terms"],
+  ["/accessibility", "Accessibility"],
+  ["/contact", "Contact"],
+] as const;
 
 export const metadata: Metadata = { title: { default: "V5 Table", template: "%s, V5 Table" } };
 export const viewport: Viewport = { themeColor: "#0c0c0e" };
@@ -41,6 +51,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <a href="https://www.worldofdarkness.com">worldofdarkness.com</a>.
             </p>
             <p>V5 Table is a fan project. It is not official World of Darkness material.</p>
+            <nav aria-label="Legal">
+              {legal.map(([href, name]) => (
+                <AppLink className="text-link" href={href} key={href}>
+                  {name}
+                </AppLink>
+              ))}
+            </nav>
           </div>
         </footer>
       </body>

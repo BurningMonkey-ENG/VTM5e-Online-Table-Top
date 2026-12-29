@@ -410,6 +410,60 @@ test("PERM-6, ARCH-92: a connection that breaks while it opens ends no wait", as
   }
 }, 10_000);
 
+test("PERM-6, ARCH-92: a server that stood still does not take the database for unreachable", async () => {
+  const pool = serverPool("stood-still"); // A fresh one, that knows nothing of the database yet.
+  const tries = Promise.all(
+    Array.from({ length: 12 }, () => tryOn(pool, "192.0.2.30", "wrong-password-here")),
+  );
+  await sleep(1); // The first one asks for a connection now.
+  standStill(5_500); // Longer than the time a connection gets.
+  expect(guessesIn(await tries)).toBeLessThanOrEqual(10); // Out of reach would let all 12 pass.
+  await pool.end();
+}, 20_000);
+
+const standStill = (time: number) => {
+  const end = performance.now() + time;
+  while (performance.now() < end);
+};
+
+test.each([1, 6])(
+  "PERM-6, ARCH-92: connection %i breaks while the server stands still, and no try goes uncounted",
+  async (last) => {
+    const proxy = await openProxy(`breaks-meanwhile-${last}`);
+    try {
+      let breaks = 0;
+      proxy.connecting = (near) => {
+        if (++breaks > last) return false;
+        near.destroy();
+        if (breaks === last) standStill(3_500);
+        return true;
+      };
+      const answers = await Promise.all(
+        Array.from({ length: 50 }, () =>
+          tryOn(proxy.pool, `192.0.2.4${last}`, "wrong-password-here"),
+        ),
+      );
+      expect(guessesIn(answers)).toBeLessThanOrEqual(10);
+    } finally {
+      await proxy.stop();
+    }
+  },
+  20_000,
+);
+
+test("ARCH-92: without a database the password also works on a host that stops the server between requests", async () => {
+  const proxy = await openProxy("paused");
+  try {
+    proxy.connecting = () => true; // And never an answer.
+    const answer = tryOn(proxy.pool, "192.0.2.32", site.password);
+    await sleep(1);
+    standStill(1_000);
+    expect(await answer).toMatchObject({ open: true });
+  } finally {
+    await proxy.stop();
+  }
+}, 20_000);
+
 test("ARCH-92: a database whose connections all break slowly still lets a whole class in", async () => {
   const proxy = await openProxy("slow-break");
   try {
@@ -442,3 +496,42 @@ test("ARCH-92: for 10 seconds after the database answered, a failure asks to wai
     await proxy.stop();
   }
 }, 10_000);
+
+/** The hashed keys in the table of counters. */
+async function countedKeys() {
+  const { rows } = await counters.pool.query("select t::text as line from counter t");
+  return new Set(rows.flatMap((row) => row.line.match(/[0-9a-f]{64}/) ?? []));
+}
+
+test("PERM-6: while the count of an address is locked, a fresh server checks no try and asks to wait 5 seconds", async () => {
+  const address = "192.0.2.28";
+  const known = await countedKeys();
+  await wrong(address, 1, minutes(0));
+  const [key] = [...(await countedKeys())].filter((each) => !known.has(each));
+  expect(key).toBeDefined();
+
+  const pool = serverPool("fresh"); // It has not heard from the database yet.
+  const other = await counters.pool.connect();
+  await other.query("begin");
+  await other.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [key]);
+  const locked: unknown[] = [];
+  try {
+    for (const typed of [site.password, "wrong-password-here", "wrong-password-here"]) {
+      const began = performance.now();
+      locked.push(await tryOn(pool, address, typed));
+      expect.soft(performance.now() - began).toBeLessThan(2_000);
+    }
+  } finally {
+    await other.query("rollback");
+    other.release();
+  }
+  expect(locked).toEqual(new Array(3).fill({ open: false, waitSeconds: 5 }));
+
+  // One wrong try was counted before, so 9 guesses are left.
+  const answers = await Promise.all(
+    Array.from({ length: 30 }, () => tryOn(pool, address, "wrong-password-here")),
+  );
+  expect(guessesIn(answers)).toBe(9);
+  expect(await tryOn(pool, address, site.password)).toEqual(mustWait);
+  await pool.end();
+}, 20_000);

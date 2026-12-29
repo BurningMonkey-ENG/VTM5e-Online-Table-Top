@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:online": "next build && drizzle-kit migrate",
     "start": "next start",
     "types": "next typegen && tsc --noEmit",
     "lint": "biome check --error-on-warnings",
@@ -21,6 +22,7 @@
     "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
+    "@vercel/functions": "4.0.8",
     "drizzle-orm": "0.45.4",
     "next": "16.5.3",
     "pg": "8.23.1",

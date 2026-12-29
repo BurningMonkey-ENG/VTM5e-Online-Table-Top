@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { mayEnter, PASSWORD_PAGE, refuseRequest } from "@/server/gate";
+import { isOpenToRead, mayEnter, PASSWORD_PAGE, refuseRequest } from "@/server/gate";
 
 /**
  * PERM-3, PERM-4: everything is closed until the site password was entered, also addresses that do
@@ -13,6 +13,7 @@ export function proxy(request: NextRequest) {
   if (mayEnter(request.cookies)) {
     return isPasswordPage ? NextResponse.redirect(new URL("/", request.url)) : NextResponse.next();
   }
+  if (isOpenToRead(request.nextUrl.pathname)) return NextResponse.next();
   // PERM-5: the address stays as it is, so after the password the same address opens.
   return NextResponse.rewrite(new URL(PASSWORD_PAGE, request.url));
 }

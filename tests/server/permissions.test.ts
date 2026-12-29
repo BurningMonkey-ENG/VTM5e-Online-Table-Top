@@ -2,9 +2,12 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { isAllowed } from "@/server/permissions";
 
-test.each(["PERM-A1", "PERM-A3", "PERM-A4", "PERM-A20"])("%s: a visitor may", (action) => {
-  expect(isAllowed("visitor", action)).toBe(true);
-});
+test.each(["PERM-A1", "PERM-A2", "PERM-A3", "PERM-A4", "PERM-A20"])(
+  "%s: a visitor may",
+  (action) => {
+    expect(isAllowed("visitor", action)).toBe(true);
+  },
+);
 
 // The table itself says what is refused: | id | action | visitor | outsider | ...
 const refused = readFileSync("docs/spec/permissions.md", "utf8")

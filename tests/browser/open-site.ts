@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { type BrowserContext, test as base, expect, type Page } from "@playwright/test";
 
 export { expect };
@@ -5,6 +8,42 @@ export { expect };
 export const origin = "http://localhost:3100";
 /** The site password of the app under test. Invented. */
 export const sitePassword = "only-for-tests-0123456789";
+
+// The settings of start-app.ts, invented as well.
+/** The same app, but its database is out of reach (ARCH-92). */
+export const originWithoutDatabase = "http://localhost:3101";
+export const jobSecret = "invented-for-the-daily-job-0123456789";
+/** What no page, script, answer or error may hold (DATA-84, ARCH-10). */
+export const hiddenSettings = [
+  "app-sender@example.com",
+  "site-owner@example.com",
+  "invented-mail-key",
+  jobSecret,
+  sitePassword,
+];
+/** The mails that the app has sent, from its local list (ARCH-8). */
+export function sentMails(): { subject: string; text: string }[] {
+  const path = join(tmpdir(), "v5-table-browser-tests-mails.jsonl");
+  try {
+    return readFileSync(path, "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+  } catch {
+    return []; // No mail yet.
+  }
+}
+/** Everything the app has logged. */
+export const appLog = () => readFileSync(join(tmpdir(), "v5-table-browser-tests.log"), "utf8");
+
+/** The pages with text only, open without the site password (PERM-4). */
+export const legalPages = [
+  { path: "/privacy", title: "Privacy policy" },
+  { path: "/data-retention", title: "Data retention and removal" },
+  { path: "/terms", title: "Terms" },
+  { path: "/accessibility", title: "Accessibility" },
+] as const;
+export const openPages = [...legalPages, { path: "/contact", title: "Contact" }] as const;
 
 const part = () => Math.floor(Math.random() * 256);
 
@@ -17,9 +56,9 @@ export const test = base.extend({
 });
 
 /** Enters the site password. The cookie stays in the context. */
-export async function openSite(context: BrowserContext) {
-  const answer = await context.request.post("/api/site-password", {
-    headers: { origin },
+export async function openSite(context: BrowserContext, at = origin) {
+  const answer = await context.request.post(`${at}/api/site-password`, {
+    headers: { origin: at },
     data: { password: sitePassword },
   });
   expect(answer.status()).toBe(200);
@@ -36,3 +75,11 @@ export async function stubRolls(page: Page, ...answers: (number[] | "no answer")
   });
   return sent;
 }
+
+/** The parts of the contact form. */
+export const contactForm = (page: Page) => ({
+  topic: page.getByRole("combobox", { name: "What is it about?" }),
+  text: page.getByRole("textbox", { name: "Message" }),
+  email: page.getByRole("textbox", { name: /^Your email/ }),
+  send: page.getByRole("button", { name: "Send message" }),
+});

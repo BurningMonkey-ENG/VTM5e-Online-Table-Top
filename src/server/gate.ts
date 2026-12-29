@@ -3,9 +3,22 @@ import { refuse } from "./refusals";
 import { app } from "./running";
 import { PASS_COOKIE, passIsGood } from "./site-password";
 
-/** PERM-4: the only page and the only request that open without the site password. */
 export const PASSWORD_PAGE = "/site-password";
-const PASSWORD_REQUEST = "/api/site-password";
+
+/** PERM-4: what can be read without the site password. The page of the password stands everywhere. */
+const OPEN_TO_READ = new Set([
+  "/privacy",
+  "/data-retention",
+  "/terms",
+  "/accessibility",
+  "/contact",
+  "/api/health",
+  "/api/daily-job", // It checks its own secret.
+]);
+/** PERM-4: the only requests that are taken without it. */
+const OPEN_TO_SEND = new Set(["/api/site-password", "/api/contact"]);
+
+export const isOpenToRead = (path: string) => OPEN_TO_READ.has(path);
 
 export function mayEnter(cookies: { get(name: string): { value: string } | undefined }): boolean {
   const { site } = app();
@@ -21,6 +34,6 @@ function isFromOurPage(request: NextRequest): boolean {
 /** The checks before every request that is not just reading a page. Null: go on. */
 export function refuseRequest(request: NextRequest) {
   if (!isFromOurPage(request)) return refuse("wrong-origin");
-  const isOpen = request.nextUrl.pathname === PASSWORD_REQUEST || mayEnter(request.cookies);
+  const isOpen = OPEN_TO_SEND.has(request.nextUrl.pathname) || mayEnter(request.cookies);
   return isOpen ? null : refuse("site-password");
 }
