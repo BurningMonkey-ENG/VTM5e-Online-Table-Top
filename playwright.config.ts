@@ -9,9 +9,14 @@ const chromium = {
 
 export default defineConfig({
   testDir: "tests/browser",
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: { baseURL: "http://localhost:3100" },
-  webServer: { command: "npm start -- --port 3100", url: "http://localhost:3100" },
+  webServer: {
+    command: "node tests/browser/start-app.ts",
+    url: "http://localhost:3100",
+    gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },
+  },
   projects: chromiumPath
     ? [chromium]
     : [

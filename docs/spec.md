@@ -93,10 +93,12 @@ The owner chose the tools. The comparison behind them is in section 7 of that fi
 
 | Turn | Dates | Builds | Ends with |
 | --- | --- | --- | --- |
-| 1 | 1 to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, accessibility page, contact form, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 without invite and emailed links |
+| 1 | 28 December to 4 January | Dice engine with all cases, dice tray, dice rules page, footer with logo and notices, privacy policy, data retention and removal, terms, accessibility page, contact form, the site password, online. The quiet copy for ARCH-102 | `v0.1.0`, DoD-1, DoD-2, DoD-35 without invite and emailed links |
 | 2 | 5 to 9 January | One complete path: sign up, join, make a character, approval, roll, live log, difficulty, the mark for mature content | `v0.2.0`, DoD-3 to DoD-7, DoD-34, the rest of DoD-35, DoD-9 for the rows built so far, DoD-24 without its deadline part |
 | 3 | 10 to 14 January | XP, leaving, notes with the tool to hide one, homebrew list, dashboard, privacy, account deletion, then the map. If all of that passes and time is left before 14 January: the features of DoD-25 to DoD-33, in the order of framing.md | `v0.3.0`, DoD-8, all of DoD-9, DoD-10 to DoD-19, DoD-36. DoD-25 to DoD-33 only for what was built |
 | Last check | 14 to 17 January | A real session, a separate testing round, the report. Nothing new | `v1.0.0`, DoD-20 to DoD-24 |
+
+**Turn 1 comes in two parts.** First the dice engine, the tray, the dice rules page, the footer without its legal links, and the site password. Then the legal pages, the contact form and going online, with the tag. Until the second part is built, only the page and the request for the site password are open without it, and no page links to what is not there.
 
 **The features of DoD-25 to DoD-33** wait until everything else in turns 1 to 3 passes. If they do not fit into turn 3, they come after 18 January. Until each is built, everything about it is left out: its pages, links and buttons, its rows of the permission table, and its data in the policy and the download. A tutorial never names a feature that is not there. Addresses of other sites stay plain text until reports (DoD-32) and blocked accounts (DoD-33) are built.
 
@@ -138,6 +140,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
 | The features of DoD-25 to DoD-34 and DoD-36 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
+| A number past a limit is changed to the limit with a note. The mockup of the tray and `design/dice.md` have an error and a Roll that is off. Those stay only for a text that is not a number | DICE-18 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
@@ -175,6 +178,13 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | The policy names the site and a contact form, not the owner (DATA-Q1). A page says how long data stays and how to have it removed (DATA-76, DATA-77) | The course instructor. How the page works: agents, until the owner merges it |
 | 28 December 2026 | One shared password stands in front of the site (DoD-35, PERM-3 to PERM-9) | The owner, after advice of the course instructor. That the legal pages and the contact form stay open was on the card the owner answered. The details: agents, until the owner merges it |
 | 28 December 2026 | How all of these work in detail: PERM-170 to PERM-181, `spec/tutorials.md`, PERM-58, PERM-59, PERM-182 to PERM-220, ARCH-66 to ARCH-68, DATA-67, DATA-68, CHAR-4, CHAR-42, CHAR-82, DICE-100 to DICE-131 | Agents, until the owner merges it |
+| 28 December 2026 | Building starts, four days before the plan | The owner |
+| 28 December 2026 | Case A20: a crit at a net score of 0, decided at the table, reads "Failure" with the crit flag. Section 12 of the dice rules already said so | Agents, until the owner merges it |
+| 28 December 2026 | Turn 1 comes in two parts. A counter against abuse holds one row for each try, so that "within 15 minutes" is exact (DATA-18). Rolls in the tray go on without counting when the database cannot be reached (ARCH-92) | Agents, until the owner merges it |
+| 29 December 2026 | A number past a limit is changed to the limit with a note, and no longer blocks Roll (DICE-18). A button of a stepper at its limit says so when pressed (ARCH-78) | The owner, for the tray. The details, and the same for the steppers of other pages: agents, until the owner merges it |
+| 29 December 2026 | Empty dice count as 1. Empty Hunger, an empty modifier and an empty difficulty count as 0, and a difficulty of 0 is "None" (DICE-16, DICE-18) | The owner. That a difficulty of 0 is "None": agents, until the owner merges it |
+| 29 December 2026 | A decimal number is rounded down (DICE-18) | The owner. That a comma works too, and that no note appears: agents, until the owner merges it |
+| 29 December 2026 | One broken connection does not mean that the database cannot be reached: every try still counts (ARCH-92) | Agents, until the owner merges it |
 | 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Once the account is deleted, its entry on the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
 | 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second: the owner agreed. The wording: agents, until the owner merges it |
 | 29 December 2026 | A small tool hides a shared note after a message through the contact form. It is built in turn 3 together with notes (DoD-36, PERM-222) | The owner agreed. How it works: agents, until the owner merges it |

@@ -2,6 +2,7 @@ import { mkdtemp } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { setTimeout } from "node:timers/promises";
 import EmbeddedPostgres from "embedded-postgres";
 
 function freePort(): Promise<number> {
@@ -31,6 +32,17 @@ export async function startLocalPostgres() {
   await postgres.start();
   return {
     connection: { host: "127.0.0.1", port, user: "test", password: "test", database: "postgres" },
-    stop: () => postgres.stop(),
+    stop: async () => {
+      // `pool.end()` returns before its connections are closed, and stopping would cut them.
+      const client = postgres.getPgClient();
+      await client.connect();
+      const others =
+        "select 1 from pg_stat_activity where backend_type = 'client backend' and pid <> pg_backend_pid()";
+      for (let tries = 0; tries < 50 && (await client.query(others)).rowCount; tries++) {
+        await setTimeout(20);
+      }
+      await client.end();
+      await postgres.stop();
+    },
   };
 }

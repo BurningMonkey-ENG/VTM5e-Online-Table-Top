@@ -118,7 +118,7 @@ Serves DoD-18 and DoD-19. Colours, sizes and parts are in `docs/design/look.md` 
 - **ARCH-75.** Text can grow to 200 percent, and a page of 320 pixels wide shows everything without scrolling sideways. The map and the graph of story notes have their lists as an equal way.
 - **ARCH-76.** With reduced motion, nothing moves. Meaning never depends on colour, sound or motion alone.
 - **ARCH-77.** Login fields allow password managers and pasting. No puzzle or picture test is used.
-- **ARCH-78.** A button that is off can still be reached by keyboard and says why. The page language is set to English, and typed texts are not marked as English.
+- **ARCH-78.** A button that is off can still be reached by keyboard and says why. A button of a stepper at its limit says why once it is pressed (DICE-18). The page language is set to English, and typed texts are not marked as English.
 - **ARCH-79.** The latest two versions of Chrome, Edge, Firefox and Safari work, on computer and phone.
 
 ## 6. Performance and availability
@@ -141,7 +141,7 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 
 - **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
 - **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Login says that it does not work now.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Rolls in the tray are not counted either. One broken connection does not mean that the database cannot be reached: the server asks again on another one, and every try still counts. If no connection helps, but the database answered in the last 10 seconds, the server asks people to wait 5 seconds, so that a short failure lets no try go uncounted. A mistake in the app never counts as this either (ARCH-32). Login says that it does not work now.
 
 ## 7. Choice of tools
 

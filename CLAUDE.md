@@ -2,7 +2,7 @@
 
 V5 Table is a free web app for playing Vampire: The Masquerade 5th Edition: character sheets, dice with homebrew rules, and a live roll log. Its users are players and Storytellers, often on a phone. The readers of this repository are the owner, coding agents and graders of a student project.
 
-**Stage:** framing, design and specification are approved. Tools and skills are chosen. The app is set up: one empty page and the gates. Next comes building in three turns. Write no feature before the owner says that building starts. The newest entry in `docs/devlog.md` says where the work is now.
+**Stage:** framing, design and specification are approved. Tools and skills are chosen. The app is set up with its gates. The owner said on 28 December 2026 that building starts: three turns, and turn 1 is under way. The newest entry in `docs/devlog.md` says where the work is now.
 
 ## Read first
 
@@ -95,7 +95,7 @@ As a sub-agent, stay inside your files. Report what you need elsewhere.
 | Command | Does |
 | --- | --- |
 | `npm ci` | Installs, and switches on what runs before each commit: format, then the search for secrets |
-| `npm run dev` | Starts the app at http://localhost:3000 |
+| `npm run dev` | Starts the app at http://localhost:3000. It needs `.env.local`, a copy of `.env.example` |
 | `npm run check` | Runs all gates below, one after the other |
 | `npm run types`, `npm run lint`, `npm run secrets` | Type check, linter and format, search for secrets |
 | `npm test` | All tests outside `tests/browser`, on a local Postgres that starts by itself. One file: `npx vitest run <file>` |

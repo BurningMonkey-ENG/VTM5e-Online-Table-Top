@@ -4,7 +4,7 @@ Every rule of the dice, with numbered cases. Each case needs a test with the sam
 
 - The 72 base cases are P1 to P12, S1 to S7, T1 to T8, B1 to B8, W1 to W9, R1 to R4, M1 to M4, D1 to D5, V1 to V7 and E1 to E8.
 - Cases H1 to H46 cover the homebrew rules for scoring dice when they are switched off, and cases where bonus dice and Willpower meet.
-- Cases A1 to A19 cover what a player and the Storyteller read.
+- Cases A1 to A20 cover what a player and the Storyteller read.
 - Cases F1 to F11 cover a tracker that is full of damage.
 - Cases R5 to R9 cover the second die of a Rouse check.
 - Cases K1 to K12 cover weapons, and G1 to G8 modifiers for a scene. The G cases count only if that feature is built.
@@ -339,6 +339,7 @@ A crit flag never depends on the difficulty, so it reveals nothing.
 | A17 | All off | N7 H1 | 1, hidden | 1 | Net score | Success, passed by 0 |
 | A18 | All off | N3 H1 | 1, hidden | 0 | Net score | Bestial, failed by 1, only you see bestial |
 | A19 | All off | N7 H1 | 3, visible after it was hidden (A16) | 1 | Bestial, failed by 2 | The same |
+| A20 | All on | N10 N10 N1 N1 N1 N1 | At the table | 0 | Failure, clean crit | The same |
 
 A16 and A17 have the same dice. What the player receives must be the same in both.
 
