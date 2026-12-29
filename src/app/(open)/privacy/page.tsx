@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppLink } from "@/components/app-link";
-import { POLICY, STORED } from "@/privacy";
+import { POLICY, ROLLS, STORED } from "@/privacy";
 import { openPublicPage } from "@/server/entry";
 import styles from "../text.module.css";
 import { Part, TextPage } from "../text-page";
@@ -26,8 +26,8 @@ export default function PrivacyPolicy() {
           never send it to an AI service.
         </p>
         <p>
-          Rolls in the dice tray are never stored. Accounts and character sheets are not built yet.
-          When they come, this policy changes first.
+          {ROLLS} Accounts and character sheets are not built yet. When they come, this policy
+          changes first.
         </p>
       </Part>
       <Part title="What we store">

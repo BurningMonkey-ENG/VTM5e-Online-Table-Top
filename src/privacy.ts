@@ -1,3 +1,7 @@
+/** DATA-78: true now, and says what comes, so nobody takes it for a promise about every roll. */
+export const ROLLS =
+  "Rolls that you make in the dice tray are never stored. Rolls from a character sheet will be different: once sheets exist, the roll log of your chronicle will store them.";
+
 /** DATA-74. A change of meaning gets a new number and day. */
 export const POLICY = "Version 1, 29 December 2026";
 

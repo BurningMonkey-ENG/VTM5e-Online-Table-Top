@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AppLink } from "@/components/app-link";
-import { POLICY, STORED } from "@/privacy";
+import { POLICY, ROLLS, STORED } from "@/privacy";
 import { openPublicPage } from "@/server/entry";
 import { Part, TextPage } from "../text-page";
 
@@ -19,10 +19,8 @@ export default function DataRetention() {
             <p>To remove it earlier: {removal}.</p>
           </div>
         ))}
-        <p>
-          A job deletes what is over once a day, so things can stay up to one day longer. Rolls in
-          the dice tray are never stored.
-        </p>
+        <p>A job deletes what is over once a day, so things can stay up to one day longer.</p>
+        <p>{ROLLS}</p>
       </Part>
       <Part title="How to have data removed">
         <p>

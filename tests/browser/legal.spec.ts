@@ -143,6 +143,7 @@ test("DATA-72, DATA-73, DATA-78: the policy says what the law asks for", async (
     "decisions by machines": /machine|automat/i,
     age: /\b16\b/,
     "rolls in the tray": /roll[^.]*never stored|never store[^.]*roll/i,
+    "rolls from a sheet, later (DATA-78)": /sheet[^.]*will store/i,
   });
   await expect(contactLink(page).first()).toBeVisible();
 });
@@ -155,6 +156,7 @@ test("DATA-76, DATA-77: the page on removal says how to ask, and what stays", as
     "an email for the answer": /email/i,
     "time for the answer": /(one|1|a) month/i,
     "backups (DATA-48)": /backup[^.]*30 days|30 days[^.]*backup/i,
+    "rolls from a sheet, later (DATA-78)": /sheet[^.]*will store/i,
   });
   await expect(contactLink(page).first()).toBeVisible();
 });
