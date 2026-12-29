@@ -52,6 +52,8 @@ export async function withTries<T>(
 
 /** A connection broke. The database itself may well work. */
 class ConnectionBroke extends Error {}
+/** No connection, or no answer in time. Asking again at once would only take longer. */
+class NoAnswer extends Error {}
 
 async function run<T>(
   pool: Pool,
@@ -59,14 +61,20 @@ async function run<T>(
   now: Date,
   decide: (tries: Tries) => Promise<T>,
 ): Promise<T> {
+  const state = healthOf(pool);
+  const start = Date.now();
   // Every waiting connection of the pool can be a broken one. The one after them is new.
-  for (let left = pool.options.max; left >= 0; left--) {
+  for (let left = pool.options.max; left >= 0 && Date.now() - start < 3_000; left--) {
     try {
       return await runOnce(pool, keyHash, now, decide);
     } catch (error) {
+      if (error instanceof NoAnswer) break;
       if (!(error instanceof ConnectionBroke)) throw error;
     }
   }
+  // It worked a moment ago, so this may pass. Until then nobody gets in without being counted.
+  if (start - state.workedAt < 10_000) throw new DatabaseBusy();
+  state.brokenUntil = Date.now() + 5_000;
   throw new DatabaseUnreachable();
 }
 
@@ -89,18 +97,11 @@ async function runOnce<T>(
     return result;
   } catch (error) {
     failure = sort(error, client !== undefined);
-    if (failure instanceof TookTooLong) {
-      if (Date.now() - state.workedAt < 10_000) throw new DatabaseBusy();
-      state.brokenUntil = Date.now() + 5_000;
-      throw new DatabaseUnreachable();
-    }
     throw failure;
   } finally {
     client?.release(failure);
   }
 }
-
-class TookTooLong extends Error {}
 
 /** The error with the errors inside it. Drizzle wraps those of the database. */
 const chain = (error: unknown): Error[] =>
@@ -113,9 +114,8 @@ function sort(error: unknown, wasConnected: boolean): Error {
 
   if (codes.some((code) => code.startsWith("53"))) return new DatabaseBusy(); // Postgres is full.
   if (says(/^Query read timeout|^timeout exceeded|due to connection timeout/)) {
-    return new TookTooLong();
+    return new NoAnswer();
   }
-  if (!wasConnected) return new DatabaseUnreachable();
   // 08 and 57P: Postgres closed the connection. The others come from the network and from pg.
   if (
     codes.some((code) => /^(08|57P|ECONNRESET$|EPIPE$|ETIMEDOUT$)/.test(code)) ||
@@ -123,6 +123,7 @@ function sort(error: unknown, wasConnected: boolean): Error {
   ) {
     return new ConnectionBroke();
   }
+  if (!wasConnected) return new NoAnswer();
   return errors[0] ?? new Error(String(error)); // A mistake of ours (ARCH-32).
 }
 
