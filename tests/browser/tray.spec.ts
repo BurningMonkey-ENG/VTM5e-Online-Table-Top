@@ -153,7 +153,7 @@ test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a text that is not a number i
   await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
 });
 
-test("DICE-18, ARCH-73: a number that is too high, or negative and too low, changes at once with a note", async ({
+test("DICE-18, ARCH-73: a number that is too high changes at once, one that is too low once the field is left, with a note", async ({
   page,
 }) => {
   for (const [name, good, typed, limit, note] of [
@@ -165,15 +165,26 @@ test("DICE-18, ARCH-73: a number that is too high, or negative and too low, chan
     ["Modifier", "0", "-11", "−10", least("−10")],
     ["Difficulty", "None", "21", "20", most("20")],
     ["Difficulty", "4", "-1", "None", least("None")],
+    ["Difficulty", "4", "−12", "None", least("None")],
     // Decimal numbers that are past the limit once they are rounded down.
     ["Dice", "5", "31.5", "30", most("30")],
     ["Hunger", "2", "-0.5", "0", least("0")],
     ["Modifier", "0", "-10,5", "−10", least("−10")],
     ["Difficulty", "None", "21,5", "20", most("20")],
   ] as const) {
-    await field(page, name).fill(typed);
+    await field(page, name).fill("");
+    // Key by key, 31.5 would already change at 31.
+    if (/^[-−]/.test(typed)) await field(page, name).pressSequentially(typed);
+    else await field(page, name).fill(typed);
+    if (/^[-−]/.test(typed)) {
+      await expect(field(page, name)).toHaveValue(typed);
+      await noNote(page);
+      await expect(button(page, /^Roll/)).not.toHaveAttribute("aria-disabled", "true");
+      await page.keyboard.press("Tab");
+    } else {
+      await expect(field(page, name)).toBeFocused();
+    }
     await expect(field(page, name)).toHaveValue(new RegExp(`^\\+?${limit}$`));
-    await expect(field(page, name)).toBeFocused();
     await expectNote(page, name, note);
     await expect(button(page, /^Roll/)).not.toHaveAttribute("aria-disabled", "true");
     await field(page, name).fill(good);

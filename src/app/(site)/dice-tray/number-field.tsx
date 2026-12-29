@@ -19,9 +19,10 @@ export type Limits = {
 function parse({ none, empty }: Limits, typed: string): number | null | undefined {
   const text = typed.trim().replace("−", "-").replace(",", ".");
   if (text === "") return empty;
-  if (none && /^(none|[+-]?0+)$/i.test(text)) return null;
+  if (none && /^none$/i.test(text)) return null;
   if (!/^[+-]?(\d+\.?|\d*\.\d+)$/.test(text)) return undefined;
-  return Math.floor(Number(text)) + 0; // + 0 turns -0 into 0.
+  const number = Math.floor(Number(text)) + 0; // + 0 turns -0 into 0.
+  return none && number === 0 ? null : number;
 }
 
 /** The same, with a number past a limit counted as that limit (DICE-18). */
@@ -69,7 +70,7 @@ export function NumberField({
     const number = parse(limits, text);
     if (number != null && number > to) {
       onType(signed(to), `${most}, so we changed it to ${signed(to)}.`);
-    } else if (number != null && number < from && (hasLeft || number < 0)) {
+    } else if (number != null && number < from && hasLeft) {
       onType(least, `The least is ${least}, so we changed it to ${least}.`);
     } else if (!hasLeft) onType(text);
     else if (number === null && text !== "None") onType("None");
