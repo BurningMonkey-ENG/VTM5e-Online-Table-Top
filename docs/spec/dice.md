@@ -76,7 +76,8 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
   - "+" at the highest number and "−" at the lowest change nothing. The same place then says "The most is 30." or "The least is 1.", for the difficulty "The least is None."
   - The note shows only then. It is spoken when the reader is done. It goes when that number changes or with the next roll.
   - An empty field never blocks Roll either. Empty dice count as 1, empty Hunger and an empty modifier as 0, and an empty difficulty as "None". The field shows that once it is left, without a note.
-  - A text that is not a whole number shows an error below the field that names both limits. Roll is off until it is corrected.
+  - A decimal number, with a point or a comma, counts as the next lower whole number: 2.5 as 2, and −2.5 as −3. The rules above then apply to that number. The field shows it once it is left, without a note.
+  - Any other text shows an error below the field that names both limits. Roll is off until it is corrected.
   - The server changes nothing. It refuses a request outside the limits without rolling.
 
 ## 5. Dice tray (DoD-2)

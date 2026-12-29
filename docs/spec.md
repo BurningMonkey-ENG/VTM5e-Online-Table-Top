@@ -140,7 +140,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
 | The features of DoD-25 to DoD-34 and DoD-36 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
-| A number past a limit is changed to the limit with a note. The mockup of the tray and `design/dice.md` have an error and a Roll that is off. Those stay only for a text that is not a whole number | DICE-18 |
+| A number past a limit is changed to the limit with a note. The mockup of the tray and `design/dice.md` have an error and a Roll that is off. Those stay only for a text that is not a number | DICE-18 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
@@ -183,6 +183,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | Turn 1 comes in two parts. A counter against abuse holds one row for each try, so that "within 15 minutes" is exact (DATA-18). Rolls in the tray go on without counting when the database cannot be reached (ARCH-92) | Agents, until the owner merges it |
 | 29 December 2026 | A number past a limit is changed to the limit with a note, and no longer blocks Roll (DICE-18). A button of a stepper at its limit says so when pressed (ARCH-78) | The owner, for the tray. The details, and the same for the steppers of other pages: agents, until the owner merges it |
 | 29 December 2026 | Empty dice count as 1. Empty Hunger, an empty modifier and an empty difficulty count as 0, and a difficulty of 0 is "None" (DICE-16, DICE-18) | The owner. That a difficulty of 0 is "None": agents, until the owner merges it |
+| 29 December 2026 | A decimal number is rounded down (DICE-18) | The owner |
 | 29 December 2026 | One broken connection does not mean that the database cannot be reached: every try still counts (ARCH-92) | Agents, until the owner merges it |
 | 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Once the account is deleted, its entry on the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
 | 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second: the owner agreed. The wording: agents, until the owner merges it |
