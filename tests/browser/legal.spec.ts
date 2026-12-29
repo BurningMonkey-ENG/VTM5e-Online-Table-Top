@@ -256,7 +256,8 @@ test.describe("ARCH-92: without a database", () => {
       const response = await page.goto(originWithoutDatabase + path);
       expect(response?.status(), path).toBe(200);
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-      await expect(page.getByLabel("Site password", { exact: true })).toHaveCount(0);
+      // The tray holds the field too, in a dialog that is closed (ARCH-33).
+      await expect(page.getByLabel("Site password", { exact: true })).toBeHidden();
     }
   });
 });

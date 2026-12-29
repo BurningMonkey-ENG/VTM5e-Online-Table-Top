@@ -9,23 +9,19 @@ export function Header({ closed = false }: { closed?: boolean }) {
   return (
     <header className="site-header">
       <div className="site-bar">
-        {closed ? (
-          <span className="brand">V5 Table</span>
-        ) : (
-          <>
-            <AppLink className="brand" href="/">
-              V5 Table
+        <AppLink className="brand" href="/">
+          V5 Table
+        </AppLink>
+        {!closed && (
+          <div className="site-visitor">
+            <AppLink
+              className="text-link"
+              href="/dice-tray"
+              aria-current={path === "/dice-tray" ? "page" : undefined}
+            >
+              Dice tray
             </AppLink>
-            <div className="site-visitor">
-              <AppLink
-                className="text-link"
-                href="/dice-tray"
-                aria-current={path === "/dice-tray" ? "page" : undefined}
-              >
-                Dice tray
-              </AppLink>
-            </div>
-          </>
+          </div>
         )}
       </div>
     </header>

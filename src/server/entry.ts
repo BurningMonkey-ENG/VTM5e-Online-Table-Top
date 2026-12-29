@@ -35,6 +35,11 @@ export async function openPage(action: string) {
   if (!mayEnter(await cookies()) || !isAllowed("visitor", action)) redirect(PASSWORD_PAGE);
 }
 
+/** ARCH-4: the same for a page that PERM-4 opens. src/server/gate.ts lists its address. */
+export function openPublicPage(action: string) {
+  if (!isAllowed("visitor", action)) redirect(PASSWORD_PAGE);
+}
+
 /** Without the setting, all visitors share one limit. A header that nobody checks could be made up. */
 export function addressOf(request: NextRequest): string {
   const { addressHeader } = app();

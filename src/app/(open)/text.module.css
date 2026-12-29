@@ -1,0 +1,23 @@
+.text {
+  max-width: 52rem;
+}
+.text ul {
+  display: grid;
+  gap: var(--s2);
+  padding-inline-start: var(--s6);
+  list-style: disc;
+}
+
+/* The cells hold sentences, so each one stands below its label on phones. */
+.table :is(th, td) {
+  vertical-align: top;
+}
+@media (width < 48rem) {
+  .table tbody :is(th, td) {
+    display: block;
+    text-align: start;
+  }
+  .table td::before {
+    display: block;
+  }
+}

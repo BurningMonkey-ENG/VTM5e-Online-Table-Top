@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "buildCommand": "npm run build:online",
+  "crons": [{ "path": "/api/daily-job", "schedule": "0 3 * * *" }],
+  "git": { "deploymentEnabled": { "**": false, "main": true } }
+}

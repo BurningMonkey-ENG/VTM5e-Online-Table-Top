@@ -13,7 +13,7 @@ const sign = (secret: string, text: string) =>
   createHmac("sha256", secret).update(text).digest("hex");
 
 /** Takes the same time wherever the texts differ, and does not tell their length. */
-const isSame = (secret: string, a: string, b: string) =>
+export const isSame = (secret: string, a: string, b: string) =>
   timingSafeEqual(Buffer.from(sign(secret, a)), Buffer.from(sign(secret, b)));
 
 const passUntil = ({ password, secret }: Site, end: string) =>

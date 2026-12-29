@@ -4,6 +4,7 @@ export type Role = "visitor";
 /** The rows of docs/spec/permissions.md, section 4, that are built. */
 const TABLE: ReadonlyMap<string, readonly Role[]> = new Map([
   ["PERM-A1", ["visitor"]],
+  ["PERM-A2", ["visitor"]],
   ["PERM-A3", ["visitor"]],
   ["PERM-A4", ["visitor"]],
   ["PERM-A20", ["visitor"]],

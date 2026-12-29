@@ -8,6 +8,10 @@ export type Settings = {
   database: { url: string; counterSecret: string } | null;
   /** The header in which the host gives the visitor's network address. Null: all count as one. */
   addressHeader: string | null;
+  /** A mail service, or a file on this computer (ARCH-8). Null: mails wait. */
+  mail: { apiKey: string; from: string; to: string } | { file: string } | null;
+  /** What the daily job has to say (ARCH-91). Null: nobody can start it. */
+  jobSecret: string | null;
 };
 
 /** Throws an error that names the missing setting and never its value (ARCH-10, PERM-8). */
@@ -30,5 +34,20 @@ export function readSettings(env: Record<string, string | undefined>): Settings 
     site || env.DATABASE_URL
       ? { url: required("DATABASE_URL"), counterSecret: required("COUNTER_SECRET", 32) }
       : null;
-  return { site, database, addressHeader: env.ADDRESS_HEADER || null };
+  const mail = () => {
+    if (env.MAIL_FILE) return { file: env.MAIL_FILE };
+    if (!site && !env.BREVO_API_KEY && !env.MAIL_FROM && !env.CONTACT_TO) return null;
+    return {
+      apiKey: required("BREVO_API_KEY"),
+      from: required("MAIL_FROM"),
+      to: required("CONTACT_TO"),
+    };
+  };
+  return {
+    site,
+    database,
+    addressHeader: env.ADDRESS_HEADER || null,
+    mail: mail(),
+    jobSecret: site || env.CRON_SECRET ? required("CRON_SECRET", 32) : null,
+  };
 }
