@@ -75,6 +75,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 | Mails to one email address | 5 in an hour, 60 seconds apart |
 | Changes on a coterie page | 60 in an hour |
 | Reports | 10 in a day |
+| Contact messages | 5 in an hour for one network address (DATA-86) |
 
 - **ARCH-56.** The whole app sends at most 270 mails a day on a plan that allows 300. Deletion and reset come before verification when few are left. Someone who gets no mail is told to try tomorrow, not that it was sent. Once the app has no mails left for a kind of request, everyone who makes one gets that answer, also for an address without an account.
 
@@ -139,9 +140,9 @@ Measured on the online app. "Phone" means a middle-class phone profile with a sl
 | ARCH-89 | One chronicle with 8 people for 4 hours | No error, no limit of a plan reached |
 | ARCH-93 | Story notes with 500 notes and 2,000 links | The list opens as fast as ARCH-81, on a phone too. The graph shows within 3 seconds on a computer |
 
-- **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else.
-- **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran. If the job fails for days, the app still works.
-- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Rolls in the tray are not counted either. One broken connection does not mean that the database cannot be reached: the server asks again on another one, and every try still counts. If no connection helps, but the database answered in the last 10 seconds, the server asks people to wait 5 seconds, so that a short failure lets no try go uncounted. A mistake in the app never counts as this either (ARCH-32). Login says that it does not work now.
+- **ARCH-90.** A public address tells whether the app and its database work, with yes or no and nothing else: `/api/health` answers `{"ok":true}` with code 200, or `{"ok":false}` with 503. Many who ask at once share one question to the database, so that this address cannot take the connections that count wrong passwords.
+- **ARCH-91.** Once a day a job cleans up (DATA-47), sends waiting contact messages and writes one line that it ran, with numbers only. It runs at `/api/daily-job`, and only a caller with its secret starts it. It deletes first and sends afterwards, so a mail service that is down holds up no deletion. Two runs at once send no message twice. If the job fails for days, the app still works.
+- **ARCH-92.** If the database cannot be reached, the front page, the rules, the privacy policy, the page on data retention and removal, and the tray still open. The site password works too: wrong tries then cannot be counted, so each answer waits 1 second. What protects it then is a long password (PERM-7). Rolls in the tray are not counted either. One broken connection does not mean that the database cannot be reached: the server asks again on another one, and every try still counts. If no connection helps, but the database answered in the last 10 seconds, the server asks people to wait 5 seconds, so that a short failure lets no try go uncounted. A mistake in the app never counts as this either (ARCH-32). Login says that it does not work now. The contact form opens and says that the message was not sent.
 
 ## 7. Choice of tools
 
@@ -228,8 +229,9 @@ What it costs us:
 **Must hold with this choice**
 
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt. The app gets a new, empty project at each. No data from another project is copied into it.
+- **ARCH-108.** The host builds and opens only the branch `main`. Building it for the main address first brings the database up to date (ARCH-9), over the direct address of the database. If that fails, the old version stays online.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. Its daily job is switched off at the host, because that would wake the database. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.

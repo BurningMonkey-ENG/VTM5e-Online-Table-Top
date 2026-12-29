@@ -189,6 +189,9 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second: the owner agreed. The wording: agents, until the owner merges it |
 | 29 December 2026 | A small tool hides a shared note after a message through the contact form. It is built in turn 3 together with notes (DoD-36, PERM-222) | The owner agreed. How it works: agents, until the owner merges it |
 | 29 December 2026 | No legal adviser is needed for DATA-Q3 and DATA-Q4 while only the owner's own group gets in with the shared password. Both come back before the site opens to others | The owner |
+| 29 December 2026 | Part two of turn 1 starts: the legal pages, the contact form, the health address, the daily job and what going online needs. The legal pages name only what the app does today (DATA-78) | Order: the owner, by merging part one. DATA-78: agents, until the owner merges it |
+| 29 December 2026 | How the contact form, its limit of links, forwarding, the health address, the daily job and the build of the host work in detail (DATA-83, DATA-86, ARCH-90, ARCH-91, ARCH-108, PERM-4). The quiet copy runs no daily job (ARCH-102) | Agents, until the owner merges it |
+| 29 December 2026 | A locked count makes people wait 5 seconds and lets no wrong password go uncounted (PERM-6) | Agents, until the owner merges it |
 
 ### Open questions
 
