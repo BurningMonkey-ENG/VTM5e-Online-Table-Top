@@ -88,7 +88,7 @@ export default function PrivacyPolicy() {
           <li>The network address: our legitimate interest in keeping the app safe.</li>
           <li>
             Your message and your email in the contact form: your consent. You can take it back at
-            any time.
+            any time, if you gave an email. Without one, we cannot tell which message is yours.
           </li>
         </ul>
       </Part>
@@ -107,9 +107,9 @@ export default function PrivacyPolicy() {
           <li>Google (Gmail) keeps that mailbox.</li>
         </ul>
         <p>
-          Vercel, Neon and Google are companies from outside the EU, in the United States, so your
-          data can also be processed there. We give data to nobody else, except where the law asks
-          for it, and in reports to the authorities about sexual content about minors.
+          Vercel, Neon and Google are companies in the United States, outside the EU, so your data
+          can also be processed there. We give data to nobody else, except where the law asks for
+          it, and in reports to the authorities about sexual content about minors.
         </p>
       </Part>
       <Part title="Your rights">

@@ -17,8 +17,8 @@ export const STORED = [
     who: "The person who runs the site. A copy goes to their mailbox",
     howLong:
       "6 months, and the copy in the mailbox as well. A message about sexual content about minors stays as long as the authorities ask for",
-    risk: "Others could read what you wrote, also about other people, and your email could get unwanted mails",
-    removal: "Write to us. Otherwise it stays until its time is over",
+    risk: "Others could read what you wrote, including things about other people, and your email could get spam",
+    removal: "Write to us, if you gave an email. Without one, it stays until its time is over",
   },
   {
     what: "Your network address",

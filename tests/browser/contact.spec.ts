@@ -262,12 +262,12 @@ test.describe("the form", () => {
     await expect(text).toHaveAccessibleDescription(/Do not write a password here\./);
     await expect(email).toHaveAccessibleName("Your email, if you want an answer");
     await expect(email).toHaveAccessibleDescription(
-      /Not needed\. We use it for this answer only\./,
+      /Not needed\. We use it to answer you, and to check that the message is yours if you ask about it later\./,
     );
     await topic.selectOption({ label: "My personal data" });
     await expect(email).toHaveAccessibleName("Your email");
     await expect(email).toHaveAccessibleDescription(
-      /We need it for this topic, to send you the answer\./,
+      /We need it for this topic, to check that the data is yours and to answer you\./,
     );
     await topic.selectOption({ label: "A question" });
     await expect(email).toHaveAccessibleName("Your email, if you want an answer");

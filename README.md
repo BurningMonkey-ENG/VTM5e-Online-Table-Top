@@ -50,7 +50,7 @@ The tables come from the files in `src/database/migrations`: `DATABASE_URL=... n
 3. Vercel, Deployment Protection: leave "Standard Protection" on, so that the addresses of older versions are closed.
 4. Brevo, Settings, Transactional emails, Retention rules: logs 1 month, previews never. The privacy policy promises both.
 5. The mailbox of `CONTACT_TO`: once a month, delete what is older than 5 months, and empty the bin. So no copy stays longer than 6 months, as the privacy policy promises. In Gmail, search for `older_than:5m`. Keep a message that must stay longer (PERM-218).
-   For a request about personal data, first write to the email that is stored with the data, and wait for a yes from there (DATA-77).
+   For a request about personal data, first write to the email that is stored with the data, and wait for a yes from there. Send data only to that email. If it differs from the one in the request, or none is stored, do nothing and say only that you could not check (DATA-77).
 6. Open `/api/health`. It says `{"ok":true}` when the app and its database work.
 
 The quiet copy (ARCH-102) is a second project at both, made the same way. Switch its daily job off in Vercel under "Cron Jobs", or it wakes the database every day.

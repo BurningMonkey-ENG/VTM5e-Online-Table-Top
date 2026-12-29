@@ -161,6 +161,8 @@ test("DATA-76, DATA-77: the page on removal says how to ask, and what stays", as
     "backups (DATA-48)": /backup[^.]*30 days|30 days[^.]*backup/i,
     "who asks is checked first": /before we send, correct or delete[^.]*check that it is yours/i,
     "through the stored email": /write to the email that was given in it/i,
+    "data goes only to the stored email": /send data only to that email/i,
+    "a report stays secret": /do not[^.]*tell you whether someone wrote to us about you/i,
     "without an email, nothing is sent": /no email[^.]*\.[^.]*not send it to anyone/i,
     "rolls from a sheet, later (DATA-78)": /rolls from a sheet will be (saved|stored)/i,
   });

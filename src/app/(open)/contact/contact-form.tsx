@@ -162,8 +162,8 @@ export function ContactForm() {
         />
         <p className="hint" id="contact-email-hint">
           {isForData
-            ? "We need it for this topic, to send you the answer."
-            : "Not needed. We use it for this answer only."}
+            ? "We need it for this topic, to check that the data is yours and to answer you."
+            : "Not needed. We use it to answer you, and to check that the message is yours if you ask about it later."}
         </p>
         {errorOf("email")}
       </div>

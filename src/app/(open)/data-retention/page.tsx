@@ -25,15 +25,17 @@ export default function DataRetention() {
       <Part title="How to have data removed">
         <p>
           Use the <AppLink href="/contact">contact form</AppLink> with the topic “My personal data”.
-          You need no account and no reason. Say what we should remove. This also works for a text
-          by someone else that names you. We then look at that text ourselves, and do not send it to
-          you.
+          You need no account and no reason. Say what we should remove.
+        </p>
+        <p>
+          If a text by someone else names you, ask in the same way. We decide what to remove. We do
+          not send you the text, or tell you whether someone wrote to us about you.
         </p>
         <p>
           We need your email for the answer. Before we send, correct or delete a message, we check
           that it is yours: we write to the email that was given in it, and wait for a yes from
-          there. If it has no email, we cannot check that. Then we do not send it to anyone, and it
-          goes when its time is over.
+          there. We send data only to that email. If it has no email, we cannot check that. Then we
+          do not send it to anyone, and it goes when its time is over.
         </p>
         <p>
           You get an answer within one month. It says what we removed, and what we did not remove
@@ -42,6 +44,9 @@ export default function DataRetention() {
       </Part>
       <Part title="What can stay">
         <ul>
+          <li>
+            A message without an email stays for its 6 months, because we cannot check whose it is.
+          </li>
           <li>
             A message about sexual content about minors stays as long as the authorities ask for.
           </li>
