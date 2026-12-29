@@ -10,5 +10,7 @@ export function openPool(connectionString: string): Pool {
   });
   // Without this, a connection that the database closes would stop the server.
   pool.on("error", () => console.error("The database closed a connection."));
+  // The same for one that is in use. The request that uses it gets the error and handles it.
+  pool.on("connect", (client) => client.on("error", () => {}));
   return pool;
 }

@@ -1,8 +1,11 @@
-import { type AddressInfo, createServer } from "node:net";
+import { type AddressInfo, connect, createServer, type Socket } from "node:net";
+import { setTimeout as sleep } from "node:timers/promises";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
-import { afterAll, beforeAll, expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
+import { openPool } from "@/database/pool";
+import { withTries } from "@/database/tries";
 import { countRoll } from "@/server/counters";
 import { makePass, passIsGood, trySitePassword } from "@/server/site-password";
 import { startLocalPostgres } from "./local-postgres";
@@ -209,3 +212,146 @@ test("ARCH-92: a database that never answers holds up a whole class only once", 
   expect(answers.filter((answer) => answer.open)).toHaveLength(30);
   silent.close();
 }, 10_000);
+
+/** A pool as the server opens it. Its connections carry `name`, so that a test can kill them. */
+function serverPool(name: string, port = postgres.connection.port) {
+  const { user, password, host, database } = postgres.connection;
+  const url = `postgresql://${user}:${password}@${host}:${port}/${database}`;
+  return openPool(`${url}?application_name=${name}`);
+}
+const tryOn = (pool: Pool, address: string, typed: string) =>
+  trySitePassword({ site, counters: { ...counters, pool }, address, typed, now: minutes(0) });
+const guessesIn = (answers: Awaited<ReturnType<typeof tryOn>>[]) =>
+  answers.filter((answer) => !answer.open && answer.waitSeconds === null).length;
+
+/** Somebody else's request loses its connection in the middle. The database goes on working. */
+async function killOneInUse(pool: Pool, name: string) {
+  const started = Promise.withResolvers<void>();
+  const killed = Promise.withResolvers<void>();
+  const request = withTries(pool, `somebody-${name}`, minutes(0), async ({ add }) => {
+    started.resolve();
+    await killed.promise;
+    await add(minutes(15));
+  });
+  const settled = Promise.allSettled([request]);
+  await started.promise;
+  const { rowCount } = await counters.pool.query(
+    "select pg_terminate_backend(pid) from pg_stat_activity where application_name = $1 and state = 'idle in transaction'",
+    [name],
+  );
+  expect(rowCount).toBe(1);
+  await sleep(100); // The server hears of it while the request still has the connection.
+  killed.resolve();
+  await settled;
+}
+
+test("PERM-6, ARCH-92: one broken connection ends no wait and gives no guess", async () => {
+  const pool = serverPool("one-broken");
+  for (let n = 0; n < 10; n++) await tryOn(pool, "192.0.2.20", "wrong-password-here");
+  await killOneInUse(pool, "one-broken");
+  const right = await tryOn(pool, "192.0.2.20", site.password);
+  const answers = await Promise.all(
+    Array.from({ length: 200 }, () => tryOn(pool, "192.0.2.20", "wrong-password-here")),
+  );
+  expect({ right, guesses: guessesIn(answers) }).toEqual({ right: mustWait, guesses: 0 });
+  await pool.end();
+}, 20_000);
+
+test("PERM-6, ARCH-92: when all idle connections broke, 100 tries are still 10 guesses", async () => {
+  const pool = serverPool("all-idle");
+  await Promise.all(
+    Array.from({ length: 20 }, (_, n) => tryOn(pool, `198.51.100.${n}`, site.password)),
+  );
+  expect(pool.idleCount).toBeGreaterThan(1);
+  await counters.pool.query(
+    "select pg_terminate_backend(pid) from pg_stat_activity where application_name = 'all-idle'",
+  );
+  const answers = await Promise.all(
+    Array.from({ length: 100 }, () => tryOn(pool, "192.0.2.21", "wrong-password-here")),
+  );
+  expect(guessesIn(answers)).toBe(10);
+  await pool.end();
+}, 20_000);
+
+test("ARCH-92: a connection that breaks while a request uses it does not stop the server", async () => {
+  const uncaught: unknown[] = [];
+  const note = (error: unknown) => uncaught.push(error);
+  process.on("uncaughtException", note);
+  const pool = serverPool("in-use");
+  await killOneInUse(pool, "in-use");
+  await pool.end();
+  process.off("uncaughtException", note);
+  expect(uncaught).toEqual([]);
+});
+
+test("ARCH-32, ARCH-92: a database without our tables is a mistake, not one out of reach", async () => {
+  await counters.pool.query("create database without_tables");
+  const pool = new Pool({ ...postgres.connection, database: "without_tables" });
+  await expect(countRoll({ ...counters, pool }, "192.0.2.22", minutes(0))).rejects.toThrow();
+  for (const typed of [site.password, "wrong-password-here"]) {
+    await expect(tryOn(pool, "192.0.2.22", typed)).rejects.toThrow();
+  }
+  await pool.end();
+});
+
+test("PERM-6, ARCH-55: a flood from one address does not hold up another", async () => {
+  const pool = serverPool("flood");
+  const end = Promise.withResolvers<void>();
+  // The first of the flood is slow, so that the others are sure to stand behind it.
+  const flood = Promise.allSettled(
+    Array.from({ length: 300 }, () =>
+      withTries(pool, "flood", minutes(0), async () => {
+        await end.promise;
+      }),
+    ),
+  );
+  const answer = await Promise.race([
+    tryOn(pool, "192.0.2.23", site.password),
+    sleep(2_000).then(() => "still waits behind the flood"),
+  ]);
+  end.resolve();
+  await flood;
+  expect(answer).toMatchObject({ open: true });
+  await pool.end();
+}, 20_000);
+
+test("ARCH-92: a database that worked and then hangs still lets a whole class in", async () => {
+  const sockets = new Set<Socket>();
+  let hangs = false;
+  const between = createServer((near) => {
+    const far = connect(postgres.connection.port, "127.0.0.1");
+    for (const [from, to] of [
+      [near, far],
+      [far, near],
+    ] as const) {
+      sockets.add(from);
+      from.on("data", (data) => !hangs && to.write(data));
+      from.on("error", () => {});
+      from.on("close", () => to.destroy());
+    }
+  });
+  await new Promise<void>((resolve) => between.listen(0, "127.0.0.1", resolve));
+  const pool = serverPool("hangs", (between.address() as AddressInfo).port);
+  const enter = async () => {
+    const began = process.hrtime.bigint();
+    const { open } = await tryOn(pool, "192.0.2.24", site.password);
+    return { open, seconds: Number(process.hrtime.bigint() - began) / 1e9 };
+  };
+  try {
+    expect((await enter()).open).toBe(true);
+    hangs = true;
+    // It worked 11 seconds ago.
+    for (const clock of [Date, performance]) {
+      const real = clock.now.bind(clock);
+      vi.spyOn(clock, "now").mockImplementation(() => real() + 11_000);
+    }
+    const people = await Promise.all(Array.from({ length: 30 }, enter));
+    expect(people.filter((person) => person.open)).toHaveLength(30);
+    expect(Math.max(...people.map((person) => person.seconds))).toBeLessThan(8);
+  } finally {
+    vi.restoreAllMocks();
+    for (const socket of sockets) socket.destroy();
+    between.close();
+    await pool.end();
+  }
+}, 15_000);

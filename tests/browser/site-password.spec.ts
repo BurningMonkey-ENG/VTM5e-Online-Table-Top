@@ -310,6 +310,44 @@ test("PERM-3, PERM-5: Back to a page that asked for the password shows that page
   await expect(field(page)).toHaveCount(0);
 });
 
+/** What the browser does when Back brings a page from its memory. Tells later whether it loaded again. */
+async function comeBack(page: Page) {
+  await page.evaluate(() => {
+    document.documentElement.dataset.same = "yes";
+    dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+  });
+  return page.locator("html[data-same]");
+}
+
+test("PERM-5: a page of the password from the memory of the browser loads again at once", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(await comeBack(page)).toHaveCount(0);
+  await expect(field(page)).toBeVisible();
+});
+
+test("PERM-5, ARCH-33, ARCH-35: offline it stays with what was typed, and loads again once it is back", async ({
+  context,
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await field(page).fill("something");
+  // Without Back, a connection that comes and goes takes nothing away.
+  await context.setOffline(true);
+  await context.setOffline(false);
+  await page.waitForTimeout(500); // A page that leaves needs a moment.
+  await expect(field(page)).toHaveValue("something");
+  await context.setOffline(true);
+  const samePage = await comeBack(page);
+  await page.waitForTimeout(500);
+  await expect(samePage).toHaveCount(1);
+  await expect(field(page)).toHaveValue("something");
+  await context.setOffline(false);
+  await expect(samePage).toHaveCount(0);
+  await expect(field(page)).toBeVisible();
+});
+
 test("ARCH-35, ARCH-78: offline, the page of the password says so, and Go on is off", async ({
   context,
   page,

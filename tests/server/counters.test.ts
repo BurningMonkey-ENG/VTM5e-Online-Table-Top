@@ -1,7 +1,9 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Pool } from "pg";
 import { afterAll, beforeAll, expect, test } from "vitest";
+import { withTries } from "@/database/tries";
 import { type Counters, countRoll } from "@/server/counters";
 import { startLocalPostgres } from "./local-postgres";
 
@@ -91,3 +93,41 @@ test("ARCH-92: without a database nothing is counted, and everyone may roll", as
   }
   await pool.end();
 });
+
+test("ARCH-32, ARCH-92: a mistake of ours comes out as it is, and the next request still counts", async () => {
+  const pool = new Pool(postgres.connection);
+  const mistake = new TypeError("a mistake of ours");
+  const thrown = await withTries(pool, "mistake", after(0), async () => {
+    throw mistake;
+  }).catch((error) => error);
+  expect.soft(thrown).toBe(mistake);
+  const waits = await Promise.all(
+    Array.from({ length: 31 }, () => countRoll({ ...counters, pool }, "192.0.2.8", after(0))),
+  );
+  expect(waits.filter((wait) => wait === null)).toHaveLength(30);
+  await pool.end();
+});
+
+test("ARCH-55: two addresses whose old rows have ended do not lock each other out", async () => {
+  // Earlier than every other test here, so that only these two rows have ended.
+  const at = (seconds: number) => new Date(Date.parse("2026-01-01T00:00:00Z") + seconds * 1000);
+  const inB = Promise.withResolvers<void>();
+  const inA = Promise.withResolvers<void>();
+  await withTries(counters.pool, "lock-a", at(0), ({ add }) => add(at(10)));
+  await withTries(counters.pool, "lock-b", at(0), ({ add }) => add(at(30)));
+
+  // B clears the row of A away, and then A that of B. Then each changes its own rows.
+  const b = withTries(counters.pool, "lock-b", at(20), async ({ endAllAt }) => {
+    inB.resolve();
+    await inA.promise;
+    await endAllAt(at(60));
+  });
+  await inB.promise;
+  const a = withTries(counters.pool, "lock-a", at(40), async ({ endAllAt }) => {
+    inA.resolve();
+    await sleep(200); // B waits for its row by now.
+    await endAllAt(at(60));
+  });
+  const results = await Promise.allSettled([a, b]);
+  expect(results.map((result) => result.status)).toEqual(["fulfilled", "fulfilled"]);
+}, 20_000);

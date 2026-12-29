@@ -50,7 +50,27 @@ export async function withTries<T>(
   }
 }
 
+/** A connection broke. The database itself may well work. */
+class ConnectionBroke extends Error {}
+
 async function run<T>(
+  pool: Pool,
+  keyHash: string,
+  now: Date,
+  decide: (tries: Tries) => Promise<T>,
+): Promise<T> {
+  // Every waiting connection of the pool can be a broken one. The one after them is new.
+  for (let left = pool.options.max; left >= 0; left--) {
+    try {
+      return await runOnce(pool, keyHash, now, decide);
+    } catch (error) {
+      if (!(error instanceof ConnectionBroke)) throw error;
+    }
+  }
+  throw new DatabaseUnreachable();
+}
+
+async function runOnce<T>(
   pool: Pool,
   keyHash: string,
   now: Date,
@@ -68,30 +88,42 @@ async function run<T>(
     state.workedAt = Date.now();
     return result;
   } catch (error) {
-    failure = sort(error, client !== undefined, Date.now() - state.workedAt < 10_000);
-    if (failure instanceof DatabaseUnreachable) state.brokenUntil = Date.now() + 5_000;
+    failure = sort(error, client !== undefined);
+    if (failure instanceof TookTooLong) {
+      if (Date.now() - state.workedAt < 10_000) throw new DatabaseBusy();
+      state.brokenUntil = Date.now() + 5_000;
+      throw new DatabaseUnreachable();
+    }
     throw failure;
   } finally {
     client?.release(failure);
   }
 }
 
-/** The code of Postgres, also inside an error of drizzle. */
-function codeOf(error: unknown): string | undefined {
-  if (!(error instanceof Error)) return undefined;
-  if ("severity" in error && "code" in error) return String(error.code);
-  return codeOf(error.cause);
-}
+class TookTooLong extends Error {}
 
-function sort(error: unknown, wasConnected: boolean, workedJustNow: boolean): Error {
-  const code = codeOf(error);
-  if (code?.startsWith("53")) return new DatabaseBusy(); // Postgres says that it is full.
-  // 08 and 57: the connection broke, or the database stops or starts. Others are our own mistakes.
-  if (wasConnected && code && !/^(08|57)/.test(code)) {
-    return error instanceof Error ? error : new Error("The database refused.");
+/** The error with the errors inside it. Drizzle wraps those of the database. */
+const chain = (error: unknown): Error[] =>
+  error instanceof Error ? [error, ...chain(error.cause)] : [];
+
+function sort(error: unknown, wasConnected: boolean): Error {
+  const errors = chain(error);
+  const codes = errors.map((each) => ("code" in each ? String(each.code) : ""));
+  const says = (words: RegExp) => errors.some((each) => words.test(each.message));
+
+  if (codes.some((code) => code.startsWith("53"))) return new DatabaseBusy(); // Postgres is full.
+  if (says(/^Query read timeout|^timeout exceeded|due to connection timeout/)) {
+    return new TookTooLong();
   }
-  const text = error instanceof Error ? `${error.message} ${error.cause}` : "";
-  return /timeout/i.test(text) && workedJustNow ? new DatabaseBusy() : new DatabaseUnreachable();
+  if (!wasConnected) return new DatabaseUnreachable();
+  // 08 and 57P: Postgres closed the connection. The others come from the network and from pg.
+  if (
+    codes.some((code) => /^(08|57P|ECONNRESET$|EPIPE$|ETIMEDOUT$)/.test(code)) ||
+    says(/^Connection terminated|is not queryable$/)
+  ) {
+    return new ConnectionBroke();
+  }
+  return errors[0] ?? new Error(String(error)); // A mistake of ours (ARCH-32).
 }
 
 function count<T>(

@@ -561,6 +561,28 @@ test("ARCH-78: offline, the last result stays and Roll says why it is off", asyn
   await expect(roll).not.toHaveAttribute("aria-disabled", "true");
 });
 
+test("ARCH-35, ARCH-78: offline, Try again is off and says that it is because of that", async ({
+  context,
+  page,
+}) => {
+  await page.route("**/api/roll", (route) =>
+    route.fulfill({
+      status: 500,
+      json: { code: "unexpected", message: "Something went wrong." },
+    }),
+  );
+  await button(page, "Roll 5 dice").click();
+  const again = button(page, "Try again");
+  await expect(again).not.toHaveAttribute("aria-disabled", "true");
+  await context.setOffline(true);
+  // Also with a wrong number, which is the reason of the button Roll.
+  for (const dice of ["5", "31"]) {
+    await set(page, { Dice: dice });
+    await expect(again).toHaveAttribute("aria-disabled", "true");
+    await expect(again).toHaveAccessibleDescription(/offline/i);
+  }
+});
+
 test("ARCH-35, ARCH-78: offline, no link leads away from the result", async ({ context, page }) => {
   await stubRolls(page, [7, 1, 10, 7, 3]);
   await button(page, "Roll 5 dice").click();
