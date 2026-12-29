@@ -58,7 +58,9 @@ export function ContactForm() {
       if (isNewest()) setState("slow");
     });
     if (answer.kind === "done") {
-      if (id === last.current.id) setState("sent");
+      if (id !== last.current.id) return;
+      tries.current++; // Whatever a later try brings, the message is there.
+      setState("sent");
       return;
     }
     if (!isNewest()) return; // A later try is still on its way.

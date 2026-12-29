@@ -49,6 +49,9 @@ test("DATA-83: a mail service that cannot be reached is a failure", async () => 
     throw new TypeError("fetch failed");
   });
   await expect(brevo(settings)(mail)).rejects.toThrow();
+  vi.restoreAllMocks(); // The real one names a key that no header can hold.
+  const error = await brevo({ ...settings, apiKey: "invented\nkey" })(mail).catch(String);
+  expect(error).not.toMatch(/invented|key/);
 });
 
 test("ARCH-8: on one's own computer the mails appear in a local list", async () => {

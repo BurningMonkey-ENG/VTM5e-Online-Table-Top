@@ -55,6 +55,16 @@ export async function withTries<T>(
   }
 }
 
+const milliseconds = () => Number(process.hrtime.bigint() / 1_000_000n);
+let beat = milliseconds();
+let lateAt = Number.NEGATIVE_INFINITY;
+setInterval(() => {
+  if (milliseconds() - beat > 300) lateAt = milliseconds();
+  beat = milliseconds();
+}, 100).unref();
+/** This server was too busy to look at the clock, now or in the time that a connection gets. */
+const stoodStill = () => milliseconds() - beat > 300 || milliseconds() - lateAt < 6_000;
+
 /** A connection broke. The database itself may well work. */
 class ConnectionBroke extends Error {}
 /** No connection, or no answer in time. Asking again at once would only take longer. */
@@ -120,7 +130,8 @@ function sort(error: unknown, wasConnected: boolean): Error {
   // 53: Postgres is full. 55P03: the lock below is still taken.
   if (codes.some((code) => code.startsWith("53") || code === "55P03")) return new DatabaseBusy();
   if (says(/^Query read timeout|^timeout exceeded|due to connection timeout/)) {
-    return new NoAnswer();
+    // While this server stands still, the time runs out although the database works.
+    return stoodStill() ? new DatabaseBusy() : new NoAnswer();
   }
   // 08 and 57P: Postgres closed the connection. The others come from the network and from pg.
   if (

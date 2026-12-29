@@ -13,6 +13,8 @@ export function brevo({ apiKey, from, to }: Record<"apiKey" | "from" | "to", str
         textContent: text,
       }),
       signal: AbortSignal.timeout(10_000),
+    }).catch(() => {
+      throw new Error("The mail service cannot be reached."); // The first error can hold the key.
     });
     // DATA-61: its answer can name addresses.
     if (!answer.ok) throw new Error(`The mail service answered ${answer.status}.`);

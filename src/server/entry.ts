@@ -7,6 +7,20 @@ import { isAllowed } from "./permissions";
 import { failUnexpectedly, refuse } from "./refusals";
 import { app } from "./running";
 
+/** More than the longest text of any form. Reading JSON of many megabytes stops the server (PERM-6). */
+const MOST_BYTES = 256 * 1024;
+
+async function readJson(request: NextRequest): Promise<unknown> {
+  const parts: Uint8Array[] = [];
+  let bytes = 0;
+  for await (const part of request.body ?? []) {
+    bytes += part.length;
+    if (bytes > MOST_BYTES) return undefined;
+    parts.push(part);
+  }
+  return JSON.parse(Buffer.concat(parts).toString("utf8"));
+}
+
 /**
  * ARCH-4: the one way in for requests that change something or roll. `action` is the id of a row in
  * docs/spec/permissions.md. src/proxy.ts has checked the site password before, and this checks it
@@ -22,7 +36,7 @@ export function handle<Body>(
       const refusal = refuseRequest(request);
       if (refusal) return refusal;
       if (!isAllowed("visitor", action)) return refuse("not-allowed");
-      const body = shape.safeParse(await request.json().catch(() => undefined));
+      const body = shape.safeParse(await readJson(request).catch(() => undefined));
       return body.success ? await run(body.data, request) : refuse("bad-request");
     } catch (error) {
       return failUnexpectedly(action, error);

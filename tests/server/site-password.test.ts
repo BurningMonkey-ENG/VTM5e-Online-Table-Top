@@ -410,6 +410,18 @@ test("PERM-6, ARCH-92: a connection that breaks while it opens ends no wait", as
   }
 }, 10_000);
 
+test("PERM-6, ARCH-92: a server that stood still does not take the database for unreachable", async () => {
+  const pool = serverPool("stood-still"); // A fresh one, that knows nothing of the database yet.
+  const tries = Promise.all(
+    Array.from({ length: 12 }, () => tryOn(pool, "192.0.2.30", "wrong-password-here")),
+  );
+  await sleep(1); // The first one asks for a connection now.
+  const end = performance.now() + 5_500; // Longer than the time a connection gets.
+  while (performance.now() < end);
+  expect(guessesIn(await tries)).toBeLessThanOrEqual(10); // Out of reach would let all 12 pass.
+  await pool.end();
+}, 20_000);
+
 test("ARCH-92: a database whose connections all break slowly still lets a whole class in", async () => {
   const proxy = await openProxy("slow-break");
   try {

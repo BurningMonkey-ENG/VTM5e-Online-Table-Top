@@ -129,6 +129,12 @@ test.describe("requests", () => {
     expect((await send(request, first)).status()).toBe(200);
   });
 
+  test("PERM-6, ARCH-92: a request of more than 256 KB is refused", async ({ request }) => {
+    const answer = await send(request, typed({ text: "x".repeat(300_000) }));
+    expect(answer.status()).toBe(400);
+    expect(await answer.json()).toEqual(refusal("bad-request"));
+  });
+
   test("ARCH-52: the same id with other content is refused", async ({ request }) => {
     const first = typed();
     await send(request, first);
@@ -441,6 +447,31 @@ test.describe("the form", () => {
     await expect(page.getByRole("status").filter({ hasText: "was sent" })).toBeVisible();
     expect(again).toEqual(sent);
   });
+});
+
+test("ARCH-30, ARCH-51: a second try that fails does not take back that the message was sent", async ({
+  page,
+}) => {
+  const waiting: (() => Promise<void>)[] = [];
+  await page.route("**/api/contact", (route) => {
+    const answer = waiting.length === 0 ? ok : notSent;
+    waiting.push(() => route.fulfill(answer));
+  });
+  await page.clock.install();
+  await page.goto("/contact", { waitUntil: "networkidle" });
+  const { send } = await fill(page, {});
+  await send.click();
+  await expect.poll(() => waiting.length).toBe(1);
+  await page.clock.runFor(11_000);
+  await send.click();
+  await expect.poll(() => waiting.length).toBe(2);
+  const sent = page.getByRole("status").filter({ hasText: "was sent" });
+  await waiting[0]?.();
+  await expect(sent).toBeVisible();
+  await waiting[1]?.();
+  await page.waitForTimeout(300);
+  await expect(sent).toBeVisible();
+  await expect(alert(page, /\w/)).toHaveCount(0);
 });
 
 test("ARCH-92, ARCH-33: without a database the form says that the message was not sent, and keeps it", async ({
