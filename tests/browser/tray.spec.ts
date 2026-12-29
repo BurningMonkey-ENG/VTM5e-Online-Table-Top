@@ -435,6 +435,11 @@ test("DICE-18: + after a text that is not a whole number shows no note about the
   await noNote(page);
 });
 
+test("DICE-18, DICE-20: a modifier adds to the 1 of empty dice", async ({ page }) => {
+  await set(page, { Dice: "", Modifier: "3" });
+  await expect(button(page, "Roll 4 dice")).toBeVisible();
+});
+
 test("DICE-20, DICE-21: the pool is dice plus modifier, and at least 1", async ({ page }) => {
   const sent = await stubRolls(page, [7]);
   const raised = page.getByText("2 dice − 3 is below 1. You always roll at least 1 die.");

@@ -53,12 +53,13 @@ export function NumberField({
   // One step below the lowest number stands for "None". After a wrong number, a step leads back.
   const lowest = none ? from - 1 : from;
   const at = value === undefined ? Number.parseInt(typed.replace("−", "-"), 10) : (value ?? lowest);
+  const isLowest = value !== undefined && at <= lowest;
+  const isHighest = value !== undefined && at >= to;
   const most = `The most is ${to}`;
   const least = none ? "None" : signed(from);
   const step = (by: number) => {
-    if (value !== undefined && by > 0 && at >= to) return onType(typed, `${most}.`);
-    if (value !== undefined && by < 0 && at <= lowest)
-      return onType(typed, `The least is ${least}.`);
+    if (by > 0 && isHighest) return onType(typed, `${most}.`);
+    if (by < 0 && isLowest) return onType(typed, `The least is ${least}.`);
     const next = Math.min(to, Math.max(lowest, (Number.isNaN(at) ? from : at) + by));
     onType(next < from ? "None" : signed(next));
   };
@@ -96,7 +97,7 @@ export function NumberField({
       <div className="stepper" role="group" aria-label={name}>
         <span className="label">{name}</span>
         <span className="stepper-controls">
-          {stepButton("Lower", "−", -1, at <= lowest)}
+          {stepButton("Lower", "−", -1, isLowest)}
           <input
             type="text"
             // The number pad of an iPhone has no minus sign.
@@ -113,7 +114,7 @@ export function NumberField({
             onChange={(event) => correct(event.target.value, false)}
             onBlur={() => correct(typed, true)}
           />
-          {stepButton("Raise", "+", 1, at >= to)}
+          {stepButton("Raise", "+", 1, isHighest)}
         </span>
       </div>
       {/* Always on the page, so that screen readers notice what changes in it. */}
