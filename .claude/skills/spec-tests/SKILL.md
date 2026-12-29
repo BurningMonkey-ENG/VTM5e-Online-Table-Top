@@ -3,6 +3,7 @@ name: spec-tests
 description: Turn rules of the specification into failing tests before any code for them exists. Use at the start of each part of a turn, when a case or rule is added or changed, or when a broken rule was not noticed by any test. Needs the ids, the interface to test against and the test files as arguments.
 argument-hint: "<ids> <interface> <test files>"
 context: fork
+model: opus
 background: false
 ---
 
