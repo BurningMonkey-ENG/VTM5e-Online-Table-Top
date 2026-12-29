@@ -125,17 +125,17 @@ test("DICE-15, DICE-16, DICE-18, ARCH-78: a stepper stops at its limit, and its 
   }
 });
 
-test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a text that is not a whole number is explained, and Roll waits", async ({
+test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a text that is not a number is explained, and Roll waits", async ({
   page,
 }) => {
   const sent = await stubRolls(page, [7, 7, 7, 7, 7]);
-  for (const [name, good, error, wrong] of [
-    ["Dice", "5", /1 to 30/, ["2.5", "31.5", "abc"]],
-    ["Hunger", "2", /0 to 5/, ["2.5", "abc"]],
-    ["Modifier", "0", /−10 to \+?10/, ["-2.5", "abc"]],
-    ["Difficulty", "None", /1 to 20/, ["2.5", "abc"]],
+  for (const [name, good, error] of [
+    ["Dice", "5", /1 to 30/],
+    ["Hunger", "2", /0 to 5/],
+    ["Modifier", "0", /−10 to \+?10/],
+    ["Difficulty", "None", /1 to 20/],
   ] as const) {
-    for (const value of wrong) {
+    for (const value of ["abc", "1.2.3", "1e3", "-", "."]) {
       await field(page, name).fill(value);
       await expect(field(page, name)).toHaveAttribute("aria-invalid", "true");
       await expect(field(page, name)).toHaveAccessibleDescription(error);
@@ -165,6 +165,11 @@ test("DICE-18, ARCH-73: a number that is too high, or negative and too low, chan
     ["Modifier", "0", "-11", "−10", least("−10")],
     ["Difficulty", "None", "21", "20", most("20")],
     ["Difficulty", "4", "-1", "None", least("None")],
+    // Decimal numbers that are past the limit once they are rounded down.
+    ["Dice", "5", "31.5", "30", most("30")],
+    ["Hunger", "2", "-0.5", "0", least("0")],
+    ["Modifier", "0", "-10,5", "−10", least("−10")],
+    ["Difficulty", "None", "21,5", "20", most("20")],
   ] as const) {
     await field(page, name).fill(typed);
     await expect(field(page, name)).toHaveValue(new RegExp(`^\\+?${limit}$`));
@@ -181,18 +186,20 @@ test("DICE-18, ARCH-73: a number that is too high, or negative and too low, chan
   await expectNote(page, "Dice", most("30"));
 });
 
-test("DICE-18: a typed 0 changes only when the person leaves the field, and counts as the lowest until then", async ({
+test("DICE-18: a typed 0 or 0.5 changes only when the person leaves the field, and counts as the lowest until then", async ({
   page,
 }) => {
   // For the difficulty, 0 means the same as "None", so nothing has to be said.
-  for (const [name, lowest] of [
-    ["Dice", "1"],
-    ["Difficulty", "None"],
+  for (const [name, lowest, typed] of [
+    ["Dice", "1", "0"],
+    ["Dice", "1", "0.5"],
+    ["Difficulty", "None", "0"],
+    ["Difficulty", "None", "0,5"],
   ] as const) {
-    await field(page, name).fill("0");
+    await field(page, name).fill(typed);
     if (name === "Dice") await expect(button(page, "Roll 1 die")).toBeVisible();
     await page.waitForTimeout(300); // A change that comes late would be wrong too.
-    await expect(field(page, name)).toHaveValue("0");
+    await expect(field(page, name)).toHaveValue(typed);
     await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
     await expect(button(page, /^Roll/)).not.toHaveAttribute("aria-disabled", "true");
     await noNote(page);
@@ -203,12 +210,97 @@ test("DICE-18: a typed 0 changes only when the person leaves the field, and coun
     await expect(field(page, name)).toHaveValue("4");
     await noNote(page);
 
-    await field(page, name).fill("0");
+    await field(page, name).fill(typed);
     await page.keyboard.press("Tab");
     await expect(field(page, name)).toHaveValue(lowest);
     if (name === "Dice") await expectNote(page, name, least("1"));
     else await noNote(page);
     await field(page, name).fill("4");
+    await noNote(page);
+  }
+});
+
+// Every die shows 7. With the other fields at 5 dice, Hunger 2, modifier 0 and difficulty 4.
+for (const [name, cases] of [
+  [
+    "Dice",
+    [
+      ["2.5", "2", 2, 2, "Failed by 2"],
+      ["7,9", "7", 7, 2, "Passed by 3"],
+      ["30.5", "30", 30, 2, "Passed by 26"],
+    ],
+  ],
+  [
+    "Hunger",
+    [
+      ["4.5", "4", 5, 4, "Passed by 1"],
+      ["1,9", "1", 5, 1, "Passed by 1"],
+      ["0.5", "0", 5, 0, "Passed by 1"],
+      ["5.5", "5", 5, 5, "Passed by 1"],
+    ],
+  ],
+  [
+    "Modifier",
+    [
+      ["2.5", "2", 7, 2, "Passed by 3"],
+      ["-2.5", "−3", 2, 2, "Failed by 2"],
+      ["−1,5", "−2", 3, 2, "Failed by 1"],
+      ["-0.5", "−1", 4, 2, "Passed by 0"],
+      ["10.5", "10", 15, 2, "Passed by 11"],
+    ],
+  ],
+  [
+    "Difficulty",
+    [
+      ["2.5", "2", 5, 2, "Passed by 3"],
+      ["6,9", "6", 5, 2, "Failed by 1"],
+      ["20.5", "20", 5, 2, "Failed by 15"],
+    ],
+  ],
+] as const) {
+  test(`DICE-18, DICE-21: a decimal number for ${name} is rounded down and never blocks Roll`, async ({
+    page,
+  }) => {
+    const sent = await stubRolls(page, ...cases.map(([, , count]) => new Array(count).fill(7)));
+    for (const [typed, shown, count, hungerDice, margin] of cases) {
+      const roll = button(page, `Roll ${count} dice`);
+      const shows = new RegExp(`^\\+?${shown}$`);
+      await set(page, { Dice: "5", Hunger: "2", Modifier: "0", Difficulty: "4" });
+      for (const next of [() => hold(page, roll), () => page.keyboard.press("Tab")]) {
+        // Another number first, so that an old one that still counts is noticed.
+        await field(page, name).fill("3");
+        await field(page, name).fill(typed);
+        await expect(roll).toBeVisible();
+        await expect(roll).not.toHaveAttribute("aria-disabled", "true");
+        await expect(field(page, name)).toHaveValue(typed);
+        await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+        await noNote(page);
+        await next();
+        await expect(field(page, name)).toHaveValue(shows);
+        await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+        await noNote(page);
+      }
+      const dice = diceList(page);
+      await expect(dice.getByRole("img")).toHaveCount(count);
+      await expect(dice.getByRole("img", { name: /^Hunger die/ })).toHaveCount(hungerDice);
+      await expectResult(page, margin);
+    }
+    expect(sent).toEqual(cases.map(([, , count]) => ({ dice: count })));
+  });
+}
+
+test("DICE-18: a decimal number typed key by key keeps its point or comma", async ({ page }) => {
+  for (const [name, typed, shown] of [
+    ["Dice", "2.5", "2"],
+    ["Hunger", "0,5", "0"],
+    ["Modifier", "-2.5", "−3"],
+    ["Difficulty", "2,5", "2"],
+  ] as const) {
+    await field(page, name).fill("");
+    await field(page, name).pressSequentially(typed);
+    await expect(field(page, name)).toHaveValue(typed);
+    await page.keyboard.press("Tab");
+    await expect(field(page, name)).toHaveValue(shown);
     await noNote(page);
   }
 });
@@ -332,7 +424,7 @@ test("DICE-18: a note goes when its number changes or with the next roll, and le
   expect(sent).toEqual([{ dice: 40 }]);
 });
 
-test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was changed to its limit", async ({
+test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was changed", async ({
   page,
 }) => {
   const sent: unknown[] = [];
@@ -351,6 +443,8 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was 
     ["31", 30],
     ["0", 1],
     ["", 1],
+    ["2.5", 2],
+    ["0.5", 1],
   ] as const) {
     await set(page, { Dice: "3" });
     await button(page, "Roll 3 dice").click();
@@ -367,6 +461,10 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was 
     { dice: 30 },
     { dice: 3 },
     { dice: 1 },
+    { dice: 3 },
+    { dice: 1 },
+    { dice: 3 },
+    { dice: 2 },
     { dice: 3 },
     { dice: 1 },
   ]);
@@ -411,24 +509,28 @@ for (const [name, shown, count, hungerDice] of [
   });
 }
 
-test("DICE-16, DICE-18: + right after emptying a field is not lost", async ({ page }) => {
-  for (const [name, next] of [
-    ["Dice", "2"],
-    ["Hunger", "1"],
-    ["Modifier", /^\+?1$/],
-    ["Difficulty", "1"],
+test("DICE-16, DICE-18: + right after an empty field or a decimal number is not lost", async ({
+  page,
+}) => {
+  for (const [name, typed, next] of [
+    ["Dice", "", "2"],
+    ["Hunger", "", "1"],
+    ["Modifier", "", /^\+?1$/],
+    ["Difficulty", "", "1"],
+    ["Dice", "2.5", "3"],
+    ["Modifier", "-2,5", "−2"],
   ] as const) {
-    await field(page, name).fill("");
+    await field(page, name).fill(typed);
     await hold(page, button(page, `Raise ${name}`));
     await expect(field(page, name)).toHaveValue(next);
     await noNote(page);
   }
 });
 
-test("DICE-18: + after a text that is not a whole number shows no note about the limit", async ({
+test("DICE-18: + after a text that is not a number shows no note about the limit", async ({
   page,
 }) => {
-  await field(page, "Dice").fill("31.5");
+  await field(page, "Dice").fill("1e3");
   await expect(field(page, "Dice")).toHaveAttribute("aria-invalid", "true");
   await hold(page, button(page, "Raise Dice"));
   await page.waitForTimeout(300); // A note that comes late would be wrong too.
@@ -812,7 +914,7 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls the numbers that s
   const again = button(page, "Try again");
   await expect(again).toBeVisible();
 
-  for (const wrong of ["2.5", "abc"]) {
+  for (const wrong of ["1.2.3", "abc"]) {
     await set(page, { Dice: wrong });
     await expect(again).toHaveAttribute("aria-disabled", "true");
     await expect(again).toHaveAccessibleDescription(/\w/);

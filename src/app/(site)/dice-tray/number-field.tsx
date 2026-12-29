@@ -15,12 +15,13 @@ export type Limits = {
   none?: true;
 };
 
-/** What was typed as a whole number, null for "None", or undefined when it is neither. */
+/** What was typed, rounded down to a whole number, null for "None", or undefined when it is neither. */
 function parse({ none, empty }: Limits, typed: string): number | null | undefined {
-  const text = typed.trim().replace("−", "-");
+  const text = typed.trim().replace("−", "-").replace(",", ".");
   if (text === "") return empty;
   if (none && /^(none|[+-]?0+)$/i.test(text)) return null;
-  return /^[+-]?\d+$/.test(text) ? Number(text) + 0 : undefined; // + 0 turns -0 into 0.
+  if (!/^[+-]?(\d+\.?|\d*\.\d+)$/.test(text)) return undefined;
+  return Math.floor(Number(text)) + 0; // + 0 turns -0 into 0.
 }
 
 /** The same, with a number past a limit counted as that limit (DICE-18). */
@@ -72,7 +73,7 @@ export function NumberField({
       onType(least, `The least is ${least}, so we changed it to ${least}.`);
     } else if (!hasLeft) onType(text);
     else if (number === null && text !== "None") onType("None");
-    else if (number != null && text.trim() === "") onType(signed(number));
+    else if (number != null && !/^[+−-]?\d+$/.test(text.trim())) onType(signed(number));
   };
   const stepButton = (label: string, sign: string, by: number, isAtLimit: boolean) => {
     return (
