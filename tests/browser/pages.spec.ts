@@ -1,7 +1,7 @@
 import { gzipSync } from "node:zlib";
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, openSite, stubRolls, test } from "./open-site";
+import { contactForm, expect, openPages, openSite, stubRolls, test } from "./open-site";
 
 type State = {
   name: string;
@@ -12,6 +12,14 @@ type State = {
   /** Brings the page into its state. */
   prepare?: (page: Page) => Promise<void>;
 };
+
+async function sendStubbed(page: Page, status: number, json: unknown) {
+  await page.route("**/api/contact", (route) => route.fulfill({ status, json }));
+  const { topic, text, send } = contactForm(page);
+  await topic.selectOption({ label: "A question" });
+  await text.fill("Invented question");
+  await send.click();
+}
 
 // Every page and state that is built gets a line here.
 const pages: State[] = [
@@ -48,6 +56,45 @@ const pages: State[] = [
   },
   { name: "/dice-rules", path: "/dice-rules", status: 200 },
   { name: "/no-such-page", path: "/no-such-page", status: 404 },
+  ...openPages.map(({ path }) => ({ name: path, path, status: 200 })),
+  ...openPages.map(({ path }) => ({
+    name: `${path} without the site password`,
+    path,
+    status: 200,
+    closed: true as const,
+  })),
+  {
+    name: "/contact with errors",
+    path: "/contact",
+    status: 200,
+    closed: true,
+    prepare: async (page) => {
+      const { topic, email, send } = contactForm(page);
+      await email.fill("mara");
+      await send.click();
+      await expect(topic).toHaveAccessibleDescription(/Choose what it is about\./);
+    },
+  },
+  {
+    name: "/contact after sending",
+    path: "/contact",
+    status: 200,
+    closed: true,
+    prepare: async (page) => {
+      await sendStubbed(page, 200, { ok: true });
+      await expect(page.getByRole("status").filter({ hasText: "was sent" })).toBeVisible();
+    },
+  },
+  {
+    name: "/contact with a message that was not sent",
+    path: "/contact",
+    status: 200,
+    closed: true,
+    prepare: async (page) => {
+      await sendStubbed(page, 503, { code: "not-sent", message: "Your message was not sent." });
+      await expect(page.getByRole("alert").filter({ hasText: "not sent" })).toBeVisible();
+    },
+  },
 ];
 
 for (const { name, path, status, closed, prepare } of pages) {

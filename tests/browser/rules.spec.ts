@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, openSite, origin, test } from "./open-site";
+import { expect, openPages, openSite, origin, test } from "./open-site";
 
 const notice =
   "Portions of the materials are the copyrights and trademarks of Paradox Interactive AB, and are used with permission. All rights reserved. For more information please visit worldofdarkness.com.";
@@ -39,6 +39,9 @@ for (const { path, name = path } of [
   { path: "/dice-tray" },
   { path: "/dice-rules" },
   { path: "/no-such-page" },
+  { path: "/privacy" },
+  { path: "/contact" },
+  ...openPages.map(({ path }) => ({ path, name: `${path} without the site password` })),
 ]) {
   test.describe(name, () => {
     test.beforeEach(async ({ context }) => {
@@ -97,7 +100,8 @@ for (const { path, name = path } of [
 
 test("spec.md section 4: no page links to what is not built yet", async ({ context, page }) => {
   await openSite(context);
-  for (const path of ["/", "/dice-tray", "/dice-rules", "/no-such-page"]) {
+  const paths = ["/", "/dice-tray", "/dice-rules", "/no-such-page"];
+  for (const path of [...paths, ...openPages.map((each) => each.path)]) {
     await page.goto(path);
     const links = await page
       .locator("a[href]")
@@ -112,7 +116,7 @@ test("spec.md section 4: no page links to what is not built yet", async ({ conte
 
 test("ARCH-35: offline, every page says so and can still be read", async ({ context, page }) => {
   await openSite(context);
-  for (const path of ["/", "/dice-rules", "/no-such-page"]) {
+  for (const path of ["/", "/dice-rules", "/no-such-page", "/privacy", "/contact"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     const title = await page.getByRole("heading", { level: 1 }).innerText();
     const bar = page.getByText("You are offline");

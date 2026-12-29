@@ -25,6 +25,10 @@ test.describe("requests", () => {
       ["PUT", "/"],
       ["PATCH", "/no-such-page"],
       ["DELETE", "/api/site-password-2"],
+      ["POST", "/api/contact-2"],
+      ["POST", "/api/contact/x"],
+      ["POST", "/api/health/x"],
+      ["POST", "/api/daily-job/x"],
     ] as const) {
       const answer = await request.fetch(path, {
         method,
@@ -195,6 +199,11 @@ test("PERM-3, PERM-4, PERM-91: every address shows the same page, also one that 
     "/dice-rules",
     "/no-such-page",
     "/invite/x",
+    "/privacy-2",
+    "/privacy/x",
+    "/contact/x",
+    "/api/health/x",
+    "/api/daily-job-2",
     "/api/roll",
   ]) {
     const response = await page.goto(path);

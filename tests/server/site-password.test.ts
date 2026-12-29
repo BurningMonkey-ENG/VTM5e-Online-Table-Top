@@ -442,3 +442,42 @@ test("ARCH-92: for 10 seconds after the database answered, a failure asks to wai
     await proxy.stop();
   }
 }, 10_000);
+
+/** The hashed keys in the table of counters. */
+async function countedKeys() {
+  const { rows } = await counters.pool.query("select t::text as line from counter t");
+  return new Set(rows.flatMap((row) => row.line.match(/[0-9a-f]{64}/) ?? []));
+}
+
+test("PERM-6: while the count of an address is locked, a fresh server checks no try and asks to wait 5 seconds", async () => {
+  const address = "192.0.2.28";
+  const known = await countedKeys();
+  await wrong(address, 1, minutes(0));
+  const [key] = [...(await countedKeys())].filter((each) => !known.has(each));
+  expect(key).toBeDefined();
+
+  const pool = serverPool("fresh"); // It has not heard from the database yet.
+  const other = await counters.pool.connect();
+  await other.query("begin");
+  await other.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [key]);
+  const locked: unknown[] = [];
+  try {
+    for (const typed of [site.password, "wrong-password-here", "wrong-password-here"]) {
+      const began = performance.now();
+      locked.push(await tryOn(pool, address, typed));
+      expect.soft(performance.now() - began).toBeLessThan(2_000);
+    }
+  } finally {
+    await other.query("rollback");
+    other.release();
+  }
+  expect(locked).toEqual(new Array(3).fill({ open: false, waitSeconds: 5 }));
+
+  // One wrong try was counted before, so 9 guesses are left.
+  const answers = await Promise.all(
+    Array.from({ length: 30 }, () => tryOn(pool, address, "wrong-password-here")),
+  );
+  expect(guessesIn(answers)).toBe(9);
+  expect(await tryOn(pool, address, site.password)).toEqual(mustWait);
+  await pool.end();
+}, 20_000);
