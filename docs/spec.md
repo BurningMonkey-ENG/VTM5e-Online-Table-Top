@@ -180,6 +180,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 28 December 2026 | Case A20: a crit at a net score of 0, decided at the table, reads "Failure" with the crit flag. Section 12 of the dice rules already said so | Agents, until the owner merges it |
 | 28 December 2026 | A stepper at its limit gives no reason, because the number shows it (ARCH-78) | Agents, until the owner merges it |
 | 28 December 2026 | Turn 1 comes in two parts. A counter against abuse holds one row for each try, so that "within 15 minutes" is exact (DATA-18). Rolls in the tray go on without counting when the database cannot be reached (ARCH-92) | Agents, until the owner merges it |
+| 29 December 2026 | One broken connection does not mean that the database cannot be reached: every try still counts (ARCH-92) | Agents, until the owner merges it |
 
 ### Open questions
 
