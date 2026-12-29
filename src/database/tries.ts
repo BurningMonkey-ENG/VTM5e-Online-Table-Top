@@ -91,6 +91,7 @@ async function run<T>(
         // The time ran out here, so this says nothing about the database. Ask once more.
         if (++stops > 1) throw new DatabaseBusy();
         start = Date.now();
+        left = pool.options.max + 1;
       } else if (error instanceof NoAnswer) break;
     }
   }
