@@ -28,7 +28,7 @@ V5 Table is a free web app with character sheets, a dice roller for the table's 
 | XP: awards, spending, undo, log | DoD-8 |
 | Chronicles: invites, permissions, live log | DoD-3, DoD-7, DoD-9, DoD-10 |
 | A mark for chronicles with mature content | DoD-34 |
-| Player notes * | DoD-11 |
+| Player notes *, and a way to hide a reported one | DoD-11, DoD-36 |
 | Storyteller dashboard * | DoD-12 |
 | Homebrew list for each chronicle * | DoD-13 |
 | Relationship map, small version * | DoD-14 |
@@ -70,6 +70,7 @@ A tester who did not write the code checks each item. Everything in it must be s
 - **DoD-9. Permissions.** A tester tries each action in the permission table in `docs/spec/permissions.md` as player, Storyteller and outsider, by direct request. Only allowed ones succeed.
 - **DoD-10. Leaving.** A player leaves with an approved character. They have a draft, and the Storyteller has a copy and a notice. Deleting a chronicle turns its players' characters into drafts. An archived chronicle is read-only.
 - **DoD-11. Notes.** A player writes one private note, one for the Storyteller and one for the chronicle. The Storyteller sees the second and third, another player only the third, and an outsider none.
+- **DoD-36. Hide a note.** Someone reports a shared note through the contact form. The person who runs the site hides it with a tool on their own computer. Everyone but its writer stops receiving it. The writer reads that it is being checked, but not why. The tool can show the note again or remove it.
 - **DoD-12. Dashboard.** The Storyteller sees Health, Willpower, Hunger, Humanity and XP for four characters. Two full sheets open beside the live log.
 - **DoD-13. Homebrew list.** A player picks a merit that the Storyteller added, marked as homebrew. The Storyteller ticks which numbers of dots an entry has, such as 1, 2 and 3, or only 2 and 4. It costs all its dots and gives what the Storyteller wrote for the dots on the sheet. Once retired, it stays on that sheet but cannot be picked.
 - **DoD-14. Map.** The Storyteller links two characters and a faction, then hides one link and one node. A player on a phone sees the map without them.

@@ -2,20 +2,20 @@
 
 The newest entry comes first.
 
-## 2026-12-29: What both sides of a report are told
+## 2026-12-29: What both sides of a report are told, and a tool to hide a note
 
 - **Goal:** a report should not warn the writer too early, nor tell the one who reported how someone was punished.
-- **What the agent did:** the writer first reads only that the text is being checked, in the same words for every reason. The one who reported reads whether something was done, not what (DoD-32, PERM-206, PERM-208).
-- **Instructions that mattered:** "we can tell the reporter that an action is being taken but i'm not sure we can tell them what action".
-- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision.
-- **Decisions:** the owner decided what the one who reported learns. That the writer learns the reason only with the decision is the agents' proposal until the owner merges it.
+- **What the agent did:** the writer first reads only that the text is being checked, in the same words for every reason. The one who reported reads whether something was done, not what (DoD-32, PERM-206, PERM-208). A small tool hides a shared note after a message through the contact form, from turn 3 on (DoD-36, PERM-222).
+- **Instructions that mattered:** "we can tell the reporter that an action is being taken but i'm not sure we can tell them what action", and "please do add the missing point to the spec and pr".
+- **What went wrong:** the older text told the writer the reason at once, and told both sides the whole decision. A second agent reviewed that part and found three points, among them that the list of what is never sent did not name the reason. They are fixed.
+- **Decisions:** the owner decided what the one who reported learns. The owner agreed that the writer learns the reason only with the decision, and to the tool. How the tool works is the agents' proposal until the owner merges it.
 
 ## 2026-12-29: Whom to call, and a yearly check of the block list
 
 - **Goal:** close two gaps that the instructor's answers left open.
 - **What the agent did:** wrote down that a credible report of sexual content about minors goes to the Israeli line 105 without proving it first, what to tell and ask there, and that nobody opens a link (PERM-218). Added a yearly check of the entries on the block list whose account was deleted (PERM-221).
 - **Instructions that mattered:** the owner's "sounds like a good idea" to both points.
-- **What went wrong:** the older text sent a case to the police only once it was confirmed, which could lead the owner to open such content. A second agent reviewed the text and found six points, among them that a block would have told the writer the reason before 105 had answered. All are fixed, and the fixes were not reviewed again. One gap is left: until reports are built, the owner has no tool to hide a shared text after a message through the contact form.
+- **What went wrong:** the older text sent a case to the police only once it was confirmed, which could lead the owner to open such content. A second agent reviewed the text and found six points, among them that a block would have told the writer the reason before 105 had answered. All are fixed, and the fixes were not reviewed again. The owner also had no tool to hide a shared note before reports are built. The entry above closes that.
 - **Decisions:** the owner agreed to both points. The details are the agents' proposal until the owner merges it. No adviser has read them, so DATA-Q3 and DATA-Q4 stay open.
 
 ## 2026-12-28: Protected main, and made commits format themselves
