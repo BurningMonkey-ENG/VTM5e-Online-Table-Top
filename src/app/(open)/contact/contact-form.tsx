@@ -16,13 +16,14 @@ export function ContactForm() {
   const done = useRef<HTMLDivElement>(null);
   /** The last message and its id. Only the same message goes out with the same id (ARCH-50). */
   const last = useRef({ id: "", content: "" });
+  const tries = useRef(0);
   const [isForData, setIsForData] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [failure, setFailure] = useState("");
   const [state, setState] = useState<"open" | "busy" | "slow" | "sent">("open");
   const isOnline = useOnline();
-  const isBusy = state === "busy" || state === "slow";
-  const isOff = isBusy || !isOnline;
+  // ARCH-30: after 10 seconds it can be sent again, because the same id counts once.
+  const isOff = state === "busy" || !isOnline;
 
   // The button that had the focus is gone.
   useEffect(() => {
@@ -49,11 +50,18 @@ export function ContactForm() {
 
     const content = JSON.stringify(typed);
     if (last.current.content !== content) last.current = { id: crypto.randomUUID(), content };
+    const { id } = last.current;
+    const thisTry = ++tries.current;
+    const isNewest = () => thisTry === tries.current;
     setState("busy");
-    const answer = await send("/api/contact", { id: last.current.id, ...typed }, () =>
-      setState("slow"),
-    );
-    if (answer.kind === "done") return setState("sent");
+    const answer = await send("/api/contact", { id, ...typed }, () => {
+      if (isNewest()) setState("slow");
+    });
+    if (answer.kind === "done") {
+      if (id === last.current.id) setState("sent");
+      return;
+    }
+    if (!isNewest()) return; // A later try is still on its way.
     setState("open");
     if (answer.kind === "lost") return setFailure(LOST);
     // After "other-content", the next try is a new message.
@@ -165,7 +173,7 @@ export function ContactForm() {
         className="button primary"
         type="submit"
         aria-disabled={isOff || undefined}
-        aria-busy={isBusy || undefined}
+        aria-busy={state === "busy" || state === "slow" || undefined}
         aria-describedby={isOnline ? undefined : "contact-offline"}
       >
         Send message
@@ -176,7 +184,8 @@ export function ContactForm() {
         </p>
       )}
       <p role="status">
-        {state === "slow" && "This takes longer than usual. We are still waiting."}
+        {state === "slow" &&
+          "This takes longer than usual. We are still waiting. You can send it again: it counts only once."}
       </p>
     </form>
   );

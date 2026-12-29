@@ -35,6 +35,8 @@ export function cleanText(typed: string): string {
     .replace(/\r\n?/g, "\n")
     .replace(IMITATED, (letter) => letter.normalize("NFKC"))
     .replace(INVISIBLE, (_, needed?: string) => needed ?? "")
+    // Sorting thousands of marks on one letter would stop the server for seconds. No script needs 30.
+    .replace(/(\p{M}{30})\p{M}+/gu, "$1")
     .normalize("NFD")
     .replace(/\p{M}+/gu, cutAccents)
     .normalize("NFC");

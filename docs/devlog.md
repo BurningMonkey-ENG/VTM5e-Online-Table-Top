@@ -2,6 +2,28 @@
 
 The newest entry comes first.
 
+## 2026-12-29: Turn 1, part two: legal pages, contact form and what going online needs
+
+- **Goal:** everything that has to stand before the app goes online. Going online itself still needs the owner.
+- **What the agent did:** built the privacy policy, the page on data retention and removal, the terms, the accessibility page, the contact form, the health address, the daily job, and the settings for Vercel. Closed the gap in the count of wrong passwords that part one left open (PERM-6). The lead agent built. A second agent wrote the tests before that, from the specification and the names of the functions. A third reviewed the result.
+- **Instructions that mattered:** from `CLAUDE.md`: the specification first, then tests, then code, then a review by someone else. From the end of part one: fix PERM-6 before going online.
+- **What went wrong:** the review found that one contact message with 100,000 piled accents stopped the server for 10 seconds. During that time the app took the database for unreachable, and in 2 of 4 trials about 1,200 wrong passwords passed uncounted. The message needed no site password. Long piles are now cut before they are sorted. The review also found five smaller points, among them that 100 mails which always fail would have blocked every newer one, and that nobody had to delete the copies in the mailbox although the policy promises it. All are fixed. The lead agent wrote the tests for these fixes, and changed one selector of a test that had not known the closed dialog in the tray.
+- **Rules broken on purpose** (skill `break-rules`), one at a time, each put back. A test failed every time:
+
+| Id | What was broken | Tests that failed |
+| --- | --- | --- |
+| DATA-86 | 6 links instead of 5 | 5, all DATA-86 |
+| DATA-86 | 6 messages in an hour instead of 5 | 5, among them ARCH-51 |
+| PERM-A2 | The row for contact messages was gone | PERM-A2 |
+| PERM-6 | No limit for waiting at a locked count | PERM-6 |
+| ARCH-51 | A message sent twice was not recognised | ARCH-51 |
+| DATA-43 | A message that must stay longer was deleted | DATA-43 |
+| CHAR-77 | 4 accents instead of 3 | 3, among them CHAR-T6 |
+
+The dice rules did not change since part one, where W2, T5 and DICE-45 were broken.
+
+- **Decisions:** the agents propose: the legal pages name only what the app does today (DATA-78), a mail goes out once a day, and only `main` is built at Vercel. The policy names Gmail for the mailbox, which the owner has to confirm. Not tried yet: Vercel, Neon, Brevo, a real phone and a screen reader.
+
 ## 2026-12-29: Turn 1, part one: dice engine, dice tray and site password
 
 - **Goal:** start building with the part that everything else needs: the dice, and a site that is closed to strangers before it goes online.

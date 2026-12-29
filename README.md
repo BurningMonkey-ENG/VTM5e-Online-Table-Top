@@ -49,13 +49,14 @@ The tables come from the files in `src/database/migrations`: `DATABASE_URL=... n
 2. Vercel: a new project from this repository. Set all settings only for "Production", as sensitive values, with `ADDRESS_HEADER` = `x-forwarded-for`. Vercel [writes it itself](https://vercel.com/docs/headers/request-headers).
 3. Vercel, Deployment Protection: leave "Standard Protection" on, so that the addresses of older versions are closed.
 4. Brevo, Settings, Transactional emails, Retention rules: logs 1 month, previews never. The privacy policy promises both.
-5. Open `/api/health`. It says `{"ok":true}` when the app and its database work.
+5. The mailbox of `CONTACT_TO`: once a month, delete what is older than 6 months, because the privacy policy promises it. In Gmail, search for `older_than:6m`.
+6. Open `/api/health`. It says `{"ok":true}` when the app and its database work.
 
 The quiet copy (ARCH-102) is a second project at both, made the same way. Switch its daily job off in Vercel under "Cron Jobs", or it wakes the database every day.
 
 ### The daily job and contact messages
 
-Any scheduler can start the job: `curl -H "Authorization: Bearer <CRON_SECRET>" https://<address>/api/daily-job`. It deletes what is over and sends the messages of the contact form that wait. A message that has to stay longer than 6 months (PERM-218) is marked by hand, with the id from its mail: `update contact_message set keep = true where id = '...'`.
+Any scheduler can start the job: `curl -H "Authorization: Bearer <CRON_SECRET>" https://<address>/api/daily-job`. It deletes what is over and sends the messages of the contact form that wait. On your own computer the address is `http://localhost:3000`, the secret stands in `.env.local`, and the mails go to the file `mails.local.jsonl`. A message that has to stay longer than 6 months (PERM-218) is marked by hand, with the id from its mail: `update contact_message set keep = true where id = '...'`.
 
 ## Check it
 

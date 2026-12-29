@@ -132,6 +132,16 @@ test("DATA-83: a mail that fails stops no other, and is tried again the next day
   expect(mails.map((mail) => mail.text)).toEqual([expect.stringContaining("refuse this")]);
 });
 
+test("DATA-83: 100 mails that always fail do not hold up a newer one for good", async () => {
+  for (let n = 0; n < 100; n++) await store({ text: "refuse this" });
+  await store({ text: "newer", sent: hours(-1) });
+  const { mails, sendMail } = mailbox();
+  // Each run leaves out one of the 101 by chance.
+  for (let day = 0; day < 10 && mails.length === 0; day++)
+    await runDailyJob({ pool, sendMail, now });
+  expect(mails.map((mail) => mail.text)).toEqual([expect.stringContaining("newer")]);
+}, 20_000);
+
 test("DATA-83: a message counts as forwarded only after its mail was taken", async () => {
   await store();
   const during: unknown[] = [];

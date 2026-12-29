@@ -62,6 +62,21 @@ describe("CHAR-77", () => {
   });
 });
 
+test("PERM-6, ARCH-61: thousands of marks on one letter do not stop the server", () => {
+  const n = 25_000;
+  for (const typed of [
+    `a${"\u0344".repeat(n)}${"\u0334".repeat(n)}`,
+    `a${"\u0301\u0323".repeat(n)}`,
+    "a\u0301\u0323\u0334\u0344".repeat(n / 2),
+    " ".repeat(n * 2),
+    "\u{1F3F4}\u{E0067}".repeat(n),
+  ]) {
+    const start = performance.now();
+    cleanText(typed);
+    expect(performance.now() - start).toBeLessThan(500);
+  }
+});
+
 test("ARCH-62: text is stored in the form NFC", () => {
   expect(cleanText("Nguyễn".normalize("NFD"))).toBe("Nguyễn".normalize("NFC"));
 });

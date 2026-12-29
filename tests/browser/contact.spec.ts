@@ -416,9 +416,9 @@ test.describe("the form", () => {
   test("ARCH-30, ARCH-51: after 10 seconds without an answer the page says that it still waits", async ({
     page,
   }) => {
-    let sent = 0;
-    await page.route("**/api/contact", () => {
-      sent++; // And no answer.
+    const sent: Typed[] = [];
+    await page.route("**/api/contact", (route) => {
+      sent.push(route.request().postDataJSON()); // And no answer.
     });
     await page.clock.install();
     await page.reload({ waitUntil: "networkidle" });
@@ -426,14 +426,20 @@ test.describe("the form", () => {
     const slow = page.getByText(/still wait/i);
     await send.focus();
     await page.keyboard.press("Enter");
-    await expect.poll(() => sent).toBe(1);
+    await expect.poll(() => sent).toHaveLength(1);
     await page.keyboard.press("Enter"); // A second press sends nothing.
     await page.clock.runFor(8_000);
     await expect(slow).toHaveCount(0);
     await page.clock.runFor(3_000);
     await expect(slow).toBeVisible();
     await expect(text).toHaveValue("Invented question");
-    expect(sent).toBe(1);
+    expect(sent).toHaveLength(1);
+    // Now it can be sent again, and the answer to that one counts.
+    await page.unroute("**/api/contact");
+    const again = await stubAnswers(page, ok);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("status").filter({ hasText: "was sent" })).toBeVisible();
+    expect(again).toEqual(sent);
   });
 });
 

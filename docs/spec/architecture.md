@@ -59,7 +59,7 @@ Text after "[Open: ...]" is the recommended answer. It counts until the owner de
 - **ARCH-50.** Each of these carries an id made by the page, new for each intention: table roll with its bonus dice and Willpower rerolls, healing, Rouse checks and other checks with dice, purchase, award, undo, approve, send, create, join, leave, contact message.
 - **ARCH-51.** The same id from the same account counts once. The second request gets the answer of the first, also if both arrive at the same time. No new dice are thrown.
 - **ARCH-52.** The same id with other content is refused.
-- **ARCH-53.** An id is remembered for 24 hours. A page can ask with it whether a request arrived. The answer is the result or "never arrived". After "never arrived", a late request with that id is refused, so nothing appears afterwards.
+- **ARCH-53.** An id is remembered for 24 hours. A page can ask with it whether a request arrived. The answer is the result or "never arrived". After "never arrived", a late request with that id is refused, so nothing appears afterwards. For a contact message, sending it again with the same id is that question, because it counts once.
 - **ARCH-54.** Ids of a chronicle or character are random. Knowing one gives no rights.
 
 ### Limits against abuse
@@ -231,7 +231,7 @@ What it costs us:
 - **ARCH-100.** Host and database run in the same part of Europe: Frankfurt. The app gets a new, empty project at each. No data from another project is copied into it.
 - **ARCH-108.** The host builds and opens only the branch `main`. Building it for the main address first brings the database up to date (ARCH-9), over the direct address of the database. If that fails, the old version stays online.
 - **ARCH-101.** Tests and pull requests use a database on the machine that runs them, not the online one.
-- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. Its daily job is switched off at the host, because that would wake the database. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
+- **ARCH-102.** From turn 1 on, a second copy of the app with its own empty database is online, and nobody opens it. It has the site password too. Its daily job is switched off at the host, because that would wake the database. Its address is given to nobody, so nobody writes a contact message there. After the check, its job is started once by hand, and the copy is deleted when it is no longer needed. After at least 8 days it is opened from a device that never used it (ARCH-86). The app that people work on is never quiet long enough for this check.
 - **ARCH-103.** Mails arrive at three common mail providers, in the inbox or in spam. The result for each is written in the devlog. After sign-up, a reset and a new link, the page says to look in the spam folder too, and names the sender.
 - **ARCH-105.** The sender is a mailbox made only for this app. The owner's own address is never the sender, because everyone who signs up would see it.
 - **ARCH-104. Copies outside the service.** Once a week, and before each change of the structure, a job in a separate private repository saves an encrypted copy of the database. Nobody has to start it. GitHub deletes each copy after 30 days, and sends the owner a mail when the job fails. The key is not in any repository. The copy is restored once into an empty database before real people sign up.

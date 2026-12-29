@@ -9,7 +9,7 @@ import { app } from "@/server/running";
 const shape = z.strictObject({
   id: z.uuid().toLowerCase(),
   topic: z.string().max(100),
-  text: z.string().max(100_000), // Longer than the limit of the form, so that people read its sentence.
+  text: z.string().max(50_000), // Longer than the limit of the form, so that people read its sentence.
   email: z.string().max(1_000),
 });
 

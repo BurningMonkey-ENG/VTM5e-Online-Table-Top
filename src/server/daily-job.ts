@@ -1,4 +1,4 @@
-import { and, asc, count, eq, isNull, lte, sql } from "drizzle-orm";
+import { and, count, eq, isNull, lte, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import type { Pool } from "pg";
 import { TOPICS, type Topic } from "@/contact";
@@ -53,7 +53,7 @@ export async function runDailyJob({
     .select({ id: contactMessage.id })
     .from(contactMessage)
     .where(waits)
-    .orderBy(asc(contactMessage.sentAt))
+    .orderBy(sql`random()`) // So that mails which always fail do not hold up the others for good.
     .limit(MOST_MAILS);
   let forwarded = 0;
   for (const { id } of sendMail ? waiting : []) {
@@ -69,7 +69,9 @@ export async function runDailyJob({
       if (!message || !sendMail) return 0;
       try {
         await sendMail(mailOf(message));
-      } catch {
+      } catch (error) {
+        // The errors of src/mail name no address and no text (DATA-61).
+        console.error(`A mail was not taken: ${error instanceof Error ? error.message : "?"}`);
         return 0; // It waits for the next day (DATA-83).
       }
       await db.update(contactMessage).set({ forwardedAt: now }).where(isIt);
