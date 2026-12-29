@@ -178,6 +178,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | 29 December 2026 | A credible report of sexual content about minors goes to the Israeli line 105 without proving it first (PERM-218). Once the account is deleted, its entry on the block list is checked once a year (PERM-221, DoD-33) | The owner agreed to both. How they work in detail: agents, until the owner merges it |
 | 29 December 2026 | The one who reported a text learns whether something was done, not what (PERM-208, DoD-32). The writer learns the reason only with the decision (PERM-206) | The first: the owner. The second: the owner agreed. The wording: agents, until the owner merges it |
 | 29 December 2026 | A small tool hides a shared note after a message through the contact form. It is built in turn 3 together with notes (DoD-36, PERM-222) | The owner agreed. How it works: agents, until the owner merges it |
+| 29 December 2026 | No legal adviser is needed for DATA-Q3 and DATA-Q4 while only the owner's own group gets in with the shared password. Both come back before the site opens to others | The owner |
 
 ### Open questions
 

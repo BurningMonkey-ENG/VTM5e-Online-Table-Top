@@ -2,6 +2,14 @@
 
 The newest entry comes first.
 
+## 2026-12-29: No legal adviser while the site is only for one group
+
+- **Goal:** settle the two open questions about the law (DATA-Q3, DATA-Q4).
+- **What the agent did:** marked both as answered for now, and wrote down when they come back: before the site opens to people outside the group, or before images.
+- **Instructions that mattered:** the owner's remark that the shared password keeps the site to their own group, so these questions need no work.
+- **What went wrong:** nothing. The rules for a report of sexual content about minors stay, because a password does not change what to do in such a case.
+- **Decisions:** the owner decided that no adviser is needed now. The agents wrote when to ask again, until the owner merges it.
+
 ## 2026-12-29: What both sides of a report are told, and a tool to hide a note
 
 - **Goal:** a report should not warn the writer too early, nor tell the one who reported how someone was punished.
@@ -16,7 +24,7 @@ The newest entry comes first.
 - **What the agent did:** wrote down that a credible report of sexual content about minors goes to the Israeli line 105 without proving it first, what to tell and ask there, and that nobody opens a link (PERM-218). Added a yearly check of the entries on the block list whose account was deleted (PERM-221).
 - **Instructions that mattered:** the owner's "sounds like a good idea" to both points.
 - **What went wrong:** the older text sent a case to the police only once it was confirmed, which could lead the owner to open such content. A second agent reviewed the text and found six points, among them that a block would have told the writer the reason before 105 had answered. All are fixed, and the fixes were not reviewed again. The owner also had no tool to hide a shared note before reports are built. The entry above closes that.
-- **Decisions:** the owner agreed to both points. The details are the agents' proposal until the owner merges it. No adviser has read them, so DATA-Q3 and DATA-Q4 stay open.
+- **Decisions:** the owner agreed to both points. The details are the agents' proposal until the owner merges it. No adviser has read them, so DATA-Q3 and DATA-Q4 stayed open at that time.
 
 ## 2026-12-28: Protected main, and made commits format themselves
 
