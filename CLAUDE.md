@@ -61,16 +61,16 @@ Read the row that fits your task, not every file. Search a file for the ids you 
 
 As a sub-agent, stay inside your files. Report what you need elsewhere.
 
-**Which model does what.** Name the model each time you start a sub-agent. Without a name it gets the lead's model.
+**Which model does what.** Name the model each time you start a sub-agent. Without a name it normally gets the lead's model. To run a skill on another model, start a sub-agent on that model and let it use the skill. `spec-tests` and `spec-review` set theirs.
 
 | Model | Work |
 | --- | --- |
-| Opus | Leading. `spec-tests`, `spec-review`, `player-view`, code and security review. Building dice, limits, permissions, login and anything hidden |
-| Sonnet | Building other parts that are fully specified. `break-rules`, `break-ui`, phone checks, and DoD items that follow a list |
+| Opus | Leading. `spec-tests`, `spec-review`, `player-view`, code and security review. Choosing what `break-rules` breaks. Building dice, limits, XP, permissions, login, anything hidden, stored data and deletion, database files, version conflicts and protection against sending twice |
+| Sonnet | Building other parts that are fully specified. Carrying out `break-rules`, `break-ui`, phone checks and the other DoD items |
 | Haiku | Finding files and simple lookups. Never building, testing or checking |
 
-- Test DoD items about dice, limits, permissions, login or hidden difficulty on Opus.
-- Never review with a weaker model than the one that built.
+- If unsure, use Opus. Test DoD items about the areas in its row on Opus too.
+- Never run a review on a weaker model than the one that built. Checks with fixed steps are not reviews.
 - Commands such as `npm test` need no agent of their own.
 - When the same tests fail after two tries, give the task to the next stronger model. On Opus, stop and report.
 

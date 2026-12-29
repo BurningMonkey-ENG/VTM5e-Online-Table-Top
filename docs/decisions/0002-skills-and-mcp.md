@@ -88,25 +88,27 @@ None of them commits, deploys or sends. A later skill that does gets `disable-mo
 
 ## Which jobs stay sub-agents
 
-A sub-agent needs one of three reasons: parallel work, fresh eyes, or rules that conflict. Everything else is done by the lead agent in one session.
+A sub-agent needs one of four reasons: parallel work, fresh eyes, rules that conflict, or a cheaper model that is enough. Everything else is done by the lead agent in one session.
 
 | Job | Reason |
 | --- | --- |
 | Writing tests (`spec-tests`) | Conflicting rules: it must not see code |
 | Reviewing (`spec-review`), and testing DoD items at the end of a turn | Fresh eyes. `spec-tests` and `spec-review` start in their own context by themselves (`context: fork`) |
 | Building parts that share no file and whose interface is settled | Parallel work |
+| Finding files, carrying out `break-rules` and `break-ui`, phone checks | A cheaper model is enough |
+| `player-view` | Fresh eyes |
 
 ### Which model each job gets
 
 The table is in `CLAUDE.md`. These are the reasons. The owner asked on 29 December 2026 for a split by model, and for a decision on testing and checking. The split itself is the agents' proposal until the owner merges it.
 
 - **Opus writes tests and does every check that needs judgement.** A wrong test makes wrong code look right, and nothing after it notices. A review has to see what is missing.
-- **Sonnet does checks with fixed steps.** In `break-rules` a test fails or it does not.
+- **Sonnet does checks with fixed steps.** In `break-rules` the lead chooses the breaks and the tests that should fail, because a weak choice makes weak tests look good. Sonnet carries them out.
 - **`spec-tests` and `spec-review` set `model: opus` themselves,** because they start in their own context. For all other work the lead names the model, since a skill without its own context keeps the model of the session when an agent starts it ([skills](https://code.claude.com/docs/en/skills), [sub-agents](https://code.claude.com/docs/en/sub-agents.md)).
-- **Not tried yet.** Look at it again after turn 1: how often a task had to move to a stronger model, and what reviews still found.
+- **The split has not been tried yet.** Look at it again after turn 1: how often a task had to move to a stronger model, and what reviews still found.
 
 Two skills by others were looked at for this and not installed. [workersio/skills](https://github.com/workersio/skills) is about testing and chooses no models. [orchestrate](https://github.com/Zihao-Wu06/claude-code-orchestrate) does, but brings its own team, which would compete with our three roles (first part read).
 
 ## Sources
 
-Apart from the installed skills, all pages were read on 27 December 2026 through a reading tool that serves stored and shortened copies, some of them weeks old. Quotes should be checked before anyone relies on them. The course's lessons 7 and 9 gave the advice on skills, agents and tools. More: [skills in Claude Code](https://code.claude.com/docs/en/skills), [Neon on agents and online databases](https://neon.com/faqs/safe-connect-claude-code-cursor-production-database), [Playwright's command line tool](https://playwright.dev/docs/getting-started-cli), [Neon's skills](https://neon.com/docs/ai/agent-skills.md).
+The pages about the split by model were read on 29 December 2026. Apart from those and the installed skills, all pages were read on 27 December 2026 through a reading tool that serves stored and shortened copies, some of them weeks old. Quotes should be checked before anyone relies on them. The course's lessons 7 and 9 gave the advice on skills, agents and tools. More: [skills in Claude Code](https://code.claude.com/docs/en/skills), [Neon on agents and online databases](https://neon.com/faqs/safe-connect-claude-code-cursor-production-database), [Playwright's command line tool](https://playwright.dev/docs/getting-started-cli), [Neon's skills](https://neon.com/docs/ai/agent-skills.md).
