@@ -140,7 +140,7 @@ The design files stay as approved, except one new row for a result in `look.md` 
 | The footer also says that this is not official material | DATA-93 |
 | A character with more XP buys Blood Potency in the origin step | CHAR-13 |
 | The features of DoD-25 to DoD-34 and DoD-36 have a design text, but no mockup yet. The mockups come, and the owner approves them, before they are built | `design/chronicle.md`, sections 8 to 11, `design/dice.md`, section 5 |
-| A number past a limit is changed to the limit with a note. The mockup of the tray shows an error and a Roll that is off. Those stay only for an empty field or a text that is not a whole number | DICE-18 |
+| A number past a limit is changed to the limit with a note. The mockup of the tray and `design/dice.md` have an error and a Roll that is off. Those stay only for an empty field or a text that is not a whole number | DICE-18 |
 | A button "Rouse check" beside Hunger, an award to several characters, and a weapon in the roll panel. The mockups show none of them yet, and still have damage as a text | CHAR-82, CHAR-42, CHAR-4, DICE-120 |
 
 ## 7. Decisions and changes
