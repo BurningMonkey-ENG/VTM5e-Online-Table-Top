@@ -19,6 +19,32 @@ async function press(locator: Locator) {
   await locator.press("Enter");
 }
 
+/** Presses with the mouse and holds for a moment, so that a page that moves would lose the press. */
+async function hold(page: Page, locator: Locator) {
+  await locator.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+}
+
+const anyNote = /The (most|least) is/;
+const most = (limit: string) => `The most is ${limit}, so we changed it to ${limit}.`;
+const least = (limit: string) => `The least is ${limit}, so we changed it to ${limit}.`;
+const noNote = (page: Page) => expect(page.getByText(anyNote)).toHaveCount(0);
+/** The modifier 10 may stand as "10" or "+10", in its field and in its note. */
+const asShown = (text: string) =>
+  new RegExp(text.replaceAll(".", "\\.").replaceAll(/(?<!−)\b10\b/g, "\\+?10"));
+
+/** The note belongs to its field, and is spoken when the reader is done (ARCH-73). */
+async function expectNote(page: Page, name: string, text: string) {
+  const note = asShown(text);
+  await expect(field(page, name)).toHaveAccessibleDescription(note);
+  await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+  const polite = page.locator('[aria-live="polite"]').filter({ hasText: note });
+  await expect(polite.filter({ visible: true })).not.toHaveCount(0);
+  await expect(page.getByRole("alert").filter({ hasText: anyNote })).toHaveCount(0);
+}
+
 async function expectDice(page: Page, names: string[]) {
   const dice = diceList(page).getByRole("img");
   await expect(dice).toHaveCount(names.length);
@@ -99,15 +125,15 @@ test("DICE-15, DICE-16, DICE-18, ARCH-78: a stepper stops at its limit, and its 
   }
 });
 
-test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a wrong number is explained, and Roll waits", async ({
+test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a text that is not a whole number is explained, and Roll waits", async ({
   page,
 }) => {
   const sent = await stubRolls(page, [7, 7, 7, 7, 7]);
   for (const [name, good, error, wrong] of [
-    ["Dice", "5", /1 to 30/, ["0", "31", "2.5", "abc", ""]],
-    ["Hunger", "2", /0 to 5/, ["−1", "6"]],
-    ["Modifier", "0", /−10 to \+?10/, ["-11", "11"]],
-    ["Difficulty", "None", /1 to 20/, ["0", "21"]],
+    ["Dice", "5", /1 to 30/, ["2.5", "31.5", "abc", ""]],
+    ["Hunger", "2", /0 to 5/, ["2.5", "abc", ""]],
+    ["Modifier", "0", /−10 to \+?10/, ["-2.5", "abc", ""]],
+    ["Difficulty", "None", /1 to 20/, ["2.5", "abc"]],
   ] as const) {
     for (const value of wrong) {
       await field(page, name).fill(value);
@@ -118,12 +144,226 @@ test("DICE-15, DICE-16, DICE-18, ARCH-73, ARCH-78: a wrong number is explained, 
       await expect(roll).toHaveAttribute("aria-disabled", "true");
       await expect(roll).toHaveAccessibleDescription(/^Correct the /);
       await press(roll);
+      await expect(field(page, name)).toHaveValue(value);
     }
     await field(page, name).fill(good);
     await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
   }
   expect(sent).toEqual([]);
   await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
+});
+
+test("DICE-18, ARCH-73: a number that is too high, or negative and too low, changes at once with a note", async ({
+  page,
+}) => {
+  for (const [name, good, typed, limit, note] of [
+    ["Dice", "5", "31", "30", most("30")],
+    ["Dice", "5", "-1", "1", least("1")],
+    ["Hunger", "2", "6", "5", most("5")],
+    ["Hunger", "2", "−1", "0", least("0")],
+    ["Modifier", "0", "11", "10", most("10")],
+    ["Modifier", "0", "-11", "−10", least("−10")],
+    ["Difficulty", "None", "21", "20", most("20")],
+    ["Difficulty", "None", "-1", "1", least("1")],
+  ] as const) {
+    await field(page, name).fill(typed);
+    await expect(field(page, name)).toHaveValue(new RegExp(`^\\+?${limit}$`));
+    await expect(field(page, name)).toBeFocused();
+    await expectNote(page, name, note);
+    await expect(button(page, /^Roll/)).not.toHaveAttribute("aria-disabled", "true");
+    await field(page, name).fill(good);
+    await noNote(page);
+  }
+  // Key by key: 3 is right, 31 is not.
+  await field(page, "Dice").fill("");
+  await field(page, "Dice").pressSequentially("31");
+  await expect(field(page, "Dice")).toHaveValue("30");
+  await expectNote(page, "Dice", most("30"));
+});
+
+test("DICE-18: a typed 0 changes only when the person leaves the field, and counts as 1 until then", async ({
+  page,
+}) => {
+  // For the difficulty it becomes 1, not "None".
+  for (const name of ["Dice", "Difficulty"]) {
+    await field(page, name).fill("0");
+    if (name === "Dice") await expect(button(page, "Roll 1 die")).toBeVisible();
+    await page.waitForTimeout(300); // A change that comes late would be wrong too.
+    await expect(field(page, name)).toHaveValue("0");
+    await expect(field(page, name)).not.toHaveAttribute("aria-invalid", "true");
+    await expect(button(page, /^Roll/)).not.toHaveAttribute("aria-disabled", "true");
+    await noNote(page);
+
+    // It became a right one.
+    await field(page, name).fill("4");
+    await page.keyboard.press("Tab");
+    await expect(field(page, name)).toHaveValue("4");
+    await noNote(page);
+
+    await field(page, name).fill("0");
+    await page.keyboard.press("Tab");
+    await expect(field(page, name)).toHaveValue("1");
+    await expectNote(page, name, least("1"));
+    await field(page, name).fill("4");
+    await noNote(page);
+  }
+});
+
+for (const width of [1280, 320]) {
+  test(`DICE-18: right after typing 0, a press with the mouse still counts, ${width} pixels wide`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 720 });
+    const sent = await stubRolls(page, [7], [7]);
+    await set(page, { Hunger: "0", Dice: "0" });
+    await hold(page, button(page, /^Roll/));
+    await expectDice(page, ["Normal die, ankh"]);
+    await expect(field(page, "Dice")).toHaveValue("1");
+    expect(sent).toEqual([{ dice: 1 }]);
+
+    // A difficulty of 0 counts as 1, and is not "None".
+    await set(page, { Difficulty: "0" });
+    await hold(page, button(page, /^Roll/));
+    await expectResult(page, "Passed by 0");
+    expect(sent).toEqual([{ dice: 1 }, { dice: 1 }]);
+
+    for (const [name, from, to] of [
+      ["Hunger", "2", "3"],
+      ["Modifier", "0", /^\+?1$/],
+      ["Difficulty", "4", "5"],
+    ] as const) {
+      await set(page, { [name]: from, Dice: "0" });
+      await hold(page, button(page, `Raise ${name}`));
+      await expect(field(page, name)).toHaveValue(to);
+      await expect(field(page, "Dice")).toHaveValue("1");
+      await expectNote(page, "Dice", least("1"));
+    }
+  });
+}
+
+test("DICE-18, ARCH-71: after typing 0, Tab and then Enter or Space roll 1 die", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, [7], [3]);
+  await set(page, { Hunger: "0" });
+  for (const [key, die] of [
+    ["Enter", "Normal die, ankh"],
+    ["Space", "Normal die, blank"],
+  ] as const) {
+    await field(page, "Dice").fill("0");
+    // Past "Raise Dice" and the three buttons and fields of the other numbers.
+    for (let stop = 0; stop < 11; stop++) await page.keyboard.press("Tab");
+    await expect(button(page, "Roll 1 die")).toBeFocused();
+    await page.keyboard.press(key);
+    await expectDice(page, [die]);
+  }
+  expect(sent).toEqual([{ dice: 1 }, { dice: 1 }]);
+});
+
+test("DICE-16, DICE-18, ARCH-78: + and − at a limit change nothing and say so", async ({
+  page,
+}) => {
+  for (const [name, second, low, nextToHigh, high] of [
+    ["Dice", "2", "1", "29", "30"],
+    ["Hunger", "1", "0", "4", "5"],
+    ["Modifier", "−9", "−10", "9", "10"],
+    ["Difficulty", "1", "None", "19", "20"],
+  ] as const) {
+    for (const [side, start, limit, note] of [
+      ["Lower", second, low, `The least is ${low}.`],
+      ["Raise", nextToHigh, high, `The most is ${high}.`],
+    ] as const) {
+      const step = button(page, `${side} ${name}`);
+      const shows = new RegExp(`^\\+?${limit}$`);
+      await field(page, name).fill(start);
+      // Reaching the limit is no reason for a note, neither with the button nor typed.
+      await press(step);
+      await expect(field(page, name)).toHaveValue(shows);
+      await expect(step).toHaveAttribute("aria-disabled", "true");
+      await noNote(page);
+      await field(page, name).fill(limit);
+      await page.keyboard.press("Tab");
+      await noNote(page);
+
+      await press(step);
+      await expect(field(page, name)).toHaveValue(shows);
+      await expectNote(page, name, note);
+      await field(page, name).fill(start);
+      await noNote(page);
+    }
+  }
+});
+
+test("DICE-18: a note goes when its number changes or with the next roll, and leaves the others alone", async ({
+  page,
+}) => {
+  const sent = await stubRolls(page, new Array(40).fill(7));
+  await set(page, { Dice: "31", Hunger: "6" });
+  await expectNote(page, "Dice", most("30"));
+  await expectNote(page, "Hunger", most("5"));
+
+  await press(button(page, "Lower Hunger"));
+  await expect(field(page, "Hunger")).toHaveValue("4");
+  await expect(field(page, "Hunger")).not.toHaveAccessibleDescription(anyNote);
+  await expectNote(page, "Dice", most("30"));
+
+  // The short note takes the same place.
+  await press(button(page, "Raise Dice"));
+  await expectNote(page, "Dice", "The most is 30.");
+  await expect(page.getByText(anyNote)).toHaveCount(1);
+
+  // The error takes it too.
+  await field(page, "Dice").fill("");
+  await expect(page.getByRole("alert").filter({ hasText: /1 to 30/ })).toBeVisible();
+  await noNote(page);
+
+  await set(page, { Dice: "31", Modifier: "11" });
+  await expectNote(page, "Dice", most("30"));
+  await expectNote(page, "Modifier", most("10"));
+  await button(page, "Roll 40 dice").click();
+  await expectResult(page, "40 successes");
+  await noNote(page);
+  expect(sent).toEqual([{ dice: 40 }]);
+});
+
+test("DICE-18, ARCH-33: after a server error, Try again rolls a number that was changed to its limit", async ({
+  page,
+}) => {
+  const sent: unknown[] = [];
+  await page.route("**/api/roll", async (route) => {
+    sent.push(route.request().postDataJSON());
+    if (sent.length % 2 === 0) {
+      const { dice } = route.request().postDataJSON();
+      return route.fulfill({ json: { faces: new Array(dice).fill(7) } });
+    }
+    await route.fulfill({
+      status: 500,
+      json: { code: "unexpected", message: "Something went wrong." },
+    });
+  });
+  for (const [typed, count] of [
+    ["31", 30],
+    ["0", 1],
+  ] as const) {
+    await set(page, { Dice: "3" });
+    await button(page, "Roll 3 dice").click();
+    const again = button(page, "Try again");
+    await expect(again).toBeVisible();
+    await field(page, "Dice").fill(typed);
+    await expect(again).not.toHaveAttribute("aria-disabled", "true");
+    await hold(page, again);
+    await expect(diceList(page).getByRole("img")).toHaveCount(count);
+    await expect(field(page, "Dice")).toHaveValue(String(count));
+  }
+  expect(sent).toEqual([{ dice: 3 }, { dice: 30 }, { dice: 3 }, { dice: 1 }]);
+});
+
+test("DICE-16, DICE-18: an empty difficulty means None", async ({ page }) => {
+  await set(page, { Difficulty: "" });
+  await expect(field(page, "Difficulty")).not.toHaveAttribute("aria-invalid", "true");
+  await expect(button(page, "Roll 5 dice")).not.toHaveAttribute("aria-disabled", "true");
+  await field(page, "Difficulty").press("Tab");
+  await expect(field(page, "Difficulty")).toHaveValue("None");
 });
 
 test("DICE-20, DICE-21: the pool is dice plus modifier, and at least 1", async ({ page }) => {
@@ -498,7 +738,7 @@ test("DICE-18, ARCH-33: after a server error, Try again rolls the numbers that s
   const again = button(page, "Try again");
   await expect(again).toBeVisible();
 
-  for (const wrong of ["31", "0", ""]) {
+  for (const wrong of ["2.5", "abc", ""]) {
     await set(page, { Dice: wrong });
     await expect(again).toHaveAttribute("aria-disabled", "true");
     await expect(again).toHaveAccessibleDescription(/\w/);
@@ -576,7 +816,7 @@ test("ARCH-35, ARCH-78: offline, Try again is off and says that it is because of
   await expect(again).not.toHaveAttribute("aria-disabled", "true");
   await context.setOffline(true);
   // Also with a wrong number, which is the reason of the button Roll.
-  for (const dice of ["5", "31"]) {
+  for (const dice of ["5", "abc"]) {
     await set(page, { Dice: dice });
     await expect(again).toHaveAttribute("aria-disabled", "true");
     await expect(again).toHaveAccessibleDescription(/offline/i);

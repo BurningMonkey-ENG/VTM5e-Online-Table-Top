@@ -112,3 +112,8 @@ label {
     background: none;
   }
 }
+
+/* DICE-18: no gap while there is nothing to say. */
+.stack.tight > .limit-note:empty {
+  margin-top: calc(-1 * var(--s2));
+}

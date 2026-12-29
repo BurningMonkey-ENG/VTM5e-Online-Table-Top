@@ -6,47 +6,67 @@ import { signed } from "@/dice/text";
 /** The limits of DICE-15. `none` is a step of its own below the lowest number (DICE-16). */
 export type Limits = { name: string; from: number; to: number; none?: true };
 
-/** What was typed as a number, null for "None", or undefined when it does not work. */
-export function read({ from, to, none }: Limits, typed: string): number | null | undefined {
+/** What was typed as a whole number, null for "None", or undefined when it is neither. */
+function parse(none: boolean, typed: string): number | null | undefined {
   const text = typed.trim().replace("−", "-");
   if (none && /^(none)?$/i.test(text)) return null;
-  if (!/^[+-]?\d{1,3}$/.test(text)) return undefined;
-  const number = Number(text);
-  return number >= from && number <= to ? number : undefined;
+  return /^[+-]?\d+$/.test(text) ? Number(text) + 0 : undefined; // + 0 turns -0 into 0.
+}
+
+/** The same, with a number past a limit counted as that limit (DICE-18). */
+export function read({ from, to, none }: Limits, typed: string): number | null | undefined {
+  const number = parse(!!none, typed);
+  return number == null ? number : Math.min(to, Math.max(from, number));
 }
 
 export function NumberField({
   limits,
   typed,
   onType,
+  note,
   isLocked,
   hint,
 }: {
   limits: Limits;
   typed: string;
-  onType: (typed: string) => void;
+  /** With a note when a limit was passed. */
+  onType: (typed: string, note?: string) => void;
+  note?: string;
   isLocked: boolean;
   hint?: string | false;
 }) {
-  const noteId = useId();
+  const id = useId();
   const { name, from, to, none } = limits;
   const value = read(limits, typed);
   // One step below the lowest number stands for "None". After a wrong number, a step leads back.
   const lowest = none ? from - 1 : from;
   const at = value === undefined ? Number.parseInt(typed.replace("−", "-"), 10) : (value ?? lowest);
+  const most = `The most is ${to}`;
   const step = (by: number) => {
+    if (by > 0 && at >= to) return onType(typed, `${most}.`);
+    if (by < 0 && at <= lowest)
+      return onType(typed, `The least is ${none ? "None" : signed(from)}.`);
     const next = Math.min(to, Math.max(lowest, (Number.isNaN(at) ? from : at) + by));
     onType(next < from ? "None" : signed(next));
   };
+  /** DICE-18: a low number may still grow into a right one, so it waits until the field is left. */
+  const correct = (text: string, hasLeft: boolean) => {
+    const number = parse(!!none, text);
+    if (number != null && number > to) {
+      onType(signed(to), `${most}, so we changed it to ${signed(to)}.`);
+    } else if (number != null && number < from && (hasLeft || number < 0)) {
+      onType(signed(from), `The least is ${signed(from)}, so we changed it to ${signed(from)}.`);
+    } else if (!hasLeft) onType(text);
+    else if (number === null) onType("None", note);
+  };
   const stepButton = (label: string, sign: string, by: number, isAtLimit: boolean) => {
-    const isOff = isLocked || isAtLimit;
     return (
       <button
         className="button"
         type="button"
         aria-label={`${label} ${name}`}
-        aria-disabled={isOff || undefined}
-        onClick={() => !isOff && step(by)}
+        aria-disabled={isLocked || isAtLimit || undefined}
+        onClick={() => !isLocked && step(by)}
       >
         {sign}
       </button>
@@ -73,19 +93,30 @@ export function NumberField({
             value={typed}
             disabled={isLocked}
             aria-invalid={error ? true : undefined}
-            aria-describedby={error || hint ? noteId : undefined}
-            onChange={(event) => onType(event.target.value)}
+            aria-describedby={
+              [note && `${id}-note`, (error || hint) && id].filter(Boolean).join(" ") || undefined
+            }
+            onChange={(event) => correct(event.target.value, false)}
+            onBlur={() => correct(typed, true)}
           />
           {stepButton("Raise", "+", 1, at >= to)}
         </span>
       </div>
+      {/* Always on the page, so that screen readers notice what changes in it. */}
+      <div className="limit-note" aria-live="polite">
+        {note && (
+          <p className="quiet small" id={`${id}-note`}>
+            {note}
+          </p>
+        )}
+      </div>
       {error ? (
-        <p className="field-error" id={noteId} role="alert">
+        <p className="field-error" id={id} role="alert">
           {error}
         </p>
       ) : (
         hint && (
-          <p className="quiet small" id={noteId}>
+          <p className="quiet small" id={id}>
             {hint}
           </p>
         )

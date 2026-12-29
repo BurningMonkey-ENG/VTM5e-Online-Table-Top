@@ -29,11 +29,20 @@ const pages: State[] = [
     },
   },
   {
-    name: "/dice-tray with an error",
+    name: "/dice-tray with a note",
     path: "/dice-tray",
     status: 200,
     prepare: async (page) => {
       await page.getByRole("textbox", { name: "Dice", exact: true }).fill("99");
+      await expect(page.getByText("The most is 30, so we changed it to 30.")).toBeVisible();
+    },
+  },
+  {
+    name: "/dice-tray with an error",
+    path: "/dice-tray",
+    status: 200,
+    prepare: async (page) => {
+      await page.getByRole("textbox", { name: "Dice", exact: true }).fill("");
       await expect(page.getByText("Enter a number from 1 to 30.")).toBeVisible();
     },
   },

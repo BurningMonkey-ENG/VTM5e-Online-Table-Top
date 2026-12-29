@@ -75,7 +75,7 @@ A mark such as [Open: DICE-Q3] means that the owner has not decided yet. The tex
   - A short note below the field says so: "The most is 30, so we changed it to 30." or "The least is 1, so we changed it to 1."
   - "+" at the highest number and "−" at the lowest change nothing. The same place then says "The most is 30." or "The least is 1.", for the difficulty "The least is None."
   - The note shows only then. It is spoken when the reader is done. It goes when that number changes or with the next roll.
-  - An empty field, or a text that is not a whole number, shows an error below the field that names both limits. Roll is off until it is corrected.
+  - An empty field, or a text that is not a whole number, shows an error below the field that names both limits. Roll is off until it is corrected. An empty difficulty is the exception: it means "None", and the field says so once it is left.
   - The server changes nothing. It refuses a request outside the limits without rolling.
 
 ## 5. Dice tray (DoD-2)

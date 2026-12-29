@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { AppLink } from "@/components/app-link";
 import { TumblingDice } from "@/components/dice-row";
 import { useOnline } from "@/components/online";
@@ -34,6 +34,12 @@ type Busy = { what: "roll"; dice: Record<Kind, number> } | { what: "step" };
 /** `retry` names what to do again. It uses the fields as they are then (DICE-18). */
 type Problem = { text: string; note?: string; retry?: "roll" | Step };
 
+/** The button that is pressed while a field still has the focus. */
+const buttonAfterField = (event: MouseEvent) =>
+  document.activeElement instanceof HTMLInputElement
+    ? (event.target as Element).closest("button")
+    : null;
+
 /** The tray has no hidden difficulties, so the visitor sees everything. */
 const scoreOf = ({ roll, difficulty }: Shown) => accepted(scoreForStoryteller(roll, difficulty));
 
@@ -44,6 +50,8 @@ export function Tray() {
   const [hunger, setHunger] = useState("2");
   const [modifier, setModifier] = useState("0");
   const [difficulty, setDifficulty] = useState("None");
+  /** What each field says about its limit, by its name (DICE-18). */
+  const [notes, setNotes] = useState<Record<string, string | undefined>>({});
   const [shown, setShown] = useState<Shown | null>(null);
   const [busy, setBusy] = useState<Busy | null>(null);
   const [isSlow, setIsSlow] = useState(false);
@@ -75,6 +83,17 @@ export function Tray() {
   const sum = (diceNumber ?? 0) + (modifierNumber ?? 0);
   const pool = Math.max(1, sum);
 
+  const field = (limits: Limits, typed: string, setTyped: (typed: string) => void) => ({
+    limits,
+    typed,
+    onType: (next: string, note?: string) => {
+      setTyped(next);
+      setNotes((all) => ({ ...all, [limits.name]: note }));
+    },
+    note: notes[limits.name],
+    isLocked: !!busy,
+  });
+
   /** Asks the server for faces, once. `use` gets them only if they came. */
   async function draw(
     what: Busy,
@@ -105,6 +124,7 @@ export function Tray() {
 
   function roll() {
     if (busy || wrong || !isOnline || hungerNumber == null) return;
+    setNotes({});
     const rules = isHomebrew ? HOMEBREW : DEFAULT_V5;
     const target = numbers.difficulty ?? null;
     const split = splitPool(pool, hungerNumber);
@@ -162,7 +182,14 @@ export function Tray() {
   const score = shown && scoreOf(shown);
 
   return (
-    <div className="columns">
+    // Leaving a field can add a note, which moves the buttons below it. So a press on a button
+    // leaves the field only once it is let go. Otherwise the press would miss the button.
+    // biome-ignore lint/a11y/noStaticElementInteractions: it only times the focus of the buttons.
+    <div
+      className="columns"
+      onMouseDown={(event) => buttonAfterField(event) && event.preventDefault()}
+      onClickCapture={(event) => buttonAfterField(event)?.focus({ focusVisible: false })}
+    >
       <section className="panel stack" aria-label="Your dice">
         <fieldset className="plain">
           <legend className="label">Rules</legend>
@@ -184,25 +211,17 @@ export function Tray() {
             </AppLink>
           </p>
         </fieldset>
-        <NumberField limits={DICE} typed={dice} onType={setDice} isLocked={!!busy} />
+        <NumberField {...field(DICE, dice, setDice)} />
         <NumberField
-          limits={HUNGER}
-          typed={hunger}
-          onType={setHunger}
-          isLocked={!!busy}
+          {...field(HUNGER, hunger, setHunger)}
           hint={
             !wrong &&
             (hungerNumber ?? 0) > pool &&
             "Hunger is higher than the pool, so every die is a hunger die."
           }
         />
-        <NumberField limits={MODIFIER} typed={modifier} onType={setModifier} isLocked={!!busy} />
-        <NumberField
-          limits={DIFFICULTY}
-          typed={difficulty}
-          onType={setDifficulty}
-          isLocked={!!busy}
-        />
+        <NumberField {...field(MODIFIER, modifier, setModifier)} />
+        <NumberField {...field(DIFFICULTY, difficulty, setDifficulty)} />
         <div className="stack tight">
           <button
             className="button primary roll wide"
